@@ -5,9 +5,62 @@
   "uninterpreted": 1,
   "dropped_invalid_timestamp": 0,
   "warning": "Yahoo returned 1 entry Flaim could not interpret (an unrecognized transaction type or a malformed entry). This count covers the whole page Flaim fetched, before the date, team, and transaction-type filters, so it does not show that 1 matching move is missing.",
-  "read_for": "2026-11-28"
+  "read_for": "2026-11-29"
  },
  "rows": [
+  {
+   "transaction_id": "478.l.36464.tr.255",
+   "type": "drop",
+   "status": "complete",
+   "timestamp": 1795988478000,
+   "date": "2026-11-29",
+   "week": null,
+   "team_ids": [
+    "478.l.36464.t.5"
+   ],
+   "players_added": [],
+   "players_dropped": [
+    {
+     "id": "10288",
+     "name": "Reed Sheppard",
+     "position": "PG,SG",
+     "team": "HOU"
+    }
+   ],
+   "faab_bid": null,
+   "waiver_priority": null,
+   "draft_picks": null
+  },
+  {
+   "transaction_id": "478.l.36464.tr.254",
+   "type": "add",
+   "status": "complete",
+   "timestamp": 1795984933000,
+   "date": "2026-11-29",
+   "week": null,
+   "team_ids": [
+    "478.l.36464.t.9"
+   ],
+   "players_added": [
+    {
+     "id": "6734",
+     "name": "Ryan Rollins",
+     "position": "PG,SG",
+     "team": "MIL"
+    }
+   ],
+   "players_dropped": [
+    {
+     "id": "6076",
+     "name": "Kenrich Williams",
+     "position": "PF,C",
+     "team": "OKC"
+    }
+   ],
+   "faab_bid": null,
+   "waiver_priority": null,
+   "draft_picks": null
+  },
   {
    "transaction_id": "478.l.36464.tr.253",
    "type": "add",
