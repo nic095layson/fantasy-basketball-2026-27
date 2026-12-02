@@ -775,6 +775,38 @@ def _sched(games, days):
     return out
 
 
+# owner 2026-12-02 ("Fix Cup-games count now"): the NBA Cup knockout window has no dated games until group play ends,
+# but every team plays two counted games in it (report/schedule/build_schedule.py, the undated_knockout column).
+CUP_WINDOW = ("2026-12-04", "2026-12-11")   # structural: the window's dates (nba.com Cup FAQ, build_schedule.py)
+GAMES_PER_WEEK = os.path.join(CG.KIT, "report", "schedule", "games-per-week-2026-27.csv")
+
+
+def cup_undated_games(path=GAMES_PER_WEEK):
+    """{team: undated knockout-window games} from the schedule's per-week file."""
+    import csv
+    with open(path, encoding="utf-8") as f:
+        return {CG.TEAM_CODE.get(r["team"], r["team"]): int(r["undated_knockout"] or 0) for r in csv.DictReader(f)}
+
+
+def add_cup_undated(sched, games, days, undated=None, window=CUP_WINDOW):
+    """The remaining schedule with each team's undated Cup games added: only the games the dated schedule does not
+    already hold in the window, scaled to the share of the window still ahead (rounded), placed on the last remaining
+    window days. Days outside the window are untouched."""
+    lo, hi = window
+    ahead = sorted(d for d in days if lo <= d <= hi)
+    if not ahead:
+        return sched
+    undated = cup_undated_games() if undated is None else undated
+    span = (datetime.date.fromisoformat(hi) - datetime.date.fromisoformat(lo)).days + 1
+    out = {d: set(t) for d, t in sched.items()}
+    for team, n in undated.items():
+        dated = sum(1 for d, v, h in games if lo <= d <= hi and team in (CG.TEAM_CODE.get(v, v), CG.TEAM_CODE.get(h, h)))
+        k = min(len(ahead), round(max(0, n - dated) * len(ahead) / span))
+        for d in ahead[len(ahead) - k:]:
+            out[d].add(team)
+    return out
+
+
 def _r(x, nd):
     return None if x is None else round(x, nd)
 
@@ -906,7 +938,7 @@ def build(date, paths, capture=None):
 
     # remaining: today through the week's last day, status availability, the ten-slot fill
     rem_days = days_remaining(date, we)
-    sched = _sched(games, rem_days)
+    sched = add_cup_undated(_sched(games, rem_days), games, rem_days)
     if paths.get("status_file"):  # owner 2026-11-06: the afternoon lineup refresh reads the 3 PM status file by name
         status_file = paths["status_file"]
         with open(status_file, encoding="utf-8") as f:
