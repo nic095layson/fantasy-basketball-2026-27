@@ -1,6 +1,6 @@
 {
  "date": "2026-12-01",
- "fetched_at_utc": "2026-12-02T12:44:14Z",
+ "fetched_at_utc": "2026-12-02T17:37:26Z",
  "sources": {
   "espn": {
    "events": 8,
@@ -56,16 +56,57 @@
      "how": "live"
     }
    ],
-   "fetched_at_utc": "2026-12-02T12:44:08Z"
+   "fetched_at_utc": "2026-12-02T17:37:12Z"
   },
   "bref": {
-   "games": 0,
+   "games": 8,
    "index": "https://www.basketball-reference.com/boxscores/?month=12&day=1&year=2026",
-   "pages": [],
-   "fetched_at_utc": "2026-12-02T12:44:13Z"
+   "pages": [
+    {
+     "path": "/boxscores/202612010CHI.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010CLE.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010GSW.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010HOU.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010MIA.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010PHI.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010PHO.html",
+     "http": 200,
+     "how": "live"
+    },
+    {
+     "path": "/boxscores/202612010POR.html",
+     "http": 200,
+     "how": "live"
+    }
+   ],
+   "fetched_at_utc": "2026-12-02T17:37:16Z"
   }
  },
- "single_source": true,
+ "single_source": false,
  "games": [
   {
    "espn_id": "401910068",
@@ -1038,6 +1079,12 @@
    "blk": 1,
    "game": "401910069",
    "pool_name": "Dominick Barlow",
+   "disputed": {
+    "stl": {
+     "espn": 2,
+     "bref": 3
+    }
+   },
    "rest_days": 3
   },
   {
@@ -1107,6 +1154,12 @@
    "blk": 1,
    "game": "401910069",
    "pool_name": "VJ Edgecombe",
+   "disputed": {
+    "stl": {
+     "espn": 2,
+     "bref": 1
+    }
+   },
    "rest_days": 3
   },
   {
@@ -1360,6 +1413,12 @@
    "blk": 1,
    "game": "401910070",
    "pool_name": "Dyson Daniels",
+   "disputed": {
+    "reb": {
+     "espn": 10,
+     "bref": 9
+    }
+   },
    "rest_days": 2
   },
   {
@@ -1429,6 +1488,12 @@
    "blk": 0,
    "game": "401910070",
    "pool_name": "Zuby Ejiofor",
+   "disputed": {
+    "stl": {
+     "espn": 1,
+     "bref": 2
+    }
+   },
    "rest_days": 2
   },
   {
@@ -1705,6 +1770,16 @@
    "blk": 0,
    "game": "401910070",
    "pool_name": "Bobby Portis",
+   "disputed": {
+    "reb": {
+     "espn": 5,
+     "bref": 6
+    },
+    "tov": {
+     "espn": 0,
+     "bref": 1
+    }
+   },
    "rest_days": 2
   },
   {
@@ -3936,6 +4011,12 @@
    "blk": 1,
    "game": "401910075",
    "pool_name": "Draymond Green",
+   "disputed": {
+    "stl": {
+     "espn": 4,
+     "bref": 3
+    }
+   },
    "rest_days": 2
   },
   {
@@ -3982,6 +4063,12 @@
    "blk": 0,
    "game": "401910075",
    "pool_name": "Charles Bassey",
+   "disputed": {
+    "stl": {
+     "espn": 1,
+     "bref": 2
+    }
+   },
    "rest_days": 2
   },
   {
@@ -4767,7 +4854,87 @@
    "rest_days": 2
   }
  ],
- "reconciliation": {},
+ "reconciliation": {
+  "matched": 192,
+  "mismatched": [
+   {
+    "name": "Bobby Portis",
+    "team": "MIA",
+    "cells": {
+     "reb": [
+      5,
+      6
+     ],
+     "tov": [
+      0,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Charles Bassey",
+    "team": "GSW",
+    "cells": {
+     "stl": [
+      1,
+      2
+     ]
+    }
+   },
+   {
+    "name": "Dominick Barlow",
+    "team": "PHI",
+    "cells": {
+     "stl": [
+      2,
+      3
+     ]
+    }
+   },
+   {
+    "name": "Draymond Green",
+    "team": "GSW",
+    "cells": {
+     "stl": [
+      4,
+      3
+     ]
+    }
+   },
+   {
+    "name": "Dyson Daniels",
+    "team": "ATL",
+    "cells": {
+     "reb": [
+      10,
+      9
+     ]
+    }
+   },
+   {
+    "name": "VJ Edgecombe",
+    "team": "PHI",
+    "cells": {
+     "stl": [
+      2,
+      1
+     ]
+    }
+   },
+   {
+    "name": "Zuby Ejiofor",
+    "team": "ATL",
+    "cells": {
+     "stl": [
+      1,
+      2
+     ]
+    }
+   }
+  ],
+  "espn_only": [],
+  "bref_only": []
+ },
  "unpooled": [
   "Larry Nance Jr.",
   "Quenton Jackson",

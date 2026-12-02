@@ -1,6 +1,6 @@
 {
  "date": "2026-11-29",
- "fetched_at_utc": "2026-11-30T12:45:16Z",
+ "fetched_at_utc": "2026-12-02T17:36:58Z",
  "sources": {
   "espn": {
    "events": 10,
@@ -68,7 +68,7 @@
      "how": "live"
     }
    ],
-   "fetched_at_utc": "2026-11-30T12:44:57Z"
+   "fetched_at_utc": "2026-12-02T17:36:40Z"
   },
   "bref": {
    "games": 10,
@@ -125,7 +125,7 @@
      "how": "live"
     }
    ],
-   "fetched_at_utc": "2026-11-30T12:45:03Z"
+   "fetched_at_utc": "2026-12-02T17:36:46Z"
   }
  },
  "single_source": false,
@@ -2787,6 +2787,12 @@
    "blk": 0,
    "game": "401910055",
    "pool_name": "Desmond Bane",
+   "disputed": {
+    "tov": {
+     "espn": 3,
+     "bref": 2
+    }
+   },
    "rest_days": 1
   },
   {
@@ -3017,6 +3023,12 @@
    "blk": 0,
    "game": "401910055",
    "pool_name": "Javonte Green",
+   "disputed": {
+    "stl": {
+     "espn": 3,
+     "bref": 2
+    }
+   },
    "rest_days": 2
   },
   {
@@ -6172,8 +6184,29 @@
   }
  ],
  "reconciliation": {
-  "matched": 256,
-  "mismatched": [],
+  "matched": 254,
+  "mismatched": [
+   {
+    "name": "Desmond Bane",
+    "team": "ORL",
+    "cells": {
+     "tov": [
+      3,
+      2
+     ]
+    }
+   },
+   {
+    "name": "Javonte Green",
+    "team": "DET",
+    "cells": {
+     "stl": [
+      3,
+      2
+     ]
+    }
+   }
+  ],
   "espn_only": [],
   "bref_only": []
  },
