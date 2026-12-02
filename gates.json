@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-02T17:35:21Z",
+ "ran_at_utc": "2026-12-02T17:43:42Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-02-confidence.md": "f0040172a750cf1e4e649b1f4ce6f749275c4b92a063ce1b94fb6903a2846660"
+  "report/after-reports/after-report-2026-12-02-cup-games.md": "621b749c8784603f279c81c42d78b111a7fece2acc9fa63159c6739c71b00de6"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-confidence.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-cup-games.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-02-confidence.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-02-cup-games.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-02-confidence.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-02-cup-games.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-confidence.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-cup-games.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -28,6 +28,21 @@
    "why": "",
    "tail": [
     "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
+   ]
+  },
+  {
+   "name": "week card tests",
+   "cmd": "python3 -m unittest scripts.test_week_matchup",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 271 tests in 26.629s",
+    "OK"
    ]
   },
   {
@@ -46,5 +61,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "0f8bc0d012659919dcd3d1cf95b6a866d0b6868b"
+ "base_commit": "32ef243c0867d7ac063a7dc8dcbfa3d6f145bd75"
 }

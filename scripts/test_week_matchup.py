@@ -1141,3 +1141,44 @@ class AddsOnTheCard(Record):
         rec = WM.build("2026-10-21", dict(self.paths, news_dir=news, yahoo_pull=pull))
         a = rec["adds_this_week"]
         self.assertEqual((a["used"], a["limit"], a["left"], a["players"]), (1, 4, 3, ["Austin Reaves"]))
+
+
+class CupUndated(unittest.TestCase):
+    """Owner 2026-12-02 ("Fix Cup-games count now"): the NBA Cup knockout window (Dec 4-11) has no dated games until
+    group play ends, but every team plays two counted games in it (report/schedule/games-per-week, undated_knockout).
+    The week card's remaining games count them: missing games only, the share of the window still ahead, on the last
+    remaining window days."""
+    WEEK = ["2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
+            "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"]
+
+    def days(self, start):
+        return [d for d in self.WEEK if d >= start]
+
+    def test_reads_two_per_team_from_the_schedule_file(self):
+        und = WM.cup_undated_games()
+        self.assertEqual(len(und), 30)
+        self.assertTrue(all(n == 2 for n in und.values()))
+
+    def test_whole_window_ahead_adds_two_games_per_team(self):
+        days = self.days("2026-12-02")
+        games = [("2026-12-02", "ATL", "BOS"), ("2026-12-12", "ATL", "BOS")]
+        sched = WM.add_cup_undated(WM._sched(games, days), games, days, {"ATL": 2, "BOS": 2, "DEN": 2})
+        for t in ("ATL", "BOS", "DEN"):
+            self.assertEqual(sum(1 for d in days if t in sched[d] and "2026-12-04" <= d <= "2026-12-11"), 2, t)
+        self.assertEqual(sum(1 for d in days if "ATL" in sched[d]), 4)   # 2 dated + 2 undated
+
+    def test_dated_window_games_are_not_counted_twice(self):
+        days = self.days("2026-12-02")
+        games = [("2026-12-05", "ATL", "BOS"), ("2026-12-09", "ATL", "BOS")]
+        sched = WM.add_cup_undated(WM._sched(games, days), games, days, {"ATL": 2, "BOS": 2})
+        self.assertEqual(sum(1 for d in days if "ATL" in sched[d]), 2)
+
+    def test_half_the_window_ahead_adds_half(self):
+        days = self.days("2026-12-08")                     # 4 of the 8 window days remain
+        sched = WM.add_cup_undated(WM._sched([], days), [], days, {"ATL": 2})
+        self.assertEqual(sum(1 for d in days if "ATL" in sched[d]), 1)
+
+    def test_outside_the_window_changes_nothing(self):
+        days = ["2026-12-14", "2026-12-15"]
+        sched = WM.add_cup_undated(WM._sched([], days), [], days, {"ATL": 2})
+        self.assertEqual(sched, {d: set() for d in days})
