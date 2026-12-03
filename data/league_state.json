@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-03T12:41:16Z",
-   "pull_file": "data/source/flaim/pull_2026-12-03.json",
-   "pull_sha256": "4e4a1b17d768850ba46941c94fa8d4a70ab547b2e8dd1e93b8265a837a728585",
+   "since": "2026-12-03T23:13:29Z",
+   "pull_file": "data/source/flaim/pull_2026-12-03_pm.json",
+   "pull_sha256": "1128d409f440976570dc2cb9ed73c83fd7ea06f8464af805099479646fcce2a5",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-03.transcribed.csv",
-   "sha256": "39c667433ece5a0021f2e4cd17c4e41fd5007b44a361af5257dfbca310104909",
+   "file": "data/source/flaim/rosters_2026-12-03_pm.transcribed.csv",
+   "sha256": "78a3f94c73706f624ab4055f444bd7d643735aae6a089abeb51ca9eb82e8b36d",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -41,7 +41,7 @@
    "seat": 9,
    "slot": "IL",
    "nba_team": "DAL",
-   "status": "Q"
+   "status": "D"
   },
   {
    "player": "Ousmane Dieng",
@@ -1296,7 +1296,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "De'Andre Hunter",
@@ -1602,7 +1602,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "D"
     }
    ],
    "seat": 9,
@@ -1890,6 +1890,17 @@
      "status": "Q"
     },
     {
+     "player": "Yves Missi",
+     "yahoo_name": "Yves Missi",
+     "slot": "C",
+     "yahoo_nba_team": "NOP",
+     "pool_team": "NOP",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "Keyonte George",
      "yahoo_name": "Keyonte George",
      "slot": "UTIL",
@@ -1949,17 +1960,6 @@
      "status": null
     },
     {
-     "player": "Yves Missi",
-     "yahoo_name": "Yves Missi",
-     "slot": "BN",
-     "yahoo_nba_team": "NOP",
-     "pool_team": "NOP",
-     "positions": [
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Kon Knueppel",
      "yahoo_name": "Kon Knueppel",
      "slot": "IL",
@@ -1980,7 +1980,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     }
    ],
    "empty_slots": [],
