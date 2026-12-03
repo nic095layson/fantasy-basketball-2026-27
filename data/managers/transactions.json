@@ -2,12 +2,65 @@
  "league_key": "478.l.36464",
  "source": "Flaim get_transactions (Yahoo, rolling 30 days), unioned by id",
  "feed": {
-  "uninterpreted": 1,
+  "uninterpreted": 0,
   "dropped_invalid_timestamp": 0,
-  "warning": "Yahoo returned 1 entry Flaim could not interpret (an unrecognized transaction type or a malformed entry). This count covers the whole page Flaim fetched, before the date, team, and transaction-type filters, so it does not show that 1 matching move is missing.",
-  "read_for": "2026-12-01"
+  "warning": null,
+  "read_for": "2026-12-02"
  },
  "rows": [
+  {
+   "transaction_id": "478.l.36464.tr.268",
+   "type": "add",
+   "status": "complete",
+   "timestamp": 1796255450000,
+   "date": "2026-12-02",
+   "week": null,
+   "team_ids": [
+    "478.l.36464.t.3"
+   ],
+   "players_added": [
+    {
+     "id": "5840",
+     "name": "Kyle Kuzma",
+     "position": "SF,PF",
+     "team": "MIL"
+    }
+   ],
+   "players_dropped": [],
+   "faab_bid": null,
+   "waiver_priority": null,
+   "draft_picks": null
+  },
+  {
+   "transaction_id": "478.l.36464.tr.267",
+   "type": "add",
+   "status": "complete",
+   "timestamp": 1796231922000,
+   "date": "2026-12-02",
+   "week": null,
+   "team_ids": [
+    "478.l.36464.t.12"
+   ],
+   "players_added": [
+    {
+     "id": "6568",
+     "name": "Bones Hyland",
+     "position": "PG,SG",
+     "team": "MIN"
+    }
+   ],
+   "players_dropped": [
+    {
+     "id": "6412",
+     "name": "Precious Achiuwa",
+     "position": "PF,C",
+     "team": "SAC"
+    }
+   ],
+   "faab_bid": null,
+   "waiver_priority": null,
+   "draft_picks": null
+  },
   {
    "transaction_id": "478.l.36464.tr.266",
    "type": "add",
@@ -581,7 +634,7 @@
      "id": "6513",
      "name": "Jalen Green",
      "position": "SG,SF",
-     "team": "PHX"
+     "team": "NOP"
     }
    ],
    "players_dropped": [],
@@ -2408,7 +2461,7 @@
      "id": "6513",
      "name": "Jalen Green",
      "position": "SG,SF",
-     "team": "PHX"
+     "team": "NOP"
     }
    ],
    "faab_bid": null,
