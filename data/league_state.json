@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-04T12:41:10Z",
-   "pull_file": "data/source/flaim/pull_2026-12-04.json",
-   "pull_sha256": "4c5180f0b327a58a72dbd3a28c86430ff2bbef821e4eb3e6ba5a88ad1f3def71",
+   "since": "2026-12-04T23:13:35Z",
+   "pull_file": "data/source/flaim/pull_2026-12-04_pm.json",
+   "pull_sha256": "46027e8c04af381edd42130cdc286d2c86ca6cc4f22f39529c26d084dc689926",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-04.transcribed.csv",
-   "sha256": "9cee67ea6d937361f9606791c5bbbe92059c7b762cb48a81a59157050b1c9e98",
+   "file": "data/source/flaim/rosters_2026-12-04_pm.transcribed.csv",
+   "sha256": "07c54d57bce641aafc10d2f59f387c1220213c938e2fb5fc230941a756e29830",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -404,7 +404,7 @@
      "positions": [
       "PG"
      ],
-     "status": "P"
+     "status": null
     },
     {
      "player": "Tari Eason",
@@ -435,7 +435,7 @@
      "yahoo_name": "Dejounte Murray",
      "slot": "IL",
      "yahoo_nba_team": "PHX",
-     "pool_team": "NOP",
+     "pool_team": "PHX",
      "positions": [
       "PG",
       "SG"
@@ -2225,6 +2225,18 @@
      "status": null
     },
     {
+     "player": "Bones Hyland",
+     "yahoo_name": "Bones Hyland",
+     "slot": "SG",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null
+    },
+    {
      "player": "Christian Braun",
      "yahoo_name": "Christian Braun",
      "slot": "G",
@@ -2258,6 +2270,18 @@
      "positions": [
       "SF",
       "PF"
+     ],
+     "status": null
+    },
+    {
+     "player": "Aaron Gordon",
+     "yahoo_name": "Aaron Gordon",
+     "slot": "F",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "DEN",
+     "positions": [
+      "PF",
+      "C"
      ],
      "status": null
     },
@@ -2307,18 +2331,6 @@
      "status": null
     },
     {
-     "player": "Bones Hyland",
-     "yahoo_name": "Bones Hyland",
-     "slot": "BN",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "Brook Lopez",
      "yahoo_name": "Brook Lopez",
      "slot": "BN",
@@ -2330,23 +2342,11 @@
      "status": null
     },
     {
-     "player": "Aaron Gordon",
-     "yahoo_name": "Aaron Gordon",
-     "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "DEN",
-     "positions": [
-      "PF",
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Jalen Green",
      "yahoo_name": "Jalen Green",
      "slot": "BN",
      "yahoo_nba_team": "NOP",
-     "pool_team": "PHX",
+     "pool_team": "NOP",
      "positions": [
       "SG",
       "SF"
@@ -2377,7 +2377,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "P"
     }
    ],
    "empty_slots": [],
@@ -2410,17 +2410,31 @@
    ]
   }
  ],
- "nba_team_disagreements": [
+ "nba_team_disagreements": [],
+ "team_updates": [
   {
+   "id": "T-2026-12-04-01",
    "player": "Dejounte Murray",
-   "yahoo": "PHX",
-   "pool": "NOP"
+   "from": "NOP",
+   "to": "PHX",
+   "espn": {
+    "date": "2026-12-03",
+    "description": "Acquired G Dejounte Murray, a future second-round pick and a second-round pick swap from New Orleans in exchange for G Jalen Green.",
+    "nba_team": "PHX",
+    "file": "transactions_2026-12-04.json"
+   }
   },
   {
+   "id": "T-2026-12-04-02",
    "player": "Jalen Green",
-   "yahoo": "NOP",
-   "pool": "PHX"
+   "from": "PHX",
+   "to": "NOP",
+   "espn": {
+    "date": "2026-12-03",
+    "description": "Acquired G Jalen Green from Phoenix Suns for G Dejounte Murray, a future second-round pick and a second-round pick swap.",
+    "nba_team": "NO",
+    "file": "transactions_2026-12-04.json"
+   }
   }
- ],
- "team_updates": []
+ ]
 }
