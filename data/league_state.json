@@ -1,17 +1,17 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-04",
  "sources": {
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-03T23:13:29Z",
-   "pull_file": "data/source/flaim/pull_2026-12-03_pm.json",
-   "pull_sha256": "1128d409f440976570dc2cb9ed73c83fd7ea06f8464af805099479646fcce2a5",
+   "since": "2026-12-04T12:41:10Z",
+   "pull_file": "data/source/flaim/pull_2026-12-04.json",
+   "pull_sha256": "4c5180f0b327a58a72dbd3a28c86430ff2bbef821e4eb3e6ba5a88ad1f3def71",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-03_pm.transcribed.csv",
-   "sha256": "78a3f94c73706f624ab4055f444bd7d643735aae6a089abeb51ca9eb82e8b36d",
+   "file": "data/source/flaim/rosters_2026-12-04.transcribed.csv",
+   "sha256": "9cee67ea6d937361f9606791c5bbbe92059c7b762cb48a81a59157050b1c9e98",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -77,7 +77,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Jrue Holiday",
@@ -518,21 +518,9 @@
      "status": null
     },
     {
-     "player": "Jaylen Wells",
-     "yahoo_name": "Jaylen Wells",
-     "slot": "F",
-     "yahoo_nba_team": "MEM",
-     "pool_team": "MEM",
-     "positions": [
-      "SG",
-      "SF"
-     ],
-     "status": null
-    },
-    {
      "player": "Derik Queen",
      "yahoo_name": "Derik Queen",
-     "slot": "C",
+     "slot": "F",
      "yahoo_nba_team": "NOP",
      "pool_team": "NOP",
      "positions": [
@@ -547,6 +535,17 @@
      "slot": "C",
      "yahoo_nba_team": "DEN",
      "pool_team": "DEN",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Jaxson Hayes",
+     "yahoo_name": "Jaxson Hayes",
+     "slot": "C",
+     "yahoo_nba_team": "UTA",
+     "pool_team": "UTA",
      "positions": [
       "C"
      ],
@@ -643,7 +642,7 @@
    "draft_overlap": 10,
    "added_since_draft": [
     "Jakob Poeltl",
-    "Jaylen Wells",
+    "Jaxson Hayes",
     "Kyle Kuzma",
     "Rui Hachimura",
     "Tre Jones"
@@ -1051,17 +1050,16 @@
      "status": null
     },
     {
-     "player": "Ajay Mitchell",
-     "yahoo_name": "Ajay Mitchell",
+     "player": "Dyson Daniels",
+     "yahoo_name": "Dyson Daniels",
      "slot": "SG",
-     "yahoo_nba_team": "OKC",
-     "pool_team": "OKC",
+     "yahoo_nba_team": "ATL",
+     "pool_team": "ATL",
      "positions": [
-      "PG",
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Mikel Brown Jr.",
@@ -1159,6 +1157,19 @@
      "status": "O"
     },
     {
+     "player": "Ajay Mitchell",
+     "yahoo_name": "Ajay Mitchell",
+     "slot": "BN",
+     "yahoo_nba_team": "OKC",
+     "pool_team": "OKC",
+     "positions": [
+      "PG",
+      "SG",
+      "SF"
+     ],
+     "status": "Q"
+    },
+    {
      "player": "Jalen Brunson",
      "yahoo_name": "Jalen Brunson",
      "slot": "BN",
@@ -1166,18 +1177,6 @@
      "pool_team": "NYK",
      "positions": [
       "PG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Dyson Daniels",
-     "yahoo_name": "Dyson Daniels",
-     "slot": "BN",
-     "yahoo_nba_team": "ATL",
-     "pool_team": "ATL",
-     "positions": [
-      "SG",
-      "SF"
      ],
      "status": null
     },
@@ -1437,11 +1436,11 @@
    "name": "Podz save the league",
    "players": [
     {
-     "player": "VJ Edgecombe",
-     "yahoo_name": "VJ Edgecombe",
+     "player": "Brandin Podziemski",
+     "yahoo_name": "Brandin Podziemski",
      "slot": "PG",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
+     "yahoo_nba_team": "GSW",
+     "pool_team": "GSW",
      "positions": [
       "PG",
       "SG"
@@ -1449,14 +1448,14 @@
      "status": null
     },
     {
-     "player": "Buddy Hield",
-     "yahoo_name": "Buddy Hield",
+     "player": "VJ Edgecombe",
+     "yahoo_name": "VJ Edgecombe",
      "slot": "SG",
-     "yahoo_nba_team": "CHI",
-     "pool_team": "CHI",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
      "positions": [
-      "SG",
-      "SF"
+      "PG",
+      "SG"
      ],
      "status": null
     },
@@ -1547,14 +1546,14 @@
      "status": null
     },
     {
-     "player": "Brandin Podziemski",
-     "yahoo_name": "Brandin Podziemski",
+     "player": "Buddy Hield",
+     "yahoo_name": "Buddy Hield",
      "slot": "BN",
-     "yahoo_nba_team": "GSW",
-     "pool_team": "GSW",
+     "yahoo_nba_team": "CHI",
+     "pool_team": "CHI",
      "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -1579,7 +1578,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     }
    ],
    "empty_slots": [],
@@ -2065,11 +2064,11 @@
      "status": null
     },
     {
-     "player": "John Collins",
-     "yahoo_name": "John Collins",
+     "player": "PJ Washington",
+     "yahoo_name": "P.J. Washington",
      "slot": "PF",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
      "positions": [
       "PF",
       "C"
@@ -2134,6 +2133,18 @@
      "status": null
     },
     {
+     "player": "John Collins",
+     "yahoo_name": "John Collins",
+     "slot": "BN",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "Kevin Durant",
      "yahoo_name": "Kevin Durant",
      "slot": "BN",
@@ -2155,18 +2166,6 @@
      "positions": [
       "SF",
       "PF"
-     ],
-     "status": null
-    },
-    {
-     "player": "PJ Washington",
-     "yahoo_name": "P.J. Washington",
-     "slot": "BN",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
-     "positions": [
-      "PF",
-      "C"
      ],
      "status": null
     },

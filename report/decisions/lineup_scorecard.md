@@ -1,6 +1,6 @@
 # Start/sit calls — followed, and how the night went
 
-As of 2026-12-02: 27 days on the ledger — 25 agreed (no move suggested), 2 with a suggestion, 0 without a brief.
+As of 2026-12-03: 28 days on the ledger — 26 agreed (no move suggested), 2 with a suggestion, 0 without a brief.
 
 Pairs 3 (lineup on record for 3): start followed 1, sit followed 0, both 0; night went the kit's way 0, against 1, no grade 2.
 
@@ -34,6 +34,7 @@ Pairs 3 (lineup on record for 3): start followed 1, sit followed 0, both 0; nigh
 | 2026-11-30 | — | — | — | agreed | | | |
 | 2026-12-01 | — | — | — | agreed | | | |
 | 2026-12-02 | — | — | — | agreed | | | |
+| 2026-12-03 | — | — | — | agreed | | | |
 
 Method: week_matchup_<day>.json lineup_today.moves; locked = pinned Flaim daily block (get_roster as of the day); night = start's box-line z minus the sit's, hoops.zscores over the day's box lines (engine rule).
 Caveat: the night is the outcome, not a verdict: per-game z noise sd 3.65 vs a 0.5 line (red team, decision_grade.py).
