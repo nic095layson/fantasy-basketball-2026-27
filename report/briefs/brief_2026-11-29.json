@@ -1,0 +1,1220 @@
+{
+ "date": "2026-11-29",
+ "week": 6,
+ "method": {
+  "engine": "3551a15",
+  "line_switch": [
+   "PTS",
+   "REB",
+   "AST"
+  ],
+  "registry_sha256": "c876db22df09927ae780c1991809ed24351ba4b95ad4e93dd232b33a862aec40",
+  "line": "Method: deck engine 3551a15; line method: minutes ratio on PTS, REB, AST; constants registry c876db22df09"
+ },
+ "week_window": [
+  "2026-11-23",
+  "2026-11-29"
+ ],
+ "league_state_as_of": "2026-11-29",
+ "unpooled": [
+  {
+   "player": "Christian Anderson Jr.",
+   "fantasy_team": "Thompson Telepathy",
+   "seat": 12,
+   "slot": "UTIL",
+   "nba_team": "CHA",
+   "status": null
+  },
+  {
+   "player": "Charles Bassey",
+   "fantasy_team": "Podz save the league",
+   "seat": 9,
+   "slot": "C",
+   "nba_team": "GSW",
+   "status": null
+  },
+  {
+   "player": "Caleb Martin",
+   "fantasy_team": "Podz save the league",
+   "seat": 9,
+   "slot": "IL",
+   "nba_team": "DAL",
+   "status": "Q"
+  },
+  {
+   "player": "Kenrich Williams",
+   "fantasy_team": "ROOKS FTW",
+   "seat": 2,
+   "slot": "BN",
+   "nba_team": "OKC",
+   "status": null
+  },
+  {
+   "player": "Matisse Thybulle",
+   "fantasy_team": "John's Cool Team",
+   "seat": 7,
+   "slot": "SG",
+   "nba_team": "LAL",
+   "status": null
+  }
+ ],
+ "status_file": "status_2026-11-29.json",
+ "lines": "season pool",
+ "opponent": "Booker T Floppers",
+ "today": [
+  [
+   "Cam Spencer",
+   "MEM",
+   "vs LAL",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Ty Jerome",
+   "MEM",
+   "vs LAL",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Collin Gillespie",
+   "PHX",
+   "@ UTA",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Jaden McDaniels",
+   "MIN",
+   "@ SAC",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Yaxel Lendeborg",
+   "GSW",
+   "vs LAC",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Miles Bridges",
+   "PHX",
+   "@ UTA",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Neemias Queta",
+   "BOS",
+   "@ SAS",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "John Collins",
+   "DET",
+   "vs ORL",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "PJ Washington",
+   "DAL",
+   null,
+   null,
+   1.0,
+   0
+  ],
+  [
+   "Derrick White",
+   "BOS",
+   "@ SAS",
+   null,
+   1.0,
+   1
+  ],
+  [
+   "Kevin Durant",
+   "HOU",
+   null,
+   null,
+   1.0,
+   0
+  ],
+  [
+   "Kel'el Ware",
+   "MIL",
+   null,
+   null,
+   1.0,
+   0
+  ],
+  [
+   "Kyrie Irving",
+   "DAL",
+   null,
+   "O",
+   0.0,
+   0
+  ]
+ ],
+ "lineup": [
+  [
+   "PG",
+   "Ty Jerome"
+  ],
+  [
+   "SG",
+   "Collin Gillespie"
+  ],
+  [
+   "G",
+   "Cam Spencer"
+  ],
+  [
+   "SF",
+   "Jaden McDaniels"
+  ],
+  [
+   "PF",
+   "John Collins"
+  ],
+  [
+   "F",
+   "Miles Bridges"
+  ],
+  [
+   "C",
+   "Neemias Queta"
+  ],
+  [
+   "Util",
+   "Yaxel Lendeborg"
+  ],
+  [
+   "Util",
+   "Derrick White"
+  ]
+ ],
+ "bench": [],
+ "waiver_base_ecw": 5.0421,
+ "waiver_gate": {
+  "sources": {
+   "yahoo": true,
+   "espn": true
+  },
+  "set_aside": [
+   {
+    "player": "Jalen Williams",
+    "code": "Out",
+    "source": "espn",
+    "return_date": "2027-03-02",
+    "reason": "out",
+    "out_since": "2026-11-22",
+    "out_capped": true,
+    "long_out": false
+   },
+   {
+    "player": "Cason Wallace",
+    "code": "O",
+    "source": "yahoo",
+    "return_date": "2027-03-02",
+    "reason": "out",
+    "out_since": "2026-11-22",
+    "out_capped": true,
+    "long_out": false
+   },
+   {
+    "player": "Tobias Harris",
+    "code": "O",
+    "source": "yahoo",
+    "return_date": "2026-12-03",
+    "reason": "out",
+    "out_since": "2026-11-22",
+    "out_capped": true,
+    "long_out": true
+   },
+   {
+    "player": "Maxime Raynaud",
+    "code": "O",
+    "source": "yahoo",
+    "return_date": "2026-12-02",
+    "reason": "out",
+    "out_since": "2026-11-22",
+    "out_capped": true,
+    "long_out": true
+   },
+   {
+    "player": "Justin Champagnie",
+    "code": "Out",
+    "source": "espn",
+    "return_date": "2027-02-25",
+    "reason": "out",
+    "out_since": "2026-11-22",
+    "out_capped": true,
+    "long_out": false
+   }
+  ]
+ },
+ "waiver_positive_pairs": 5,
+ "waiver_pairs_scored": 520,
+ "waiver_top": [
+  {
+   "add": "Julian Champagnie",
+   "add_team": "SAS",
+   "drop": "PJ Washington",
+   "d_ecw": 0.047,
+   "title_by_seed": {
+    "2026": 20.72,
+    "2027": 21.04
+   },
+   "title": 20.88,
+   "d_title": 1.18,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "add": "Kevin Porter Jr.",
+   "add_team": "MIL",
+   "drop": "PJ Washington",
+   "d_ecw": 0.0121,
+   "add_status": {
+    "code": "Q",
+    "source": "yahoo",
+    "return_date": "2026-11-29",
+    "short_out": false
+   },
+   "title_by_seed": {
+    "2026": 19.49,
+    "2027": 20.15
+   },
+   "title": 19.82,
+   "d_title": 0.12,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "add": "Ryan Rollins",
+   "add_team": "MIL",
+   "drop": "PJ Washington",
+   "d_ecw": 0.0026,
+   "title_by_seed": {
+    "2026": 19.38,
+    "2027": 20.28
+   },
+   "title": 19.83,
+   "d_title": 0.12,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  }
+ ],
+ "waiver_read": {
+  "noise": 0.78,
+  "picks": [
+   {
+    "add": "Julian Champagnie",
+    "read": null
+   },
+   {
+    "add": "Kevin Porter Jr.",
+    "read": "inside sampling error"
+   },
+   {
+    "add": "Ryan Rollins",
+    "read": "inside sampling error"
+   }
+  ],
+  "same_drop": "PJ Washington",
+  "tied": false,
+  "spread": [
+   0.12,
+   1.18
+  ]
+ },
+ "streaming": [
+  {
+   "player": "Julian Champagnie",
+   "team": "SAS",
+   "games_left": 1,
+   "value_per_game": -1.68,
+   "availability": 1.0,
+   "exp_games": 1.0,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "player": "Kris Dunn",
+   "team": "LAC",
+   "games_left": 1,
+   "value_per_game": -1.9,
+   "availability": 1.0,
+   "exp_games": 1.0,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "player": "De'Anthony Melton",
+   "team": "GSW",
+   "games_left": 1,
+   "value_per_game": -2.11,
+   "availability": 1.0,
+   "exp_games": 1.0,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "player": "Jordan Goodwin",
+   "team": "PHX",
+   "games_left": 1,
+   "value_per_game": -2.16,
+   "availability": 1.0,
+   "exp_games": 1.0,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  },
+  {
+   "player": "Robert Williams III",
+   "team": "POR",
+   "games_left": 1,
+   "value_per_game": -2.22,
+   "availability": 1.0,
+   "exp_games": 1.0,
+   "add_waiver_date": null,
+   "add_own_drop_date": null
+  }
+ ],
+ "waiver_notes": {
+  "read": true,
+  "window_days": 3,
+  "missing_days": [],
+  "by": {
+   "Klay Thompson": {
+    "waiver_date": "2026-11-30",
+    "own_drop_date": null
+   },
+   "Sandro Mamukelashvili": {
+    "waiver_date": "2026-11-30",
+    "own_drop_date": null
+   }
+  }
+ },
+ "streaming_vs": {
+  "player": "PJ Washington",
+  "games_left": 0,
+  "value_per_game": -2.89
+ },
+ "role_watch": {
+  "box_scores": [
+   "2026-10-20",
+   "2026-11-28"
+  ],
+  "rule": {
+   "start_run": 2,
+   "stale_days": 7,
+   "dropped_days": 3,
+   "hold_days": 7,
+   "shown": 8
+  },
+  "starts_watch": [
+   {
+    "player": "Julian Champagnie",
+    "team": "SAS",
+    "starts_in_a_row": 5,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 20,
+    "pooled": true,
+    "status": null,
+    "dropped": {
+     "day": "2026-11-28",
+     "team": "SNOWTIME WHITE WALKERS"
+    },
+    "games": 3,
+    "minutes": [
+     30,
+     37,
+     31
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 13.3,
+     "reb": 5.0,
+     "ast": 2.3,
+     "stl": 1.0,
+     "blk": 0.7,
+     "tpm": 2.7,
+     "tov": 1.0
+    }
+   },
+   {
+    "player": "Jake LaRavia",
+    "team": "LAL",
+    "starts_in_a_row": 2,
+    "new": true,
+    "last_game": "2026-11-27",
+    "season_games": 18,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     24,
+     37,
+     34
+    ],
+    "starts": 2,
+    "line": {
+     "pts": 10.3,
+     "reb": 5.3,
+     "ast": 0.3,
+     "stl": 0.7,
+     "blk": 0.0,
+     "tpm": 1.3,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Klay Thompson",
+    "team": "MIA",
+    "starts_in_a_row": 17,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 17,
+    "pooled": true,
+    "status": null,
+    "dropped": {
+     "day": "2026-11-29",
+     "team": "Podz save the league"
+    },
+    "games": 3,
+    "minutes": [
+     23,
+     31,
+     21
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 7.3,
+     "reb": 2.7,
+     "ast": 4.0,
+     "stl": 1.7,
+     "blk": 0.7,
+     "tpm": 2.0,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Sam Merrill",
+    "team": "CLE",
+    "starts_in_a_row": 2,
+    "new": true,
+    "last_game": "2026-11-25",
+    "season_games": 13,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     25,
+     25,
+     24
+    ],
+    "starts": 2,
+    "line": {
+     "pts": 7.7,
+     "reb": 1.7,
+     "ast": 1.0,
+     "stl": 0.7,
+     "blk": 0.3,
+     "tpm": 1.7,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "Bennett Stirtz",
+    "team": "OKC",
+    "starts_in_a_row": 2,
+    "new": true,
+    "last_game": "2026-11-28",
+    "season_games": 20,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     19,
+     24,
+     17
+    ],
+    "starts": 2,
+    "line": {
+     "pts": 5.7,
+     "reb": 3.7,
+     "ast": 1.7,
+     "stl": 1.0,
+     "blk": 0.7,
+     "tpm": 1.3,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Allen Graves",
+    "team": "TOR",
+    "starts_in_a_row": 3,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 18,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     33,
+     31,
+     33
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 12.0,
+     "reb": 7.0,
+     "ast": 0.7,
+     "stl": 2.0,
+     "blk": 0.3,
+     "tpm": 2.3,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Kris Murray",
+    "team": "MEM",
+    "starts_in_a_row": 3,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 16,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     32,
+     32,
+     29
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 7.7,
+     "reb": 4.3,
+     "ast": 2.0,
+     "stl": 2.3,
+     "blk": 1.0,
+     "tpm": 0.3,
+     "tov": 1.0
+    }
+   },
+   {
+    "player": "Kyle Kuzma",
+    "team": "MIL",
+    "starts_in_a_row": 19,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 19,
+    "pooled": true,
+    "status": {
+     "status": "Day-To-Day",
+     "return_date": "2026-11-30"
+    },
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     32,
+     31,
+     30
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 14.0,
+     "reb": 3.7,
+     "ast": 2.7,
+     "stl": 0.0,
+     "blk": 0.3,
+     "tpm": 2.7,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Aaron Nesmith",
+    "team": "IND",
+    "starts_in_a_row": 16,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 17,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     32,
+     24,
+     35
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 11.3,
+     "reb": 4.0,
+     "ast": 2.0,
+     "stl": 1.3,
+     "blk": 0.3,
+     "tpm": 1.0,
+     "tov": 1.3
+    }
+   },
+   {
+    "player": "Pelle Larsson",
+    "team": "MIA",
+    "starts_in_a_row": 6,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 15,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     30,
+     28,
+     30
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 13.3,
+     "reb": 2.7,
+     "ast": 3.0,
+     "stl": 1.3,
+     "blk": 0.0,
+     "tpm": 1.7,
+     "tov": 2.0
+    }
+   },
+   {
+    "player": "Ryan Rollins",
+    "team": "MIL",
+    "starts_in_a_row": 5,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 19,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     19,
+     30,
+     38
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 14.0,
+     "reb": 3.7,
+     "ast": 5.0,
+     "stl": 2.7,
+     "blk": 0.0,
+     "tpm": 3.0,
+     "tov": 2.3
+    }
+   },
+   {
+    "player": "Kevin Huerter",
+    "team": "DET",
+    "starts_in_a_row": 6,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 18,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     30,
+     32,
+     24
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 7.0,
+     "reb": 3.7,
+     "ast": 3.7,
+     "stl": 0.7,
+     "blk": 0.7,
+     "tpm": 0.3,
+     "tov": 2.7
+    }
+   },
+   {
+    "player": "Sidy Cissoko",
+    "team": "POR",
+    "starts_in_a_row": 10,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 19,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     24,
+     30,
+     30
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 8.3,
+     "reb": 3.7,
+     "ast": 1.3,
+     "stl": 1.3,
+     "blk": 0.7,
+     "tpm": 1.7,
+     "tov": 1.0
+    }
+   },
+   {
+    "player": "Oso Ighodaro",
+    "team": "PHX",
+    "starts_in_a_row": 12,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 16,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     30,
+     20,
+     33
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 8.3,
+     "reb": 3.7,
+     "ast": 3.3,
+     "stl": 1.0,
+     "blk": 1.3,
+     "tpm": 0.0,
+     "tov": 2.0
+    }
+   },
+   {
+    "player": "Isaac Okoro",
+    "team": "CHI",
+    "starts_in_a_row": 11,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 19,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     27,
+     31,
+     24
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 8.7,
+     "reb": 3.0,
+     "ast": 1.3,
+     "stl": 0.3,
+     "blk": 0.3,
+     "tpm": 1.3,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "De'Anthony Melton",
+    "team": "GSW",
+    "starts_in_a_row": 4,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 19,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     27,
+     27,
+     27
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 14.3,
+     "reb": 4.7,
+     "ast": 5.7,
+     "stl": 1.7,
+     "blk": 0.3,
+     "tpm": 4.3,
+     "tov": 3.7
+    }
+   },
+   {
+    "player": "Herb Jones",
+    "team": "NOP",
+    "starts_in_a_row": 10,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 20,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     25,
+     21,
+     34
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 5.3,
+     "reb": 4.3,
+     "ast": 3.0,
+     "stl": 2.3,
+     "blk": 0.0,
+     "tpm": 0.7,
+     "tov": 2.0
+    }
+   },
+   {
+    "player": "Zaccharie Risacher",
+    "team": "DAL",
+    "starts_in_a_row": 4,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 19,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     28,
+     21,
+     31
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 12.3,
+     "reb": 6.7,
+     "ast": 1.3,
+     "stl": 0.7,
+     "blk": 1.0,
+     "tpm": 0.7,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "Sion James",
+    "team": "CHA",
+    "starts_in_a_row": 4,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 18,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     28,
+     26,
+     23
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 4.0,
+     "reb": 3.7,
+     "ast": 3.3,
+     "stl": 0.7,
+     "blk": 0.0,
+     "tpm": 0.7,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "Micah Peavy",
+    "team": "OKC",
+    "starts_in_a_row": 4,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 14,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     24,
+     25,
+     24
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 5.0,
+     "reb": 6.3,
+     "ast": 1.0,
+     "stl": 0.0,
+     "blk": 0.3,
+     "tpm": 1.0,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "Jaylen Wells",
+    "team": "MEM",
+    "starts_in_a_row": 20,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 20,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     20,
+     27,
+     25
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 12.3,
+     "reb": 3.7,
+     "ast": 1.0,
+     "stl": 0.3,
+     "blk": 0.3,
+     "tpm": 2.0,
+     "tov": 0.3
+    }
+   },
+   {
+    "player": "Kingston Flemings",
+    "team": "ATL",
+    "starts_in_a_row": 7,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 14,
+    "pooled": true,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     17,
+     27,
+     25
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 4.0,
+     "reb": 3.0,
+     "ast": 3.0,
+     "stl": 0.7,
+     "blk": 0.0,
+     "tpm": 0.3,
+     "tov": 2.0
+    }
+   },
+   {
+    "player": "Josh Green",
+    "team": "UTA",
+    "starts_in_a_row": 7,
+    "new": false,
+    "last_game": "2026-11-27",
+    "season_games": 18,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     23,
+     19,
+     24
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 2.7,
+     "reb": 2.0,
+     "ast": 0.7,
+     "stl": 0.3,
+     "blk": 0.0,
+     "tpm": 0.7,
+     "tov": 0.7
+    }
+   },
+   {
+    "player": "Danny Wolf",
+    "team": "BKN",
+    "starts_in_a_row": 5,
+    "new": false,
+    "last_game": "2026-11-28",
+    "season_games": 14,
+    "pooled": false,
+    "status": null,
+    "dropped": null,
+    "games": 3,
+    "minutes": [
+     19,
+     22,
+     24
+    ],
+    "starts": 3,
+    "line": {
+     "pts": 4.3,
+     "reb": 1.3,
+     "ast": 1.7,
+     "stl": 0.0,
+     "blk": 0.0,
+     "tpm": 1.0,
+     "tov": 1.7
+    }
+   }
+  ],
+  "hold_check": [
+   {
+    "player": "Collin Gillespie",
+    "why": [
+     "added 2026-11-23"
+    ],
+    "added": "2026-11-23",
+    "games_since_add": 3,
+    "unjudged": false,
+    "starts_in_a_row": 0,
+    "hold": false,
+    "season_games": 18,
+    "games": 3,
+    "minutes": [
+     30,
+     22,
+     30
+    ],
+    "starts": 0,
+    "line": {
+     "pts": 12.3,
+     "reb": 5.3,
+     "ast": 2.7,
+     "stl": 1.3,
+     "blk": 0.0,
+     "tpm": 1.7,
+     "tov": 1.3
+    }
+   },
+   {
+    "player": "PJ Washington",
+    "why": [
+     "named as a drop today"
+    ],
+    "added": null,
+    "games_since_add": null,
+    "unjudged": false,
+    "starts_in_a_row": 1,
+    "hold": false,
+    "season_games": 17,
+    "games": 3,
+    "minutes": [
+     25,
+     25,
+     25
+    ],
+    "starts": 2,
+    "line": {
+     "pts": 14.0,
+     "reb": 5.7,
+     "ast": 1.0,
+     "stl": 1.0,
+     "blk": 1.3,
+     "tpm": 2.3,
+     "tov": 0.3
+    }
+   }
+  ]
+ },
+ "band_check": {
+  "sweep": "report/after-reports/redteam-2026-11-23-season/sweep.json",
+  "status": "CURRENT",
+  "why": ""
+ },
+ "title": {
+  "2026": 19.48,
+  "2027": 19.93
+ },
+ "playoffs": {
+  "2026": 99.49,
+  "2027": 99.46
+ },
+ "seasons": 10000,
+ "absent_from_sim": [],
+ "transactions": {
+  "window": [
+   "2026-11-27",
+   "2026-11-29"
+  ],
+  "ok": true,
+  "hits": []
+ },
+ "league_moves": [
+  {
+   "team": "Thompson Telepathy",
+   "seat": 12,
+   "added": [
+    "Christian Anderson Jr."
+   ],
+   "dropped": [],
+   "to_il": [],
+   "from_il": []
+  },
+  {
+   "team": "Podz save the league",
+   "seat": 9,
+   "added": [
+    "Caleb Martin"
+   ],
+   "dropped": [
+    "Klay Thompson"
+   ],
+   "to_il": [],
+   "from_il": []
+  }
+ ],
+ "il_return": {
+  "espn_date": "2026-11-29",
+  "n_il": 22,
+  "room_rule": "lowest adj_value active player leaves from the return week",
+  "error": 0.55,
+  "seasons": 10000,
+  "label": "scenario range, not a forecast; never replaces or averages into the headline",
+  "room_band": {
+   "constant": "il_return.ROOM_RULE_ON",
+   "shift": 4.7,
+   "label": "rule off",
+   "tier": "FRAGILE"
+  },
+  "slip_range": [
+   23.7,
+   23.7
+  ],
+  "scenarios": {
+   "never": {
+    "title": 19.7,
+    "playoffs": 99.47
+   },
+   "on_time": {
+    "title": 23.69,
+    "playoffs": 99.9
+   }
+  }
+ }
+}
