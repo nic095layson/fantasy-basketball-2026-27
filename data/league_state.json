@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-05T12:40:52Z",
-   "pull_file": "data/source/flaim/pull_2026-12-05.json",
-   "pull_sha256": "fcd1566e247918a37e1b221e2f505b2e7989d584cb5bd6eb3313006e5e9f47f1",
+   "since": "2026-12-05T23:13:28Z",
+   "pull_file": "data/source/flaim/pull_2026-12-05_pm.json",
+   "pull_sha256": "4151268c90a18583a028957c432c99c9fa4a2f748ff06837eca7cd79ae83c432",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-05.transcribed.csv",
-   "sha256": "979061decd4b1a11599f6aaa79bc4a6e2dd99d4b0784431378d378c3e03d8c6c",
+   "file": "data/source/flaim/rosters_2026-12-05_pm.transcribed.csv",
+   "sha256": "86689784cf7b148b3a6cdcae6d0e22a47d07120aa915e0d23978db2748171dc3",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -57,7 +57,7 @@
    "seat": 7,
    "slot": "BN",
    "nba_team": "LAL",
-   "status": "Q"
+   "status": null
   }
  ],
  "standings": null,
@@ -89,7 +89,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Jeremiah Fears",
@@ -759,7 +759,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Nickeil Alexander-Walker",
@@ -796,7 +796,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Zion Williamson",
@@ -957,7 +957,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Rudy Gobert",
@@ -968,7 +968,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Jalen Suggs",
@@ -1015,7 +1015,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": null
     }
    ],
    "empty_slots": [],
@@ -1167,7 +1167,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Jalen Brunson",
@@ -1873,7 +1873,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Yves Missi",
@@ -1920,7 +1920,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Jordan Poole",
@@ -2212,6 +2212,18 @@
      "status": null
     },
     {
+     "player": "Bones Hyland",
+     "yahoo_name": "Bones Hyland",
+     "slot": "SG",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null
+    },
+    {
      "player": "Christian Braun",
      "yahoo_name": "Christian Braun",
      "slot": "G",
@@ -2245,6 +2257,18 @@
      "positions": [
       "SF",
       "PF"
+     ],
+     "status": null
+    },
+    {
+     "player": "Aaron Gordon",
+     "yahoo_name": "Aaron Gordon",
+     "slot": "F",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "DEN",
+     "positions": [
+      "PF",
+      "C"
      ],
      "status": null
     },
@@ -2294,36 +2318,12 @@
      "status": null
     },
     {
-     "player": "Bones Hyland",
-     "yahoo_name": "Bones Hyland",
-     "slot": "BN",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "Brook Lopez",
      "yahoo_name": "Brook Lopez",
      "slot": "BN",
      "yahoo_nba_team": "LAC",
      "pool_team": "LAC",
      "positions": [
-      "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Aaron Gordon",
-     "yahoo_name": "Aaron Gordon",
-     "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "DEN",
-     "positions": [
-      "PF",
       "C"
      ],
      "status": null
@@ -2338,7 +2338,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Zach LaVine",
@@ -2378,7 +2378,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": null
     }
    ],
    "seat": 7,
