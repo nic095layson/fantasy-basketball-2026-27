@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-06T12:40:50Z",
-   "pull_file": "data/source/flaim/pull_2026-12-06.json",
-   "pull_sha256": "c56d006be49c2c87b024fa032ca631938e251cba71c4062a302f91af3b5c84df",
+   "since": "2026-12-06T23:13:31Z",
+   "pull_file": "data/source/flaim/pull_2026-12-06_pm.json",
+   "pull_sha256": "ad81aa56c769ef3d89bb2321b26c18cfdb8204699783c3821159237de76ffe71",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-06.transcribed.csv",
-   "sha256": "c11e8a0d790772f4344d5fb74dbb257cba44eae83e38bdaa7cec9e01c9ca1b7a",
+   "file": "data/source/flaim/rosters_2026-12-06_pm.transcribed.csv",
+   "sha256": "1ce079f5a8dde40cb2354a2843a6e8a587f84a1264a4bf51f98ed81a4071df53",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -185,7 +185,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Jeremiah Fears",
@@ -267,38 +267,37 @@
    "name": "Booker T Floppers",
    "players": [
     {
-     "player": "Damian Lillard",
-     "yahoo_name": "Damian Lillard",
+     "player": "Shai Gilgeous-Alexander",
+     "yahoo_name": "Shai Gilgeous-Alexander",
      "slot": "PG",
-     "yahoo_nba_team": "POR",
-     "pool_team": "POR",
+     "yahoo_nba_team": "OKC",
+     "pool_team": "OKC",
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": null
     },
     {
-     "player": "Jaylen Brown",
-     "yahoo_name": "Jaylen Brown",
+     "player": "Tari Eason",
+     "yahoo_name": "Tari Eason",
      "slot": "SG",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
+     "yahoo_nba_team": "HOU",
+     "pool_team": "HOU",
      "positions": [
       "SG",
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
-     "player": "Grayson Allen",
-     "yahoo_name": "Grayson Allen",
+     "player": "Fred VanVleet",
+     "yahoo_name": "Fred VanVleet",
      "slot": "G",
-     "yahoo_nba_team": "CHA",
-     "pool_team": "CHA",
+     "yahoo_nba_team": "HOU",
+     "pool_team": "HOU",
      "positions": [
-      "SG",
-      "SF"
+      "PG"
      ],
      "status": null
     },
@@ -385,39 +384,40 @@
      "status": null
     },
     {
-     "player": "Shai Gilgeous-Alexander",
-     "yahoo_name": "Shai Gilgeous-Alexander",
+     "player": "Damian Lillard",
+     "yahoo_name": "Damian Lillard",
      "slot": "BN",
-     "yahoo_nba_team": "OKC",
-     "pool_team": "OKC",
+     "yahoo_nba_team": "POR",
+     "pool_team": "POR",
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "O"
     },
     {
-     "player": "Fred VanVleet",
-     "yahoo_name": "Fred VanVleet",
+     "player": "Jaylen Brown",
+     "yahoo_name": "Jaylen Brown",
      "slot": "BN",
-     "yahoo_nba_team": "HOU",
-     "pool_team": "HOU",
-     "positions": [
-      "PG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Tari Eason",
-     "yahoo_name": "Tari Eason",
-     "slot": "BN",
-     "yahoo_nba_team": "HOU",
-     "pool_team": "HOU",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
      "positions": [
       "SG",
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
+    },
+    {
+     "player": "Grayson Allen",
+     "yahoo_name": "Grayson Allen",
+     "slot": "BN",
+     "yahoo_nba_team": "CHA",
+     "pool_team": "CHA",
+     "positions": [
+      "SG",
+      "SF"
+     ],
+     "status": null
     },
     {
      "player": "Paolo Banchero",
@@ -759,7 +759,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Nickeil Alexander-Walker",
@@ -935,7 +935,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Alex Sarr",
@@ -958,7 +958,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Rudy Gobert",
@@ -1342,7 +1342,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "P"
     },
     {
      "player": "Isaiah Joe",
@@ -1366,7 +1366,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "LeBron James",
@@ -2049,7 +2049,7 @@
      "positions": [
       "SF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Miles Bridges",
@@ -2166,7 +2166,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Kawhi Leonard",
@@ -2364,7 +2364,7 @@
       "SG",
       "SF"
      ],
-     "status": "P"
+     "status": null
     }
    ],
    "empty_slots": [],
