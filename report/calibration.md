@@ -11,3 +11,4 @@ Each week's prediction is recorded before the week starts and cannot be rewritte
 | 5 | Thompson Telepathy (Hegi) | 2026-11-15T12:45:45Z | 0.759 | 5.45 | W | 6 | 0.154 | 0.058 |
 | 6 | Booker T Floppers (Robby) | 2026-11-22T12:43:27Z | 0.583 | 4.87 | W | 6 | 0.220 | 0.174 |
 | 7 | ROOKS FTW (Noah) | 2026-11-29T12:44:48Z | 0.619 | 5.11 | pending | — | — | — |
+| 8 | John's Cool Team (John) | 2026-12-06T12:42:35Z | 0.594 | 4.96 | pending | — | — | — |
