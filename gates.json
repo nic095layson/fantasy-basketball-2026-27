@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-02T17:43:42Z",
+ "ran_at_utc": "2026-12-07T17:50:53Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-02-cup-games.md": "621b749c8784603f279c81c42d78b111a7fece2acc9fa63159c6739c71b00de6"
+  "report/after-reports/after-report-2026-12-07-cup-window-schedule.md": "dcca2ef16ea21071fe2718bdd1eca8583efc6d292167dc61c2df8644e139c164"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-cup-games.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-cup-window-schedule.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-02-cup-games.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-07-cup-window-schedule.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-02-cup-games.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-07-cup-window-schedule.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-02-cup-games.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-cup-window-schedule.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -31,8 +31,8 @@
    ]
   },
   {
-   "name": "week card tests",
-   "cmd": "python3 -m unittest scripts.test_week_matchup",
+   "name": "CUP-WINDOW",
+   "cmd": "python3 -m unittest scripts.test_schedule",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -41,7 +41,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 271 tests in 26.629s",
+    "Ran 4 tests in 0.387s",
     "OK"
    ]
   },
@@ -61,5 +61,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "32ef243c0867d7ac063a7dc8dcbfa3d6f145bd75"
+ "base_commit": "ee740e5947794baa33f7dddea6d33e6406c04a1e"
 }
