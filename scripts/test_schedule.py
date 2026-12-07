@@ -75,5 +75,18 @@ class CupWindowGames(unittest.TestCase):
         short = sorted(t for t in teams if per.get(t, 0) < 2)
         self.assertEqual(short, [], "teams with fewer than 2 dated games in the Cup window: %s" % short)
 
+class Dec02Dates(unittest.TestCase):
+    """Owner pick 2026-12-07 ("Fix in a new PR"): IND@ATL and TOR@SAS were played 2026-12-02 (box scores
+    /boxscores/202612020ATL.html and 202612020SAS.html, data/actuals/2026-12-02.json on season/daily), but the
+    schedule dated them 2026-12-03."""
+
+    def test_ind_atl_and_tor_sas_dated_dec_02(self):
+        import csv
+        dates = {(r["visitor"], r["home"], r["date"]) for r in csv.DictReader(open(GAMES))
+                 if r["date"] in ("2026-12-02", "2026-12-03")}
+        for v, h in (("IND", "ATL"), ("TOR", "SAS")):
+            self.assertIn((v, h, "2026-12-02"), dates)
+            self.assertNotIn((v, h, "2026-12-03"), dates)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
