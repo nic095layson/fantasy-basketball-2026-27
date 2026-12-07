@@ -472,5 +472,32 @@ class BriefRerun(unittest.TestCase):
         self.assertIsInstance(e.exception, DL.LogError)
 
 
+
+class DistinctCalls(unittest.TestCase):
+    """Owner pick 2026-12-07 ("Count distinct calls"): the brief repeated one call (add Bobby Portis) on six mornings and
+    the scorecard counted each morning as a graded call. The tally also shows one row per distinct call (the same add
+    and drop), graded by its latest final row, beside the per-day count, which stays as it was."""
+
+    @staticmethod
+    def row(rec, date, add, drop, verdict):
+        return dict(rec=rec, source="brief", kind="add_drop", kit_add=add, kit_drop=drop, window=[date, date],
+                    verdict=verdict, games={})
+
+    def test_a_repeated_call_counts_once_on_the_distinct_line(self):
+        rows = [self.row("R-1", "2026-10-20", "A One", "B One", "KIT WRONG"),
+                self.row("R-2", "2026-10-21", "A One", "B One", "KIT WRONG"),
+                self.row("R-3", "2026-10-22", "A One", "B One", "KIT WRONG"),
+                self.row("R-4", "2026-10-23", "C Two", "B One", "KIT RIGHT"),
+                self.row("R-5", "2026-10-24", "A One", "D Two", "TOO CLOSE")]
+        card = DG.scorecard(rows, rows, "2026-12-07")
+        self.assertIn("| kit vs its own drop | 5 | 1 | 3 | 1 |", card)                    # the per-day line, unchanged
+        self.assertIn("| kit, one row per distinct call (same add and drop) | 3 | 1 | 1 | 1 |", card)
+
+    def test_the_latest_final_row_decides_a_call_graded_two_ways(self):
+        rows = [self.row("R-1", "2026-10-20", "A One", "B One", "KIT WRONG"),
+                self.row("R-2", "2026-10-27", "A One", "B One", "TOO CLOSE")]
+        card = DG.scorecard(rows, rows, "2026-12-07")
+        self.assertIn("| kit, one row per distinct call (same add and drop) | 1 | 0 | 0 | 1 |", card)
+
 if __name__ == "__main__":
     unittest.main()
