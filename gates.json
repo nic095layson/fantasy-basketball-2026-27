@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-07T17:50:53Z",
+ "ran_at_utc": "2026-12-07T18:51:13Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-07-cup-window-schedule.md": "dcca2ef16ea21071fe2718bdd1eca8583efc6d292167dc61c2df8644e139c164"
+  "report/after-reports/after-report-2026-12-07-deck-two-panels.md": "c380996b4985323650b664f7741be55fc78e0ad6f526090e569bfd97609359f9"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-cup-window-schedule.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-deck-two-panels.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-07-cup-window-schedule.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-07-deck-two-panels.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-07-cup-window-schedule.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-07-deck-two-panels.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-cup-window-schedule.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-deck-two-panels.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -31,8 +31,8 @@
    ]
   },
   {
-   "name": "CUP-WINDOW",
-   "cmd": "python3 -m unittest scripts.test_schedule",
+   "name": "DECK-PANELS",
+   "cmd": "python3 -m unittest scripts.test_season_deck.LineupCard scripts.test_season_deck.FaabBids scripts.test_season_deck.AbsentInputs",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -41,7 +41,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 4 tests in 0.387s",
+    "Ran 7 tests in 8.454s",
     "OK"
    ]
   },
@@ -61,5 +61,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "ee740e5947794baa33f7dddea6d33e6406c04a1e"
+ "base_commit": "ed7338ab11d15ad912dd0fb8a754e3b3c28b32e2"
 }
