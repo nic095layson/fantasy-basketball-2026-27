@@ -273,3 +273,4 @@ A pull that is not pushed to main did not happen — see DATA-PULL.md §0.
 | 2026-11-24 | owner card pick "Fix the simulator first"; no pull: kit main ce3bb13, deck main 4fcd92b, records branch season/daily at 6f2058be, read only; simulations in a throwaway worktree | 0 | 0 | 0 | after-report-2026-11-24-sim-active-limit.md |
 | 2026-12-02 | owner card pick "Fix Cup-games count now (Recommended)"; no pull: kit main 0f8bc0d, records branch season/daily at a5ee626c, read only | 0 | 0 | 0 | after-report-2026-12-02-cup-games.md |
 | 2026-12-02 | owner: "Please provide updated confidence report", "File it as a report"; no pull: kit main 0f8bc0d, deck main 4fcd92b, records branch season/daily at a5ee626c, read only | 0 | 0 | 0 | after-report-2026-12-02-confidence.md |
+| 2026-12-07 | owner card pick "Remove 2 deck panels" (week-8 build list); no pull: kit main ee740e5, read only | 0 | 0 | 0 | after-report-2026-12-07-deck-two-panels.md |
