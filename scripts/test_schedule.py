@@ -53,5 +53,27 @@ class LeagueSimSchedule(unittest.TestCase):
         self.assertEqual(rec["weeks"], weeks)
 
 
+
+GAMES = os.path.join(KIT, "report", "schedule", "games-2026-27.csv")
+
+
+class CupWindowGames(unittest.TestCase):
+    """Owner pick 2026-12-07 ("Cup-window schedule fix"): the dated schedule held no game from 2026-12-04 to
+    2026-12-11, so every reader of games-2026-27.csv (the brief's today column, games left, the week card) missed
+    the window's real games. Once the NBA dates them, every team plays at least two dated games in the window."""
+
+    def test_every_team_has_two_dated_window_games(self):
+        import csv
+        per = {}
+        teams = set()
+        for r in csv.DictReader(open(GAMES)):
+            teams.update((r["visitor"], r["home"]))
+            if "2026-12-04" <= r["date"] <= "2026-12-11":
+                for t in (r["visitor"], r["home"]):
+                    per[t] = per.get(t, 0) + 1
+        self.assertEqual(len(teams), 30)
+        short = sorted(t for t in teams if per.get(t, 0) < 2)
+        self.assertEqual(short, [], "teams with fewer than 2 dated games in the Cup window: %s" % short)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
