@@ -18,4 +18,4 @@ Structural band: P(win) 59.5% to 67.9% across the declared-band constants, one a
 
 _Rosters as of 2026-11-29; lines season pool; Q/O statuses not applied to the weekly model; a two-week matchup (weeks 7, 17) is modelled as one week._
 
-**Moves since these rosters (2026-11-29), through 2026-11-30:** 2026-11-30 ROOKS FTW: added Ryan Rollins; dropped Kenrich Williams — this forecast does not include them; the week card does.
+**Moves since these rosters (2026-11-29), through 2026-12-07:** 2026-11-30 ROOKS FTW: added Ryan Rollins; dropped Kenrich Williams — this forecast does not include them; the week card does.
