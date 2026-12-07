@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-07T18:55:52Z",
+ "ran_at_utc": "2026-12-07T19:01:17Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-07-scorecard-distinct.md": "4d6de44dbd28c88fa2143377f9b441312682c149ff13e526fdc24e89dc016bbf"
+  "report/after-reports/after-report-2026-12-07-dec02-dates.md": "88c004b1306fc35d2e6cb0d7ab8826a866194885e578e50c53564218603d2eb8"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-scorecard-distinct.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-dec02-dates.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-07-scorecard-distinct.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-07-dec02-dates.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-07-scorecard-distinct.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-07-dec02-dates.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-scorecard-distinct.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-07-dec02-dates.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -31,8 +31,8 @@
    ]
   },
   {
-   "name": "DISTINCT",
-   "cmd": "python3 -m unittest scripts.test_decision_log",
+   "name": "DEC02",
+   "cmd": "python3 -m unittest scripts.test_schedule",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -41,7 +41,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 37 tests in 0.181s",
+    "Ran 5 tests in 0.506s",
     "OK"
    ]
   },
@@ -61,5 +61,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "f3c46f8db87ada4777325d81e6b9c28e5823ca39"
+ "base_commit": "61fd1eb0c2acd1f14366ac5dcbc4854e91b12887"
 }
