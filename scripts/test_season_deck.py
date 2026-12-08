@@ -1682,13 +1682,16 @@ class PlainLanguageWeek(WordingPassTwo):
                    "When we said X%, did it happen X% of the time?", "It happened",
                    "How close were our player projections?", "Draft-day line", "Current line", "Test line (minutes trend)",
                    "Too high / too low by", "Typical miss", "Got the order right?",
-                   "Do players actually play as often as we assume?", "Healthy", "Injury risk", "We assume they play",
-                   "Actually played", "Did our weekly win chance hold up?", "Our pre-week win chance", "Categories you won",
+                   "Do players actually play as often as we assume?", "Healthy", "Injury risk", "We assume now",
+                   "Last 2 wks", "Show weekly detail", "Did our weekly win chance hold up?", "Our pre-week win chance", "Categories you won",
                    "Other matchups checked", "only on your OK"):
             self.assertIn(sh.lower(), text, f"missing: {sh}")
         # the numbers are untouched (the accuracy fixture's weeks and the scorecard's week)
-        for n in ("13.0%", "3.50", "0.77", "727 / 918", "0.606", "0.090", "−0.090"):
+        # owner 2026-12-08 ("4-row summary + detail"): the weekly availability rows ("727 / 918") sit in a closed
+        # toggle, so they leave the visible text; the pooled summary (1,727 games) is what shows
+        for n in ("13.0%", "3.50", "0.77", "1,727", "0.606", "0.090", "−0.090"):
             self.assertIn(n, v["text"])
+        self.assertNotIn("727 / 918", v["text"])
 
 
 class LineupGapLine(unittest.TestCase):
@@ -1825,6 +1828,85 @@ class AccuracyCard(unittest.TestCase):
         p, rec = self.page(accuracy_record())
         self.assertIn("accuracy", rec["inputs"]); self.assertTrue(rec["inputs"]["accuracy"]["present"])
         self.assertEqual(len(rec["inputs"]["accuracy"]["sha256"]), 64)
+
+
+class AvailabilitySummary(unittest.TestCase):
+    """Owner 2026-12-08 (card pick "4-row summary + detail"): the Week tab's "Do players actually play as often as we
+    assume?" panel leads with one row per health group (assumed now, season pooled, last 2 graded weeks, games
+    sampled, verdict); the week-by-week rows sit behind a closed "Show weekly detail" toggle. The verdict compares the
+    assumption only with the weeks graded under that same value (owner's pick, "Weeks on today's assumption"); red only
+    where that gap is 0.05+ on 100+ team games; a smaller sample reads "too few games to judge". Display only."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.fx = fixtures(self.d)
+        rec = accuracy_record()
+        av = lambda s, p, g: dict(assumed=s, played=p, team_games=g, share=(p / g) if g else 0.0)
+        w3 = json.loads(json.dumps(rec["weeks"]["2"])); w3["week"] = 3
+        w3["availability"] = {"0.80": av(0.80, 700, 1009), "0.65": av(0.65, 69, 119), "0.79": av(0.79, 7, 8),
+                              "0.00": av(0.0, 3, 29)}
+        rec["weeks"]["3"] = w3
+        self.fx["accuracy"] = os.path.join(self.d, "accuracy.json"); json.dump(rec, open(self.fx["accuracy"], "w"))
+        html, data, self.rec = SD.build(self.fx, date="2026-10-21")
+        self.page = os.path.join(self.d, "deck.html")
+        with open(self.page, "w", encoding="utf-8") as f:
+            f.write(html)
+
+    def summary_rows(self):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b, exe, tried = DRC._launch(p)
+            try:
+                pg = b.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(self.page), wait_until="load")
+                pg.click("nav.tabs button:has-text('Week')")
+                rows = pg.evaluate("""() => [...document.querySelectorAll('#avail-summary tr')].slice(1).map(tr =>
+                    [...tr.querySelectorAll('td')].map(td => [td.innerText.trim(), td.classList.contains('zneg')]))""")
+                det = pg.evaluate("""() => { const d=document.getElementById('avail-detail');
+                    return d? {open:d.open, rows:d.querySelectorAll('tr').length, summary:d.querySelector('summary').innerText} : null; }""")
+                return errs, rows, det
+            finally:
+                b.close()
+
+    def test_four_row_summary_pools_the_weeks_and_hides_the_weekly_rows(self):
+        errs, rows, det = self.summary_rows()
+        self.assertEqual(errs, [])
+        by = {r[0][0]: r for r in rows}
+        self.assertEqual(list(by), ["Healthy", "Minor knock", "Injury risk", "Out"])
+        # Healthy: assumed now 0.80 (week 3); season (670+727+700)/2,736 = 0.766 (only 0.034 under: pooled with the
+        # weeks run on 0.88, it would read "about right"); last 2 wks 1,427/1,927 = 0.741; the verdict uses week 3
+        # alone (the only week on 0.80): 700/1,009 = 0.694 -> red, "plays less"
+        h = by["Healthy"]
+        self.assertEqual([c[0] for c in h[1:5]], ["0.80", "0.77", "0.74", "2,736"])
+        self.assertTrue(h[5][1]); self.assertIn("plays less than we assume: 0.69 over wk 3 (1,009 games)", h[5][0])
+        # Injury risk: now 0.65, week 3 only: 69/119 = 0.58 -> red; season 183/326 = 0.56
+        r = by["Injury risk"]
+        self.assertEqual([c[0] for c in r[1:5]], ["0.65", "0.56", "0.56", "326"])
+        self.assertTrue(r[5][1]); self.assertIn("plays less than we assume: 0.58 over wk 3 (119 games)", r[5][0])
+        # Minor knock: 8 games -> too few to judge, never red; no other cell is ever red
+        m = by["Minor knock"]
+        self.assertEqual(m[4][0], "8"); self.assertFalse(m[5][1]); self.assertIn("too few games to judge", m[5][0])
+        self.assertFalse(any(c[1] for row in rows for c in row[:5]))
+        # the weekly rows: closed toggle, header + 2 + 2 + 4 rows
+        self.assertIsNotNone(det); self.assertFalse(det["open"]); self.assertEqual(det["rows"], 9)
+        self.assertIn("Show weekly detail", det["summary"])
+
+    def test_weekly_red_needs_a_big_enough_group_too(self):
+        # inside the detail: a week's group under 100 team games is never red, even with a big gap
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b, exe, tried = DRC._launch(p)
+            try:
+                pg = b.new_page(); pg.goto("file://" + os.path.abspath(self.page), wait_until="load")
+                cells = pg.evaluate("""() => [...document.querySelectorAll('#avail-detail tr')].slice(1).map(tr =>
+                    { const t=[...tr.querySelectorAll('td')]; return [t[0].textContent, t[1].textContent, t[3].textContent,
+                      t[4].classList.contains('zneg')]; })""")
+            finally:
+                b.close()
+        red = {(c[0], c[1]): c[3] for c in cells}
+        self.assertFalse(red[("1", "Injury risk")])    # 55 / 96: share 0.57 vs 0.75, but 96 games
+        self.assertTrue(red[("2", "Injury risk")])     # 59 / 111: 0.53 vs 0.75, 111 games
+        self.assertFalse(red[("3", "Minor knock")])     # 7 / 8
 
 
 class OutToday(unittest.TestCase):
