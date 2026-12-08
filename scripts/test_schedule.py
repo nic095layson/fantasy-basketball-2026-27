@@ -53,5 +53,40 @@ class LeagueSimSchedule(unittest.TestCase):
         self.assertEqual(rec["weeks"], weeks)
 
 
+
+GAMES = os.path.join(KIT, "report", "schedule", "games-2026-27.csv")
+
+
+class CupWindowGames(unittest.TestCase):
+    """Owner pick 2026-12-07 ("Cup-window schedule fix"): the dated schedule held no game from 2026-12-04 to
+    2026-12-11, so every reader of games-2026-27.csv (the brief's today column, games left, the week card) missed
+    the window's real games. Once the NBA dates them, every team plays at least two dated games in the window."""
+
+    def test_every_team_has_two_dated_window_games(self):
+        import csv
+        per = {}
+        teams = set()
+        for r in csv.DictReader(open(GAMES)):
+            teams.update((r["visitor"], r["home"]))
+            if "2026-12-04" <= r["date"] <= "2026-12-11":
+                for t in (r["visitor"], r["home"]):
+                    per[t] = per.get(t, 0) + 1
+        self.assertEqual(len(teams), 30)
+        short = sorted(t for t in teams if per.get(t, 0) < 2)
+        self.assertEqual(short, [], "teams with fewer than 2 dated games in the Cup window: %s" % short)
+
+class Dec02Dates(unittest.TestCase):
+    """Owner pick 2026-12-07 ("Fix in a new PR"): IND@ATL and TOR@SAS were played 2026-12-02 (box scores
+    /boxscores/202612020ATL.html and 202612020SAS.html, data/actuals/2026-12-02.json on season/daily), but the
+    schedule dated them 2026-12-03."""
+
+    def test_ind_atl_and_tor_sas_dated_dec_02(self):
+        import csv
+        dates = {(r["visitor"], r["home"], r["date"]) for r in csv.DictReader(open(GAMES))
+                 if r["date"] in ("2026-12-02", "2026-12-03")}
+        for v, h in (("IND", "ATL"), ("TOR", "SAS")):
+            self.assertIn((v, h, "2026-12-02"), dates)
+            self.assertNotIn((v, h, "2026-12-03"), dates)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

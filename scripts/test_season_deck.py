@@ -1632,8 +1632,10 @@ class AbsentInputs(unittest.TestCase):
         self.assertEqual(data["absent_inputs"], ["accuracy", "lineup", "scores"])
         p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
         txt = week_dom(p)["text"]
-        for f in ("calibration_daily.json", "accuracy.json", "lineup_scorecard.json"):
+        for f in ("calibration_daily.json", "accuracy.json"):
             self.assertIn(f"{f} was absent this morning", txt)
+        # owner 2026-12-07 ("Remove 2 deck panels"): the start/sit panel is no longer drawn, so it says nothing
+        self.assertNotIn("lineup_scorecard.json was absent this morning", txt)
 
 
 
@@ -1998,7 +2000,8 @@ class LineupCard(unittest.TestCase):
         self.assertIsNone(data["lineup_scorecard"])
         dom = week_dom(p)
         self.assertEqual(dom["errors"], [])
-        self.assertIn("Start/sit calls", dom["text"]); self.assertIn("No start/sit day on the ledger yet", dom["text"])
+        # owner 2026-12-07 (week-8 build list, "Remove 2 deck panels"): the start/sit ledger panel is gone
+        self.assertNotIn("Start/sit calls", dom["text"]); self.assertNotIn("No start/sit day on the ledger yet", dom["text"])
 
     def test_record_renders_the_rates_and_the_pairs_from_the_record_only(self):
         p, rec, data = self.page(lineup_scorecard_record())
@@ -2007,11 +2010,9 @@ class LineupCard(unittest.TestCase):
         dom = week_dom(p)
         self.assertEqual(dom["errors"], [])
         t = dom["text"]
-        self.assertIn("2 / 3 (67%)", t)          # start followed, from the record's rate
-        self.assertIn("1 / 3 (33%)", t)          # sit followed
-        for s in ("Ty Jerome", "Miles Bridges", "Kyrie Irving", "Karlo Matkovic", "against", "7.44", "-5.12"):
-            self.assertIn(s, t)
-        self.assertNotIn("No start/sit day", t)
+        # owner 2026-12-07 ("Remove 2 deck panels"): a ledger on record still draws no start/sit panel
+        self.assertNotIn("Start/sit calls", t)
+        self.assertNotIn("2 / 3 (67%)", t); self.assertNotIn("Suggestions, by day", t)
         self.assertLessEqual(week_dom(p, width=390)["page_overflow"], 0)
 
 
@@ -2448,9 +2449,8 @@ class FaabBids(unittest.TestCase):
         p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
         v = visible_dom(p, "League", "pane-league")
         self.assertEqual(v["errors"], [])
-        for s in ("Alex Caruso", "$15", "Anthony Black", "$100", "ROOKS", "2 winning bids"):
-            self.assertIn(s, v["text"])
-        self.assertIn("WINNING BIDS", v["text"].upper())
+        # owner 2026-12-07 ("Remove 2 deck panels"): the bids stay in the page's data, the League tab draws no panel
+        self.assertNotIn("WINNING BIDS", v["text"].upper()); self.assertNotIn("2 winning bids", v["text"])
 
     def test_a_team_key_with_no_name_keeps_its_key_and_no_record_draws_no_card(self):
         os.remove(self.fx["yahoo_pull"])

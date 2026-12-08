@@ -1607,23 +1607,8 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
       noteMore("The real-schedule forecast replaces the current one only if it's more accurate 4 weeks in a row, and only on your OK.",
         "Switch rule D-RG-1 (pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word."));
     p.append(card); })();
-  // owner 2026-11-05 ("track these on a ledger ... hit/miss rate"): the start/sit scorecard, read from
-  // report/decisions/lineup_scorecard.json (lineup_log.py's roll-up of the append-only ledger). Nothing here computes.
-  (function(){ const S=D.lineup_scorecard;
-    const card=h("div",{class:"card"},h("h2",{},"Start/sit calls — followed, and how the night went"),
-      noteMore("Each morning's start/sit suggestion against the lineup you locked that day and the night's box lines (lineup_log.py).",
-        "Suggested: the morning card's start/sit pairs (the best daily fill over who plays, when it differs from your lineup). Followed: the named bench player was in an active slot at lock (start), the named starter was not (sit). Night: the start's box-line z minus the sit's, scored with the engine's own z over that day's box lines. The night is the outcome, not a verdict — per-game z noise is sd 3.65 against a 0.5 line (red team), so one box score cannot judge a pair; the rates that carry meaning are the followed rates and the season-z gap, over weeks."));
-    if(!S||!S.days){ card.append(h("div",{class:"zero"},absentWhy("lineup","lineup_scorecard.json")||"No start/sit day on the ledger yet — the card fills each morning after the box scores land.")); p.append(card); return; }
-    const y=(v)=>v==null?"–":(v?"yes":"no"), r1=(x)=>x==null?"–":(x*100).toFixed(0)+"%";
-    card.append(h("div",{class:"note"},
-      h("div",{},h("b",{},String(S.days))," days · ",h("b",{},String(S.days_agreed))," agreed (no move suggested) · ",h("b",{},String(S.days_graded))," with a suggestion"),
-      h("div",{},"Start followed ",h("b",{},S.start_followed+" / "+S.pairs_with_lineup+" ("+r1(S.start_followed_rate)+")")," · sit followed ",h("b",{},S.sit_followed+" / "+S.pairs_with_lineup+" ("+r1(S.sit_followed_rate)+")")," · both ",h("b",{},String(S.both_followed))),
-      h("div",{},"Night went the kit's way ",h("b",{},String(S.night_kit)),", against ",h("b",{},String(S.night_against)),", no grade ",h("b",{},String(S.night_no_grade+S.night_no_box)))));
-    const t=h("table",{class:"lg"},h("tr",{},h("th",{},"day"),h("th",{},"start"),h("th",{},"sit"),h("th",{class:"num"},"gap"),h("th",{},"start followed"),h("th",{},"sit followed"),h("th",{},"night"),h("th",{class:"num"},"z gap")));
-    (S.rows||[]).filter(r=>r.pairs&&r.pairs.length).slice(-20).forEach(r=>r.pairs.forEach(q=>t.append(h("tr",{},h("td",{class:"wk"},r.date),h("td",{},q.start||"–"),h("td",{},q.sit||"–"),
-      h("td",{class:"num"},q.gap==null?"–":q.gap.toFixed(2)),h("td",{class:q.start_followed?"":"zneg"},y(q.start_followed)),h("td",{},y(q.sit_followed)),h("td",{},q.night||"no box"),h("td",{class:"num"},q.z_gap==null?"–":q.z_gap.toFixed(2))))));
-    card.append(h("h3",{},"Suggestions, by day"),h("div",{class:"tablebox"},S.days_graded? t : h("div",{class:"zero"},"No suggestion yet: every morning's best fill was your lineup as it stood.")));
-    p.append(card); })();
+  // owner 2026-12-07 (week-8 build list, "Remove 2 deck panels"): the start/sit ledger panel was removed; the record
+  // (report/decisions/lineup_scorecard.json) is still built and read into the page data, it is no longer drawn.
 })();
 
 // ---- League (owner 2026-10-23, Build 1): every team's cumulative nine categories from Yahoo's weekly blocks, sortable
@@ -1693,15 +1678,8 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
         S.check.mismatches.length
           ? h("p",{class:"note zneg"},"Yahoo's W–L–T differs from the kit's week records for "+S.check.mismatches.map(m=>m.team+" (kit "+rec3(m.kit)+", Yahoo "+rec3(m.yahoo)+")").join("; ")+".")
           : h("p",{class:"note"},"Yahoo's W–L–T matches the kit's week records for all "+S.check.teams_checked+" teams (finished week"+(S.check.finished_weeks.length===1?" ":"s ")+S.check.finished_weeks.join(", ")+").")));
-  // owner 2026-11-10 ("FAAB bid history table"): the league's winning bids as the transaction record holds them
-  const F=D.faab, money=(x)=>"$"+(Number(x)%1===0?Number(x).toFixed(0):Number(x).toFixed(1));
-  const faabCard = F&&F.bids&&F.bids.length? h("div",{class:"card",id:"lg-faab-card"},h("h2",{},"FAAB: winning bids"),
-    h("p",{class:"note"},F.n+" winning bid"+(F.n===1?"":"s")+" on record · low "+money(F.low)+" · median "+money(F.median)+" · high "+money(F.high)+". Yahoo shows winning bids only; this is a record, not bid advice."),
-    h("div",{class:"tablebox"},h("table",{class:"lg"},
-      h("tr",{},h("th",{},"date"),h("th",{},"team"),h("th",{},"player"),h("th",{class:"num"},"bid")),
-      F.bids.map(b=>h("tr",{class:b.team===D.my_team?"mine":""},h("td",{},b.date),h("td",{},b.team),h("td",{},b.player),h("td",{class:"num"},money(b.bid))))))) : null;
+  // owner 2026-12-07 ("Remove 2 deck panels"): the FAAB winning-bids panel was removed; D.faab stays in the page data.
   p.append(stCard, powerCard, h("div",{class:"card"},h("h2",{},"League categories"),h("div",{class:"pick"},h("label",{},"view ",sel)),box));
-  if(faabCard) p.append(faabCard);
   render();
 })();
 

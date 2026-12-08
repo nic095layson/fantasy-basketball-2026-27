@@ -253,6 +253,17 @@ def final(row):
     return row.get("verdict") not in (None, "PENDING", "HOLD")
 
 
+def distinct_line(kit):
+    """Owner pick 2026-12-07 ("Count distinct calls"): one row per distinct call (the same add and drop), graded by its
+    latest final row, so a call the brief repeated on several mornings counts once. The per-day line stays as it was."""
+    last = {}
+    for r in sorted(kit, key=lambda r: ((r.get("window") or [""])[0], r.get("rec", ""))):
+        last[(r.get("kit_add"), r.get("kit_drop"))] = r["verdict"]
+    v = list(last.values())
+    return (f"| kit, one row per distinct call (same add and drop) | {len(v)} | {v.count('KIT RIGHT')} | {v.count('KIT WRONG')} | "
+            f"{v.count('TOO CLOSE')} | - | - | - |")
+
+
 def scorecard(rows, ledger_rows, as_of):
     """The Markdown scorecard: the running tally over the ledger's final rows, then every recommendation."""
     fin = [r for r in ledger_rows]
@@ -264,7 +275,8 @@ def scorecard(rows, ledger_rows, as_of):
          "| scorer | graded | KIT RIGHT | KIT WRONG | TOO CLOSE | OWNER BETTER | KIT BETTER | owner TOO CLOSE |", "|---|---|---|---|---|---|---|---|",
          f"| kit vs its own drop | {len(kit)} | {sum(r['verdict'] == 'KIT RIGHT' for r in kit)} | {sum(r['verdict'] == 'KIT WRONG' for r in kit)} | "
          f"{sum(r['verdict'] == 'TOO CLOSE' for r in kit)} | {sum(r['owner_verdict'] == 'OWNER BETTER' for r in own)} | "
-         f"{sum(r['owner_verdict'] == 'KIT BETTER' for r in own)} | {sum(r['owner_verdict'] == 'TOO CLOSE' for r in own)} |", "",
+         f"{sum(r['owner_verdict'] == 'KIT BETTER' for r in own)} | {sum(r['owner_verdict'] == 'TOO CLOSE' for r in own)} |",
+         distinct_line(kit), "",
          "| rec | source | kit said | owner did | window | kit gap (end) | owner − kit | games add / drop | verdict |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         mv = r.get("move")
