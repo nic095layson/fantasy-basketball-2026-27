@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-08T15:19:43Z",
-   "pull_file": "data/source/flaim/pull_2026-12-08.json",
-   "pull_sha256": "aac03ba421e97682c0bbdee26d84199da75081fa0716f224bc7bd23d97ff64aa",
+   "since": "2026-12-08T23:13:34Z",
+   "pull_file": "data/source/flaim/pull_2026-12-08_pm.json",
+   "pull_sha256": "6cd011dc58680779e122f49c8e78bce5002267c9bcfe9e451baba98329d90df2",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-08.transcribed.csv",
-   "sha256": "97744b7d9b523f3aa324b4c4575448622c6a7a852b482577976789a2fb430e7b",
+   "file": "data/source/flaim/rosters_2026-12-08_pm.transcribed.csv",
+   "sha256": "5d461939595ed3d6595fe36e9afa684b956a8e8ce46c70ad36874e6b43ecc1e6",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -19,6 +19,14 @@
  },
  "unpooled_il": {},
  "unpooled": [
+  {
+   "player": "Kris Murray",
+   "fantasy_team": "SNOWTIME WHITE WALKERS",
+   "seat": 3,
+   "slot": "SG",
+   "nba_team": "MEM",
+   "status": null
+  },
   {
    "player": "Charles Bassey",
    "fantasy_team": "Podz save the league",
@@ -73,18 +81,6 @@
      "status": null
     },
     {
-     "player": "Luka Doncic",
-     "yahoo_name": "Luka Dončić",
-     "slot": "SG",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "Josh Hart",
      "yahoo_name": "Josh Hart",
      "slot": "G",
@@ -97,16 +93,17 @@
      "status": null
     },
     {
-     "player": "Alex Caruso",
-     "yahoo_name": "Alex Caruso",
+     "player": "RJ Barrett",
+     "yahoo_name": "RJ Barrett",
      "slot": "SF",
-     "yahoo_nba_team": "OKC",
-     "pool_team": "OKC",
+     "yahoo_nba_team": "TOR",
+     "pool_team": "TOR",
      "positions": [
       "SG",
-      "SF"
+      "SF",
+      "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Mikal Bridges",
@@ -179,6 +176,18 @@
      "status": null
     },
     {
+     "player": "Luka Doncic",
+     "yahoo_name": "Luka Dončić",
+     "slot": "BN",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "Q"
+    },
+    {
      "player": "Jeremiah Fears",
      "yahoo_name": "Jeremiah Fears",
      "slot": "BN",
@@ -201,19 +210,6 @@
       "SG"
      ],
      "status": null
-    },
-    {
-     "player": "RJ Barrett",
-     "yahoo_name": "RJ Barrett",
-     "slot": "BN",
-     "yahoo_nba_team": "TOR",
-     "pool_team": "TOR",
-     "positions": [
-      "SG",
-      "SF",
-      "PF"
-     ],
-     "status": "O"
     },
     {
      "player": "Lauri Markkanen",
@@ -242,12 +238,22 @@
    ],
    "empty_slots": [],
    "unpooled_il": [],
-   "unpooled": [],
+   "unpooled": [
+    {
+     "player": "Kris Murray",
+     "slot": "SG",
+     "nba_team": "MEM",
+     "positions": [
+      "SG",
+      "SF"
+     ],
+     "status": null
+    }
+   ],
    "seat": 3,
    "manager": "Will",
    "draft_overlap": 11,
    "added_since_draft": [
-    "Alex Caruso",
     "Jeremiah Fears",
     "Jrue Holiday",
     "Kelly Oubre Jr."
@@ -1278,7 +1284,7 @@
       "SG",
       "SF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Domantas Sabonis",
@@ -1431,14 +1437,15 @@
    "name": "Podz save the league",
    "players": [
     {
-     "player": "Brandin Podziemski",
-     "yahoo_name": "Brandin Podziemski",
+     "player": "Stephon Castle",
+     "yahoo_name": "Stephon Castle",
      "slot": "PG",
-     "yahoo_nba_team": "GSW",
-     "pool_team": "GSW",
+     "yahoo_nba_team": "SAS",
+     "pool_team": "SAS",
      "positions": [
       "PG",
-      "SG"
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -1540,15 +1547,14 @@
      "status": null
     },
     {
-     "player": "Stephon Castle",
-     "yahoo_name": "Stephon Castle",
+     "player": "Brandin Podziemski",
+     "yahoo_name": "Brandin Podziemski",
      "slot": "BN",
-     "yahoo_nba_team": "SAS",
-     "pool_team": "SAS",
+     "yahoo_nba_team": "GSW",
+     "pool_team": "GSW",
      "positions": [
       "PG",
-      "SG",
-      "SF"
+      "SG"
      ],
      "status": null
     },
@@ -2035,7 +2041,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Collin Gillespie",
