@@ -1594,11 +1594,37 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
       noteMore("The test line was more accurate on PTS, REB and AST in weeks 2, 3 and 4; since 2026-11-16 the current line uses it for those three.",
         "Switch rule D-ML-1 (pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2-4; switched on PTS, REB and AST 2026-11-16 (owner: \"Switch now\")."));
     const TIER={"0.80":"Healthy","0.88":"Healthy","0.79":"Minor knock","0.65":"Injury risk","0.75":"Injury risk","0.0":"Out","0.00":"Out","0":"Out"}, tierName=(t)=>TIER[t]||TIER[String(Number(t).toFixed(2))]||t;
+    // owner 2026-12-08 (card pick "4-row summary + detail"): one row per health group first (assumed now = the latest
+    // graded week's value, season = every graded week pooled, last 2 wks = the two latest graded weeks pooled), the
+    // week-by-week rows behind a closed toggle. The verdict compares the assumption only with the weeks graded under
+    // that same value (owner's pick the same day, "Weeks on today's assumption"): pooling weeks run on an older value
+    // hid the gap. Red only where that share is 0.05+ under the assumption AND those weeks hold AV_MIN_GAMES+ team
+    // games (a small group's gap is noise). Display only: nothing here feeds the simulator.
+    const AV_MIN_GAMES=100, AV_GAP=0.05, wkNums=wks.map(w=>Number(w.week)), last2=new Set(wkNums.sort((a,z)=>z-a).slice(0,2));
+    const grp={}, order=[];
+    wks.forEach(w=>Object.keys(w.availability||{}).forEach(t=>{ const v=w.availability[t], g=tierName(t);
+      if(!grp[g]){ grp[g]={p:0,n:0,lp:0,ln:0,now:null,nowWk:-1,rows:[]}; order.push(g); }
+      const G=grp[g]; G.p+=v.played; G.n+=v.team_games;
+      if(last2.has(Number(w.week))){ G.lp+=v.played; G.ln+=v.team_games; }
+      G.rows.push([Number(w.week),v]);
+      if(Number(w.week)>G.nowWk){ G.nowWk=Number(w.week); G.now=v.assumed; } }));
+    const wkSpan=(ws)=>{ ws=ws.slice().sort((a,z)=>a-z); return ws.length===1? "wk "+ws[0] : "wk "+ws[0]+"–"+ws[ws.length-1]; };
+    order.sort((a,z)=>grp[z].now-grp[a].now);
+    const st=h("table",{class:"lg",id:"avail-summary"},h("tr",{},h("th",{},"Health group"),h("th",{class:"num"},"We assume now"),
+      h("th",{class:"num"},"Season"),h("th",{class:"num"},"Last 2 wks"),h("th",{class:"num"},"Games sampled"),h("th",{},"Verdict")));
+    order.forEach(g=>{ const G=grp[g], sh=G.n? G.p/G.n : null, l2=G.ln? G.lp/G.ln : null;
+      const on=G.rows.filter(r=>Math.abs(r[1].assumed-G.now)<1e-9), bp=on.reduce((a,r)=>a+r[1].played,0), bn=on.reduce((a,r)=>a+r[1].team_games,0);
+      const bs=bn? bp/bn : null, big=bn>=AV_MIN_GAMES, gap=bs==null? 0 : bs-G.now, low=big && gap<=-AV_GAP;
+      const basis=bs==null? "" : ": "+f2(bs)+" over "+wkSpan(on.map(r=>r[0]))+" ("+bn.toLocaleString("en-US")+" games)";
+      const verdict=!big? "too few games to judge"+basis : (low? "plays less than we assume" : gap>=AV_GAP? "plays more than we assume" : "about right")+basis;
+      st.append(h("tr",{},h("td",{},g),h("td",{class:"num"},f2(G.now)),h("td",{class:"num"},sh==null?"–":f2(sh)),
+        h("td",{class:"num"},l2==null?"–":f2(l2)),h("td",{class:"num"},G.n.toLocaleString("en-US")),h("td",{class:low?"zneg":""},verdict))); });
     const at=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{},"Health group"),h("th",{class:"num"},"We assume they play"),h("th",{},"Games played / team's games"),h("th",{class:"num"},"Actually played")));
     wks.forEach(w=>Object.keys(w.availability||{}).sort((a,z)=>Number(z)-Number(a)).forEach(t=>{ const v=w.availability[t];
-      at.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{},tierName(t)),h("td",{class:"num"},f2(v.assumed)),h("td",{},v.played+" / "+v.team_games),h("td",{class:"num"+(v.share<v.assumed-0.05?" zneg":"")},f2(v.share)))); }));
-    card.append(h("h3",{},"Do players actually play as often as we assume?"),h("div",{class:"tablebox"},at),
-      h("p",{class:"note"},"Red = that group played noticeably less than we assume."));
+      at.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{},tierName(t)),h("td",{class:"num"},f2(v.assumed)),h("td",{},v.played+" / "+v.team_games),h("td",{class:"num"+(v.share<v.assumed-AV_GAP && v.team_games>=AV_MIN_GAMES?" zneg":"")},f2(v.share)))); }));
+    card.append(h("h3",{},"Do players actually play as often as we assume?"),h("div",{class:"tablebox"},st),
+      h("p",{class:"note"},"Season = every graded week pooled; last 2 wks = the two latest. The verdict uses only the weeks run on today's assumption. Red = 0.05 or more below it, on "+AV_MIN_GAMES+"+ games."),
+      h("details",{id:"avail-detail"},h("summary",{},"Show weekly detail ("+(at.querySelectorAll("tr").length-1)+" rows)"),h("div",{class:"tablebox"},at)));
     const ft=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"Our pre-week win chance"),h("th",{},"Categories you won"),h("th",{class:"num"},"Daily miss score: ours"),h("th",{class:"num"},"Daily miss score: scoreboard"),h("th",{class:"num"},"Other matchups checked")));
     wks.forEach(w=>{ const o=w.owner||{}, s=o.score||{}, d=o.daily||{}, m=w.matchups||{};
       ft.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{class:"num"},f3(o.p_win)),h("td",{},s.cats_won==null?"–":s.cats_won+" cats"),
