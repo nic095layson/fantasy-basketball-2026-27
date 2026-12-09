@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-09T12:40:44Z",
-   "pull_file": "data/source/flaim/pull_2026-12-09.json",
-   "pull_sha256": "0e669c94ff6780e06e8ba62f74b16cec13c477f04629cb65dee56d6ff05ac769",
+   "since": "2026-12-09T23:13:28Z",
+   "pull_file": "data/source/flaim/pull_2026-12-09_pm.json",
+   "pull_sha256": "ba1c2057d91dae690e73f70cbefc025da8d40d59cd853ba6df4d40d66c4df78e",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-09.transcribed.csv",
-   "sha256": "175eca3da91007d8fd28d9c201999cb21e8fc4955ecefba84d381a4866bcc95a",
+   "file": "data/source/flaim/rosters_2026-12-09_pm.transcribed.csv",
+   "sha256": "3b37a5b159b77662c25abca0eebadc7f4432a3e4b185771fff6d91a7e3c63f68",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -41,7 +41,7 @@
    "seat": 9,
    "slot": "IL",
    "nba_team": "DAL",
-   "status": "O"
+   "status": null
   },
   {
    "player": "Ousmane Dieng",
@@ -233,7 +233,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "O"
     }
    ],
    "empty_slots": [],
@@ -440,7 +440,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     }
    ],
    "empty_slots": [],
@@ -480,7 +480,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Payton Pritchard",
@@ -726,7 +726,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Isaiah Hartenstein",
@@ -831,7 +831,7 @@
       "SG",
       "SF"
      ],
-     "status": "O"
+     "status": null
     }
    ],
    "empty_slots": [],
@@ -1015,7 +1015,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "D"
     }
    ],
    "empty_slots": [],
@@ -1603,7 +1603,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": null
     }
    ],
    "seat": 9,
@@ -2159,7 +2159,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Tyrese Haliburton",
