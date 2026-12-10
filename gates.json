@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-10T17:56:19Z",
+ "ran_at_utc": "2026-12-10T17:56:41Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-10-provenance-guards.md": "c82f95274bbb48e7570e68f30ce9a44948181130fafb6c04a0668d7d63f2e6a4"
+  "report/after-reports/after-report-2026-12-10-open-md-refresh.md": "b82b97a7441c7b609428b3459126f92bbbb70ea86ca6d48a462b59294c58d2d2"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-provenance-guards.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-open-md-refresh.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-10-provenance-guards.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-10-open-md-refresh.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-10-provenance-guards.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-10-open-md-refresh.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-provenance-guards.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-open-md-refresh.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -28,49 +28,6 @@
    "why": "",
    "tail": [
     "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
-   ]
-  },
-  {
-   "name": "GUARDS",
-   "cmd": "python3 -m unittest scripts.test_daily_brief scripts.test_redteam_attacks",
-   "cwd": ".",
-   "pass_re": "^OK",
-   "exit": 0,
-   "pass_line": "OK",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "----------------------------------------------------------------------",
-    "Ran 73 tests in 1.875s",
-    "OK"
-   ]
-  },
-  {
-   "name": "attacks",
-   "cmd": "python3 scripts/redteam/run_attacks.py --check",
-   "cwd": ".",
-   "pass_re": "^ATTACKS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11"
-   ]
-  },
-  {
-   "name": "MGRLOG",
-   "cmd": "python3 -m unittest scripts.test_morning scripts.test_run_watch",
-   "cwd": ".",
-   "pass_re": "^OK",
-   "exit": 0,
-   "pass_line": "OK",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "----------------------------------------------------------------------",
-    "Ran 48 tests in 0.761s",
-    "OK"
    ]
   },
   {
@@ -89,5 +46,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "48e85360a1a760f77583a6adebaea27efbce2c00"
+ "base_commit": "366e86b34348203b313beb1858747e5f45276839"
 }
