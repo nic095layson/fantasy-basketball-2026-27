@@ -62,7 +62,23 @@ def simulate(models, sig, a, b, n, seed):
     return {"p_win": wins / n, "exp_cats": cats / n, "cat_p": {c: per[c] / n for c in CG.CATS}}
 
 
-def preview(week, n=10000):
+# owner 2026-12-10 ("Switch now", validation report 2026-12-10 D-RG-1): the real-games forecast had a lower league Brier
+# in four consecutive graded weeks (3-6), meeting the pre-committed rule, so the owner's weekly forecast runs on each NBA
+# team's real games in the window. The flat 3.5 forecast is still made beside it (the row's "shadow"), and the league
+# ledgers keep recording both, so the comparison does not go dark. "flat" puts the owner's forecast back.
+FORECAST = "real_games"
+METHODS = {True: "real games", False: "flat 3.5"}
+
+
+def _week_models(ros, games):
+    """Each seat's (mu, var) for the week: on real games when `games` ({NBA code: games}) is given, else flat 3.5."""
+    if games is None:
+        return {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}  # D-ZS-3: the season CV
+    import real_games as RG
+    return {s: RG.team_week_model_games(r, CG.arena.SEASON_CV, games) for s, r in ros.items()}
+
+
+def preview(week, n=10000, real_games=None, shadow=True):
     state = json.load(open(CG.STATE, encoding="utf-8"))
     sched = json.load(open(CG.SCHEDULE, encoding="utf-8"))
     o = next(x for x in sched["owner_opponents"] if x["week"] == week)
@@ -75,16 +91,30 @@ def preview(week, n=10000):
     if unlined:
         raise LedgerError(f"week {week}: no {CG.lines_label()} line for {', '.join(unlined)} in the matchup")
     ros = CG.rosters(dict(state, teams=[t for t in state["teams"] if t["seat"] in seats]), by)
-    models = {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}  # D-ZS-3: the season CV
-    sig = {s: {c: math.sqrt(models[s][1][c]) or 1e-6 for c in CG.CATS} for s in ros}
-    runs = {s: simulate(models, sig, CG.OWNER_SEAT, o["seat"], n, s * 100 + week) for s in SEEDS}
-    mean = {"p_win": sum(r["p_win"] for r in runs.values()) / 2,
-            "exp_cats": sum(r["exp_cats"] for r in runs.values()) / 2,
-            "cat_p": {c: sum(r["cat_p"][c] for r in runs.values()) / 2 for c in CG.CATS}}
+    real = (FORECAST == "real_games") if real_games is None else bool(real_games)
+
+    def run(on_real):
+        games = None
+        if on_real:
+            import real_games as RG
+            games = RG.week_games(week)
+        models = _week_models(ros, games)
+        sig = {s: {c: math.sqrt(models[s][1][c]) or 1e-6 for c in CG.CATS} for s in ros}
+        runs = {s: simulate(models, sig, CG.OWNER_SEAT, o["seat"], n, s * 100 + week) for s in SEEDS}
+        mean = {"p_win": sum(r["p_win"] for r in runs.values()) / 2,
+                "exp_cats": sum(r["exp_cats"] for r in runs.values()) / 2,
+                "cat_p": {c: sum(r["cat_p"][c] for r in runs.values()) / 2 for c in CG.CATS}}
+        return models, runs, mean
+
+    models, runs, mean = run(real)
+    extra = {}
+    if real and shadow:   # the flat forecast beside it, so the owner's own ledger keeps the comparison
+        _, _, fm = run(False)
+        extra["shadow"] = {"method": METHODS[False], "p_win": fm["p_win"], "exp_cats": fm["exp_cats"]}
     team = {t["seat"]: t["name"] for t in state["teams"]}
     return {"week": week, "opponent_seat": o["seat"], "opponent_manager": o["manager"], "opponent_team": team[o["seat"]],
-            "rosters_as_of": state["as_of"], "lines": CG.lines_label(), "n_per_seed": n, "seeds": list(SEEDS),
-            "by_seed": {str(s): r for s, r in runs.items()}, **mean,
+            "rosters_as_of": state["as_of"], "lines": CG.lines_label(), "method": METHODS[real], **extra,
+            "n_per_seed": n, "seeds": list(SEEDS), "by_seed": {str(s): r for s, r in runs.items()}, **mean,
             "means": {"owner": {c: models[CG.OWNER_SEAT][0][c] for c in CG.CATS},
                       "opponent": {c: models[o["seat"]][0][c] for c in CG.CATS}}}
 
@@ -223,7 +253,7 @@ def structural_band(week, n=10000, preview_fn=None, registry=REGISTRY, base=None
     patch kinds (arena/patches.py, as the sweep applies them); each patch is undone after its run. Returns
     {baseline, lo, hi, variants: [{constant, label, p_win, shift}]}."""
     import patches
-    preview_fn = preview_fn or preview
+    preview_fn = preview_fn or (lambda w, k: preview(w, k, shadow=False))   # 2026-12-10: the band needs no flat shadow
     a = CG.arena
     base = preview_fn(week, n)["p_win"] if base is None else base
     out = []

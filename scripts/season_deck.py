@@ -1630,8 +1630,8 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
       ft.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{class:"num"},f3(o.p_win)),h("td",{},s.cats_won==null?"–":s.cats_won+" cats"),
         h("td",{class:"num"},f3(d.brier)),h("td",{class:"num"},f3(d.baseline_brier)),h("td",{class:"num"},String(m.n==null?"–":m.n)))); });
     card.append(h("h3",{},"Did our weekly win chance hold up?"),h("div",{class:"tablebox"},ft),
-      noteMore("The real-schedule forecast replaces the current one only if it's more accurate 4 weeks in a row, and only on your OK.",
-        "Switch rule D-RG-1 (pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word."));
+      noteMore("Since your OK on 2026-12-10, the forecast counts each NBA team's real games that week; it beat the flat 3.5-games forecast 4 weeks in a row (weeks 3-6).",
+        "Switch rule D-RG-1 (pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word. Met over weeks 3-6; switched on the owner's word 2026-12-10. The flat forecast is still recorded beside it as a shadow."));
     p.append(card); })();
   // owner 2026-12-07 (week-8 build list, "Remove 2 deck panels"): the start/sit ledger panel was removed; the record
   // (report/decisions/lineup_scorecard.json) is still built and read into the page data, it is no longer drawn.
