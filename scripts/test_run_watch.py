@@ -97,12 +97,19 @@ class MissingDays(unittest.TestCase):
     SCHED = "date,yahoo_week,visitor,home,note\n2026-11-09,4,BOS,DET,\n2026-11-07,3,OKC,SAS,\n"
     AM = dict(Morning.AM, **{"report/schedule/games-2026-27.csv": SCHED})
 
-    def test_yesterdays_box_scores_and_manager_day_are_required_when_games_were_played(self):
+    def test_yesterdays_box_scores_are_required_when_games_were_played(self):
         v, line = RW.check(D, "am", reader(self.AM))
         self.assertEqual(v, "ALERT")
-        self.assertIn("no box scores for 2026-11-09", line); self.assertIn("no manager-log day for 2026-11-09", line)
-        f = dict(self.AM, **{"data/actuals/2026-11-09.json": "{}", "data/managers/day_2026-11-09.json": "{}"})
+        self.assertIn("no box scores for 2026-11-09", line)
+        f = dict(self.AM, **{"data/actuals/2026-11-09.json": "{}"})
         self.assertEqual(RW.check(D, "am", reader(f))[0], "PASS")
+
+    def test_the_frozen_manager_log_day_is_not_required(self):
+        # owner pick 2026-12-10 ("Quiet step, then watch"): the manager log is frozen (owner 2026-12-08), so a missing
+        # manager-log day is no longer a hole; requiring it made every morning a false ALERT
+        f = dict(self.AM, **{"data/actuals/2026-11-09.json": "{}"})
+        v, line = RW.check(D, "am", reader(f))
+        self.assertEqual(v, "PASS", line); self.assertNotIn("manager-log", line)
 
     def test_a_day_without_games_needs_neither(self):
         v, line = RW.check("2026-11-09", "am", reader({k.replace(D, "2026-11-09"): x for k, x in self.AM.items()}))

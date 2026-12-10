@@ -9,8 +9,9 @@ means the wake was delivered to the Runner, not that the run passed; nothing els
 am: report/briefs/morning_<date>.json must exist, read, say verdict PASS and hold no failed step (a non-fatal failure
     is named too: the run went on without that record); the morning report and the deck must exist. A failed morning's
     line names the command that finishes it (morning.py --resume). Owner 2026-11-11 (audit pick D): when the schedule
-    on record shows NBA games the day before, that day's box scores (data/actuals) and manager-log day (data/managers)
-    must exist too; with no schedule on record this is not checked.
+    on record shows NBA games the day before, that day's box scores (data/actuals) must exist too (the manager-log day
+    was dropped from this check on the owner's pick of 2026-12-10: the log is frozen); with no schedule on record this
+    is not checked.
 pm: the afternoon report, the afternoon status file and the afternoon deck must exist.
 Dates are the runs' own (UTC). Prints 'RUN WATCH: PASS — ...' (exit 0) or 'RUN WATCH: ALERT — ...' (exit 1). Reads only.
 """
@@ -56,8 +57,7 @@ def check(date, phase, read):
         if sched is not None and any(ln.startswith(prev + ",") for ln in sched.splitlines()):
             if read(f"data/actuals/{prev}.json") is None:
                 probs.append(f"no box scores for {prev}")
-            if read(f"data/managers/day_{prev}.json") is None:
-                probs.append(f"no manager-log day for {prev}")
+            # owner pick 2026-12-10: the manager log is frozen (owner 2026-12-08), so its day file is no longer required
     else:
         for path, word in ((f"report/briefs/afternoon_report_{date}.md", "no afternoon report"),
                            (f"data/status/status_{date}_pm.json", "no afternoon status"),
