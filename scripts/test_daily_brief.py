@@ -180,6 +180,25 @@ class SeasonPool(unittest.TestCase):
         self.assertTrue(CG.hoops.DATA_PATH.endswith(f"players_{CG.LINES_TAG}.csv"))
 
 
+class PreseasonGuard(unittest.TestCase):
+    """Validation report 2026-12-10 F4 (owner pick: the council's verdict): a hand-run of the brief without
+    SEASON_POOL silently played the preseason v69 lines (title share 37.7% against the morning's 21.0%). Once a season
+    pool exists the brief refuses to run on the preseason lines unless asked to with --preseason-lines."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.pool = os.path.join(self.d, "pool_season.csv")
+        with open(self.pool, "w") as f:
+            f.write("x\n")
+
+    def test_in_season_without_the_season_pool_it_halts_and_names_the_fix(self):
+        why = DB.preseason_guard({}, self.pool)
+        self.assertIn("SEASON_POOL", why); self.assertIn(self.pool, why); self.assertIn("--preseason-lines", why)
+
+    def test_the_season_pool_set_or_preseason_asked_for_or_no_season_pool_yet_passes(self):
+        self.assertIsNone(DB.preseason_guard({"SEASON_POOL": self.pool}, self.pool))
+        self.assertIsNone(DB.preseason_guard({}, self.pool, preseason_ok=True))
+        self.assertIsNone(DB.preseason_guard({}, os.path.join(self.d, "absent.csv")))
+
+
 class StatusFile(unittest.TestCase):
     """2026-10-20: a status file dated after the brief (a test run of tomorrow's morning) shadowed the day's own
     file, so the brief read yesterday's rosters' letters. The brief reads the newest file dated on or before it."""
