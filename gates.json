@@ -1,48 +1,60 @@
 {
- "ran_at_utc": "2026-12-08T18:44:04Z",
+ "ran_at_utc": "2026-12-10T17:58:32Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-08-availability-summary.md": "5fbc0254296c3e79754a01e23d871b8e4a27725f5a442db07a5253c16173f7b1"
+  "report/after-reports/after-report-2026-12-10-system-validation.md": "f970a4f4b0ba396d545a640765fdfc77619e2481c3fc5bdcd3547e0cbdd23f2e"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-08-availability-summary.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-system-validation.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-08-availability-summary.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-10-system-validation.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-08-availability-summary.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-10-system-validation.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-08-availability-summary.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-system-validation.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
-   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
+   "pass_line": "CLAIM RECEIPTS: ADVISORY \u2014 1 unreceipted claim(s) in 1 file(s); show a receipt or mark the status",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
+    "  /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-system-validation.md:70: 'is active' \u2014 After 17:11 UTC he is active on Yahoo.",
+    "CLAIM RECEIPTS: ADVISORY \u2014 1 unreceipted claim(s) in 1 file(s); show a receipt or mark the status"
    ]
   },
   {
-   "name": "AVAIL",
-   "cmd": "python3 -m unittest scripts.test_season_deck.AvailabilitySummary scripts.test_season_deck.PlainLanguageWeek scripts.test_season_deck.AccuracyCard",
+   "name": "attacks",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check",
    "cwd": ".",
-   "pass_re": "^OK",
+   "pass_re": "^ATTACKS CHECK: PASS",
    "exit": 0,
-   "pass_line": "OK",
+   "pass_line": "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "----------------------------------------------------------------------",
-    "Ran 10 tests in 9.252s",
-    "OK"
+    "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11"
+   ]
+  },
+  {
+   "name": "constants",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
    ]
   },
   {
@@ -61,5 +73,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "5ca7c9b8cac6e47a205a0bed3b7b09492dcf373b"
+ "base_commit": "b0a361bbbcc12be2696a8d5dce1097b6622dcc68"
 }
