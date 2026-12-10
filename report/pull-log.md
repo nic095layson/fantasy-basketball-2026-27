@@ -282,3 +282,4 @@ A pull that is not pushed to main did not happen — see DATA-PULL.md §0.
 | 2026-12-10 | owner pick "Have council convene and deliberate, proceed with their decision" (validation F6-F11 listed in OPEN.md); no pull: kit main d1ec1397, read only | 0 | 0 | 0 | after-report-2026-12-10-open-md-refresh.md |
 | 2026-12-10 | owner pick "Have council convene and deliberate, proceed with their decision" (validation F2, F4); no pull: kit main d1ec1397, deck main 4fcd92b, read only | 0 | 0 | 0 | after-report-2026-12-10-provenance-guards.md |
 | 2026-12-10 | owner card pick "Quiet step, then watch" (validation D1); no pull: kit main d1ec1397, read only | 0 | 0 | 0 | after-report-2026-12-10-quiet-manager-log.md |
+| 2026-12-10 | owner card pick "Add gates.py check" (robustness report decision 2); no pull: kit main d7da4cb1, records branch season/daily at a7e497ee, read only | 0 | 0 | 0 | after-report-2026-12-10-records-merge-gate.md |
