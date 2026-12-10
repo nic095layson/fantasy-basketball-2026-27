@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-10T17:42:28Z",
+ "ran_at_utc": "2026-12-10T17:56:19Z",
  "inputs": {
   "report/after-reports/after-report-2026-12-10-provenance-guards.md": "c82f95274bbb48e7570e68f30ce9a44948181130fafb6c04a0668d7d63f2e6a4"
  },
@@ -41,7 +41,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 73 tests in 2.062s",
+    "Ran 73 tests in 1.875s",
     "OK"
    ]
   },
@@ -56,6 +56,21 @@
    "why": "",
    "tail": [
     "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11"
+   ]
+  },
+  {
+   "name": "MGRLOG",
+   "cmd": "python3 -m unittest scripts.test_morning scripts.test_run_watch",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 48 tests in 0.761s",
+    "OK"
    ]
   },
   {
@@ -74,5 +89,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "d1ec1397b28856be36d92dcba739e22c7d63db03"
+ "base_commit": "48e85360a1a760f77583a6adebaea27efbce2c00"
 }
