@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-08T18:44:04Z",
+ "ran_at_utc": "2026-12-10T17:38:16Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-08-availability-summary.md": "5fbc0254296c3e79754a01e23d871b8e4a27725f5a442db07a5253c16173f7b1"
+  "report/after-reports/after-report-2026-12-10-quiet-manager-log.md": "247714646209e8ef2ba59b564019a3ef795e737e74590e5e6ef53d65dcb97f92"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-08-availability-summary.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-quiet-manager-log.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-08-availability-summary.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-10-quiet-manager-log.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-08-availability-summary.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-10-quiet-manager-log.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-08-availability-summary.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-quiet-manager-log.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -31,8 +31,8 @@
    ]
   },
   {
-   "name": "AVAIL",
-   "cmd": "python3 -m unittest scripts.test_season_deck.AvailabilitySummary scripts.test_season_deck.PlainLanguageWeek scripts.test_season_deck.AccuracyCard",
+   "name": "MGRLOG",
+   "cmd": "python3 -m unittest scripts.test_morning scripts.test_run_watch",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -41,7 +41,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 10 tests in 9.252s",
+    "Ran 48 tests in 0.786s",
     "OK"
    ]
   },
@@ -61,5 +61,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "5ca7c9b8cac6e47a205a0bed3b7b09492dcf373b"
+ "base_commit": "d1ec1397b28856be36d92dcba739e22c7d63db03"
 }
