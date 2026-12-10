@@ -320,11 +320,30 @@ def transactions_lines(rec, my_team, opp_team):
     return out
 
 
+SEASON_POOL_FILE = os.path.join(CG.KIT, "data", "season", "pool_season.csv")
+
+
+def preseason_guard(env, season_pool=SEASON_POOL_FILE, preseason_ok=False):
+    """Validation report 2026-12-10 F4: run by hand without SEASON_POOL the brief played the preseason v69 lines (a
+    37.7% title share against the morning's 21.0%), and nothing said so. Once the season pool exists, a run without
+    it is refused unless the preseason lines are asked for. Returns the reason, or None to go on."""
+    if env.get("SEASON_POOL") or preseason_ok or not os.path.exists(season_pool):
+        return None
+    return (f"SEASON_POOL is not set, so this run would play the preseason {CG.LINES_TAG} lines while a season pool exists; "
+            f"run with SEASON_POOL={season_pool} (as the morning run does), or pass --preseason-lines to mean it")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
     ap.add_argument("--seasons", type=int, default=10000)
+    ap.add_argument("--preseason-lines", action="store_true", help="run on the preseason lines although a season pool "
+                    "exists (validation report 2026-12-10 F4: without this, a run lacking SEASON_POOL is refused)")
     a = ap.parse_args()
+    why = preseason_guard(os.environ, preseason_ok=a.preseason_lines)
+    if why:
+        print(f"DAILY BRIEF: HALT — {why}")
+        sys.exit(2)
     state = json.load(open(CG.STATE, encoding="utf-8"))
     sched = json.load(open(CG.SCHEDULE, encoding="utf-8"))
     status, status_file = newest_status(a.date)
