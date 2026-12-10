@@ -1684,7 +1684,7 @@ class PlainLanguageWeek(WordingPassTwo):
                    "Too high / too low by", "Typical miss", "Got the order right?",
                    "Do players actually play as often as we assume?", "Healthy", "Injury risk", "We assume now",
                    "Last 2 wks", "Show weekly detail", "Did our weekly win chance hold up?", "Our pre-week win chance", "Categories you won",
-                   "Other matchups checked", "only on your OK"):
+                   "Other matchups checked", "Since your OK on 2026-12-10"):
             self.assertIn(sh.lower(), text, f"missing: {sh}")
         # the numbers are untouched (the accuracy fixture's weeks and the scorecard's week)
         # owner 2026-12-08 ("4-row summary + detail"): the weekly availability rows ("727 / 918") sit in a closed
@@ -1820,7 +1820,7 @@ class AccuracyCard(unittest.TestCase):
         self.assertIn("0.606", t); self.assertIn("3 cats", t); self.assertIn("0.145", t); self.assertIn("0.294", t)
         # the switch rules are stated in plain words on the page (their codes are in the hovers); the threes rule is
         # undecided, the minutes rule was switched on the owner's word 2026-11-16 ("Switch now")
-        self.assertEqual(t.count("only on your OK"), 1)
+        self.assertEqual(t.count("Since your OK on 2026-12-10"), 1)   # 2026-12-10: D-RG-1 switched (owner, "Switch now")
         self.assertIn("since 2026-11-16 the current line uses it for those three", t)
         self.assertEqual(dom["page_overflow"], 0)
 

@@ -59,6 +59,27 @@ class RealGamesLedger(unittest.TestCase):
         import inspect
         self.assertIn("real_games", inspect.signature(WP.preview_league).parameters)
 
+class ForecastSwitch(unittest.TestCase):
+    """Owner 2026-12-10 ("Switch now", validation report D-RG-1): the real-games forecast had a lower league Brier in
+    graded weeks 3-6 (.191/.163/.144/.281 against .222/.217/.162/.297), so the owner's weekly forecast runs on each
+    NBA team's real games; the flat 3.5 forecast is still made beside it as a shadow, and each row names its method."""
+    def test_the_owner_preview_runs_on_real_games_and_keeps_a_flat_shadow(self):
+        p = WP.preview(3, n=20)
+        self.assertEqual(p["method"], "real games")
+        self.assertEqual(p["shadow"]["method"], "flat 3.5")
+        self.assertTrue(0.0 <= p["shadow"]["p_win"] <= 1.0)
+        self.assertEqual(WP.FORECAST, "real_games")
+
+    def test_asked_for_flat_it_is_flat_with_no_shadow(self):
+        p = WP.preview(3, n=20, real_games=False)
+        self.assertEqual(p["method"], "flat 3.5"); self.assertNotIn("shadow", p)
+
+    def test_the_two_methods_differ_where_the_schedule_does(self):
+        # the switch must change the model, not only the label: on real games the means follow each team's game count
+        r, f = WP.preview(3, n=20), WP.preview(3, n=20, real_games=False)
+        self.assertNotEqual(r["means"], f["means"])
+
+
 class Snapshot(unittest.TestCase):
     """Owner 2026-10-27 (build 2): the Sunday snapshot copies the live pool and, beside it, the minutes-trend
     candidate pool when it exists; neither is ever overwritten."""
