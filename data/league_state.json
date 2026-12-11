@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-11T12:41:23Z",
-   "pull_file": "data/source/flaim/pull_2026-12-11.json",
-   "pull_sha256": "37a0a364471c517e01d43a3a82d28110245a78479927d300881497a8584caea5",
+   "since": "2026-12-11T23:13:39Z",
+   "pull_file": "data/source/flaim/pull_2026-12-11_pm.json",
+   "pull_sha256": "c078aa3ae9672b7490162c14be8b22629a64d8dd91f142bb59c69bb3b5bec70d",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-11.transcribed.csv",
-   "sha256": "8efc249a1031c0e130191b1c5b5d32f54cc944d4dbaed98ed9fda70bc5c7d36e",
+   "file": "data/source/flaim/rosters_2026-12-11_pm.transcribed.csv",
+   "sha256": "8b8e3a1cb8ba12e3fb6c2a9b871c222fbf1e223e2acb4a13d7e3094e8d1b416b",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -33,7 +33,7 @@
    "seat": 9,
    "slot": "C",
    "nba_team": "GSW",
-   "status": null
+   "status": "Q"
   },
   {
    "player": "Caleb Martin",
@@ -45,7 +45,7 @@
   },
   {
    "player": "Ousmane Dieng",
-   "fantasy_team": "MISSI ELLIOTT",
+   "fantasy_team": "MAXEYDRIVERBMYSHRINK4THEHR",
    "seat": 11,
    "slot": "SF",
    "nba_team": "MIL",
@@ -53,7 +53,7 @@
   },
   {
    "player": "Danny Wolf",
-   "fantasy_team": "MISSI ELLIOTT",
+   "fantasy_team": "MAXEYDRIVERBMYSHRINK4THEHR",
    "seat": 11,
    "slot": "BN",
    "nba_team": "BKN",
@@ -86,7 +86,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Jeremiah Fears",
@@ -275,6 +275,17 @@
    "name": "Booker T Floppers",
    "players": [
     {
+     "player": "Shai Gilgeous-Alexander",
+     "yahoo_name": "Shai Gilgeous-Alexander",
+     "slot": "PG",
+     "yahoo_nba_team": "OKC",
+     "pool_team": "OKC",
+     "positions": [
+      "PG"
+     ],
+     "status": null
+    },
+    {
      "player": "Jaylen Brown",
      "yahoo_name": "Jaylen Brown",
      "slot": "SG",
@@ -378,17 +389,6 @@
      "pool_team": "DAL",
      "positions": [
       "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Shai Gilgeous-Alexander",
-     "yahoo_name": "Shai Gilgeous-Alexander",
-     "slot": "BN",
-     "yahoo_nba_team": "OKC",
-     "pool_team": "OKC",
-     "positions": [
-      "PG"
      ],
      "status": null
     },
@@ -1601,7 +1601,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Caleb Martin",
@@ -1771,7 +1771,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Paul George",
@@ -1826,7 +1826,7 @@
    ]
   },
   {
-   "name": "MISSI ELLIOTT",
+   "name": "MAXEYDRIVERBMYSHRINK4THEHR",
    "players": [
     {
      "player": "Immanuel Quickley",
@@ -1900,6 +1900,17 @@
      "status": null
     },
     {
+     "player": "Joel Embiid",
+     "yahoo_name": "Joel Embiid",
+     "slot": "C",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "Keyonte George",
      "yahoo_name": "Keyonte George",
      "slot": "UTIL",
@@ -1943,17 +1954,6 @@
      "positions": [
       "SG",
       "SF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Joel Embiid",
-     "yahoo_name": "Joel Embiid",
-     "slot": "BN",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
-     "positions": [
-      "C"
      ],
      "status": null
     },
