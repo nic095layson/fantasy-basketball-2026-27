@@ -588,6 +588,9 @@ def board_dom(html_path, width=1280):
                 score=q("() => [...document.querySelectorAll('#mboard .mb-score b')].map(x=>x.textContent)"),
                 lead=q("() => [...document.querySelectorAll('#mboard .mb-cats td.lead')].map(x=>x.dataset.cat+':'+x.dataset.side)"),
                 slots=q("() => [...document.querySelectorAll('#mboard .mb-players td.slot')].map(x=>x.textContent)"),
+                team_gp=q("() => [...document.querySelectorAll('#mboard .mb-cats td.gp')].map(x=>x.textContent)"),
+                cats_head=q("() => [...document.querySelectorAll('#mboard .mb-cats th')].map(x=>x.textContent)"),
+                row_gp=q("() => [...document.querySelectorAll('#mboard .mb-players tr')].map(tr=>[...tr.querySelectorAll('td.gp,th.gp')].map(x=>x.textContent))"),
                 cells=q("() => [...document.querySelectorAll('#mboard .mb-players tr')].map(tr=>[...tr.children].map(td=>td.textContent))"),
                 page_overflow=q("() => document.documentElement.scrollWidth - window.innerWidth"))
         finally:
@@ -661,6 +664,46 @@ class MatchupBoard(unittest.TestCase):
 
     def test_a_record_without_a_board_draws_no_board(self):
         self.assertIsNone(board_dom(self.page(week_matchup_record()))["text"])
+
+    # owner 2026-12-11: "add Total Games played per team (My team vs opponent) and how many number of games played
+    # by each player thus far in the week matchup". GP = games counted in an active slot, the board's own rule.
+    def gp_record(self, opp_games=2):
+        r = board_record(match_opp=True)
+        r["games"]["me"]["to_date_counted"] = 2; r["games"]["opp"]["to_date_counted"] = opp_games
+        return r
+
+    def test_the_category_table_shows_each_teams_games_played(self):
+        dom = board_dom(self.page(self.gp_record(opp_games=2)))
+        self.assertEqual(dom["errors"], [])
+        self.assertIn("GP", dom["cats_head"])
+        self.assertEqual(dom["team_gp"], ["2", "2"])
+
+    def test_each_player_row_shows_his_games_played_and_the_total_row_the_teams(self):
+        dom = board_dom(self.page(self.gp_record()))
+        by_slot = {r[len(r) // 2]: g for r, g in zip(dom["cells"], dom["row_gp"]) if len(r) > 3}
+        self.assertEqual(by_slot["PG"], ["1", "1"])      # Alpha Man 1 · Their Guard 1
+        self.assertEqual(by_slot["BN"], ["0", "–"])      # Bench Guy 0 · no BN on their side
+        self.assertEqual(by_slot["C"], ["1", "0"])       # Big Guy 1 · Their Center 0
+        self.assertEqual(dom["row_gp"][0], ["GP", "GP"])  # header, one per side
+        self.assertEqual(dom["row_gp"][-1], ["2", "2"])   # TOTAL row
+        tot = [r for r in dom["cells"] if r and "TOTAL" in r[0]][0]
+        self.assertEqual(len(tot) % 2, 1)                 # both sides carry the column: the slot cell stays centred
+
+    def test_a_team_total_that_differs_from_its_player_rows_is_named(self):
+        text = board_dom(self.page(self.gp_record(opp_games=5)))["text"]
+        self.assertIn("THEM: 5 games counted this week; the player rows add to 2", text)
+        self.assertNotIn("MY TEAM: 2 games counted", text)
+
+    def test_without_the_games_block_the_team_total_is_the_sum_of_its_rows(self):
+        r = self.gp_record(); del r["games"]
+        dom = board_dom(self.page(r))
+        self.assertEqual(dom["errors"], [])
+        self.assertEqual(dom["team_gp"], ["2", "2"])
+
+    def test_the_games_columns_never_scroll_the_page_sideways_on_a_phone(self):
+        dom = board_dom(self.page(self.gp_record()), width=400)
+        self.assertEqual(dom["errors"], [])
+        self.assertLessEqual(dom["page_overflow"], 0)
 
 
 def league_record():
