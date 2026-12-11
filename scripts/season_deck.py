@@ -632,6 +632,7 @@ select,input[type=search],input[type=text]{background:var(--surface); color:var(
 .mb-pl b{font-weight:600; color:var(--ink)} .mb-pl .chip{margin-left:4px; padding:0 6px}
 .mb-pl small{display:block; color:var(--ink2); font-size:11.5px}
 .mb-players td.dash{color:var(--fade)}
+.mb-players td.gp,.mb-players th.gp,.mb-cats td.gp,.mb-cats th.gp{font-weight:700}
 .mb-players tr.mb-total td{font-weight:700; border-top:2px solid var(--line)}
 .mb-empty{color:var(--fade)}
 /* the League tab (owner 2026-10-23, Build 1): sortable category table with rank badges, the power card */
@@ -913,36 +914,43 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
   const vals=(t)=>CAT.map(([c,m,a])=>t==null? "–" : (a? pv(t[m],t[a]) : String(t[m])));
   const lead={}; (W.cats||[]).forEach(r=>lead[r.cat]=r.leader_to_date);
   const side=(k)=>B[k], me=side("me"), op=side("opp");
+  // owner 2026-12-11: games played this week, per team and per player (counted in an active slot, as the stats are)
+  const rowGP=(s)=>s.rows.reduce((a,r)=>a+(r.games||0),0)+((s.departed||{}).games||0);
+  const teamGP=(k)=>{ const g=(W.games||{})[k]; return g&&g.to_date_counted!=null? g.to_date_counted : rowGP(side(k)); };
+  const GPT="Games played this week in an active slot (bench and IL games are not counted, as in the stats)";
   const head=h("div",{class:"mb-head"},
     h("div",{class:"mb-team"},h("div",{class:"mb-name"},me.name),h("div",{class:"mb-mgr"},(me.manager&&me.manager!=="Me"?me.manager+" · ":"")+"you")),
     h("div",{class:"mb-score"},h("b",{},String(B.score.me)),h("span",{},"vs"),h("b",{},String(B.score.opp))),
     h("div",{class:"mb-team r"},h("div",{class:"mb-name"},op.name),h("div",{class:"mb-mgr"},op.manager||"")));
-  const catRow=(k,s)=>h("tr",{},h("td",{},s.name),
+  const catRow=(k,s)=>h("tr",{},h("td",{},s.name),h("td",{class:"num gp"},String(teamGP(k))),
     vals(s.totals).map((v,i)=>h("td",lead[CAT[i][0]]===k?{class:"num lead","data-cat":CAT[i][0],"data-side":k}:{class:"num"},v)),
     h("td",{class:"num"},h("b",{},String(B.score[k]))));
   const cats=h("div",{class:"tablebox"},h("table",{class:"mb-cats"},
-    h("tr",{},h("th",{},"Team"),CAT.map(([c])=>h("th",{class:"num"},c)),h("th",{class:"num"},"Score")),
+    h("tr",{},h("th",{},"Team"),h("th",{class:"num gp",title:GPT},"GP"),CAT.map(([c])=>h("th",{class:"num"},c)),h("th",{class:"num"},"Score")),
     catRow("me",me), catRow("opp",op)));
   const slotName=(x)=>x==="UTIL"?"Util":x;
   const plCell=(r)=> r? h("td",{class:"mb-pl"},h("b",{},r.player),statusChip(r.status),
       h("small",{},(r.team||"")+(r.positions&&r.positions.length?" · "+r.positions.join(","):"")),
       h("small",{},r.today||"No game")) : h("td",{class:"mb-pl mb-empty"},"Empty");
+  const gpCell=(r)=>h("td",{class:"num gp"+(r?"":" dash")},r? String(r.games||0) : "–");
   const statCells=(r)=>vals(r&&r.to_date).map(v=>h("td",{class:"num"+(v==="–"?" dash":"")},v));
   const by=(s)=>{ const m={}; s.rows.forEach(r=>{ const k=(r.slot||"").toUpperCase(); (m[k]=m[k]||[]).push(r); }); return m; };
   const A=by(me), O=by(op), order=SLOTS.concat(Object.keys(A).concat(Object.keys(O)).filter(k=>SLOTS.indexOf(k)<0));
   const rows=[];
   order.forEach(k=>{ const n=Math.max((A[k]||[]).length,(O[k]||[]).length);
     for(let i=0;i<n;i++){ const a=(A[k]||[])[i], o=(O[k]||[])[i];
-      rows.push(h("tr",{},plCell(a),statCells(a),h("td",{class:"slot"},slotName(k)),plCell(o),statCells(o))); } });
-  const total=h("tr",{class:"mb-total"},h("td",{},"TOTAL"),vals(me.totals).map(v=>h("td",{class:"num"},v)),h("td",{class:"mid"},""),
-    h("td",{},"TOTAL"),vals(op.totals).map(v=>h("td",{class:"num"},v)));
-  const hdr=h("tr",{},h("th",{},me.name),CAT.map(([c])=>h("th",{class:"num"},c)),h("th",{class:"slot"},"Pos"),h("th",{},op.name),CAT.map(([c])=>h("th",{class:"num"},c)));
+      rows.push(h("tr",{},plCell(a),gpCell(a),statCells(a),h("td",{class:"slot"},slotName(k)),plCell(o),gpCell(o),statCells(o))); } });
+  const total=h("tr",{class:"mb-total"},h("td",{},"TOTAL"),h("td",{class:"num gp"},String(teamGP("me"))),vals(me.totals).map(v=>h("td",{class:"num"},v)),h("td",{class:"mid"},""),
+    h("td",{},"TOTAL"),h("td",{class:"num gp"},String(teamGP("opp"))),vals(op.totals).map(v=>h("td",{class:"num"},v)));
+  const hdr=h("tr",{},h("th",{},me.name),h("th",{class:"num gp",title:GPT},"GP"),CAT.map(([c])=>h("th",{class:"num"},c)),h("th",{class:"slot"},"Pos"),h("th",{},op.name),h("th",{class:"num gp",title:GPT},"GP"),CAT.map(([c])=>h("th",{class:"num"},c)));
   const players=h("div",{class:"tablebox"},h("table",{class:"mb-players"},hdr,rows,total));
   const STAT=["fgm","fga","ftm","fta","tpm","pts","reb","ast","stl","blk","tov"], SL={fgm:"FGM",fga:"FGA",ftm:"FTM",fta:"FTA",tpm:"3PTM",pts:"PTS",reb:"REB",ast:"AST",stl:"ST",blk:"BLK",tov:"TO"};
   const diffNote=(s)=>{ if(s.rows_match_totals) return null;
     const sum={}; STAT.forEach(k=>{ sum[k]=s.rows.reduce((a,r)=>a+((r.to_date||{})[k]||0),0)+((s.departed||{}).to_date||{})[k]||0; });
     const d=STAT.filter(k=>sum[k]!==s.totals[k]).map(k=>SL[k]+" Yahoo "+s.totals[k]+", rows "+sum[k]);
     return h("p",{class:"note zneg"},s.name+": Yahoo's totals differ from the sum of the player rows ("+d.join("; ")+"). The rows are rebuilt from box scores; a day with no Yahoo lineup on file is read from this morning's roster, so a player dropped since, or a game Yahoo counted from a different slot, is not on the rows."); };
+  const gpNote=(k)=>{ const s=side(k), t=teamGP(k), r=rowGP(s); return t===r? null :
+    h("p",{class:"note zneg"},s.name+": "+t+" games counted this week; the player rows add to "+r+". The rows are rebuilt from box scores and this morning's roster, so a game Yahoo counted for a player no longer on the roster, or from a different slot, is not on a row."); };
   const gone=(s)=>(s.departed&&s.departed.names.length)? h("p",{class:"note"},s.name+": counted this week but no longer on the roster: "+s.departed.names.join(", ")+".") : null;
   const S=W.to_date_source||{};
   return h("div",{class:"card",id:"mboard"},h("h2",{},"Week "+W.week+" matchup"),
@@ -951,7 +959,7 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
       "Totals "+(S.source==="yahoo"?"from Yahoo's scoreboard at the morning pull":"rebuilt from box scores")+
       ((W.to_date_days||[]).length? "; player rows rebuilt from box scores through "+(W.to_date_days||[]).slice(-1)[0] : "; no box-score day yet this week")+
       "; rosters and slots as of "+(W.league_state_as_of||D.league.as_of)+"."),
-    head, cats, players, diffNote(me), diffNote(op), gone(me), gone(op),
+    head, cats, players, diffNote(me), diffNote(op), gpNote("me"), gpNote("opp"), gone(me), gone(op),
     noteMore("Score = categories led to date · — = no game yet",
       "Score = categories each side leads to date. A dash: no game counted in an active slot this week. Today's game has no tip-off time: the kit's schedule file carries dates only."));
 }
