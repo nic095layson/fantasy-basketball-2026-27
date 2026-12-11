@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-04",
+ "window": [
+  "2026-12-02",
+  "2026-12-04"
+ ],
+ "league_state_as_of": "2026-12-04",
+ "source": {
+  "attempted": "2026-12-04T12:42:49Z",
+  "ok": true,
+  "pages": [
+   {
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/transactions?limit=100&page=1",
+    "http": 200
+   }
+  ]
+ },
+ "items_in_window": 4,
+ "hits": [
+  {
+   "date": "2026-12-03",
+   "nba_team": "PHX",
+   "description": "Acquired G Dejounte Murray, a future second-round pick and a second-round pick swap from New Orleans in exchange for G Jalen Green.",
+   "player": "Dejounte Murray",
+   "fantasy_team": "Booker T Floppers",
+   "seat": 4
+  },
+  {
+   "date": "2026-12-03",
+   "nba_team": "PHX",
+   "description": "Acquired G Dejounte Murray, a future second-round pick and a second-round pick swap from New Orleans in exchange for G Jalen Green.",
+   "player": "Jalen Green",
+   "fantasy_team": "John's Cool Team",
+   "seat": 7
+  },
+  {
+   "date": "2026-12-03",
+   "nba_team": "NO",
+   "description": "Acquired G Jalen Green from Phoenix Suns for G Dejounte Murray, a future second-round pick and a second-round pick swap.",
+   "player": "Dejounte Murray",
+   "fantasy_team": "Booker T Floppers",
+   "seat": 4
+  },
+  {
+   "date": "2026-12-03",
+   "nba_team": "NO",
+   "description": "Acquired G Jalen Green from Phoenix Suns for G Dejounte Murray, a future second-round pick and a second-round pick swap.",
+   "player": "Jalen Green",
+   "fantasy_team": "John's Cool Team",
+   "seat": 7
+  },
+  {
+   "date": "2026-12-02",
+   "nba_team": "UTAH",
+   "description": "Signed G Cam Thomas to a rest-of-season contract. Waived C Tony Bradley.",
+   "player": "Cam Thomas",
+   "fantasy_team": null,
+   "seat": null
+  },
+  {
+   "date": "2026-12-02",
+   "nba_team": "UTAH",
+   "description": "Signed G Cam Thomas to a rest-of-season contract. Waived C Tony Bradley.",
+   "player": "Tony Bradley",
+   "fantasy_team": null,
+   "seat": null
+  }
+ ]
+}

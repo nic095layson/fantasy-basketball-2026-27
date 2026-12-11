@@ -327,6 +327,25 @@ def reconcile(espn_rows, bref_rows):
                 bref_only=[f"{b[k]['name']} ({b[k]['team']})" for k in left_b])
 
 
+def mark_disputed(players, reconciliation):
+    """Owner 2026-12-02 ("Also add the box-score disputed-cell flag"): each ESPN player line the two outlets disagree
+    on carries disputed = {stat: {espn, bref}}. The line's values stay ESPN's (record only; nothing re-scores); the flag
+    says the cell is not cross-checked. Joined on the reconcile key (suffix-free folded name + team); a single-source
+    day marks nothing. Seen 2026-11-30: Neemias Queta reb 5/4 and Derrick White reb 2/1, where Yahoo had bref's."""
+    cells = {(name_key(m["name"]), m["team"]): m["cells"] for m in (reconciliation or {}).get("mismatched") or ()}
+    for p in players:
+        c = cells.get((name_key(p["name"]), p["team"]))
+        if c:
+            p["disputed"] = {s: dict(espn=x, bref=y) for s, (x, y) in sorted(c.items())}
+    return players
+
+
+def dispute_counts(reconciliation):
+    """(players, cells) the two outlets disagree on."""
+    mism = (reconciliation or {}).get("mismatched") or ()
+    return len(mism), sum(len(m["cells"]) for m in mism)
+
+
 def build_record(date, players, games, single_source, sources, reconciliation=None):
     return dict(date=date, fetched_at_utc=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                 sources=sources, single_source=single_source, games=games, players=players,
@@ -380,7 +399,7 @@ def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None):
     single = not bref_rows
     rec = reconcile(espn_rows, bref_rows) if bref_rows else {}
     aliases = load_aliases()
-    players = resolve_names(espn_rows, load_pool_names(aliases=aliases), aliases)
+    players = mark_disputed(resolve_names(espn_rows, load_pool_names(aliases=aliases), aliases), rec)
     prior = prior_game_dates(date, actuals_dir or ACTUALS_DIR)
     for r in players:
         r["rest_days"] = rest_days(r["team"], date, prior)
@@ -407,9 +426,11 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False); f.write("\n")
     r = rec["reconciliation"]
+    dp, dc = dispute_counts(r)
     print(f"BOX PULL: PASS — {a.date}: {len(rec['games'])} games, {rec['n_players']} player lines, {rec['n_pooled']} in the pool, "
           f"{len(rec['unpooled'])} unpooled; " + ("single-source (ESPN only)" if rec["single_source"] else
-          f"two outlets: {r['matched']} matched, {len(r['mismatched'])} cells differ, {len(r['espn_only'])} ESPN-only, {len(r['bref_only'])} bref-only")
+          f"two outlets: {r['matched']} matched, {dp} players with {dc} disputed cells (flagged on the line, ESPN's value "
+          f"kept), {len(r['espn_only'])} ESPN-only, {len(r['bref_only'])} bref-only")
           + f"; written {os.path.relpath(out, KIT)}")
     return 0
 
