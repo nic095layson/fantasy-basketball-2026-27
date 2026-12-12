@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-12",
+ "window": [
+  "2026-12-10",
+  "2026-12-12"
+ ],
+ "league_state_as_of": "2026-12-12",
+ "source": {
+  "attempted": "2026-12-12T12:41:40Z",
+  "ok": true,
+  "pages": [
+   {
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/transactions?limit=100&page=1",
+    "http": 200
+   }
+  ]
+ },
+ "items_in_window": 1,
+ "hits": [
+  {
+   "date": "2026-12-11",
+   "nba_team": "NO",
+   "description": "Acquired F Michael Porter Jr., G Terance Mann and draft consideration from Brooklyn in exchange for F Trey Murphy III and G Jordan Poole.",
+   "player": "Michael Porter Jr.",
+   "fantasy_team": "Looking Cool Joker!",
+   "seat": 1
+  },
+  {
+   "date": "2026-12-11",
+   "nba_team": "NO",
+   "description": "Acquired F Michael Porter Jr., G Terance Mann and draft consideration from Brooklyn in exchange for F Trey Murphy III and G Jordan Poole.",
+   "player": "Trey Murphy III",
+   "fantasy_team": "ANONG NANGIANNIS?!",
+   "seat": 5
+  },
+  {
+   "date": "2026-12-11",
+   "nba_team": "NO",
+   "description": "Acquired F Michael Porter Jr., G Terance Mann and draft consideration from Brooklyn in exchange for F Trey Murphy III and G Jordan Poole.",
+   "player": "Jordan Poole",
+   "fantasy_team": null,
+   "seat": null
+  },
+  {
+   "date": "2026-12-11",
+   "nba_team": "NO",
+   "description": "Acquired F Michael Porter Jr., G Terance Mann and draft consideration from Brooklyn in exchange for F Trey Murphy III and G Jordan Poole.",
+   "player": "Terance Mann",
+   "fantasy_team": null,
+   "seat": null
+  }
+ ]
+}
