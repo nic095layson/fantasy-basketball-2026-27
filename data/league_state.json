@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-12T12:40:39Z",
-   "pull_file": "data/source/flaim/pull_2026-12-12.json",
-   "pull_sha256": "294ba30e50623acc65b105a67cd1e913f12028d5c93dc85dc898a6412e9d4805",
+   "since": "2026-12-12T23:13:30Z",
+   "pull_file": "data/source/flaim/pull_2026-12-12_pm.json",
+   "pull_sha256": "bfb36511b603dc9159ab9ab57e282bf4e1c0d5521b7d031cd015d24d412358f1",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-12.transcribed.csv",
-   "sha256": "2bc832f36148ba64c06d20be2a5e3614e169461055e47636078e847e90af5873",
+   "file": "data/source/flaim/rosters_2026-12-12_pm.transcribed.csv",
+   "sha256": "23f53b2584e083947796e95253e210683616278b09c1cfca7e4be2f0266bdf3e",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -519,7 +519,7 @@
      "yahoo_name": "Michael Porter Jr.",
      "slot": "PF",
      "yahoo_nba_team": "NOP",
-     "pool_team": "BKN",
+     "pool_team": "NOP",
      "positions": [
       "SF",
       "PF"
@@ -815,7 +815,7 @@
       "SG",
       "SF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Anthony Edwards",
@@ -839,7 +839,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     }
    ],
    "empty_slots": [],
@@ -907,7 +907,7 @@
       "SG",
       "SF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Toumani Camara",
@@ -999,7 +999,7 @@
       "SG",
       "SF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Collin Murray-Boyles",
@@ -1011,7 +1011,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "OG Anunoby",
@@ -1341,18 +1341,6 @@
      "status": null
     },
     {
-     "player": "Egor Demin",
-     "yahoo_name": "Egor Dëmin",
-     "slot": "UTIL",
-     "yahoo_nba_team": "BKN",
-     "pool_team": "BKN",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "Khaman Maluach",
      "yahoo_name": "Khaman Maluach",
      "slot": "UTIL",
@@ -1360,6 +1348,18 @@
      "pool_team": "PHX",
      "positions": [
       "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Kevin Porter Jr.",
+     "yahoo_name": "Kevin Porter Jr.",
+     "slot": "UTIL",
+     "yahoo_nba_team": "ORL",
+     "pool_team": "MIL",
+     "positions": [
+      "PG",
+      "SG"
      ],
      "status": null
     },
@@ -1429,15 +1429,17 @@
    "unpooled": [],
    "seat": 12,
    "manager": "Hegi",
-   "draft_overlap": 11,
+   "draft_overlap": 10,
    "added_since_draft": [
     "De'Andre Hunter",
     "Isaiah Joe",
+    "Kevin Porter Jr.",
     "Myles Turner",
     "Wendell Carter Jr."
    ],
    "dropped_since_draft": [
     "Cason Wallace",
+    "Egor Demin",
     "Peyton Watson"
    ]
   },
@@ -1689,7 +1691,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Anthony Black",
@@ -1783,7 +1785,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "CJ McCollum",
@@ -2034,7 +2036,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Collin Gillespie",
@@ -2091,7 +2093,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Kel'el Ware",
@@ -2126,7 +2128,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "John Collins",
@@ -2408,15 +2410,28 @@
  ],
  "nba_team_disagreements": [
   {
-   "player": "Michael Porter Jr.",
-   "yahoo": "NOP",
-   "pool": "BKN"
-  },
-  {
    "player": "Trey Murphy III",
    "yahoo": "BKN",
    "pool": "NOP"
+  },
+  {
+   "player": "Kevin Porter Jr.",
+   "yahoo": "ORL",
+   "pool": "MIL"
   }
  ],
- "team_updates": []
+ "team_updates": [
+  {
+   "id": "T-2026-12-12-01",
+   "player": "Michael Porter Jr.",
+   "from": "BKN",
+   "to": "NOP",
+   "espn": {
+    "date": "2026-12-11",
+    "description": "Acquired F Michael Porter Jr., G Terance Mann and draft consideration from Brooklyn in exchange for F Trey Murphy III and G Jordan Poole.",
+    "nba_team": "NO",
+    "file": "transactions_2026-12-12.json"
+   }
+  }
+ ]
 }
