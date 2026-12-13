@@ -1,19 +1,19 @@
 # Week 8 preview — vs John's Cool Team (John), 2026-12-14 to 2026-12-20
 
-P(win the week): **59.4%** (seeds 2026 / 2027: 0.593 / 0.596; ±0.7 points). Expected categories: 4.96 of 9.
+P(win the week): **65.2%** (seeds 2026 / 2027: 0.649 / 0.654; ±0.7 points). Expected categories: 5.22 of 9.
 
-Structural band: P(win) 55.2% to 63.2% across the declared-band constants, one at a time (no shared games shock (0.0) 62.8%; shock at the old 0.06 61.5%; shock at the fit + 2 SE (0.13) 58.7%; healthy at the old 0.88 60.3%; healthy at the unfloored fit (0.78) 59.2%; risk at the old 0.75 55.2%; risk at the unfloored fit (0.56) 63.2%). The ± above is the seed spread only.
+Structural band: P(win) 61.0% to 71.0% across the declared-band constants, one at a time (no shared games shock (0.0) 71.0%; shock at the old 0.06 68.5%; shock at the fit + 2 SE (0.13) 63.9%; healthy at the old 0.88 65.9%; healthy at the unfloored fit (0.78) 64.8%; risk at the old 0.75 61.0%; risk at the unfloored fit (0.56) 68.8%). The ± above is the seed spread only.
 
 | category | you (weekly mean) | them | P(you win) |
 |---|---|---|---|
-| FG% | 0.482 | 0.475 | 57% |
-| FT% | 0.822 | 0.797 | 67% |
-| 3PTM | 64.3 | 55.6 | 70% |
-| PTS | 556.2 | 555.3 | 50% |
-| REB | 199.8 | 214.2 | 38% |
-| AST | 121.6 | 134.9 | 34% |
-| ST | 33.8 | 31.5 | 60% |
-| BLK | 24.9 | 22.6 | 60% |
-| TO | 63.2 | 67.2 | 59% |
+| FG% | 0.483 | 0.475 | 59% |
+| FT% | 0.821 | 0.799 | 65% |
+| 3PTM | 65.7 | 55.6 | 73% |
+| PTS | 555.0 | 555.4 | 50% |
+| REB | 200.9 | 213.1 | 40% |
+| AST | 133.7 | 135.1 | 48% |
+| ST | 34.7 | 31.8 | 62% |
+| BLK | 25.2 | 22.3 | 63% |
+| TO | 62.4 | 67.7 | 62% |
 
-_Rosters as of 2026-12-06; lines season pool; Q/O statuses not applied to the weekly model; a two-week matchup (weeks 7, 17) is modelled as one week._
+_Rosters as of 2026-12-13; lines season pool; Q/O statuses not applied to the weekly model; a two-week matchup (weeks 7, 17) is modelled as one week._
