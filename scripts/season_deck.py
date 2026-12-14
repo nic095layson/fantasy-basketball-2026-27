@@ -972,6 +972,10 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
     if(!R) return b.lineup;
     const rows=Object.entries(R).filter(([n,s])=>!["BN","IL","IL+"].includes(s)).map(([n,s])=>[s,n]);
     rows.sort((x,y)=>(SLOTS.indexOf(x[0])-SLOTS.indexOf(y[0]))||x[1].localeCompare(y[1])); return rows; }
+  // owner 2026-12-14 (Gillespie at G and on "Bench:"): the Bench line reads the same record as the lineup rows above
+  function benchNames(){ const R=D.refresh&&D.refresh.lineup_refreshed&&D.week_matchup&&D.week_matchup.lineup_today&&D.week_matchup.lineup_today.slots;
+    if(!R) return b.bench;
+    return Object.entries(R).filter(([n,s])=>["BN","IL","IL+"].includes(s)).map(([n,s])=>n); }
   // owner 2026-11-02: a starter Out today and the best bench swap for his slot, first thing on the tab (out_today)
   const OT=D.out_today||[];
   if(OT.length) p.append(h("div",{class:"card",id:"out-today"},h("h2",{class:"zneg"},"Out today"),
@@ -1060,7 +1064,7 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
         "Structural band ("+D.band_config+"): "+bandLine())),
       h("div",{class:"card"},h("h2",{},"Lineup"),h("div",{class:"tablebox"},h("table",{},
         lineupRows().map(([slot,name])=>h("tr",{},h("td",{},h("span",{class:"chip"},slot)),h("td",{},name,goneChip(name)))))),
-        b.bench.length?h("p",{class:"note"},"Bench: "+b.bench.join(", ")):null),
+        benchNames().length?h("p",{class:"note"},"Bench: "+benchNames().join(", ")):null),
       h("div",{class:"card"},h("h2",{},"Today's games"),
         b.today.length? h("div",{class:"tablebox"},h("table",{},
           h("tr",{},h("th",{},"player"),h("th",{},"game"),h("th",{},"status"),h("th",{class:"num"},"avail"),h("th",{class:"num"},"left/wk")),
