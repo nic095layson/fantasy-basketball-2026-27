@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-14T14:54:48Z",
+ "ran_at_utc": "2026-12-14T15:36:35Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-10-records-merge-gate.md": "486531ae65fe7da129b6a76a9d0071ac64532ed126bb0874a5b133dd7e24ba54"
+  "report/after-reports/after-report-2026-12-13-sunday-bench.md": "c1815456407270532e6da68b80fd72c0d73a2c04958eda3c10cd370f409a6017"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-records-merge-gate.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-13-sunday-bench.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-10-records-merge-gate.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-13-sunday-bench.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-10-records-merge-gate.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-13-sunday-bench.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-10-records-merge-gate.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-13-sunday-bench.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -36,39 +36,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 5153f444 merges into origin/season/daily (68f7b2ca) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 6c9380c9 merges into origin/season/daily (68f7b2ca) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 5153f444 merges into origin/season/daily (68f7b2ca) with no conflict"
-   ]
-  },
-  {
-   "name": "records merge tests",
-   "cmd": "python3 scripts/test_records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^OK",
-   "exit": 0,
-   "pass_line": "OK",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "----------------------------------------------------------------------",
-    "Ran 5 tests in 1.181s",
-    "OK"
-   ]
-  },
-  {
-   "name": "constants",
-   "cmd": "python3 scripts/redteam/check_constants.py",
-   "cwd": ".",
-   "pass_re": "^CONSTANTS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
+    "RECORDS MERGE: PASS \u2014 HEAD 6c9380c9 merges into origin/season/daily (68f7b2ca) with no conflict"
    ]
   },
   {
@@ -87,5 +59,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "5153f444cb853d92b5fc12f49a8dc56d49442965"
+ "base_commit": "6c9380c97790115af0dcf0fe061b238866193d8c"
 }
