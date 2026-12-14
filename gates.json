@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-10T23:15:32Z",
+ "ran_at_utc": "2026-12-14T14:54:48Z",
  "inputs": {
   "report/after-reports/after-report-2026-12-10-records-merge-gate.md": "486531ae65fe7da129b6a76a9d0071ac64532ed126bb0874a5b133dd7e24ba54"
  },
@@ -36,11 +36,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a0224a9e merges into origin/season/daily (82e5ebc6) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 5153f444 merges into origin/season/daily (68f7b2ca) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD a0224a9e merges into origin/season/daily (82e5ebc6) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 5153f444 merges into origin/season/daily (68f7b2ca) with no conflict"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 5 tests in 1.043s",
+    "Ran 5 tests in 1.181s",
     "OK"
    ]
   },
@@ -87,5 +87,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "a0224a9e84af056d4d2705f8d404191d9159a49a"
+ "base_commit": "5153f444cb853d92b5fc12f49a8dc56d49442965"
 }
