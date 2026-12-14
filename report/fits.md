@@ -12,6 +12,7 @@ Each Monday the finished weeks are fitted (`scripts/fit_constants.py`); a record
 | 4 | 1,2,3,4 | 48 | 0.06 | 0.1069 | 0.0132 | proposal |
 | 5 | 1,2,3,4,5 | 60 | 0.11 | 0.1166 | 0.0134 | proposal |
 | 6 | 1,2,3,4,5,6 | 72 | 0.11 | 0.1232 | 0.0111 | proposal |
+| 7 | 1,2,3,4,5,6,7 | 84 | 0.11 | 0.2319 | 0.0226 | proposal |
 
 ## weekly_availability (share of team games played, by assumed tier)
 
@@ -41,6 +42,10 @@ Each Monday the finished weeks are fitted (`scripts/fit_constants.py`); a record
 | 6 | 0.65 | 0.561 | 0.019 | 658 | no |
 | 6 | 0.79 | 0.846 | 0.058 | 39 | yes |
 | 6 | 0.80 | 0.765 | 0.006 | 5544 | no |
+| 7 | 0.00 | 0.128 | 0.024 | 196 | no |
+| 7 | 0.65 | 0.588 | 0.017 | 822 | no |
+| 7 | 0.79 | 0.771 | 0.061 | 48 | yes |
+| 7 | 0.80 | 0.754 | 0.005 | 6932 | no |
 
 ## board comparison (realized ratio to healthy, beside each instrument's discount)
 
@@ -56,3 +61,5 @@ Each Monday the finished weeks are fitted (`scripts/fit_constants.py`); a record
 | 5 | risk | 0.721 | 0.028 | 553 | 0.78 | 0.812 | 0.904 | no / no / no |
 | 6 | mild | 1.106 | 0.076 | 39 | 0.85 | 0.988 | 0.825 | no / yes / no |
 | 6 | risk | 0.733 | 0.026 | 658 | 0.78 | 0.812 | 0.904 | yes / no / no |
+| 7 | mild | 1.022 | 0.081 | 48 | 0.85 | 0.988 | 0.825 | no / yes / no |
+| 7 | risk | 0.779 | 0.023 | 822 | 0.78 | 0.812 | 0.904 | yes / yes / no |

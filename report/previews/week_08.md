@@ -17,3 +17,5 @@ Structural band: P(win) 61.0% to 71.0% across the declared-band constants, one a
 | TO | 62.4 | 67.7 | 62% |
 
 _Rosters as of 2026-12-13; lines season pool; Q/O statuses not applied to the weekly model; a two-week matchup (weeks 7, 17) is modelled as one week._
+
+**Moves since these rosters (2026-12-13), through 2026-12-14:** 2026-12-14 John's Cool Team: to IL Jalen Johnson; off IL Zach LaVine — this forecast does not include them; the week card does.

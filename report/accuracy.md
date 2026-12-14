@@ -12,6 +12,7 @@ Each finished week graded against the box scores and the final scores (`scripts/
 | 4 | 240 | 13.26 / 12.55 | 5.7% | 3.64 | 0.72 | 12.62 / 12.41 | 1.7% | 3.21 | 0.77 | 12.51 / 12.41 | 0.8% | 3.12 | 0.78 |
 | 5 | 242 | 12.82 / 12.18 | 5.2% | 3.68 | 0.74 | 12.17 / 12.06 | 0.9% | 3.18 | 0.81 | 12.09 / 12.06 | 0.3% | 3.10 | 0.82 |
 | 6 | 238 | 12.87 / 12.01 | 7.1% | 3.69 | 0.70 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 |
+| 7 | 255 | 12.94 / 12.01 | 7.8% | 3.34 | 0.75 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 |
 
 Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2, 3 and 4; switched on PTS, REB and AST on 2026-11-16 (owner: "Switch now"). From week 6 the in-season line carries it.
 
@@ -25,6 +26,7 @@ Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces n
 | 4 | 240 | 1.39 / 1.46 | -4.6% | 0.61 | 0.74 | no snapshot | | |  |
 | 5 | 242 | 1.35 / 1.40 | -3.2% | 0.61 | 0.76 | 1.38 / 1.40 | -1.5% | 0.61 | 0.76 |
 | 6 | 238 | 1.37 / 1.32 | 4.4% | 0.61 | 0.69 | 1.39 / 1.32 | 5.7% | 0.62 | 0.69 |
+| 7 | 255 | 1.36 / 1.34 | 1.0% | 0.54 | 0.80 | 1.37 / 1.34 | 2.1% | 0.54 | 0.80 |
 
 Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate replaces nothing until its MAE on threes made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word.
 
@@ -56,6 +58,10 @@ Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate repla
 | 6 | 0.65 | 0.65 | 62 / 105 | 0.59 |
 | 6 | 0.79 | 0.79 | 3 / 6 | 0.50 |
 | 6 | 0.80 | 0.80 | 664 / 898 | 0.74 |
+| 7 | 0.00 | 0.00 | 10 / 37 | 0.27 |
+| 7 | 0.65 | 0.65 | 114 / 164 | 0.70 |
+| 7 | 0.79 | 0.79 | 4 / 9 | 0.44 |
+| 7 | 0.80 | 0.80 | 990 / 1388 | 0.71 |
 
 ## Forecasts
 
@@ -67,5 +73,6 @@ Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate repla
 | 4 | 0.410 | 4 cats | 0.134 vs 0.176 | 6 | 0.217 | 0.163 |
 | 5 | 0.759 | 6 cats | 0.123 vs 0.230 | 6 | 0.162 | 0.144 |
 | 6 | 0.583 | 6 cats | 0.202 vs 0.329 | 6 | 0.297 | 0.281 |
+| 7 | 0.619 | 8 cats | 0.161 vs 0.264 | 6 | 0.279 | 0.280 |
 
 Switch rule (D-RG-1, pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word.

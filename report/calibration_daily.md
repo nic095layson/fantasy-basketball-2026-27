@@ -13,13 +13,14 @@ lead to date as a forecast; skill = baseline − card, positive when the card be
 | 4 | SNOWTIME WHITE WALKERS | 4-5-0 | 6 (+1 missing) | 54 | 0.134 | 0.176 | +0.042 |
 | 5 | Thompson Telepathy | 6-3-0 | 7 | 63 | 0.123 | 0.230 | +0.108 |
 | 6 | Booker T Floppers | 6-3-0 | 7 | 63 | 0.202 | 0.329 | +0.128 |
+| 7 | ROOKS FTW | 8-1-0 | 14 | 126 | 0.161 | 0.264 | +0.102 |
 
 Reliability, all weeks (a calibrated card has hit rate ≈ mean P in every bin):
 
 | stated P | forecasts | mean P | hit rate |
 |---|---|---|---|
-| 0.0-0.2 | 58 | 0.07 | 0.07 |
-| 0.2-0.4 | 27 | 0.30 | 0.44 |
-| 0.4-0.6 | 49 | 0.51 | 0.57 |
-| 0.6-0.8 | 75 | 0.70 | 0.67 |
-| 0.8-1.0 | 133 | 0.94 | 0.93 |
+| 0.0-0.2 | 75 | 0.07 | 0.15 |
+| 0.2-0.4 | 39 | 0.30 | 0.56 |
+| 0.4-0.6 | 78 | 0.50 | 0.71 |
+| 0.6-0.8 | 101 | 0.70 | 0.75 |
+| 0.8-1.0 | 175 | 0.94 | 0.95 |
