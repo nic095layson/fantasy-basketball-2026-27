@@ -1535,6 +1535,23 @@ class AfternoonRefresh(unittest.TestCase):
         p2 = os.path.join(self.d, "am.html"); open(p2, "w", encoding="utf-8").write(html_am)
         self.assertIn("Bench: Bench Guy", visible_dom(p2, "Today", "pane-today")["text"])
 
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_an_empty_start_sit_card_names_each_bench_player_and_why(self):
+        # owner 2026-12-14 (pick "Name who and why"): "No bench player with a game today fits a starter's slot" read
+        # wrong when the bench player had a game but was Out (Queta). The card names each bench player and the reason.
+        st = json.load(open(self.fx["status"])); st["rows"][0]["availability"] = 0.0
+        json.dump(st, open(self.fx["status"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(date="2026-10-21", games_today=True, moves=[], replacements={},
+                                  slots={"Alpha Man": "BN", "Bench Guy": "BN"})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        html, data, _ = SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+        self.assertEqual(data["swap_grid"], []); self.assertIsNone(data["swap_keep"])
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("No bench player can play today: Alpha Man Out, Bench Guy no game — nothing to swap.", text)
+        self.assertNotIn("No bench player with a game today", text)
+
     def test_gone_since_morning_folds_accents_and_reads_every_morning_list(self):
         brief = dict(today=[["Karlo Matkovic", "NOP", None, None, 1.0, 2]], lineup=[["F", "Karlo Matkovic"]], bench=["Kyrie Irving"])
         wm = dict(lineup_today=dict(slots={"Karlo Matkovic": "F", "Ty Jerome": "PG"}, moves=[dict(start="Kris Dunn", sit="PJ Washington")]),

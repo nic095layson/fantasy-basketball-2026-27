@@ -1001,7 +1001,17 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
         " No bench swap adds categories this week; the closest, start "+K.start+" for "+K.sit+", "+(K.d_exp<0?"costs "+Math.abs(K.d_exp).toFixed(3):"adds nothing")+"."),
       noteMore("Valued on this week's matchup, both teams' remaining games counted.", why));
       return {card:card,has:true}; }
-    if(!G.length){ card.append(h("div",{class:"zero"},(D.week_matchup&&D.week_matchup.lineup_today&&D.week_matchup.lineup_today.games_today===false)?"No game for your players today.":"No bench player with a game today fits a starter's slot — nothing to swap.")); return {card:card,has:false}; }
+    // owner 2026-12-14 (pick "Name who and why"): with no swap, name each bench player and why he cannot come in
+    const LT=D.week_matchup&&D.week_matchup.lineup_today;
+    const benchWhy=()=>{ const T={}; (b.today||[]).forEach(r=>{T[r[0]]=r;}); const S={}; ((D.status&&D.status.rows)||[]).forEach(r=>{S[r.player]=r.availability;});
+      return benchNames().map(n=>{ const av=(n in S)?S[n]:(T[n]?T[n][4]:null);
+        return [n, !(T[n]&&T[n][2])?"no game":(av!=null&&av<=0)?"Out":"fits no open slot"]; }); };
+    const zeroText=()=>{ if(LT&&LT.games_today===false) return "No game for your players today.";
+      if(!LT) return "No start/sit record from the 5 AM run — nothing to swap.";
+      const W=benchWhy(); if(!W.length) return "No one on your bench — nothing to swap.";
+      const list=W.map(([n,w])=>n+" "+w).join(", ");
+      return (W.every(([n,w])=>w!=="fits no open slot")?"No bench player can play today: ":"No bench player fits a starter's slot today: ")+list+" — nothing to swap."; };
+    if(!G.length){ card.append(h("div",{class:"zero"},zeroText())); return {card:card,has:false}; }
     G.forEach((r,i)=>card.append(h("p",{class:"decision"},(i+1)+". Start ",h("b",{},r.start),goneChip(r.start)," for "+r.sit+(r.kit?" ★":""),goneChip(r.sit)," ("+(r.slot||"")+"): ",
       h("b",{},sg(r.d_exp)+" categories this week"),(r.small?" (small)":"")+(parts(r)?" — "+parts(r):""))));
     card.append(noteMore("Valued on this week's matchup, both teams' remaining games counted; category changes in P(win) points.", why));
