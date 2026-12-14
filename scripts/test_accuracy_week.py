@@ -99,6 +99,17 @@ class RealGamesColumn(unittest.TestCase):
         g = AW.grade_matchup_ledgers(1, wk, os.path.join(d, "none.json"), os.path.join(d, "none_real.json"))
         self.assertEqual(g["matchups"]["n"], 0); self.assertEqual(g["matchups_real"]["n"], 0)
 
+class ForecastSwitchCard(unittest.TestCase):
+    """Owner 2026-12-10 ("Switch now"): the card says the real-games forecast is the main one and the flat one a shadow."""
+    def test_the_card_names_real_games_primary_and_the_rule_met(self):
+        rec = json.load(open(os.path.join(os.path.dirname(HERE), "report", "accuracy.json"), encoding="utf-8"))
+        md = AW.render(rec)
+        self.assertIn("league Brier (real games, primary)", md)
+        self.assertIn("league Brier (flat 3.5, shadow)", md)
+        self.assertIn("D-RG-1 met", md)
+        self.assertLess(md.index("(real games, primary)"), md.index("(flat 3.5, shadow)"))
+
+
 class Record(unittest.TestCase):
     def test_a_week_is_appended_once_and_never_rewritten(self):
         p = os.path.join(tempfile.mkdtemp(), "accuracy.json")
