@@ -31,6 +31,19 @@ decision or a record that settles it, named in the line that closes it. The deck
 | D-MC-1 | #156 and #29 are Global Operations' to merge (owner, 10/21 at about 20:10Z: "Global merges #156 now"); #155 and #157 were merged by the kit session. Playwright in the runner's setup script is optional until #156 merges, required after | Global Ops merges | `after-report-2026-10-21-pickups-file.md` |
 | D-GP-2 | The deck's `weekly_matchups_2025-26.csv` `gp` column: owner 10/22 01:14Z "Add a README warning" — done on deck PR #131, merged 10/22 on the owner's word (deck 077d2f1); since then the full count shows `gp` equal to the real games in 3 of 44 rows (counter minus games -7 to +8); the PR's last sentence ("being counted") can be updated to that result on the owner's word | the sentence stays until the owner's word | `after-report-2026-10-22-gp-reconstruction.md` §5, decision sheet |
 
+## Kept, not acted on (validation report 2026-12-10; council verdict 4–1, owner's order to proceed with it)
+
+Listed so nobody re-finds them; each leaves this file by an owner decision or the record named.
+
+| id | item | held until | record |
+|---|---|---|---|
+| V-F6 | Records grow about 3.3 MB a day on season/daily (two 0.81 MB deck page copies a day, unread after the day; tree 198 MB, 41 MB packed). Nothing is deleted | re-measure at the All-Star break; slim the page copies if the tree grows faster than 5 MB a day (the dissent's flip condition) | `after-report-2026-12-10-system-validation.md` F6 |
+| V-F7 | Kit main is 946 commits behind season/daily (12-10); main's accuracy card stops at week 1 | a merge of season/daily into main, on the owner's order only | same, F7 |
+| V-F9 | `scripts/lineup_check.py`: run by no scheduled task and read by no script | season end: retire or keep, owner's call | same, F9 |
+| V-F10 | `threes_line` and `minutes_line` dated JSON records: no code reads them | season end: stop writing or keep, owner's call | same, F10 |
+| V-F11 | Six disabled scheduled tasks from finished work; kept because deleting a task also deletes every session it started | season end, owner's call | same, F11 |
+| V-OLD | The DISPUTED and OPEN rows above dated 2026-10-13 to 10-27 predate the season and have not been reviewed since 10-29; none is closed here (only the owner or a settling record closes a row) | an owner review: close, keep or re-date each | same, F8 |
+
 ## Owner inputs requested, not yet received
 
 | asked | what | for |

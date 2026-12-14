@@ -40,10 +40,22 @@ ENGINE_FILES = run_ledger.ENGINE_FILES  # the ledger's definition of "the engine
 def engine_commit(deck, rev="HEAD"):
     """The last commit at or before `rev` that touched ENGINE_FILES: the engine's content fingerprint (owner 2026-10-23,
     D1 — a deck commit that touches no engine file, such as CLAUDE.md, must not stale an attack record). '' when
-    `rev` is not in the deck's history or the deck is unreadable."""
+    `rev` is not in the deck's history, the deck is unreadable, or (2026-12-10) the answer is a shallow clone's boundary
+    commit."""
     try:
-        return subprocess.run(["git", "-C", deck, "log", "-1", "--format=%h", "--abbrev=7", rev, "--", *ENGINE_FILES],
+        full = subprocess.run(["git", "-C", deck, "log", "-1", "--format=%H", rev, "--", *ENGINE_FILES],
                               capture_output=True, text=True, check=True).stdout.strip()
+        # validation report 2026-12-10 F2: on a shallow clone the history stops at a boundary commit that "adds" every
+        # file, so the log names it as the last engine change whatever the truth is (the Runner's brief read 3551a15
+        # while the engine files last changed at ecb60cb); a boundary answer is unknowable here, so '' (not readable)
+        shallow = subprocess.run(["git", "-C", deck, "rev-parse", "--git-path", "shallow"],
+                                 capture_output=True, text=True, check=True).stdout.strip()
+        shallow = shallow if os.path.isabs(shallow) else os.path.join(deck, shallow)
+        if full and os.path.exists(shallow):
+            with open(shallow, encoding="utf-8") as f:
+                if full in {ln.strip() for ln in f}:
+                    return ""
+        return full[:7]
     except (OSError, subprocess.CalledProcessError):
         return ""
 

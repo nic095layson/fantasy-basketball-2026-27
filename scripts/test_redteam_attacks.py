@@ -177,3 +177,14 @@ class EngineFingerprint(unittest.TestCase):
     def test_the_engine_commit_of_a_revision_is_the_last_commit_touching_the_engine_files(self):
         self.assertEqual(A.engine_commit(self.deck, self.c_docs), self.c_engine)
         self.assertEqual(A.engine_commit(self.deck, self.c_engine2), self.c_engine2)
+
+    def test_a_one_commit_clone_reads_unknown_not_its_oldest_commit(self):
+        # validation report 2026-12-10 F2 (owner pick: the council's verdict): on a shallow clone the history stops at
+        # the clone's oldest commit, which `git log -- <engine files>` names as the last engine change because it adds
+        # every file; the Runner's brief read 3551a15 while the engine files last changed at ecb60cb
+        import subprocess
+        clone = tempfile.mkdtemp()
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + self.deck, clone], check=True, capture_output=True)
+        self.assertEqual(A.engine_commit(clone), "")
+        subprocess.run(["git", "-C", clone, "fetch", "-q", "--unshallow"], check=True, capture_output=True)
+        self.assertEqual(A.engine_commit(clone), self.c_engine2)
