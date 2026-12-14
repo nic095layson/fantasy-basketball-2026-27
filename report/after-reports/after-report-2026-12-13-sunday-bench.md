@@ -29,7 +29,22 @@ Two error bars: sampling ±0.002 expected categories (seed 2 gave 7.917 / 7.059)
 
 ## 2. The actual result
 
-**Pending.** Tonight's games were not final when this was written. The week's final score and the four contested categories (FG%, FT%, BLK, TO) are in the 12-14 morning pull (`data/source/flaim/pull_2026-12-14.json`, `report/league/league_2026-12-14.json`); predicted 8–1 (BLK lost). Whether the owner benched all five is his record in Yahoo, not read here.
+Filled 2026-12-14 from the season/daily records: `report/league/league_2026-12-13.json` and `report/league/league_2026-12-14.json` (week 7, status `finished`, source `pull_2026-12-14.json`) and `data/actuals/2026-12-13.json`.
+
+**Week 7 final: 8–1 win over ROOKS FTW, as predicted (BLK the one loss).**
+
+| Category | KEL'EL YAXEL HALQUETA | ROOKS FTW | Result | Prediction |
+|---|---|---|---|---|
+| FG% | 323/647 = .499 | 299/617 = .485 | won | won |
+| FT% | 121/144 = .840 | 145/173 = .838 | won | won |
+| BLK | 25 | 32 | lost | lost |
+| TO | 103 | 107 | won | locked at 103 vs 104 if all five sat |
+
+The other five categories (3PM, PTS, REB, AST, ST) were won, as predicted (8–1 total).
+
+**Did the bench hold?** Yes, as the records show it. The owner's week-7 totals in the 12-13 record (before Sunday's games) and the 12-14 final are the same in every category except FGA (646 to 647, no make added). Meanwhile, on 12-13, three of the five played full games that did not count: Derrick White 36 min, 22 pts, 8–18 FG, 2 TO; Kevin Durant 38 min, 26 pts, 10–19, 1 TO; John Collins 33 min, 19 pts, 8–13, 1 TO. Tyrese Haliburton is a DNP in the box score. Neemias Queta is not in the 12-13 box-score record. Had they counted, their 4 turnovers would have taken TO from 103 to 107, a tie with ROOKS's 107.
+
+The one-FGA change is not traced to a player (NOT-ATTEMPTED). None of the three who played went 0-for-1; FG% was won either way.
 
 ## 3. Bounds
 
