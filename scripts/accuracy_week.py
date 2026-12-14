@@ -241,15 +241,17 @@ def render(rec):
     for k in sorted(rec["weeks"], key=int):
         for t, a in sorted(rec["weeks"][k]["availability"].items()):
             L.append(f"| {k} | {t} | {a['assumed']:.2f} | {a['played']} / {a['team_games']} | {a['share']:.2f} |")
-    L += ["", "## Forecasts", "", "| week | your P(win) | result | daily card Brier vs lead | league matchups scored | league Brier (flat 3.5) | league Brier (real games) |",
+    L += ["", "## Forecasts", "", "| week | your P(win) | result | daily card Brier vs lead | league matchups scored | league Brier (real games, primary) | league Brier (flat 3.5, shadow) |",
           "|---|---|---|---|---|---|---|"]
     for k in sorted(rec["weeks"], key=int):
         r = rec["weeks"][k]; o = r["owner"]; m = r["matchups"]; mr = r.get("matchups_real") or {}; sc = o.get("score") or {}
         dly = o.get("daily") or {}
         L.append(f"| {k} | {f(o.get('p_win'), 3)} | {sc.get('cats_won', '–')} cats | {f(dly.get('brier'), 3)} vs {f(dly.get('baseline_brier'), 3)} | "
-                 f"{m.get('n', 0)} | {f(m.get('brier'), 3)} | {f(mr.get('brier'), 3)} |")
+                 f"{m.get('n', 0)} | {f(mr.get('brier'), 3)} | {f(m.get('brier'), 3)} |")
     L += ["", "Switch rule (D-RG-1, pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier "
-          "over at least 4 consecutive graded weeks, on the owner's word."]
+          "over at least 4 consecutive graded weeks, on the owner's word. D-RG-1 met over weeks 3-6 (validation report "
+          "2026-12-10); switched on the owner's word 2026-12-10 (\"Switch now\"). Your P(win) is on real games from the first "
+          "week whose ledger row says method \"real games\"; the flat forecast is kept beside it as a shadow."]
     return "\n".join(L) + "\n"
 
 
