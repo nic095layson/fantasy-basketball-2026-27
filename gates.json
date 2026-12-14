@@ -1,9 +1,9 @@
 {
- "ran_at_utc": "2026-12-14T23:51:14Z",
+ "ran_at_utc": "2026-12-14T23:58:26Z",
  "inputs": {},
  "gates": [
   {
-   "name": "DECK-BENCH",
+   "name": "STARTSIT-WHY",
    "cmd": "python3 -m unittest scripts.test_season_deck",
    "cwd": ".",
    "pass_re": "^OK",
@@ -13,7 +13,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 263 tests in 128.731s",
+    "Ran 264 tests in 133.547s",
     "OK"
    ]
   },
@@ -33,5 +33,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "73fcfff23f02d8e981528494b0e851923cef2587"
+ "base_commit": "675a0135f72c5e99799bbaa52931f4bfd2d45f5a"
 }
