@@ -1514,6 +1514,27 @@ class AfternoonRefresh(unittest.TestCase):
         p2 = os.path.join(self.d, "am.html"); open(p2, "w", encoding="utf-8").write(html_am)
         self.assertNotIn("no longer on your roster", visible_dom(p2, "Today", "pane-today")["text"])
 
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_afternoon_bench_line_reads_the_same_record_as_its_lineup_rows(self):
+        # owner 2026-12-14 (screenshot: Collin Gillespie at G and on "Bench:"): the 5 AM brief benched Bench Guy and
+        # started Alpha Man; by 3 PM the afternoon record has them the other way round. The lineup rows already read
+        # the afternoon record; the Bench line read the morning brief, so one name stood in both. Both read one record.
+        b = json.load(open(self.fx["brief"])); b["bench"] = ["Bench Guy"]
+        json.dump(b, open(self.fx["brief"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(wm.get("lineup_today") or {}, slots={"Bench Guy": "PG", "Alpha Man": "BN"})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        html, data, _ = SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+        self.assertTrue(data["refresh"]["lineup_refreshed"])
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("Bench: Alpha Man", text)
+        self.assertNotIn("Bench: Bench Guy", text)
+        # the morning page keeps the brief's bench
+        html_am, _, _ = SD.build(self.fx, date="2026-10-21")
+        p2 = os.path.join(self.d, "am.html"); open(p2, "w", encoding="utf-8").write(html_am)
+        self.assertIn("Bench: Bench Guy", visible_dom(p2, "Today", "pane-today")["text"])
+
     def test_gone_since_morning_folds_accents_and_reads_every_morning_list(self):
         brief = dict(today=[["Karlo Matkovic", "NOP", None, None, 1.0, 2]], lineup=[["F", "Karlo Matkovic"]], bench=["Kyrie Irving"])
         wm = dict(lineup_today=dict(slots={"Karlo Matkovic": "F", "Ty Jerome": "PG"}, moves=[dict(start="Kris Dunn", sit="PJ Washington")]),
