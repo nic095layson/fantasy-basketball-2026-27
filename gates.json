@@ -1,46 +1,131 @@
 {
- "ran_at_utc": "2026-12-14T15:36:35Z",
+ "ran_at_utc": "2026-12-15T02:04:46Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-13-sunday-bench.md": "c1815456407270532e6da68b80fd72c0d73a2c04958eda3c10cd370f409a6017"
+  "OPEN.md": "d02f16a7e361e87d0bb300a8e130fd9ec4bc8d187fef34fc708b860a836bcc9a",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/README.md": "302097dc4f354ea8a96139e52d2148b610e72b83423477a89ff2296e77479463",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/attacker_report.json": "3a139fa291faadda3c3a89d65b278c6429d5a8af331388e47cd5d79b8e7c58a3",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/build_report.py": "6818266281874aad95d96a78b20da2c9ae599b0ca4cef3e4c01f795231d878cb",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/check_pages.py": "0696c3ef72f861901f2d82e34e9533f97cf3358d5d5d362b31ade6cef2a8428f",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/check_pass2.py": "eaf1161364308f189f717b32756bff468f1c4a93255f9cad981f6e8566970919",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/compare_a12.py": "5d3dc66c618c7bd20eb557f39efdc0bcd054637e876d63d9b98b46fb53212049",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/pass1_reports.json": "e8c0780f1ba799b0393e0cea5bc6178393bd7ad1c365c7ab102789b87ea65900",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/pass2_results.json": "fc61d3a4107668a552f6d6178b62c9082cba632932a6be861ec6b36273233a7a",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/raw_extraction.json": "cdf8f9987263d5f73da6ade5b63320d01493def785c7aed5086ed403711506ed",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/T1_table_removed.json": "68c0c4a86cde72fe97117635ec5d20dc3c3b6399c88b34398e70b45b5db872b7",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/T2_out_missing.json": "ac737fda977a715f7946775fa2dca78eb317470f28eb1494144dacee991d7052",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/T3_out_false.json": "81717bd7c8a05d7b5438dbe946260f4c1bc9e71ebd5c364363e8fd5218c415f9",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/T4_startsit.json": "e0613492defce9468442585576db7ad17f6f7022d11493ffafe3e2ad15f07cec",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/T5_card_absent.json": "c63b17d136eac8b0fc55ef6b4ce18e964dc88581f3cdbcfabc3e1268193aa4cf",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/attacker_report.run1.json": "d7d1e31fa6449c67ca3bdd7357c70326122ff9f55ef153a68d3c94685ceaa752",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/pass1_reports.run1.json": "e8c0780f1ba799b0393e0cea5bc6178393bd7ad1c365c7ab102789b87ea65900",
+  "report/after-reports/avail-fallback-2026-12-15/attacker/selftest/run2.log": "86383e77b5276013ca83ac5bc11abf8832085f809bfdd306bc35b87bcf7ba5b9",
+  "report/main/README.md": "27ff332f535731ef96efd60ac09039c210285c3764128b904a614227e68b3ac6",
+  "report/main/chat-records/2026-12-14T1545Z-monitors-and-drift.md": "b8f0575f5dc35f3f078980675cce9f1f85f49e559e94fdb5f03ab54d3988fa5e",
+  "report/main/chat-records/2026-12-14T1547Z-week7-shock-trace.md": "a49c8da422a6f84f1efdc2ab32b92158fda058db53c74a2e1201355242bd057d",
+  "report/main/chat-records/2026-12-14T1615Z-monday-review.md": "02433b9e66438109c9863ec8daf26c96bf0cf998d2916873dd66b912a937fdc9",
+  "report/main/check_handover.py": "8e5f626634ede1107ffd8dd605d2be8db24ee0f32ddffa669e80b722099a6751",
+  "report/main/first_message.md": "33b1a64a9ee71a0ce6046370587006dc4cd0b87123599dd7c3edbb90bc02fb19",
+  "report/main/handoff-prompt-2026-11-16.md": "dbe449b571ebb142f892e828cac905c59707fa5ac2877cd5297cb2b536238961",
+  "report/main/prompt_check.py": "025118899ff41825a92d9b119b328d301dbc15ce91fa67b6a2ced388196b6bf4",
+  "report/main/tasks/SHA256SUMS": "a4fb6fdf081d82b9f7b07b5164159115857748efcff8f157e64580286c9b0105",
+  "report/main/tasks/confidence-rerun-week-10.txt": "1a3c745c357c211bd92be2da69d89baffb067ad8637a86985692c32e45140f77",
+  "report/main/tasks/confidence-rerun-week-15.txt": "719422f6187d4800b6d926370b0d31a620ec2c27ca18da3a9b84e1e022079724",
+  "report/main/tasks/gate-recheck-2026-12-23.txt": "b37522f1a157c43df4bd608ee21eda19eba1197e3cb47f13e209131315e2b535",
+  "report/main/tasks/manifest.json": "c156685b9e27f437485c70e606f4e31584a42e957abd42a0ef69a35b6ccc8698",
+  "report/main/tasks/monday-upkeep-review.txt": "ecbbd9e0658f336493256696e8a3e02f530236521222aa6bb7a7465276f71379",
+  "report/main/tasks/reference-identity.py": "8ed75eb2f1a9b064cee084705bb05e9a9d0aca6da784c48e4d376b903cd13c57",
+  "report/main/tasks/reference-return-day-check.txt": "a7b43aef6c3c2b440b1d2cc3e4b607bc94b0004e63908384fef927766515d097"
  },
  "gates": [
   {
-   "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-13-sunday-bench.md",
+   "name": "ATTACKER-VS-A12",
+   "cmd": "python3 report/after-reports/avail-fallback-2026-12-15/attacker/compare_a12.py",
    "cwd": ".",
-   "pass_re": "^REPORT GATE: PASS",
+   "pass_re": "^ATTACKER VS A-12: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-13-sunday-bench.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "ATTACKER VS A-12: PASS \u2014 45 pages, 33 table, 2 out-today false, 0 out-today missing, 0 start/sit, 582 rows checked, 2 set aside, 23 pages contradicted; 12-14 pair 3 -> 0, identical on both sides",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-13-sunday-bench.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "ATTACKER VS A-12: PASS \u2014 45 pages, 33 table, 2 out-today false, 0 out-today missing, 0 start/sit, 582 rows checked, 2 set aside, 23 pages contradicted; 12-14 pair 3 -> 0, identical on both sides"
    ]
   },
   {
-   "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-13-sunday-bench.md",
+   "name": "ATTACKER-SELFTEST",
+   "cmd": "python3 report/after-reports/avail-fallback-2026-12-15/attacker/compare_a12.py --selftest",
    "cwd": ".",
-   "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
+   "pass_re": "^SELFTEST: PASS",
    "exit": 0,
-   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
+   "pass_line": "SELFTEST: PASS \u2014 3 of 3 one-value changes caught",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
+    "SELFTEST: PASS \u2014 3 of 3 one-value changes caught"
    ]
   },
   {
-   "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/records_merge_check.py",
+   "name": "HANDOVER",
+   "cmd": "python3 report/main/check_handover.py",
+   "cwd": ".",
+   "pass_re": "^HANDOVER CHECK: PASS",
+   "exit": 0,
+   "pass_line": "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean"
+   ]
+  },
+  {
+   "name": "HANDOVER-SELFTEST",
+   "cmd": "python3 report/main/check_handover.py --selftest",
+   "cwd": ".",
+   "pass_re": "^SELFTEST: PASS",
+   "exit": 0,
+   "pass_line": "SELFTEST: PASS \u2014 the real tree passes, 4 of 4 planted defects caught",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "SELFTEST: PASS \u2014 the real tree passes, 4 of 4 planted defects caught"
+   ]
+  },
+  {
+   "name": "PROMPTS",
+   "cmd": "python3 report/main/prompt_check.py check-all report/main/tasks",
+   "cwd": ".",
+   "pass_re": "^PROMPTS MATCH: PASS",
+   "exit": 0,
+   "pass_line": "PROMPTS MATCH: PASS \u2014 5 of 5 copies equal the scheduler's record byte for byte",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "PROMPTS MATCH: PASS \u2014 5 of 5 copies equal the scheduler's record byte for byte"
+   ]
+  },
+  {
+   "name": "PROMPT-SELFTEST",
+   "cmd": "python3 report/main/prompt_check.py --selftest",
+   "cwd": ".",
+   "pass_re": "^SELFTEST: PASS",
+   "exit": 0,
+   "pass_line": "SELFTEST: PASS \u2014 write ok, exact copy matches, 3 of 3 bad copies caught",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "SELFTEST: PASS \u2014 write ok, exact copy matches, 3 of 3 bad copies caught"
+   ]
+  },
+  {
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 6c9380c9 merges into origin/season/daily (68f7b2ca) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 3eeee1f2 merges into origin/season/daily (59efbdb0) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 6c9380c9 merges into origin/season/daily (68f7b2ca) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 3eeee1f2 merges into origin/season/daily (59efbdb0) with no conflict"
    ]
   },
   {
@@ -59,5 +144,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "6c9380c97790115af0dcf0fe061b238866193d8c"
+ "base_commit": "3eeee1f2f28d8f8ff776e38e7392a31bd0f2ca01"
 }

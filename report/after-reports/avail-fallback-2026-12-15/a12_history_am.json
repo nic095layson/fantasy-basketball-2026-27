@@ -1,0 +1,1147 @@
+{
+ "attack": "A-12",
+ "mode": "history",
+ "made_utc": "2026-12-15T00:56:00Z",
+ "rule": "a player the build's status file lists has its availability; one it does not list is healthy (1.0) (daily_brief.py)",
+ "fingerprint": {
+  "deck_head": "ecb60cb",
+  "kit_sha256": {
+   "scripts/season_deck.py": "110a5ed5274045066e8fed82433526278f8b368cfa7f913dbd60a7d49ca5a8c1",
+   "scripts/redteam/avail_consistency.py": "7854f312b7fcf8ffebdfa6dc132563512042dc4005b50e46b6c752c26adfc1cb"
+  }
+ },
+ "note": "each page was built by the engine of its own day; the fingerprint names the checker's kit",
+ "window": {
+  "glob": "report/season/deck_2026-[0-9][0-9]-[0-9][0-9].html",
+  "first": "report/season/deck_2026-10-20.html",
+  "last": "report/season/deck_2026-12-14.html"
+ },
+ "totals": {
+  "decks": 55,
+  "decks_with_contradictions": 0,
+  "by_kind": {
+   "T": 0,
+   "O": 0,
+   "S": 0,
+   "B": 0,
+   "M": 0
+  },
+  "embedded_status_equals_file": 55,
+  "checked": {
+   "table_rows": 714,
+   "skipped_gone": 0,
+   "out_today": 5,
+   "starters": 270,
+   "swaps": 12,
+   "bench_reasons": 0
+  },
+  "slots_skipped": [
+   "report/season/deck_2026-10-20.html",
+   "report/season/deck_2026-10-21.html",
+   "report/season/deck_2026-10-22.html",
+   "report/season/deck_2026-10-23.html"
+  ]
+ },
+ "rows": [
+  {
+   "deck": "report/season/deck_2026-10-20.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": null,
+    "bench_reasons": 0,
+    "slots": "skipped: no Yahoo slots in the record",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit ec803bb",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-21.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": null,
+    "bench_reasons": 0,
+    "slots": "skipped: no Yahoo slots in the record",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 58535bc",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-22.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": null,
+    "bench_reasons": 0,
+    "slots": "skipped: no Yahoo slots in the record",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit ee3f7fe",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-23.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": null,
+    "bench_reasons": 0,
+    "slots": "skipped: no Yahoo slots in the record",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit b74ed6f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-24.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 4be1760",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-25.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit d887553",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-26.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 5f95841",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-27.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 3,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit a7d7283",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-28.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 2beeb16",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-29.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 1,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 62cfdc6",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-30.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit b7e915f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-10-31.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 4,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 44841fe",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-01.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 3,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit d9d84c6",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-02.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": null,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 463e84f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-03.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 39b38ee",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-04.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 8466c86",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-05.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 3,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": null
+   },
+   "E_source": "file at the page's commit 8408911",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-06.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 24a30f4",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-07.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 4,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit b03b5b4",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-08.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit e0fb268",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-09.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 2686e73",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-10.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 2
+   },
+   "E_source": "file at the page's commit 6da518c",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-11.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 8473ce7",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-12.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit c14c1ec",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-13.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit fc28e54",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-14.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 6,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit ed0b9af",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-16.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 12,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 1,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 12964ec",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-17.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 2,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit e971a0f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-18.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 6
+   },
+   "E_source": "file at the page's commit 2a61d54",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-19.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 1,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 24c4b24",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-20.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 3,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 4c08827",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-21.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 1,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 5279000",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-22.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 2,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 314312d",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-23.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 6,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 0e053c4",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-24.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 6f2058b",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-25.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 8,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit bb3512c",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-26.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 6543e0e",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-27.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 2
+   },
+   "E_source": "file at the page's commit 70e43dc",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-28.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 2,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit bd65b1d",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-29.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 9,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 3c2a4d4",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-11-30.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit b092ef3",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-01.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 7,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 06874f1",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-02.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 1
+   },
+   "E_source": "file at the page's commit 0c97757",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-03.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 106bcbe",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-04.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 92c7f11",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-05.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 45b6b9f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-06.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit b9bf44f",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-07.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 3ef0dbf",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-08.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 4,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 2084416",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-09.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit ea42746",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-10.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 9,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit a7e497e",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-11.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 0,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit a4814bf",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-12.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 6,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 0a55b16",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-13.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 5,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 7fb5c07",
+   "contradictions": 0
+  },
+  {
+   "deck": "report/season/deck_2026-12-14.html",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 1
+   },
+   "E_source": "file at the page's commit 68f7b2c",
+   "contradictions": 0
+  }
+ ]
+}

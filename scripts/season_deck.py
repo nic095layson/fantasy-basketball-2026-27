@@ -401,15 +401,24 @@ def build(paths, date, phase=None):
     # owner 2026-11-02: a starter Out today and the best bench swap for his slot (out_today), from this build's status
     mine_l = next(t for t in league["teams"] if t["seat"] == my_seat)["players"]
     zt = {r["name"]: r.get("z_total") for r in board["board"]}
+    # owner 2026-12-14 ("Queta has a game today - though -. Why are you saying OUT?"): each of my players' status by
+    # THIS build's status file, a player it does not list being healthy (1.0), the brief's own rule (daily_brief:
+    # absent = 1.0). Every availability the deck shows or filters on reads this map, never the 5 AM brief's row, which
+    # in the afternoon is the morning's status (Queta's Sunday rest read as Monday Out).
+    st_by = {r["player"]: r for r in status["rows"]}
+    avail_now = {p["player"]: dict(code=(st_by[p["player"]].get("yahoo_status") if p["player"] in st_by else None),
+                                   availability=(st_by[p["player"]].get("availability") if p["player"] in st_by else 1.0))
+                 for p in mine_l}
+    av_map = {n: v["availability"] for n, v in avail_now.items()}
     out_now = out_today(brief.get("today"), [dict(player=p["player"], slot=p.get("slot") or "BN",
                                                   positions=p.get("positions") or []) for p in mine_l],
-                        {r["player"]: r.get("availability") for r in status["rows"]},
+                        av_map,
                         {p["player"]: zt[rmap[p["player"]]] for p in mine_l if zt.get(rmap[p["player"]]) is not None},
                         ((week_matchup or {}).get("lineup_today") or {}).get("replacements"))
     # owner 2026-11-05: today's bench->starter swaps ranked by this week's categorical need (swap_grid), same inputs
     swap_args = (brief.get("today"), [dict(player=p["player"], slot=p.get("slot") or "BN",
                                            positions=p.get("positions") or []) for p in mine_l],
-                 {r["player"]: r.get("availability") for r in status["rows"]},
+                 av_map,
                  ((week_matchup or {}).get("lineup_today") or {}).get("replacements"),
                  ((week_matchup or {}).get("lineup_today") or {}).get("moves"))
     grid_now = swap_grid(*swap_args)
@@ -489,7 +498,7 @@ def build(paths, date, phase=None):
                 week_matchup=week_matchup, league_table=league_rec, playoff=playoff, faab=faab,
                 # owner 2026-11-09 (runner pick B1): inputs named but absent, so an empty card can say why
                 absent_inputs=sorted(k for k, p in paths.items() if not (p and os.path.exists(p))),
-                punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
+                punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, avail_now=avail_now, out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
                 not_on_board=[dict(player=n, team=own[n][0]) for n in not_on_board],
                 # owner 2026-10-28 ("Rebuild, flag morning parts"): the 3 PM run's rebuild says which parts are the 5 AM run's
                 **({"refresh": {"phase": phase, "not_on_board": not_on_board,
@@ -972,6 +981,10 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
     if(!R) return b.lineup;
     const rows=Object.entries(R).filter(([n,s])=>!["BN","IL","IL+"].includes(s)).map(([n,s])=>[s,n]);
     rows.sort((x,y)=>(SLOTS.indexOf(x[0])-SLOTS.indexOf(y[0]))||x[1].localeCompare(y[1])); return rows; }
+  // owner 2026-12-14 (Gillespie at G and on "Bench:"): the Bench line reads the same record as the lineup rows above
+  function benchNames(){ const R=D.refresh&&D.refresh.lineup_refreshed&&D.week_matchup&&D.week_matchup.lineup_today&&D.week_matchup.lineup_today.slots;
+    if(!R) return b.bench;
+    return Object.entries(R).filter(([n,s])=>["BN","IL","IL+"].includes(s)).map(([n,s])=>n); }
   // owner 2026-11-02: a starter Out today and the best bench swap for his slot, first thing on the tab (out_today)
   const OT=D.out_today||[];
   if(OT.length) p.append(h("div",{class:"card",id:"out-today"},h("h2",{class:"zneg"},"Out today"),
@@ -997,7 +1010,17 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
         " No bench swap adds categories this week; the closest, start "+K.start+" for "+K.sit+", "+(K.d_exp<0?"costs "+Math.abs(K.d_exp).toFixed(3):"adds nothing")+"."),
       noteMore("Valued on this week's matchup, both teams' remaining games counted.", why));
       return {card:card,has:true}; }
-    if(!G.length){ card.append(h("div",{class:"zero"},(D.week_matchup&&D.week_matchup.lineup_today&&D.week_matchup.lineup_today.games_today===false)?"No game for your players today.":"No bench player with a game today fits a starter's slot — nothing to swap.")); return {card:card,has:false}; }
+    // owner 2026-12-14 (pick "Name who and why"): with no swap, name each bench player and why he cannot come in
+    const LT=D.week_matchup&&D.week_matchup.lineup_today;
+    const benchWhy=()=>{ const T={}; (b.today||[]).forEach(r=>{T[r[0]]=r;}); const A=D.avail_now||{};
+      return benchNames().map(n=>{ const av=(n in A)?A[n].availability:(T[n]?T[n][4]:null);
+        return [n, !(T[n]&&T[n][2])?"no game":(av!=null&&av<=0)?"Out":"fits no open slot"]; }); };
+    const zeroText=()=>{ if(LT&&LT.games_today===false) return "No game for your players today.";
+      if(!LT) return "No start/sit record from the 5 AM run — nothing to swap.";
+      const W=benchWhy(); if(!W.length) return "No one on your bench — nothing to swap.";
+      const list=W.map(([n,w])=>n+" "+w).join(", ");
+      return (W.every(([n,w])=>w!=="fits no open slot")?"No bench player can play today: ":"No bench player fits a starter's slot today: ")+list+" — nothing to swap."; };
+    if(!G.length){ card.append(h("div",{class:"zero"},zeroText())); return {card:card,has:false}; }
     G.forEach((r,i)=>card.append(h("p",{class:"decision"},(i+1)+". Start ",h("b",{},r.start),goneChip(r.start)," for "+r.sit+(r.kit?" ★":""),goneChip(r.sit)," ("+(r.slot||"")+"): ",
       h("b",{},sg(r.d_exp)+" categories this week"),(r.small?" (small)":"")+(parts(r)?" — "+parts(r):""))));
     card.append(noteMore("Valued on this week's matchup, both teams' remaining games counted; category changes in P(win) points.", why));
@@ -1060,11 +1083,11 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
         "Structural band ("+D.band_config+"): "+bandLine())),
       h("div",{class:"card"},h("h2",{},"Lineup"),h("div",{class:"tablebox"},h("table",{},
         lineupRows().map(([slot,name])=>h("tr",{},h("td",{},h("span",{class:"chip"},slot)),h("td",{},name,goneChip(name)))))),
-        b.bench.length?h("p",{class:"note"},"Bench: "+b.bench.join(", ")):null),
+        benchNames().length?h("p",{class:"note"},"Bench: "+benchNames().join(", ")):null),
       h("div",{class:"card"},h("h2",{},"Today's games"),
         b.today.length? h("div",{class:"tablebox"},h("table",{},
           h("tr",{},h("th",{},"player"),h("th",{},"game"),h("th",{},"status"),h("th",{class:"num"},"avail"),h("th",{class:"num"},"left/wk")),
-          b.today.map(([pl,tm,g,st,av,left])=>h("tr",{},h("td",{},pl+" ("+tm+")",goneChip(pl)),h("td",{},g),h("td",{},statusChip(st)||"—"),h("td",{class:"num"},f2(av)),h("td",{class:"num"},String(left)))))) : h("div",{class:"zero"},"No games today."),
+          b.today.map(([pl,tm,g,st0,av0,left])=>{ const N=(D.avail_now||{})[pl], st=N?N.code:st0, av=N?N.availability:av0; return h("tr",{},h("td",{},pl+" ("+tm+")",goneChip(pl)),h("td",{},g),h("td",{},statusChip(st)||"—"),h("td",{class:"num"},f2(av)),h("td",{class:"num"},String(left))); }))) : h("div",{class:"zero"},"No games today."),
         ),
       h("div",{class:"card span2"},h("h2",{},"Week "+b.week+" categories (recorded before the week)"),catTbl)));
 })();

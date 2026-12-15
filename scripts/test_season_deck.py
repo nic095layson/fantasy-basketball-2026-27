@@ -1514,6 +1514,95 @@ class AfternoonRefresh(unittest.TestCase):
         p2 = os.path.join(self.d, "am.html"); open(p2, "w", encoding="utf-8").write(html_am)
         self.assertNotIn("no longer on your roster", visible_dom(p2, "Today", "pane-today")["text"])
 
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_afternoon_bench_line_reads_the_same_record_as_its_lineup_rows(self):
+        # owner 2026-12-14 (screenshot: Collin Gillespie at G and on "Bench:"): the 5 AM brief benched Bench Guy and
+        # started Alpha Man; by 3 PM the afternoon record has them the other way round. The lineup rows already read
+        # the afternoon record; the Bench line read the morning brief, so one name stood in both. Both read one record.
+        b = json.load(open(self.fx["brief"])); b["bench"] = ["Bench Guy"]
+        json.dump(b, open(self.fx["brief"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(wm.get("lineup_today") or {}, slots={"Bench Guy": "PG", "Alpha Man": "BN"})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        html, data, _ = SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+        self.assertTrue(data["refresh"]["lineup_refreshed"])
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("Bench: Alpha Man", text)
+        self.assertNotIn("Bench: Bench Guy", text)
+        # the morning page keeps the brief's bench
+        html_am, _, _ = SD.build(self.fx, date="2026-10-21")
+        p2 = os.path.join(self.d, "am.html"); open(p2, "w", encoding="utf-8").write(html_am)
+        self.assertIn("Bench: Bench Guy", visible_dom(p2, "Today", "pane-today")["text"])
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_an_empty_start_sit_card_names_each_bench_player_and_why(self):
+        # owner 2026-12-14 (pick "Name who and why"): "No bench player with a game today fits a starter's slot" read
+        # wrong when the bench player had a game but was Out (Queta). The card names each bench player and the reason.
+        st = json.load(open(self.fx["status"])); st["rows"][0]["availability"] = 0.0
+        json.dump(st, open(self.fx["status"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(date="2026-10-21", games_today=True, moves=[], replacements={},
+                                  slots={"Alpha Man": "BN", "Bench Guy": "BN"})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        html, data, _ = SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+        self.assertEqual(data["swap_grid"], []); self.assertIsNone(data["swap_keep"])
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("No bench player can play today: Alpha Man Out, Bench Guy no game — nothing to swap.", text)
+        self.assertNotIn("No bench player with a game today", text)
+
+    def stale_morning_fixture(self):
+        # owner 2026-12-14 ("Queta has a game today - though -. Why are you saying OUT?"): the 5 AM brief had Queta O
+        # 0.0 (Sunday's rest); the 3 PM status file did not list him, which by the brief's own rule means healthy. The
+        # afternoon deck fell back to the 5 AM value on every surface. Here both players are O 0.0 in the brief and
+        # absent from the 3 PM status file.
+        b = json.load(open(self.fx["brief"]))
+        b["today"] = [["Alpha Man", "DEN", "@ LAL", "O", 0.0, 3], ["Bench Guy", "DAL", "vs BOS", "O", 0.0, 3]]
+        json.dump(b, open(self.fx["brief"], "w"))
+        st = json.load(open(self.fx["status"])); st["rows"] = []; json.dump(st, open(self.fx["status"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(date="2026-10-21", games_today=True, moves=[], slots={"Alpha Man": "PG", "Bench Guy": "BN"},
+                                  replacements={"Alpha Man": dict(slot="PG", candidates=[dict(player="Bench Guy", d_exp=-0.036, cats={})])})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        return SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+
+    def test_a_player_absent_from_the_afternoon_status_file_is_healthy_not_the_mornings_out(self):
+        html, data, _ = self.stale_morning_fixture()
+        self.assertEqual(data["out_today"], [])                                   # Alpha Man is not Out at 3 PM
+        self.assertEqual((data["swap_keep"] or {}).get("start"), "Bench Guy")      # Bench Guy is a live option
+        self.assertEqual(data["avail_now"]["Bench Guy"], dict(code=None, availability=1.0))
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("Alpha Man (DEN)\t@ LAL\t—\t1.00\t3", text)                # Today's games reads the 3 PM status
+        self.assertIn("Bench Guy (DAL)\tvs BOS\t—\t1.00\t3", text)
+
+    def test_an_empty_start_sit_card_gives_the_afternoon_reason_not_the_mornings_out(self):
+        # the same case on the bench-reasons line (#330): Bench Guy, Out in the 5 AM brief and not listed at 3 PM, can
+        # play; with no swap to offer, his reason is that he fits no open slot, not "Out"
+        b = json.load(open(self.fx["brief"]))
+        b["today"] = [["Alpha Man", "DEN", "@ LAL", None, 1.0, 3], ["Bench Guy", "DAL", "vs BOS", "O", 0.0, 3]]
+        json.dump(b, open(self.fx["brief"], "w"))
+        st = json.load(open(self.fx["status"])); st["rows"] = []; json.dump(st, open(self.fx["status"], "w"))
+        wm = week_matchup_record(); wm["phase"] = "pm"
+        wm["lineup_today"] = dict(date="2026-10-21", games_today=True, moves=[], replacements={},
+                                  slots={"Alpha Man": "PG", "Bench Guy": "BN"})
+        p_wm = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p_wm, "w"))
+        html, _, _ = SD.build(dict(self.fx, week_matchup=p_wm), date="2026-10-21", phase="pm")
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("No bench player fits a starter's slot today: Bench Guy fits no open slot — nothing to swap.", text)
+        self.assertNotIn("Bench Guy Out", text)
+
+    def test_a_player_the_afternoon_status_file_flags_keeps_its_flag(self):
+        b = json.load(open(self.fx["brief"])); b["today"] = [["Alpha Man", "DEN", "@ LAL", None, 1.0, 3]]
+        json.dump(b, open(self.fx["brief"], "w"))
+        st = json.load(open(self.fx["status"])); st["rows"][0].update(yahoo_status="O", availability=0.0)
+        json.dump(st, open(self.fx["status"], "w"))
+        _, data, _ = SD.build(self.fx, date="2026-10-21", phase="pm")
+        self.assertEqual(data["avail_now"]["Alpha Man"], dict(code="O", availability=0.0))
+        self.assertEqual([r["player"] for r in data["out_today"]], ["Alpha Man"])
+
     def test_gone_since_morning_folds_accents_and_reads_every_morning_list(self):
         brief = dict(today=[["Karlo Matkovic", "NOP", None, None, 1.0, 2]], lineup=[["F", "Karlo Matkovic"]], bench=["Kyrie Irving"])
         wm = dict(lineup_today=dict(slots={"Karlo Matkovic": "F", "Ty Jerome": "PG"}, moves=[dict(start="Kris Dunn", sit="PJ Washington")]),
