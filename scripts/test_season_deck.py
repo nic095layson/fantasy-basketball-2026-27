@@ -1808,7 +1808,7 @@ class PlainLanguageWeek(WordingPassTwo):
         for g in ("brier card", "brier lead", "lead-only", "mae", "mean p", "hit rate", "stated p", "d-ml-1", "d-rg-1",
                   "minutes candidate", "league matchups scored", "skill"):
             self.assertNotIn(g, text, f"still visible: {g}")
-        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "0.88 healthy"):
+        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "0.75 healthy"):
             self.assertIn(k, hov, f"lost from the hovers: {k}")
         for sh in ("How good were our daily win chances?", "Our miss score", "Scoreboard miss score", "Beat the scoreboard by",
                    "When we said X%, did it happen X% of the time?", "It happened",

@@ -65,7 +65,7 @@ def availability(note):
     if t.startswith("out-"):
         return 0.0
     if "mild" in t:
-        return 0.79
+        return 0.75  # SPEC §2 rule 2 as amended 2026-12-15 (0.79 before; edited by a session that had read the engine)
     if t.endswith("-recovery"):
         return 0.0
     if t.endswith("-risk") or t == "risk" or t == "inj-risk":

@@ -1611,7 +1611,7 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     const f2=(x)=>x==null?"–":x.toFixed(2), f3=(x)=>x==null?"–":x.toFixed(3), pc=(x)=>x==null?"–":x.toFixed(1)+"%";
     const card=h("div",{class:"card"},h("h2",{},"How close were our player projections?"),
       noteMore("Each finished week, every player with 2+ games is checked against what he actually did.",
-        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers: 0.88 healthy, 0.79 minor knock (mild), 0.75 injury risk, 0.00 out. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
+        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers (from week 10): 0.75 healthy, 0.75 minor knock (mild), 0.59 injury risk, 0.00 out or recovery. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
     if(!wks.length){ card.append(h("div",{class:"zero"},absentWhy("accuracy","accuracy.json")||"No week graded yet — the card fills at Monday's intake.")); p.append(card); return; }
     const cols=[["preseason","Draft-day line"],["in_season","Current line"],["candidate_minutes","Test line (minutes trend)"]];
     const L=(w,k)=>{ const l=(w.lines||{})[k]; return l&&l.cats&&l.cats.pts? l.cats.pts : null; };
@@ -1627,7 +1627,7 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     // D-AV-1 (owner 2026-12-15): a row that names its tier is grouped by the name; healthy is 0.75 from week 10, the
     // value risk had in weeks 1-3, so the value map below is for the rows of weeks 1-9 only
     const TIER={"0.80":"Healthy","0.88":"Healthy","0.79":"Minor knock","0.65":"Injury risk","0.75":"Injury risk","0.0":"Out","0.00":"Out","0":"Out"}, tierName=(t)=>TIER[t]||TIER[String(Number(t).toFixed(2))]||t;
-    const TNAME={healthy:"Healthy",mild:"Minor knock",risk:"Injury risk",out:"Out"}, groupOf=(t,v)=>v&&v.tier? (TNAME[v.tier]||v.tier) : tierName(t);
+    const TNAME={healthy:"Healthy",mild:"Minor knock",risk:"Injury risk",out:"Out",recovery:"Out"}, groupOf=(t,v)=>v&&v.tier? (TNAME[v.tier]||v.tier) : tierName(t);
     // owner 2026-12-08 (card pick "4-row summary + detail"): one row per health group first (assumed now = the latest
     // graded week's value, season = every graded week pooled, last 2 wks = the two latest graded weeks pooled), the
     // week-by-week rows behind a closed toggle. The verdict compares the assumption only with the weeks graded under

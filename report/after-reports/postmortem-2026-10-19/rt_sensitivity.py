@@ -21,7 +21,7 @@ def run(args):
     for k,v in patch.get("const",{}).items(): setattr(arena,k,v)
     if "avail" in patch:
         h,r=patch["avail"]; orig=arena.weekly_availability
-        arena.weekly_availability=lambda p,h=h,r=r,orig=orig: (r if orig(p)==0.59 else h if orig(p)==0.75 else orig(p))  # live tiers since the owner's 2026-12-15 pick (0.80/0.65 from 2026-11-16, 0.88/0.75 before)
+        arena.weekly_availability=lambda p,h=h,r=r,orig=orig: {"healthy":h,"risk":r}.get(arena.weekly_tier(p), orig(p))  # by tier NAME since the owner's 2026-12-15 picks (healthy and mild share 0.75; value keys before)
     if patch.get("fixed_bracket"):
         def fixed_champion(top, week_result):  # the bracket that shipped until 2026-10-15: no reseed after round 1
             qf=[(top[0],top[7]),(top[3],top[4]),(top[1],top[6]),(top[2],top[5])]
@@ -87,7 +87,7 @@ if __name__=="__main__":
     jobs=[(n,p,sd) for n,p in VARIANTS.items() for sd in SEEDS]
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(run,jobs))
     # harness self-check: the baseline must reproduce league_sim's 10,000-season figures within 3 SE on both seeds
-    ref={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}_w17r_av0_t7559_s11.json"))["teams"]["10"]["champ"] for sd in SEEDS}  # the live engine's reference (_av0: recovery/out 0.0, 2026-10-21; _t8065: tiers 0.80/0.65, 2026-11-16)
+    ref={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}_w17r_av0_t7559_m75_s11.json"))["teams"]["10"]["champ"] for sd in SEEDS}  # the live engine's reference (_av0: recovery/out 0.0, 2026-10-21; _t8065: tiers 0.80/0.65, 2026-11-16)
     ref_old={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}.json"))["teams"]["10"]["champ"] for sd in SEEDS}
     out={}
     for n,sd,c,p,allc in R: out.setdefault(n,{})[sd]=dict(title=round(c,2),playoff=round(p,2),all=allc)

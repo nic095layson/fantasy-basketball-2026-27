@@ -98,14 +98,15 @@ VALUE_TIER = {"0.88": "healthy", "0.80": "healthy", "0.75": "risk", "0.65": "ris
 
 def availability_pool(weeks, live=None):
     """weeks: the accuracy card's availability dicts, {tier: {assumed, played, team_games}}. live: {tier name: live
-    key} (tier_keys()); with it, a tier's rows under an earlier value pool with its live-value rows, keyed and judged
-    by the live value, with the team games per recorded value under pooled_from (Council 2026-11-16, owner "proceed
+    value} (tier_values()); with it, a tier's rows under an earlier value pool with its live rows, keyed by the tier
+    name (owner 2026-12-15: healthy and mild share 0.75) and judged by the live value, with the team games per recorded value under pooled_from (Council 2026-11-16, owner "proceed
     with their vote": the share played is the players', not the assumption's). Without it, pooled by value only."""
     acc = {}
     for w in weeks:
         for t, a in w.items():
-            k = live.get(a.get("tier") or VALUE_TIER.get(t), t) if live else t
-            r = acc.setdefault(k, dict(assumed=float(k) if k != t else a["assumed"], played=0, team_games=0, by={}))
+            name = a.get("tier") or VALUE_TIER.get(t)
+            k = name if live and name in live else t
+            r = acc.setdefault(k, dict(assumed=live[k] if k != t else a["assumed"], played=0, team_games=0, by={}))
             r["played"] += a["played"]; r["team_games"] += a["team_games"]
             r["by"][t] = r["by"].get(t, 0) + a["team_games"]
     out = {}
@@ -121,18 +122,18 @@ def availability_pool(weeks, live=None):
     return out
 
 
-def tier_keys():
-    """The accuracy card's availability keys for healthy, risk and mild: the simulator's assumed shares, as strings."""
+def tier_values():
+    """{healthy, risk, mild: the simulator's live assumed share}, from the engine's named tiers (arena.WEEKLY_TIERS;
+    owner 2026-12-15 "Set to 0.75, = healthy": two tiers share a value, so the pool is keyed by name)."""
     import co_gm as CG
-    k = lambda note: f"{CG.arena.weekly_availability({'note': note}):.2f}"
-    return dict(healthy=k(""), **{t: k(n) for t, n in TAG_NOTES.items()})
+    return {t: CG.arena.WEEKLY_TIERS[t] for t in ("healthy", "risk", "mild")}
 
 
 def board_comparison(avail, instruments, keys=None):
     """avail: availability_pool's output; instruments: {tier: {deck, simulator, kit}} relative to healthy. Returns
     {tier: {measured, se, n, deck, simulator, kit, within_2se: {instrument: bool | None}}}; a tier or a healthy pool
     with no team games carries measured None and a note, never a guess."""
-    keys = keys or tier_keys()
+    keys = keys or {t: t for t in ("healthy", "risk", "mild")}
     h = avail.get(keys["healthy"]); out = {}
     for t in ("risk", "mild"):
         a = avail.get(keys[t]); inst = instruments.get(t, {})
@@ -318,7 +319,7 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
     shock = shock_estimate([{c: r[c] for c in COUNTING} for r in rows], boots=boots, seed=week) if rows else dict(n=0, shock=None, se=None, note="no team-weeks")
     acc = json.load(open(accuracy, encoding="utf-8"))["weeks"] if os.path.exists(accuracy) else {}
     avail = availability_pool([acc[k]["availability"] for k in sorted(acc, key=int) if int(k) <= week and acc[k].get("availability")],
-                              live=tier_keys())
+                              live=tier_values())
     import co_gm as CG
     rec = dict(week=week, weeks_used=weeks_used, status=proposal_status(len(weeks_used)), notes=notes,
                team_week_shock=dict(live=CG.arena.TEAM_WEEK_SHOCK, **shock, level_relative=level_relative(shock, level(rows))),
@@ -329,7 +330,7 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
                board_comparison=board_comparison(avail, board_instruments()),
                method=dict(shock="f = mean over 7 counting cats of actual/mu per team-week; Var(f) = shock^2 + mean(mean_c var/mu^2)/7 "
                                  "(cats independent under no shock, A2); shock = sqrt(excess); bootstrap SE over team-weeks",
-                           availability="pooled share of team games played per tier, binomial SE, keyed and judged by the tier's live "
+                           availability="pooled share of team games played per tier, binomial SE, keyed by tier name and judged by the tier's live "
                                         "value; weeks under an earlier value pool in (pooled_from, Council 2026-11-16); from report/accuracy.json",
                            board_comparison="realized tier/healthy ratio, delta-method SE, beside deck, simulator and kit-board ratios; frozen preseason tags",
                            inputs="data/weeks/week_N.json actuals; report/accuracy/lines_weekN.csv + state_weekN.json for the model",
@@ -359,7 +360,7 @@ def render(out_dir):
           "| through week | tier (live) | measured | SE | n | live within 2 SE |", "|---|---|---|---|---|---|"]
     for r in recs:
         for t, a in sorted(r["weekly_availability"].items()):
-            L.append(f"| {r['week']} | {a['live']:.2f} | {a['measured']:.3f} | {a['se']:.3f} | {a['n']} | {'yes' if a['live_within_2se'] else 'no'} |")
+            L.append(f"| {r['week']} | {VALUE_TIER.get(t, t)} {a['live']:.2f} | {a['measured']:.3f} | {a['se']:.3f} | {a['n']} | {'yes' if a['live_within_2se'] else 'no'} |")
     L += ["", "## board comparison (realized ratio to healthy, beside each instrument's discount)", "",
           "| through week | tier | measured | SE | n | deck board | simulator | kit board | within 2 SE (deck / sim / kit) |",
           "|---|---|---|---|---|---|---|---|---|"]

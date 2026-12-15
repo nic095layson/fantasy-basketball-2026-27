@@ -75,14 +75,15 @@ class Availability(unittest.TestCase):
         weeks = [{"0.88": dict(assumed=0.88, played=670, team_games=809), "0.75": dict(assumed=0.75, played=55, team_games=96),
                   "0.79": dict(assumed=0.79, played=5, team_games=6), "0.00": dict(assumed=0.0, played=1, team_games=20)},
                  {"0.80": dict(assumed=0.80, played=700, team_games=800), "0.65": dict(assumed=0.65, played=60, team_games=100)}]
-        a = FC.availability_pool(weeks, live=dict(healthy="0.80", risk="0.65", mild="0.79"))
-        self.assertEqual(sorted(a), ["0.00", "0.65", "0.79", "0.80"])
+        # keyed by tier name since the owner's 2026-12-15 "Set to 0.75, = healthy" (value keys before)
+        a = FC.availability_pool(weeks, live=dict(healthy=0.80, risk=0.65, mild=0.79))
+        self.assertEqual(sorted(a), ["0.00", "healthy", "mild", "risk"])
         p = (670 + 700) / (809 + 800)
-        self.assertAlmostEqual(a["0.80"]["measured"], p); self.assertEqual(a["0.80"]["n"], 1609)
-        self.assertEqual(a["0.80"]["live"], 0.80); self.assertFalse(a["0.80"]["live_within_2se"])  # 0.80 vs ~0.852: ~5.8 SE
-        self.assertEqual(a["0.80"]["pooled_from"], {"0.88": 809, "0.80": 800})
-        self.assertEqual(a["0.65"]["pooled_from"], {"0.75": 96, "0.65": 100}); self.assertEqual(a["0.65"]["live"], 0.65)
-        self.assertEqual(a["0.79"]["n"], 6); self.assertEqual(a["0.00"]["n"], 20)   # untouched tiers stay as they were
+        self.assertAlmostEqual(a["healthy"]["measured"], p); self.assertEqual(a["healthy"]["n"], 1609)
+        self.assertEqual(a["healthy"]["live"], 0.80); self.assertFalse(a["healthy"]["live_within_2se"])  # 0.80 vs ~0.852: ~5.8 SE
+        self.assertEqual(a["healthy"]["pooled_from"], {"0.88": 809, "0.80": 800})
+        self.assertEqual(a["risk"]["pooled_from"], {"0.75": 96, "0.65": 100}); self.assertEqual(a["risk"]["live"], 0.65)
+        self.assertEqual(a["mild"]["n"], 6); self.assertEqual(a["0.00"]["n"], 20)   # untouched tiers stay as they were
 
     def test_without_live_keys_the_pool_is_by_value_as_before(self):
         a = FC.availability_pool([{"0.88": dict(assumed=0.88, played=7, team_games=8)}, {"0.80": dict(assumed=0.8, played=3, team_games=4)}])
@@ -96,9 +97,23 @@ class TierField(unittest.TestCase):
         weeks = [{"0.75": dict(assumed=0.75, played=55, team_games=96)},
                  {"0.75": dict(assumed=0.75, played=700, team_games=900, tier="healthy"),
                   "0.59": dict(assumed=0.59, played=60, team_games=100, tier="risk")}]
-        a = FC.availability_pool(weeks, live=dict(healthy="0.75", risk="0.59", mild="0.79"))
-        self.assertEqual(a["0.75"]["n"], 900); self.assertEqual(a["0.75"]["played"], 700)
-        self.assertEqual(a["0.59"]["n"], 196); self.assertEqual(a["0.59"]["pooled_from"], {"0.75": 96, "0.59": 100})
+        a = FC.availability_pool(weeks, live=dict(healthy=0.75, risk=0.59, mild=0.79))
+        self.assertEqual(a["healthy"]["n"], 900); self.assertEqual(a["healthy"]["played"], 700)
+        self.assertEqual(a["risk"]["n"], 196); self.assertEqual(a["risk"]["pooled_from"], {"0.75": 96, "0.59": 100})
+
+    def test_healthy_and_mild_at_one_value_pool_apart(self):
+        # owner 2026-12-15 "Set to 0.75, = healthy": from week 10 rows are keyed by tier name, and the pool keeps them apart
+        weeks = [{"0.80": dict(assumed=0.8, played=80, team_games=100), "0.79": dict(assumed=0.79, played=8, team_games=10)},
+                 {"healthy": dict(assumed=0.75, played=70, team_games=100, tier="healthy"),
+                  "mild": dict(assumed=0.75, played=9, team_games=10, tier="mild")}]
+        a = FC.availability_pool(weeks, live=dict(healthy=0.75, risk=0.59, mild=0.75))
+        self.assertEqual((a["healthy"]["n"], a["healthy"]["live"]), (200, 0.75))
+        self.assertEqual((a["mild"]["n"], a["mild"]["played"], a["mild"]["live"]), (20, 17, 0.75))
+        self.assertEqual(a["mild"]["pooled_from"], {"0.79": 10, "mild": 10})
+
+    def test_the_live_tiers_are_the_engines_named_tiers(self):
+        import co_gm as CG
+        self.assertEqual(FC.tier_values(), {t: CG.arena.WEEKLY_TIERS[t] for t in ("healthy", "risk", "mild")})
 
 
 class Gate(unittest.TestCase):
