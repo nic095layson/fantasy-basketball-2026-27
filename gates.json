@@ -1,7 +1,7 @@
 {
- "ran_at_utc": "2026-12-15T21:23:29Z",
+ "ran_at_utc": "2026-12-15T21:27:23Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "6c7d752339b34cc7cb1c301517a85f19e99d63818399da3149c248c0e1cf0887",
+  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "d04ad6e657ae97a021c84804eb72cbe58c2e62ee792addeb8388cf579e940dee",
   "report/after-reports/redteam-2026-12-15-tiers/sweep.json": "afa0a5bd5c513f5218fe618b815216b8acb6208ae57942b30f13b5345a359820"
  },
  "gates": [
@@ -37,11 +37,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 095b5127 merges into origin/season/daily (69de01fe) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 3d9ba35c merges into origin/season/daily (69de01fe) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 095b5127 merges into origin/season/daily (69de01fe) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 3d9ba35c merges into origin/season/daily (69de01fe) with no conflict"
    ]
   },
   {
@@ -50,11 +50,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 095b5127 merges into origin/season/daily (69de01fe) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 3d9ba35c merges into origin/season/daily (69de01fe) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 095b5127 merges into origin/season/daily (69de01fe) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 3d9ba35c merges into origin/season/daily (69de01fe) with no conflict"
    ]
   },
   {
@@ -112,5 +112,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "095b5127b29456b565756172b4affb83111a9154"
+ "base_commit": "3d9ba35c67385575420b41e67349bc283654b79a"
 }
