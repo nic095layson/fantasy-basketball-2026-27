@@ -58,6 +58,30 @@ class Gate(unittest.TestCase):
         self.assertEqual(SF.check(rows), [])
 
 
+class Floor(unittest.TestCase):
+    """D-HO-2 (owner 2026-12-15, "Fail under 10 rows"): a file with fewer than 10 rows fails the gate. A pull that lost
+    the status field reads every player healthy; the 104 files on season/daily (10-15 to 12-14) hold 16 to 53 rows."""
+    def rows(self, n):
+        return [{"player": f"P{i}", "yahoo_status": "Q", "availability": 0.5, "receipts": [RECEIPT]} for i in range(n)]
+
+    def test_nine_rows_fail(self):
+        problems = SF.gate(self.rows(9))
+        self.assertTrue(problems and "9 row" in problems[0], problems)
+
+    def test_no_rows_fail(self):
+        self.assertTrue(SF.gate([]))
+
+    def test_ten_dated_rows_pass(self):
+        self.assertEqual(SF.gate(self.rows(10)), [])
+
+    def test_the_floor_keeps_the_receipt_check(self):
+        rows = self.rows(10); rows[0]["receipts"] = []
+        self.assertEqual(len(SF.gate(rows)), 1)
+
+    def test_the_floor_is_ten(self):
+        self.assertEqual(SF.MIN_ROWS, 10)
+
+
 class Probable(unittest.TestCase):
     """2026-10-19: Yahoo's P (probable) letter appeared on the owner's rosters paste (Stephen Curry); tiered 0.75 as
     a stated default (D-IS-6), between Q (0.50) and healthy (1.00). An unknown letter still refuses."""
@@ -112,7 +136,9 @@ class LedgerRow(unittest.TestCase):
         import json, subprocess, tempfile
         d = tempfile.mkdtemp(); st = os.path.join(d, "status_2026-10-23.json"); led = os.path.join(d, "ledger.jsonl")
         with open(st, "w") as f:
-            json.dump({"date": "2026-10-23", "rows": []}, f)
+            # D-HO-2 (2026-12-15): an empty file now fails the floor; the ledger row is tested on a passing file
+            json.dump({"date": "2026-10-23", "rows": [{"player": f"P{i}", "yahoo_status": "Q", "availability": 0.5,
+                                                         "receipts": [RECEIPT]} for i in range(10)]}, f)
         env = {k: v for k, v in os.environ.items() if k != "KIT_LEDGER_PARENT"}
         p = subprocess.run([sys.executable, SF.__file__, "--check", st, "--ledger", led], capture_output=True, text=True, env=env)
         self.assertIn("STATUS GATE: PASS", p.stdout)

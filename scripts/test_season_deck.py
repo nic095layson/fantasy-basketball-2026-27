@@ -1552,6 +1552,41 @@ class AfternoonRefresh(unittest.TestCase):
         self.assertIn("No bench player can play today: Alpha Man Out, Bench Guy no game — nothing to swap.", text)
         self.assertNotIn("No bench player with a game today", text)
 
+    def three_pm_roster_fixture(self):
+        # D-HO-1 (owner 2026-12-15, "proceed with Fixes #'s 2 - 6"): the 3 PM page's Today's games table listed the 5 AM
+        # roster. Here, after 5 AM, New Guy was added (BN, LAL) and Alpha Man went to IL; the 5 AM brief lists only Alpha.
+        lg = json.load(open(self.fx["league_state"]))
+        me = lg["teams"][0]["players"]
+        me[0]["slot"] = "IL"
+        me.append(dict(player="New Guy", slot="BN", status=None, positions=["SF"], yahoo_nba_team="LAL"))
+        json.dump(lg, open(self.fx["league_state"], "w"))
+        b = json.load(open(self.fx["brief"])); b["today"] = [["Alpha Man", "DEN", "@ LAL", None, 1.0, 3]]
+        json.dump(b, open(self.fx["brief"], "w"))
+        g = os.path.join(self.d, "games.csv")
+        open(g, "w").write("date,visitor,home\n2026-10-21,DEN,LAL\n2026-10-23,LAL,SAC\n2026-10-25,DAL,LAL\n")
+        return dict(self.fx, games=g)
+
+    def test_the_afternoon_table_lists_the_3pm_roster_not_the_5am_one(self):
+        _, data, _ = SD.build(self.three_pm_roster_fixture(), date="2026-10-21", phase="pm")
+        names = [r[0] for r in data["today_now"]]
+        self.assertIn("New Guy", names)                                  # added after 5 AM: listed, with his game
+        self.assertNotIn("Alpha Man", names)                             # to IL after 5 AM: no longer listed
+        row = next(r for r in data["today_now"] if r[0] == "New Guy")
+        self.assertEqual(row[1:3], ["LAL", "vs DEN"]); self.assertEqual(row[5], 3)   # 10-21, 10-23, 10-25 this week
+        self.assertEqual(data["refresh"]["to_il"], ["Alpha Man"])
+
+    def test_the_morning_build_keeps_the_briefs_table(self):
+        _, data, _ = SD.build(self.fx, date="2026-10-21")   # a morning build refuses a player off the board
+        self.assertNotIn("today_now", data)
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_afternoon_page_shows_the_3pm_table(self):
+        html, _, _ = SD.build(self.three_pm_roster_fixture(), date="2026-10-21", phase="pm")
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        text = visible_dom(p, "Today", "pane-today")["text"]
+        self.assertIn("New Guy (LAL)\tvs DEN\t—\t1.00\t3", text)
+        self.assertNotIn("Alpha Man (DEN)\t@ LAL", text)
+
     def stale_morning_fixture(self):
         # owner 2026-12-14 ("Queta has a game today - though -. Why are you saying OUT?"): the 5 AM brief had Queta O
         # 0.0 (Sunday's rest); the 3 PM status file did not list him, which by the brief's own rule means healthy. The

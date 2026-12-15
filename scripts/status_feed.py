@@ -110,6 +110,19 @@ def build(state, espn=None, espn_attempt=None, overrides=None):
     return rows
 
 
+# D-HO-2 (owner 2026-12-15, "Fail under 10 rows"): a status file this thin is a broken pull, not a healthy league. A pull
+# that lost the status field would read every player healthy (daily_brief: no row = 1.0) and pass the receipt check.
+# Basis: the 104 files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42).
+MIN_ROWS = 10
+
+
+def gate(rows):
+    """The status gate: the row floor, then the receipt check."""
+    floor = [f"{len(rows)} row(s), under the floor of {MIN_ROWS}: a pull that lost the status field reads every player healthy"] \
+        if len(rows) < MIN_ROWS else []
+    return floor + check(rows)
+
+
 def check(rows):
     problems = []
     for r in rows:
@@ -144,7 +157,7 @@ def main():
             print("STATUS GATE: FAIL — no status file"); led("FAIL", "no status file")
             sys.exit(1)
         rec = json.load(open(path, encoding="utf-8"))
-        problems = check(rec["rows"])
+        problems = gate(rec["rows"])
         if problems:
             print(f"STATUS GATE: FAIL — {os.path.basename(path)}")
             for p in problems:

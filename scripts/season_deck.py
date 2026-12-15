@@ -95,6 +95,38 @@ def default_paths(date, phase="am"):
                 espn_injuries=os.path.join(KIT, "data", "status", f"espn_injuries_{date}{sfx}.json"))
 
 
+def today_rows_now(brief_today, mine, date, games_path, by_board=None):
+    """D-HO-1 (owner 2026-12-15, "proceed with Fixes #'s 2 - 6"): the afternoon's Today's games rows from THIS build's
+    roster, not the 5 AM brief's. A player the brief lists keeps his brief row (the page reads his status from the
+    build's own status file); a player added since 5 AM gets a row built the brief's way (daily_brief: today's game from
+    the dated schedule, games left from today to the week's end); a player in an IL slot now is left out, as the brief
+    leaves IL players out. Returns (rows, names moved to IL since the morning)."""
+    import co_gm as CG
+    brief_today = brief_today or []
+    have = {r[0]: r for r in brief_today}
+    games = CG.load_games(games_path)
+    _, _, wend = CG.week_of(date)
+    today = {}
+    for d, v, h in games:
+        if d == date:
+            v, h = CG.TEAM_CODE.get(v, v), CG.TEAM_CODE.get(h, h)
+            today[v] = f"@ {h}"; today[h] = f"vs {v}"
+    left = CG.games_left(games, date, wend)
+    rows, to_il = [], []
+    for p in mine:
+        n = p["player"]
+        if p.get("slot") == "IL":
+            if n in have:
+                to_il.append(n)
+            continue
+        if n in have:
+            rows.append(have[n]); continue
+        team = p.get("yahoo_nba_team") or ((by_board or {}).get(n) or {}).get("team")
+        rows.append([n, team, today.get(team), None, 1.0, left.get(team, 0)])
+    gone = [r for r in brief_today if r[0] not in {p["player"] for p in mine}]   # dropped since 5 AM: kept, marked
+    return rows + gone, to_il
+
+
 def afternoon_lineup_refresh(date, briefs_dir=None):
     """Owner 2026-11-06 ("would it be more efficient to have both runs conduct the same pull?" -> pick "refresh the
     lineup side only"): the 3 PM build recomputes the week-matchup record — today's lineup, the start/sit pairs, this
@@ -423,6 +455,12 @@ def build(paths, date, phase=None):
                  ((week_matchup or {}).get("lineup_today") or {}).get("moves"))
     grid_now = swap_grid(*swap_args)
     keep_now = swap_keep(*swap_args)   # owner 2026-11-18: no swap helps -> keep the lineup, naming the closest
+    # D-HO-1 (owner 2026-12-15): the 3 PM page's Today's games rows are the 3 PM roster's, not the 5 AM brief's
+    today_now = None
+    if phase == "pm":
+        brow = {r["name"]: r for r in board["board"]}
+        today_now = today_rows_now(brief.get("today"), mine_l, date, paths.get("games") or co_gm.GAMES,
+                                   {p["player"]: brow.get(rmap.get(p["player"], p["player"])) for p in mine_l})
     for r in board["board"]:
         o = own.get(r["name"])
         r["owner"] = o[0] if o else None; r["seat"] = o[1] if o else None
@@ -498,13 +536,14 @@ def build(paths, date, phase=None):
                 week_matchup=week_matchup, league_table=league_rec, playoff=playoff, faab=faab,
                 # owner 2026-11-09 (runner pick B1): inputs named but absent, so an empty card can say why
                 absent_inputs=sorted(k for k, p in paths.items() if not (p and os.path.exists(p))),
-                punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, avail_now=avail_now, out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
+                punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, avail_now=avail_now, **({"today_now": today_now[0]} if today_now else {}), out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
                 not_on_board=[dict(player=n, team=own[n][0]) for n in not_on_board],
                 # owner 2026-10-28 ("Rebuild, flag morning parts"): the 3 PM run's rebuild says which parts are the 5 AM run's
                 **({"refresh": {"phase": phase, "not_on_board": not_on_board,
                                 # owner 2026-11-06 ("why does Today still show Matkovic?", "please build it"): the morning brief's
                                 # names that the afternoon roster no longer carries — the page marks their lines, recomputes nothing
                                 "gone": gone_since_morning(brief, week_matchup, mine_l),
+                                "to_il": today_now[1] if today_now else [],
                                 # owner 2026-11-06: True when the week-matchup record is the afternoon's own
                                 "lineup_refreshed": bool(week_matchup and week_matchup.get("phase") == "pm")}} if phase == "pm" else {}),
                 config=dict(cats=["FG%", "FT%", "3PM", "PTS", "REB", "AST", "STL", "BLK", "TOV"],
@@ -1085,9 +1124,9 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
         lineupRows().map(([slot,name])=>h("tr",{},h("td",{},h("span",{class:"chip"},slot)),h("td",{},name,goneChip(name)))))),
         benchNames().length?h("p",{class:"note"},"Bench: "+benchNames().join(", ")):null),
       h("div",{class:"card"},h("h2",{},"Today's games"),
-        b.today.length? h("div",{class:"tablebox"},h("table",{},
+        (D.today_now||b.today).length? h("div",{class:"tablebox"},h("table",{},
           h("tr",{},h("th",{},"player"),h("th",{},"game"),h("th",{},"status"),h("th",{class:"num"},"avail"),h("th",{class:"num"},"left/wk")),
-          b.today.map(([pl,tm,g,st0,av0,left])=>{ const N=(D.avail_now||{})[pl], st=N?N.code:st0, av=N?N.availability:av0; return h("tr",{},h("td",{},pl+" ("+tm+")",goneChip(pl)),h("td",{},g),h("td",{},statusChip(st)||"—"),h("td",{class:"num"},f2(av)),h("td",{class:"num"},String(left))); }))) : h("div",{class:"zero"},"No games today."),
+          (D.today_now||b.today).map(([pl,tm,g,st0,av0,left])=>{ const N=(D.avail_now||{})[pl], st=N?N.code:st0, av=N?N.availability:av0; return h("tr",{},h("td",{},pl+" ("+tm+")",goneChip(pl)),h("td",{},g),h("td",{},statusChip(st)||"—"),h("td",{class:"num"},f2(av)),h("td",{class:"num"},String(left))); }))) : h("div",{class:"zero"},"No games today."),
         ),
       h("div",{class:"card span2"},h("h2",{},"Week "+b.week+" categories (recorded before the week)"),catTbl)));
 })();
