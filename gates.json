@@ -1,9 +1,17 @@
 {
- "ran_at_utc": "2026-12-14T23:58:26Z",
- "inputs": {},
+ "ran_at_utc": "2026-12-15T00:50:12Z",
+ "inputs": {
+  "scripts/season_deck.py": "110a5ed5274045066e8fed82433526278f8b368cfa7f913dbd60a7d49ca5a8c1",
+  "scripts/test_season_deck.py": "3b1948ac3b78bbb0d8fe2dae411bb2a3d990d2478f6c2947f1921a62bb495116",
+  "scripts/redteam/avail_consistency.py": "42ee23111b9aa22497d936dc9ef9bdee7d0caf9aa1d19e1f1ddff8a0a7eb6de7",
+  "scripts/test_redteam_avail.py": "e469ac0623dabfc3448c4f4b2b3344dfdcf053588764a8d05782dbc67b09556f",
+  "scripts/redteam/attacks.json": "924f6eca20ecfbc216bd5677d09eada407272a0acb0a69652643891fc05c2952",
+  "report/after-reports/avail-fallback-2026-12-15/a12.json": "7c36944d6c6de81aac5848a6629596d636c529f8f2e5c71f0d16ae23eaf58bbb",
+  "report/corrections-log.md": "150c5677e55dcd500c201ad68773bee0b7cf21424ba423bb50c3a8778551ba8f"
+ },
  "gates": [
   {
-   "name": "STARTSIT-WHY",
+   "name": "AVAIL-NOW deck tests",
    "cmd": "python3 -m unittest scripts.test_season_deck",
    "cwd": ".",
    "pass_re": "^OK",
@@ -13,8 +21,79 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 264 tests in 133.547s",
+    "Ran 267 tests in 154.003s",
     "OK"
+   ]
+  },
+  {
+   "name": "A-12 checker tests",
+   "cmd": "python3 -m unittest scripts.test_redteam_avail",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 13 tests in 9.358s",
+    "OK"
+   ]
+  },
+  {
+   "name": "attack runner tests",
+   "cmd": "python3 -m unittest scripts.test_redteam_attacks",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 16 tests in 1.219s",
+    "OK"
+   ]
+  },
+  {
+   "name": "deck render and claims tests",
+   "cmd": "python3 -m unittest scripts.test_deck_render_check scripts.test_check_claims",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 17 tests in 5.708s",
+    "OK"
+   ]
+  },
+  {
+   "name": "redteam attacks",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck ../yahoo-fantasy-basketball",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "redteam constants",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
    ]
   },
   {
@@ -33,5 +112,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "675a0135f72c5e99799bbaa52931f4bfd2d45f5a"
+ "base_commit": "f8bf474c79c0de1f50462ecc5aeea1d7a88b3571"
 }
