@@ -1,0 +1,149 @@
+{
+ "attack": "A-12",
+ "mode": "rebuild",
+ "made_utc": "2026-12-15T00:36:38Z",
+ "rule": "a player the build's status file lists has its availability; one it does not list is healthy (1.0) (daily_brief.py)",
+ "fingerprint": {
+  "deck_head": "ecb60cb",
+  "kit_sha256": {
+   "scripts/season_deck.py": "110a5ed5274045066e8fed82433526278f8b368cfa7f913dbd60a7d49ca5a8c1",
+   "scripts/redteam/avail_consistency.py": "42ee23111b9aa22497d936dc9ef9bdee7d0caf9aa1d19e1f1ddff8a0a7eb6de7"
+  }
+ },
+ "verdict": "PASS",
+ "records_rev": "origin/season/daily",
+ "records_commit": "59efbdb",
+ "inputs": {
+  "same": [
+   "accuracy",
+   "board",
+   "brief",
+   "calibration",
+   "decision_card",
+   "draft_check",
+   "espn_injuries",
+   "form",
+   "games",
+   "league",
+   "league_schedule",
+   "league_state",
+   "league_tx",
+   "lineup",
+   "matchup_live",
+   "scores",
+   "season_lines",
+   "status",
+   "sweep",
+   "week_matchup",
+   "yahoo_pull"
+  ],
+  "differ": [],
+  "note": "week_matchup_<date>_pm is re-computed by the build's 3 PM lineup refresh, so it may differ"
+ },
+ "totals": {
+  "decks": 2,
+  "decks_with_contradictions": 1,
+  "by_kind": {
+   "T": 3,
+   "O": 0,
+   "S": 0,
+   "B": 0,
+   "M": 1
+  },
+  "embedded_status_equals_file": 2,
+  "checked": {
+   "table_rows": 26,
+   "skipped_gone": 0,
+   "out_today": 0,
+   "starters": 20,
+   "swaps": 1,
+   "bench_reasons": 0
+  },
+  "slots_skipped": []
+ },
+ "rows": [
+  {
+   "deck": "report/season/deck_2026-12-14_pm.html as published (59efbdb)",
+   "T": [
+    {
+     "player": "Kyrie Irving",
+     "shown": [
+      "D",
+      "0.25"
+     ],
+     "status_file": [
+      "O",
+      "0.00"
+     ]
+    },
+    {
+     "player": "Neemias Queta",
+     "shown": [
+      "O",
+      "0.00"
+     ],
+     "status_file": [
+      "—",
+      "1.00"
+     ]
+    },
+    {
+     "player": "Tyrese Haliburton",
+     "shown": [
+      "O",
+      "0.00"
+     ],
+     "status_file": [
+      "Q",
+      "0.50"
+     ]
+    }
+   ],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [
+    {
+     "best_allowed": [
+      "Neemias Queta",
+      "PJ Washington",
+      -0.036
+     ],
+     "best_shown": null
+    }
+   ],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 0
+   },
+   "E_source": "file at the page's commit 59efbdb",
+   "contradictions": 4
+  },
+  {
+   "deck": "report/season/deck_2026-12-14_pm.html re-built with this kit's scripts",
+   "T": [],
+   "O": [],
+   "S": [],
+   "B": [],
+   "M": [],
+   "E": true,
+   "checked": {
+    "table_rows": 13,
+    "skipped_gone": 0,
+    "starters": 10,
+    "bench_reasons": 0,
+    "slots": "judged",
+    "out_today": 0,
+    "swaps": 1
+   },
+   "E_source": "file on disk",
+   "contradictions": 0
+  }
+ ]
+}
