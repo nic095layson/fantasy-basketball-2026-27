@@ -1,0 +1,2919 @@
+{
+ "checker": "independent attacker, attack_a12 (session model label withheld)",
+ "run_date": "2026-12-15",
+ "inputs": {
+  "published_pages": "history/deck_<date>_pm.html (45 pages, 2026-10-29..2026-12-14; 2026-11-15 and 2026-12-07 absent)",
+  "rebuilt_page": "pair/rebuilt_2026-12-14_pm.html with pair/status_2026-12-14_pm.json",
+  "pair_published_identity": "pair/published_2026-12-14_pm.html is byte-identical to history/deck_2026-12-14_pm.html (sha256 ab273d6e...b2558f) and pair/status_2026-12-14_pm.json to history/status_2026-12-14_pm.json (sha256 3ed473f4...094a6f); it is entry 'published_2026-12-14' and is counted once."
+ },
+ "method": {
+  "render": "Python Playwright, headless Chromium at the given executable; file:// URLs; all non-file/data/blob requests aborted (no network; Google Fonts blocked, no page JS errors); text read with textContent (script/style excluded) from the Today pane.",
+  "rule": "name looked up exactly (string equality) in status rows; listed -> (yahoo_status, availability); not listed -> (no code, 1.0). Matching is by name only, not by the fantasy_team column.",
+  "table_compare": "shown status must equal the rule code, with the em dash for no code; shown avail string must equal format(rule_availability, '.2f'). Player name = cell text minus chips minus the trailing ' (TEAM)'. One contradiction per row; fields_wrong lists status/avail.",
+  "set_aside": "rows whose player cell contains 'no longer on your roster' are set aside and reported, not counted.",
+  "out_today": "each '<name> (<slot>) is Out today' claim in the Out today card must have rule availability 0. Starters = Lineup-card slots other than BN/IL (pass 2 also used the matchup-board Pos column; same result). Game today = non-empty game cell in Today's games or a matchup-board game other than 'No game'.",
+  "start_sit": "'told to start' = explicit 'Start X for Y (SLOT)' decisions (and the matching rows in its Category detail table). 'Keep your lineup ... the closest, start X for Y, costs/adds ...' is a mentioned alternative, not a start instruction (kept as an observation). 'Out' in a reason = the word Out in the card's visible text (tooltip title attributes excluded).",
+  "verification": [
+   "pass 2 (check_pass2.py): serialized DOM parsed with Python html.parser, checks re-implemented separately; agrees with pass 1 on all 46 pages (row counts, set-aside rows, and every contradiction per check).",
+   "the 12-14 published, rebuilt and every history page were also re-rendered with the clock fixed to the page date 15:30 and at a 390px phone viewport: the Today's games, Lineup, Out today and Start/sit cards are identical in all three renders.",
+   "rule values for the reported players were re-read straight from the status files.",
+   "status files: no duplicate player names, no non-ASCII names, the availability always equals the tier value. Every owner-team status row names a player shown on the page, and no page player is listed under another fantasy team.",
+   "known-answer tests (selftest/): mutated copies of status files (inputs untouched) made each detector fire as expected in both passes: table (T1), out-today missing (T2), out-today false (T3), start/sit told-to-start (T4), card-absent-but-due (T5). The 'Out'-in-a-reason path was tested on a synthetic text (T6). So the zero counts for out_today_missing and start_sit are not a dead detector.",
+   "determinism: a second full run of pass 1 gave byte-identical pass1_reports.json and attacker_report.json.",
+   "incidental: the first exploratory text search matched the page's own inline script (the client-side renderer inside the HTML, not the builder). All later reads exclude script/style, and no check relies on that script."
+  ]
+ },
+ "totals": {
+  "published_45_pages": {
+   "pages": 45,
+   "table_rows_total": 584,
+   "table_rows_checked": 582,
+   "table_rows_checked_with_game_today": 250,
+   "table_rows_set_aside": 2,
+   "contradictions_by_check": {
+    "table": 33,
+    "out_today_false": 2,
+    "out_today_missing": 0,
+    "start_sit": 0
+   },
+   "table_field_mismatches": {
+    "status": 33,
+    "avail": 33
+   },
+   "table_contradictions_on_rows_with_a_game_today": 17,
+   "pages_with_at_least_one_contradiction": 23,
+   "pages_with_at_least_one_contradiction_list": [
+    "published_2026-11-01",
+    "published_2026-11-02",
+    "published_2026-11-03",
+    "published_2026-11-06",
+    "published_2026-11-08",
+    "published_2026-11-09",
+    "published_2026-11-10",
+    "published_2026-11-14",
+    "published_2026-11-16",
+    "published_2026-11-17",
+    "published_2026-11-20",
+    "published_2026-11-21",
+    "published_2026-11-22",
+    "published_2026-11-23",
+    "published_2026-11-27",
+    "published_2026-11-29",
+    "published_2026-12-06",
+    "published_2026-12-08",
+    "published_2026-12-09",
+    "published_2026-12-10",
+    "published_2026-12-12",
+    "published_2026-12-13",
+    "published_2026-12-14"
+   ],
+   "pages_with_table_contradiction_on_a_row_with_a_game_today": 13,
+   "out_today_card_absent_but_starter_due": 1,
+   "pages_with_at_least_one_contradiction_if_card_absent_case_counted": 23,
+   "pages_with_out_today_card": [
+    "published_2026-11-14",
+    "published_2026-11-16",
+    "published_2026-11-19",
+    "published_2026-11-21",
+    "published_2026-11-22",
+    "published_2026-12-08"
+   ],
+   "table_contradiction_rows_where_same_page_board_chip_matches_rule": 30
+  },
+  "rebuilt_2026-12-14": {
+   "pages": 1,
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_set_aside": 0,
+   "contradictions_by_check": {
+    "table": 0,
+    "out_today_false": 0,
+    "out_today_missing": 0,
+    "start_sit": 0
+   },
+   "table_field_mismatches": {
+    "status": 0,
+    "avail": 0
+   },
+   "table_contradictions_on_rows_with_a_game_today": 0,
+   "pages_with_at_least_one_contradiction": 0,
+   "pages_with_at_least_one_contradiction_list": [],
+   "pages_with_table_contradiction_on_a_row_with_a_game_today": 0,
+   "out_today_card_absent_but_starter_due": 0,
+   "pages_with_at_least_one_contradiction_if_card_absent_case_counted": 0,
+   "pages_with_out_today_card": [],
+   "table_contradiction_rows_where_same_page_board_chip_matches_rule": 0
+  }
+ },
+ "notable_observations_outside_the_four_checks": {
+  "same_page_board_agrees_with_rule_on_contradicting_table_rows": "30 of 33",
+  "same_page_board_note": "On 30 of the 33 contradicting rows, the status chip in the Week matchup card on the same page equals the rule. The exceptions are Kyrie Irving on 11-01, 11-02 and 11-03, where the board chip matches the table instead. So most published pages contradict themselves.",
+  "roster_players_with_a_game_missing_from_todays_games": [
+   {
+    "page": "published_2026-11-16",
+    "player": "Cam Spencer",
+    "board_slot": "PG",
+    "board_game": "@ WAS"
+   },
+   {
+    "page": "published_2026-11-17",
+    "player": "Ziaire Williams",
+    "board_slot": "SG",
+    "board_game": "vs CHA"
+   },
+   {
+    "page": "published_2026-11-23",
+    "player": "Collin Gillespie",
+    "board_slot": "G",
+    "board_game": "@ NOP"
+   },
+   {
+    "page": "published_2026-12-10",
+    "player": "Jaden McDaniels",
+    "board_slot": "F",
+    "board_game": "@ SAC"
+   }
+  ],
+  "missing_players_rule_status": "all four are healthy by the rule, so their absence hides no Out starter",
+  "IL_player_listed_in_todays_games": [
+   {
+    "page": "published_2026-12-10",
+    "player": "Ty Jerome"
+   }
+  ],
+  "lineup_card_player_in_a_starting_slot_and_in_its_bench_note": [
+   {
+    "page": "published_2026-11-27",
+    "player": "Collin Gillespie",
+    "lineup_slots": [
+     "G"
+    ]
+   },
+   {
+    "page": "published_2026-11-27",
+    "player": "PJ Washington",
+    "lineup_slots": [
+     "UTIL"
+    ]
+   },
+   {
+    "page": "published_2026-12-14",
+    "player": "Collin Gillespie",
+    "lineup_slots": [
+     "G"
+    ]
+   }
+  ],
+  "lineup_card_bench_note_differs_from_board_BN": [
+   {
+    "page": "published_2026-11-04",
+    "bench_note": [
+     "PJ Washington",
+     "Karlo Matkovic"
+    ],
+    "board_BN": [
+     "Kris Dunn",
+     "Kyrie Irving",
+     "Yaxel Lendeborg"
+    ]
+   },
+   {
+    "page": "published_2026-11-18",
+    "bench_note": [
+     "PJ Washington"
+    ],
+    "board_BN": [
+     "Jaden McDaniels",
+     "PJ Washington",
+     "Ty Jerome"
+    ]
+   },
+   {
+    "page": "published_2026-11-27",
+    "bench_note": [
+     "Collin Gillespie",
+     "PJ Washington"
+    ],
+    "board_BN": [
+     "John Collins",
+     "Kevin Durant",
+     "Kyrie Irving"
+    ]
+   },
+   {
+    "page": "published_2026-12-02",
+    "bench_note": [
+     "PJ Washington"
+    ],
+    "board_BN": [
+     "Kevin Durant",
+     "PJ Washington",
+     "Yaxel Lendeborg"
+    ]
+   },
+   {
+    "page": "published_2026-12-14",
+    "bench_note": [
+     "Collin Gillespie"
+    ],
+    "board_BN": [
+     "Kyrie Irving",
+     "Neemias Queta",
+     "Tyrese Haliburton"
+    ]
+   }
+  ],
+  "bench_note_caveat": "The Lineup card can show a re-filled (daily-fill) lineup, so a difference from the board's BN list is not by itself an error. The firm internal inconsistency is a player who is both in a starting slot and in the bench note: 11-27 Collin Gillespie (G) and PJ Washington (UTIL); 12-14 published Collin Gillespie (G).",
+  "rebuilt_fixes_bench_note": "The rebuilt 12-14 page's bench note reads 'Kyrie Irving, Neemias Queta, Tyrese Haliburton', which matches the board. The published page reads 'Collin Gillespie', who also holds the G slot."
+ },
+ "pair_2026-12-14": {
+  "published_contradictions": [
+   {
+    "check": "table",
+    "player": "Kyrie Irving",
+    "nba_team": "DAL",
+    "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell 'vs MIL'",
+    "has_game_today": true,
+    "shown": {
+     "status": "D",
+     "avail": "0.25"
+    },
+    "rule": {
+     "status": "O",
+     "avail": "0.00"
+    },
+    "fields_wrong": [
+     "status",
+     "avail"
+    ],
+    "rule_basis": "listed in status file",
+    "same_page_matchup_board_status_chip": "O"
+   },
+   {
+    "check": "table",
+    "player": "Neemias Queta",
+    "nba_team": "BOS",
+    "where": "Today's games table, row 'Neemias Queta (BOS)', game cell 'vs WAS'",
+    "has_game_today": true,
+    "shown": {
+     "status": "O",
+     "avail": "0.00"
+    },
+    "rule": {
+     "status": "—",
+     "avail": "1.00"
+    },
+    "fields_wrong": [
+     "status",
+     "avail"
+    ],
+    "rule_basis": "not listed -> healthy",
+    "same_page_matchup_board_status_chip": "—"
+   },
+   {
+    "check": "table",
+    "player": "Tyrese Haliburton",
+    "nba_team": "IND",
+    "where": "Today's games table, row 'Tyrese Haliburton (IND)', game cell ''",
+    "has_game_today": false,
+    "shown": {
+     "status": "O",
+     "avail": "0.00"
+    },
+    "rule": {
+     "status": "Q",
+     "avail": "0.50"
+    },
+    "fields_wrong": [
+     "status",
+     "avail"
+    ],
+    "rule_basis": "listed in status file",
+    "same_page_matchup_board_status_chip": "Q"
+   }
+  ],
+  "published_out_today_card_absent_but_starter_due": [],
+  "rebuilt_contradictions": [],
+  "rebuilt_out_today_card_absent_but_starter_due": [],
+  "published_table_rows_checked": 13,
+  "rebuilt_table_rows_checked": 13
+ },
+ "ambiguities_and_resolutions": [
+  {
+   "issue": "The rule describes Today's games as one row per player with a game today, but every page lists all non-IL roster players (12-13 rows), many with an empty game cell (e.g. 12-14 published: Tyrese Haliburton, no game).",
+   "resolution": "Every row was checked, because the rule applies to each row. The counts are also given restricted to rows that have a game today."
+  },
+  {
+   "issue": "Check 2 says 'if the page has one'. 2026-11-02 has no Out today card, yet Kyrie Irving (rule O / 0.00) is a starter (Lineup Util, board Util) with a game (vs SAC).",
+   "resolution": "Reported separately as out_today_card_absent_but_starter_due. It is not counted under 'out-today missing', which is read literally as needing the card to exist. A second page count that includes it is given; it does not change the number of pages (11-02 already has a table contradiction)."
+  },
+  {
+   "issue": "Two slot tables: the Lineup card (today's daily-fill starters, no BN/IL rows, a separate 'Bench:' note) and the matchup board's Pos column (roster slots with BN/IL). They disagree on 6 early pages.",
+   "resolution": "Pass 1 used the Lineup card and pass 2 used the union of both tables. The results are identical. On every page that has an Out today card, its slot matches both tables."
+  },
+  {
+   "issue": "Start/sit 'Keep your lineup. ... the closest, start X for Y, costs Z' names a start without recommending it.",
+   "resolution": "Not treated as a start instruction. Every such X (11-18 PJ Washington, 12-02 PJ Washington, rebuilt 12-14 Neemias Queta) is healthy by the rule anyway, so either reading gives 0."
+  },
+  {
+   "issue": "The Week tab has 'Start/sit calls - followed, and how the night went' (11-05..12-06), which logs past mornings' calls with their dates.",
+   "resolution": "This is not the Start/Sit card and was not checked against the same-day status file."
+  },
+  {
+   "issue": "How 'no status code' and avail are displayed.",
+   "resolution": "Across all 46 pages the status cell shows only D, O, P, Q or the em dash, and every avail is a 2-decimal string, so the comparison never needed any other 'none' marker or rounding rule."
+  },
+  {
+   "issue": "The rule keys on the name only, while status rows also carry fantasy_team.",
+   "resolution": "The match is on the name only. No table player was matched to a row of another fantasy team, and no near-miss names (case, accent or punctuation variants) occur."
+  }
+ ],
+ "pages": [
+  {
+   "page": "published_2026-10-29",
+   "page_file": "history/deck_2026-10-29_pm.html",
+   "status_file": "history/status_2026-10-29_pm.json",
+   "status_file_date": "2026-10-29",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 1,
+   "table_rows_checked_with_empty_game_cell": 12,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [],
+     "board_only": [
+      "Bobby Portis",
+      "Collin Gillespie",
+      "Derrick White",
+      "Jaden McDaniels",
+      "Julian Champagnie",
+      "Kel'el Ware",
+      "Kevin Durant",
+      "PJ Washington",
+      "Yaxel Lendeborg"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 12,
+     "players": [
+      "Derrick White",
+      "Collin Gillespie",
+      "Julian Champagnie",
+      "Kevin Durant",
+      "Yaxel Lendeborg",
+      "Kel'el Ware",
+      "PJ Washington",
+      "Jaden McDaniels",
+      "Bobby Portis",
+      "Kyrie Irving",
+      "Neemias Queta",
+      "Miles Bridges"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-10-30",
+   "page_file": "history/deck_2026-10-30_pm.html",
+   "status_file": "history/status_2026-10-30_pm.json",
+   "status_file_date": "2026-10-30",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 10,
+   "table_rows_checked_with_empty_game_cell": 3,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 3,
+     "players": [
+      "Ty Jerome",
+      "Julian Champagnie",
+      "Kel'el Ware"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-10-31",
+   "page_file": "history/deck_2026-10-31_pm.html",
+   "status_file": "history/status_2026-10-31_pm.json",
+   "status_file_date": "2026-10-31",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 4,
+   "table_rows_checked_with_empty_game_cell": 9,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [],
+     "board_only": [
+      "Bobby Portis",
+      "Collin Gillespie",
+      "Derrick White",
+      "Miles Bridges",
+      "Neemias Queta",
+      "Yaxel Lendeborg"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 9,
+     "players": [
+      "Derrick White",
+      "Collin Gillespie",
+      "Miles Bridges",
+      "Yaxel Lendeborg",
+      "Neemias Queta",
+      "Bobby Portis",
+      "Kyrie Irving",
+      "PJ Washington",
+      "Cameron Johnson"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-01",
+   "page_file": "history/deck_2026-11-01_pm.html",
+   "status_file": "history/status_2026-11-01_pm.json",
+   "status_file_date": "2026-11-01",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 3,
+   "table_rows_checked_with_empty_game_cell": 10,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "—"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [],
+     "board_only": [
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "Kel'el Ware",
+      "Kevin Durant",
+      "Miles Bridges",
+      "Ty Jerome"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 10,
+     "players": [
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Kevin Durant",
+      "Miles Bridges",
+      "Kel'el Ware",
+      "Jaden McDaniels",
+      "Kyrie Irving",
+      "PJ Washington",
+      "Cameron Johnson",
+      "Julian Champagnie"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-02",
+   "page_file": "history/deck_2026-11-02_pm.html",
+   "status_file": "history/status_2026-11-02_pm.json",
+   "status_file_date": "2026-11-02",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 13,
+   "table_rows_checked_with_empty_game_cell": 0,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell 'vs SAC'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [
+    {
+     "player": "Kyrie Irving",
+     "where": "no Out today card on the page; starter (Lineup slot Util) with a game today (vs SAC)",
+     "lineup_card_slot": [
+      "Util"
+     ],
+     "matchup_board_slot": "Util",
+     "game": "vs SAC",
+     "rule": "O / 0.00",
+     "shown_in_table": {
+      "status": "Q",
+      "avail": "0.50"
+     }
+    }
+   ],
+   "observations_outside_the_four_checks": []
+  },
+  {
+   "page": "published_2026-11-03",
+   "page_file": "history/deck_2026-11-03_pm.html",
+   "status_file": "history/status_2026-11-03_pm.json",
+   "status_file_date": "2026-11-03",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [],
+     "board_only": [
+      "Collin Gillespie",
+      "Derrick White",
+      "Jaden McDaniels",
+      "Kel'el Ware",
+      "Kevin Durant",
+      "Miles Bridges",
+      "Neemias Queta",
+      "PJ Washington",
+      "Ty Jerome",
+      "Yaxel Lendeborg"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Ty Jerome",
+      "Derrick White",
+      "Collin Gillespie",
+      "Kevin Durant",
+      "Miles Bridges",
+      "Yaxel Lendeborg",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Jaden McDaniels",
+      "PJ Washington",
+      "Kyrie Irving",
+      "Karlo Matkovic",
+      "Kris Dunn"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-04",
+   "page_file": "history/deck_2026-11-04_pm.html",
+   "status_file": "history/status_2026-11-04_pm.json",
+   "status_file_date": "2026-11-04",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_checked_with_empty_game_cell": 1,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": null,
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [
+      "Kris Dunn",
+      "Kyrie Irving"
+     ],
+     "board_only": [
+      "Karlo Matkovic",
+      "PJ Washington"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "lineup_bench_note_vs_board_bench_differ",
+     "bench_note": [
+      "PJ Washington",
+      "Karlo Matkovic"
+     ],
+     "board_BN": [
+      "Kris Dunn",
+      "Kyrie Irving",
+      "Yaxel Lendeborg"
+     ]
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 1,
+     "players": [
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-05",
+   "page_file": "history/deck_2026-11-05_pm.html",
+   "status_file": "history/status_2026-11-05_pm.json",
+   "status_file_date": "2026-11-05",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 3,
+   "table_rows_checked_with_empty_game_cell": 10,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_vs_board_starters_differ",
+     "lineup_only": [],
+     "board_only": [
+      "Derrick White",
+      "Jaden McDaniels",
+      "Karlo Matkovic",
+      "Kel'el Ware",
+      "Neemias Queta",
+      "PJ Washington",
+      "Ty Jerome"
+     ],
+     "note": "Lineup card lists today's (daily-fill) starters; matchup board shows roster slots"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 10,
+     "players": [
+      "Ty Jerome",
+      "Derrick White",
+      "Karlo Matkovic",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Jaden McDaniels",
+      "PJ Washington",
+      "Kevin Durant",
+      "Kyrie Irving",
+      "Kris Dunn"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-06",
+   "page_file": "history/deck_2026-11-06_pm.html",
+   "status_file": "history/status_2026-11-06_pm.json",
+   "status_file_date": "2026-11-06",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 8,
+   "table_rows_checked_with_empty_game_cell": 5,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell 'vs UTA'",
+     "has_game_today": true,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "P",
+      "avail": "0.75"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "P"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 5,
+     "players": [
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "Collin Gillespie",
+      "Kevin Durant",
+      "Kris Dunn"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-07",
+   "page_file": "history/deck_2026-11-07_pm.html",
+   "status_file": "history/status_2026-11-07_pm.json",
+   "status_file_date": "2026-11-07",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 4,
+   "table_rows_checked_with_empty_game_cell": 9,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 9,
+     "players": [
+      "Kyrie Irving",
+      "Ziaire Williams",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Jaden McDaniels",
+      "PJ Washington",
+      "Ty Jerome",
+      "Derrick White",
+      "Kris Dunn"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-08",
+   "page_file": "history/deck_2026-11-08_pm.html",
+   "status_file": "history/status_2026-11-08_pm.json",
+   "status_file_date": "2026-11-08",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 7,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Cameron Johnson",
+     "nba_team": "DEN",
+     "where": "Today's games table, row 'Cameron Johnson (DEN)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "Cameron Johnson",
+      "Collin Gillespie",
+      "Kevin Durant",
+      "Ty Jerome"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-09",
+   "page_file": "history/deck_2026-11-09_pm.html",
+   "status_file": "history/status_2026-11-09_pm.json",
+   "status_file_date": "2026-11-09",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 8,
+   "table_rows_checked_with_empty_game_cell": 5,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Cameron Johnson",
+     "nba_team": "DEN",
+     "where": "Today's games table, row 'Cameron Johnson (DEN)', game cell '@ HOU'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "P",
+      "avail": "0.75"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "P"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 5,
+     "players": [
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kris Dunn",
+      "Jaden McDaniels"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-10",
+   "page_file": "history/deck_2026-11-10_pm.html",
+   "status_file": "history/status_2026-11-10_pm.json",
+   "status_file_date": "2026-11-10",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 6,
+   "table_rows_checked_with_empty_game_cell": 7,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kel'el Ware",
+     "nba_team": "MIL",
+     "where": "Today's games table, row 'Kel'el Ware (MIL)', game cell '@ NYK'",
+     "has_game_today": true,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 7,
+     "players": [
+      "Yaxel Lendeborg",
+      "Cameron Johnson",
+      "PJ Washington",
+      "Kevin Durant",
+      "Ty Jerome",
+      "Kyrie Irving",
+      "Jaden McDaniels"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-11",
+   "page_file": "history/deck_2026-11-11_pm.html",
+   "status_file": "history/status_2026-11-11_pm.json",
+   "status_file_date": "2026-11-11",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 7,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Kris Dunn",
+      "PJ Washington",
+      "Miles Bridges",
+      "Kyrie Irving",
+      "Jaden McDaniels",
+      "John Collins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-12",
+   "page_file": "history/deck_2026-11-12_pm.html",
+   "status_file": "history/status_2026-11-12_pm.json",
+   "status_file_date": "2026-11-12",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 5,
+   "table_rows_checked_with_empty_game_cell": 8,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 8,
+     "players": [
+      "Ty Jerome",
+      "Derrick White",
+      "Cameron Johnson",
+      "Kel'el Ware",
+      "Kevin Durant",
+      "Julian Champagnie",
+      "Yaxel Lendeborg",
+      "Neemias Queta"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-13",
+   "page_file": "history/deck_2026-11-13_pm.html",
+   "status_file": "history/status_2026-11-13_pm.json",
+   "status_file_date": "2026-11-13",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 5,
+   "table_rows_checked_with_empty_game_cell": 8,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 8,
+     "players": [
+      "Derrick White",
+      "Kyrie Irving",
+      "Cameron Johnson",
+      "John Collins",
+      "PJ Washington",
+      "Jaden McDaniels",
+      "Miles Bridges",
+      "Neemias Queta"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-14",
+   "page_file": "history/deck_2026-11-14_pm.html",
+   "status_file": "history/status_2026-11-14_pm.json",
+   "status_file_date": "2026-11-14",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 6,
+   "table_rows_checked_with_empty_game_cell": 7,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Ty Jerome",
+     "nba_team": "MEM",
+     "where": "Today's games table, row 'Ty Jerome (MEM)', game cell 'vs BKN'",
+     "has_game_today": true,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 7,
+     "players": [
+      "Derrick White",
+      "Yaxel Lendeborg",
+      "Kel'el Ware",
+      "Kevin Durant",
+      "Julian Champagnie",
+      "Miles Bridges",
+      "Neemias Queta"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-16",
+   "page_file": "history/deck_2026-11-16_pm.html",
+   "status_file": "history/status_2026-11-16_pm.json",
+   "status_file_date": "2026-11-16",
+   "table_rows_total": 12,
+   "table_rows_checked": 12,
+   "table_rows_checked_with_game_today": 8,
+   "table_rows_checked_with_empty_game_cell": 4,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Neemias Queta",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Neemias Queta (BOS)', game cell 'vs ORL'",
+     "has_game_today": true,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    },
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "roster_player_missing_from_todays_games_table",
+     "player": "Cam Spencer",
+     "board_slot": "PG",
+     "board_game": "@ WAS",
+     "note": "absent from the table, so his status/avail could not be checked there"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 4,
+     "players": [
+      "Kel'el Ware",
+      "Kyrie Irving",
+      "PJ Washington",
+      "John Collins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-17",
+   "page_file": "history/deck_2026-11-17_pm.html",
+   "status_file": "history/status_2026-11-17_pm.json",
+   "status_file_date": "2026-11-17",
+   "table_rows_total": 13,
+   "table_rows_checked": 12,
+   "table_rows_checked_with_game_today": 2,
+   "table_rows_checked_with_empty_game_cell": 10,
+   "rows_set_aside": [
+    {
+     "player": "Cameron Johnson",
+     "player_cell": "Cameron Johnson (DEN) no longer on your roster",
+     "game": "",
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "would_have_contradicted": false
+    }
+   ],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit for today — by this week's needs",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Ty Jerome",
+     "nba_team": "MEM",
+     "where": "Today's games table, row 'Ty Jerome (MEM)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    },
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "roster_player_missing_from_todays_games_table",
+     "player": "Ziaire Williams",
+     "board_slot": "SG",
+     "board_game": "vs CHA",
+     "note": "absent from the table, so his status/avail could not be checked there"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 10,
+     "players": [
+      "Cam Spencer",
+      "Derrick White",
+      "Kevin Durant",
+      "Kel'el Ware",
+      "Neemias Queta",
+      "Yaxel Lendeborg",
+      "Ty Jerome",
+      "Miles Bridges",
+      "Kyrie Irving",
+      "PJ Washington"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-18",
+   "page_file": "history/deck_2026-11-18_pm.html",
+   "status_file": "history/status_2026-11-18_pm.json",
+   "status_file_date": "2026-11-18",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_checked_with_empty_game_cell": 1,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_bench_note_vs_board_bench_differ",
+     "bench_note": [
+      "PJ Washington"
+     ],
+     "board_BN": [
+      "Jaden McDaniels",
+      "PJ Washington",
+      "Ty Jerome"
+     ]
+    },
+    {
+     "kind": "start_sit_mentioned_alternative_not_recommended",
+     "text": "Keep your lineup. No bench swap adds categories this week; the closest, start PJ Washington for John Collins, costs 0.009.",
+     "start_player": "PJ Washington",
+     "start_rule": "— / 1.00",
+     "for_player": "John Collins",
+     "for_rule": "— / 1.00"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 1,
+     "players": [
+      "Jaden McDaniels"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-19",
+   "page_file": "history/deck_2026-11-19_pm.html",
+   "status_file": "history/status_2026-11-19_pm.json",
+   "status_file_date": "2026-11-19",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 5,
+   "table_rows_checked_with_empty_game_cell": 8,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 8,
+     "players": [
+      "Kevin Durant",
+      "John Collins",
+      "Neemias Queta",
+      "Kyrie Irving",
+      "PJ Washington",
+      "Derrick White",
+      "Miles Bridges",
+      "Andrew Wiggins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-20",
+   "page_file": "history/deck_2026-11-20_pm.html",
+   "status_file": "history/status_2026-11-20_pm.json",
+   "status_file_date": "2026-11-20",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 3,
+   "table_rows_checked_with_empty_game_cell": 10,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "PJ Washington",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'PJ Washington (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 10,
+     "players": [
+      "Cam Spencer",
+      "Ty Jerome",
+      "Yaxel Lendeborg",
+      "Kel'el Ware",
+      "Neemias Queta",
+      "Kyrie Irving",
+      "PJ Washington",
+      "Jaden McDaniels",
+      "Derrick White",
+      "Andrew Wiggins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-21",
+   "page_file": "history/deck_2026-11-21_pm.html",
+   "status_file": "history/status_2026-11-21_pm.json",
+   "status_file_date": "2026-11-21",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 8,
+   "table_rows_checked_with_empty_game_cell": 5,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Ty Jerome",
+     "nba_team": "MEM",
+     "where": "Today's games table, row 'Ty Jerome (MEM)', game cell '@ MIN'",
+     "has_game_today": true,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    },
+    {
+     "check": "table",
+     "player": "Derrick White",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Derrick White (BOS)', game cell '@ SAC'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    },
+    {
+     "check": "table",
+     "player": "PJ Washington",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'PJ Washington (DAL)', game cell 'vs LAC'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "D",
+      "avail": "0.25"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "D"
+    },
+    {
+     "check": "out_today_false",
+     "player": "Ty Jerome",
+     "where": "Out today card: 'Ty Jerome (SG) is Out today'",
+     "shown": "is Out today (slot SG)",
+     "rule": "— / 1.00",
+     "rule_basis": "not listed -> healthy"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 5,
+     "players": [
+      "John Collins",
+      "Miles Bridges",
+      "Kevin Durant",
+      "Yaxel Lendeborg",
+      "Andrew Wiggins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-22",
+   "page_file": "history/deck_2026-11-22_pm.html",
+   "status_file": "history/status_2026-11-22_pm.json",
+   "status_file_date": "2026-11-22",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 7,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Derrick White",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Derrick White (BOS)', game cell '@ GSW'",
+     "has_game_today": true,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    },
+    {
+     "check": "out_today_false",
+     "player": "Derrick White",
+     "where": "Out today card: 'Derrick White (G) is Out today'",
+     "shown": "is Out today (slot G)",
+     "rule": "— / 1.00",
+     "rule_basis": "not listed -> healthy"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Cam Spencer",
+      "Miles Bridges",
+      "Kel'el Ware",
+      "Ty Jerome",
+      "Jaden McDaniels",
+      "Kevin Durant"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-23",
+   "page_file": "history/deck_2026-11-23_pm.html",
+   "status_file": "history/status_2026-11-23_pm.json",
+   "status_file_date": "2026-11-23",
+   "table_rows_total": 13,
+   "table_rows_checked": 12,
+   "table_rows_checked_with_game_today": 6,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [
+    {
+     "player": "Andrew Wiggins",
+     "player_cell": "Andrew Wiggins (MIA) no longer on your roster",
+     "game": "",
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "would_have_contradicted": false
+    }
+   ],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "PJ Washington",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'PJ Washington (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "roster_player_missing_from_todays_games_table",
+     "player": "Collin Gillespie",
+     "board_slot": "G",
+     "board_game": "@ NOP",
+     "note": "absent from the table, so his status/avail could not be checked there"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Derrick White",
+      "Neemias Queta",
+      "Kyrie Irving",
+      "PJ Washington",
+      "Yaxel Lendeborg",
+      "John Collins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-24",
+   "page_file": "history/deck_2026-11-24_pm.html",
+   "status_file": "history/status_2026-11-24_pm.json",
+   "status_file_date": "2026-11-24",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 5,
+   "table_rows_checked_with_empty_game_cell": 8,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 8,
+     "players": [
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "Miles Bridges",
+      "Kel'el Ware",
+      "Cam Spencer",
+      "Kevin Durant",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-25",
+   "page_file": "history/deck_2026-11-25_pm.html",
+   "status_file": "history/status_2026-11-25_pm.json",
+   "status_file_date": "2026-11-25",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 8,
+   "table_rows_checked_with_empty_game_cell": 5,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 5,
+     "players": [
+      "Neemias Queta",
+      "PJ Washington",
+      "Derrick White",
+      "John Collins",
+      "Kyrie Irving"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-26",
+   "page_file": "history/deck_2026-11-26_pm.html",
+   "status_file": "history/status_2026-11-26_pm.json",
+   "status_file_date": "2026-11-26",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "Kel'el Ware",
+      "Neemias Queta",
+      "PJ Washington",
+      "Kevin Durant",
+      "Derrick White",
+      "John Collins",
+      "Kyrie Irving"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-27",
+   "page_file": "history/deck_2026-11-27_pm.html",
+   "status_file": "history/status_2026-11-27_pm.json",
+   "status_file_date": "2026-11-27",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_checked_with_empty_game_cell": 1,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [
+     "John Collins",
+     "Kyrie Irving"
+    ],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell '@ PHX'",
+     "has_game_today": true,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_bench_note_vs_board_bench_differ",
+     "bench_note": [
+      "Collin Gillespie",
+      "PJ Washington"
+     ],
+     "board_BN": [
+      "John Collins",
+      "Kevin Durant",
+      "Kyrie Irving"
+     ]
+    },
+    {
+     "kind": "player_both_in_starting_slot_and_bench_note",
+     "player": "Collin Gillespie",
+     "lineup_slots": [
+      "G"
+     ]
+    },
+    {
+     "kind": "player_both_in_starting_slot_and_bench_note",
+     "player": "PJ Washington",
+     "lineup_slots": [
+      "UTIL"
+     ]
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 1,
+     "players": [
+      "Kevin Durant"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-28",
+   "page_file": "history/deck_2026-11-28_pm.html",
+   "status_file": "history/status_2026-11-28_pm.json",
+   "status_file_date": "2026-11-28",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 2,
+   "table_rows_checked_with_empty_game_cell": 11,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 11,
+     "players": [
+      "Cam Spencer",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "Neemias Queta",
+      "PJ Washington",
+      "Derrick White",
+      "Ty Jerome",
+      "John Collins",
+      "Kyrie Irving"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-29",
+   "page_file": "history/deck_2026-11-29_pm.html",
+   "status_file": "history/status_2026-11-29_pm.json",
+   "status_file_date": "2026-11-29",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 9,
+   "table_rows_checked_with_empty_game_cell": 4,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 4,
+     "players": [
+      "PJ Washington",
+      "Kevin Durant",
+      "Kel'el Ware",
+      "Kyrie Irving"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-11-30",
+   "page_file": "history/deck_2026-11-30_pm.html",
+   "status_file": "history/status_2026-11-30_pm.json",
+   "status_file_date": "2026-11-30",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 7,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Miles Bridges",
+      "Cam Spencer",
+      "Jaden McDaniels",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-01",
+   "page_file": "history/deck_2026-12-01_pm.html",
+   "status_file": "history/status_2026-12-01_pm.json",
+   "status_file_date": "2026-12-01",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 7,
+   "table_rows_checked_with_empty_game_cell": 6,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 6,
+     "players": [
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "PJ Washington",
+      "John Collins"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-02",
+   "page_file": "history/deck_2026-12-02_pm.html",
+   "status_file": "history/status_2026-12-02_pm.json",
+   "status_file_date": "2026-12-02",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 11,
+   "table_rows_checked_with_empty_game_cell": 2,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_bench_note_vs_board_bench_differ",
+     "bench_note": [
+      "PJ Washington"
+     ],
+     "board_BN": [
+      "Kevin Durant",
+      "PJ Washington",
+      "Yaxel Lendeborg"
+     ]
+    },
+    {
+     "kind": "start_sit_mentioned_alternative_not_recommended",
+     "text": "Keep your lineup. No bench swap adds categories this week; the closest, start PJ Washington for Neemias Queta, adds nothing.",
+     "start_player": "PJ Washington",
+     "start_rule": "— / 1.00",
+     "for_player": "Neemias Queta",
+     "for_rule": "— / 1.00"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 2,
+     "players": [
+      "Kevin Durant",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-03",
+   "page_file": "history/deck_2026-12-03_pm.html",
+   "status_file": "history/status_2026-12-03_pm.json",
+   "status_file_date": "2026-12-03",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "John Collins",
+      "Miles Bridges",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "Kevin Durant",
+      "Yaxel Lendeborg",
+      "PJ Washington"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-04",
+   "page_file": "history/deck_2026-12-04_pm.html",
+   "status_file": "history/status_2026-12-04_pm.json",
+   "status_file_date": "2026-12-04",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "PJ Washington",
+      "Miles Bridges",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "John Collins",
+      "Kevin Durant",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-05",
+   "page_file": "history/deck_2026-12-05_pm.html",
+   "status_file": "history/status_2026-12-05_pm.json",
+   "status_file_date": "2026-12-05",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Ty Jerome",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "PJ Washington",
+      "John Collins",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "Miles Bridges",
+      "Kevin Durant",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-06",
+   "page_file": "history/deck_2026-12-06_pm.html",
+   "status_file": "history/status_2026-12-06_pm.json",
+   "status_file_date": "2026-12-06",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Jaden McDaniels",
+     "nba_team": "MIN",
+     "where": "Today's games table, row 'Jaden McDaniels (MIN)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Kevin Durant",
+      "Collin Gillespie",
+      "Jaden McDaniels",
+      "Miles Bridges",
+      "John Collins",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "Ty Jerome",
+      "PJ Washington",
+      "Yaxel Lendeborg"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-08",
+   "page_file": "history/deck_2026-12-08_pm.html",
+   "status_file": "history/status_2026-12-08_pm.json",
+   "status_file_date": "2026-12-08",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 4,
+   "table_rows_checked_with_empty_game_cell": 9,
+   "rows_set_aside": [],
+   "out_today_card_present": true,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Ty Jerome",
+     "nba_team": "MEM",
+     "where": "Today's games table, row 'Ty Jerome (MEM)', game cell 'vs SAS'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 9,
+     "players": [
+      "Collin Gillespie",
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "John Collins",
+      "Kel'el Ware",
+      "Kyrie Irving",
+      "Kevin Durant",
+      "PJ Washington",
+      "Tyrese Haliburton"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-09",
+   "page_file": "history/deck_2026-12-09_pm.html",
+   "status_file": "history/status_2026-12-09_pm.json",
+   "status_file_date": "2026-12-09",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "PJ Washington",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'PJ Washington (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Kevin Durant",
+      "Collin Gillespie",
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "John Collins",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "Ty Jerome",
+      "PJ Washington",
+      "Tyrese Haliburton"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-10",
+   "page_file": "history/deck_2026-12-10_pm.html",
+   "status_file": "history/status_2026-12-10_pm.json",
+   "status_file_date": "2026-12-10",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 9,
+   "table_rows_checked_with_empty_game_cell": 4,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "PJ Washington",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'PJ Washington (DAL)', game cell 'vs POR'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    },
+    {
+     "check": "table",
+     "player": "Ty Jerome",
+     "nba_team": "MEM",
+     "where": "Today's games table, row 'Ty Jerome (MEM)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "roster_player_missing_from_todays_games_table",
+     "player": "Jaden McDaniels",
+     "board_slot": "F",
+     "board_game": "@ SAC",
+     "note": "absent from the table, so his status/avail could not be checked there"
+    },
+    {
+     "kind": "IL_player_listed_in_todays_games_table",
+     "player": "Ty Jerome",
+     "board_slot": "IL"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 4,
+     "players": [
+      "Derrick White",
+      "Cam Spencer",
+      "Neemias Queta",
+      "Ty Jerome"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-11",
+   "page_file": "history/deck_2026-12-11_pm.html",
+   "status_file": "history/status_2026-12-11_pm.json",
+   "status_file_date": "2026-12-11",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 0,
+   "table_rows_checked_with_empty_game_cell": 13,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 13,
+     "players": [
+      "Cam Spencer",
+      "Kevin Durant",
+      "Collin Gillespie",
+      "Yaxel Lendeborg",
+      "Miles Bridges",
+      "John Collins",
+      "Neemias Queta",
+      "Kel'el Ware",
+      "Derrick White",
+      "Kyrie Irving",
+      "Tyrese Haliburton",
+      "Jaden McDaniels",
+      "PJ Washington"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-12",
+   "page_file": "history/deck_2026-12-12_pm.html",
+   "status_file": "history/status_2026-12-12_pm.json",
+   "status_file_date": "2026-12-12",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 6,
+   "table_rows_checked_with_empty_game_cell": 7,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Tyrese Haliburton",
+     "nba_team": "IND",
+     "where": "Today's games table, row 'Tyrese Haliburton (IND)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    },
+    {
+     "check": "table",
+     "player": "Neemias Queta",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Neemias Queta (BOS)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    },
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 7,
+     "players": [
+      "Tyrese Haliburton",
+      "Neemias Queta",
+      "Derrick White",
+      "Kyrie Irving",
+      "John Collins",
+      "Kevin Durant",
+      "PJ Washington"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-13",
+   "page_file": "history/deck_2026-12-13_pm.html",
+   "status_file": "history/status_2026-12-13_pm.json",
+   "status_file_date": "2026-12-13",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 5,
+   "table_rows_checked_with_empty_game_cell": 8,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Tyrese Haliburton",
+     "nba_team": "IND",
+     "where": "Today's games table, row 'Tyrese Haliburton (IND)', game cell 'vs DET'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    },
+    {
+     "check": "table",
+     "player": "Neemias Queta",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Neemias Queta (BOS)', game cell '@ BKN'",
+     "has_game_today": true,
+     "shown": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 8,
+     "players": [
+      "Cam Spencer",
+      "Collin Gillespie",
+      "Miles Bridges",
+      "Yaxel Lendeborg",
+      "Kyrie Irving",
+      "Kel'el Ware",
+      "Jaden McDaniels",
+      "PJ Washington"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "published_2026-12-14",
+   "page_file": "history/deck_2026-12-14_pm.html",
+   "status_file": "history/status_2026-12-14_pm.json",
+   "status_file_date": "2026-12-14",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_checked_with_empty_game_cell": 1,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [
+    {
+     "check": "table",
+     "player": "Kyrie Irving",
+     "nba_team": "DAL",
+     "where": "Today's games table, row 'Kyrie Irving (DAL)', game cell 'vs MIL'",
+     "has_game_today": true,
+     "shown": {
+      "status": "D",
+      "avail": "0.25"
+     },
+     "rule": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "O"
+    },
+    {
+     "check": "table",
+     "player": "Neemias Queta",
+     "nba_team": "BOS",
+     "where": "Today's games table, row 'Neemias Queta (BOS)', game cell 'vs WAS'",
+     "has_game_today": true,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "—",
+      "avail": "1.00"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "not listed -> healthy",
+     "same_page_matchup_board_status_chip": "—"
+    },
+    {
+     "check": "table",
+     "player": "Tyrese Haliburton",
+     "nba_team": "IND",
+     "where": "Today's games table, row 'Tyrese Haliburton (IND)', game cell ''",
+     "has_game_today": false,
+     "shown": {
+      "status": "O",
+      "avail": "0.00"
+     },
+     "rule": {
+      "status": "Q",
+      "avail": "0.50"
+     },
+     "fields_wrong": [
+      "status",
+      "avail"
+     ],
+     "rule_basis": "listed in status file",
+     "same_page_matchup_board_status_chip": "Q"
+    }
+   ],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "lineup_bench_note_vs_board_bench_differ",
+     "bench_note": [
+      "Collin Gillespie"
+     ],
+     "board_BN": [
+      "Kyrie Irving",
+      "Neemias Queta",
+      "Tyrese Haliburton"
+     ]
+    },
+    {
+     "kind": "player_both_in_starting_slot_and_bench_note",
+     "player": "Collin Gillespie",
+     "lineup_slots": [
+      "G"
+     ]
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 1,
+     "players": [
+      "Tyrese Haliburton"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  },
+  {
+   "page": "rebuilt_2026-12-14",
+   "page_file": "pair/rebuilt_2026-12-14_pm.html",
+   "status_file": "pair/status_2026-12-14_pm.json",
+   "status_file_date": "2026-12-14",
+   "table_rows_total": 13,
+   "table_rows_checked": 13,
+   "table_rows_checked_with_game_today": 12,
+   "table_rows_checked_with_empty_game_cell": 1,
+   "rows_set_aside": [],
+   "out_today_card_present": false,
+   "start_sit_card": {
+    "heading": "Start/sit today",
+    "players_told_to_start": [],
+    "out_mentions_in_reasons": []
+   },
+   "contradictions": [],
+   "out_today_card_absent_but_starter_due": [],
+   "observations_outside_the_four_checks": [
+    {
+     "kind": "start_sit_mentioned_alternative_not_recommended",
+     "text": "Keep your lineup. No bench swap adds categories this week; the closest, start Neemias Queta for PJ Washington, costs 0.036.",
+     "start_player": "Neemias Queta",
+     "start_rule": "— / 1.00",
+     "for_player": "PJ Washington",
+     "for_rule": "— / 1.00"
+    },
+    {
+     "kind": "table_rows_with_empty_game_cell",
+     "count": 1,
+     "players": [
+      "Tyrese Haliburton"
+     ],
+     "note": "the page lists non-IL roster players with no game today; checked anyway (rule is per row)"
+    }
+   ]
+  }
+ ]
+}
