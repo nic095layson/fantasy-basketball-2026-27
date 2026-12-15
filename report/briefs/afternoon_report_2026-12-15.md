@@ -14,6 +14,6 @@
 - STATUS GATE: PASS — status_2026-12-15_pm.json: 39 flagged row(s), each tiered with a dated receipt
 - SEASON DECK: PASS — 2026-12-15 (afternoon refresh): report/season/deck_2026-12-15_pm.html (7 panes, 316 board rows, 39 status rows; record deck_record_2026-12-15_pm.json pins 21 inputs; render: 7 tabs, 0 page errors; lineup side refreshed (week_matchup_2026-12-15_pm.json)). Waiver pairs and title odds are the morning run's.
 - Publish: v147 at https://claude.ai/artifact/Az6vPGzG6TLWrPjdAWL2pe; built bytes found in the live page.
-- Note: Gillespie (out), White (doubtful) and Washington (doubtful) were all scored active in this morning's waiver pairs; the next morning run rescores with these tags.
+- Note: this morning's waiver pairs used the morning tags (Gillespie and Washington questionable at 0.5, White untagged at 1.0); the next morning run rescores with tonight's out/doubtful tags.
 - Trade offer (Lendeborg, Bridges, White for Mobley, Bane): still not on the rosters.
 - Failures: none. Stash: none.
