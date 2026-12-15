@@ -1962,6 +1962,30 @@ class AccuracyCard(unittest.TestCase):
         self.assertEqual(len(rec["inputs"]["accuracy"]["sha256"]), 64)
 
 
+class AvailabilityTierNames(unittest.TestCase):
+    """D-AV-1 (owner 2026-12-15): from week 10 healthy is 0.75, the value risk had in weeks 1-3; the Health group of a
+    row that names its tier is that name, so week 10's healthy games never land in Injury risk."""
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_a_named_row_is_grouped_by_its_name(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record()
+        av = lambda s, p, g, t: dict(assumed=s, played=p, team_games=g, share=p / g, tier=t)
+        w = json.loads(json.dumps(rec["weeks"]["2"])); w["week"] = 10
+        w["availability"] = {"0.75": av(0.75, 700, 900, "healthy"), "0.59": av(0.59, 60, 100, "risk")}
+        rec["weeks"]["10"] = w
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21")
+        t = AvailabilitySummary.__new__(AvailabilitySummary); t.page = os.path.join(d, "deck.html")
+        open(t.page, "w", encoding="utf-8").write(html)
+        errs, rows, _ = AvailabilitySummary.summary_rows(t)
+        self.assertEqual(errs, [])
+        by = {r[0][0]: r for r in rows}
+        self.assertEqual(by["Healthy"][1][0], "0.75")      # we assume now: week 10's healthy value
+        self.assertEqual(by["Injury risk"][1][0], "0.59")  # not 0.75: week 10's 0.75 row is healthy
+        legacy = sum(v["team_games"] for k, wk in rec["weeks"].items() if k != "10"
+                     for t2, v in wk["availability"].items() if t2 in ("0.75", "0.65"))
+        self.assertEqual(by["Injury risk"][4][0], f"{legacy + 100:,}")
+
+
 class AvailabilitySummary(unittest.TestCase):
     """Owner 2026-12-08 (card pick "4-row summary + detail"): the Week tab's "Do players actually play as often as we
     assume?" panel leads with one row per health group (assumed now, season pooled, last 2 graded weeks, games

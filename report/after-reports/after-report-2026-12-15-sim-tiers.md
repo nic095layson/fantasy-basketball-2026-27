@@ -1,0 +1,124 @@
+# After-report 2026-12-15: simulator availability tiers to the measured 0.75 / 0.59 (D-AV-1, Fix 2)
+
+Pull window: 2026-12-15 → 2026-12-15 (no pull: kit main ae0642f5; season/daily 69de01fe records read only).
+
+Runner impact: code-only. The tiers change when the deck PR merges (not before Monday 2026-12-28). Neither prompt changes.
+
+Pool rows touched: none
+
+**Request (owner, 2026-12-15):** "Can you please also proceed with Fixes #'s 2 - 6?" On the cards the owner picked
+"Re-fit to measured, Monday" (tiers to 0.75 / 0.59, a method change that lands Monday 2026-12-28), then "Deck push,
+draft PRs" (the deck re-attached with push rights).
+
+**What was analysed:** deck main 4fcd92b (engine files ecb60cb). The deck branch `claude/sim-tiers-0p75-0p59`:
+b10f07f (the tiers) and f664f5b (the references). Kit main ae0642f5. The 12-15 morning inputs (season/daily 69de01fe).
+
+**Method and verification, as stated to the owner before the runs:**
+- **Values:** fit_week7 healthy 0.754 (SE 0.005, n 6,932) → 0.75; risk 0.588 (SE 0.017, n 822) → 0.59; no floor.
+- **References:** 10k seasons × seeds 2026 / 2027 × draft and season CV, tag `_t7559_s11` (the 2026-11-16 precedent).
+- **Known answer:** the new engine patched back to 0.80 / 0.65 must reproduce the live `_t8065_s11` files seat for seat.
+- **Band:** per tier, the old value and its mirror around the fit, one tier at a time (healthy 0.80 / 0.70, risk 0.65 / 0.53).
+  This was my choice, the analogue of the 2026-11-16 rule; stated in the plan.
+- **Headline:** the 12-15 title share run the brief's way (10,000 seasons × 2 seeds), old tiers vs new.
+- **Sweep:** 6,000 seasons × 2 seeds on the 12-15 inputs, on the committed engine, plus a control sweep on the old
+  tiers with the same inputs.
+
+**Headline:** on the 12-15 inputs the owner's title share moves from 27.1% to 28.5% on the new tiers (+1.4).
+`weekly_availability` stays FRAGILE: +0.7 (healthy at the old 0.80) / -0.2 (healthy at the mirror 0.70) / -1.5 (risk
+at the old 0.65) / +2.2 (risk at the mirror 0.53). `TEAM_WEEK_SHOCK` is FRAGILE: +9.2 (no shock) / +5.0 (shock at the
+old 0.06) / -1.2 (shock at the fit + 2 SE, 0.13). The headline 28.5 ± 0.3 (MC, the two-seed mean at 10,000 seasons)
+sits inside those bands. The shock band, not the tiers, is the larger uncertainty: it grew with the 12-15 inputs, not
+with this change (§3).
+
+## 1. The change
+
+| Where | Before | After |
+|---|---|---|
+| deck `arena/arena.py` `weekly_availability` | healthy 0.80, risk 0.65 | healthy 0.75, risk 0.59; mild 0.79, recovery and out 0.0 unchanged |
+| deck `docs/draft-deck.html` `weeklyAvail` (page twin) | 0.80 / 0.65 | 0.75 / 0.59 |
+| deck `arena/patches.py` avail patch keys | 0.80 / 0.65 | 0.75 / 0.59 (a stale key turns every avail variant into a silent no-op) |
+| deck references | `_t8065_s11` | `_t7559_s11` added; the old files kept |
+| kit `scripts/redteam/sweep.py` `REFERENCE` | `_t8065_s11` | `_t7559_s11` |
+| kit `constants_registry.json` `weekly_availability` | 0.80 / 0.65, band 0.88 / 0.78 / 0.75 / 0.56 | 0.75 / 0.59, band 0.80 / 0.70 / 0.65 / 0.53, record appended |
+| kit `accuracy_week.py` | rows keyed by assumed value only | each row also names its tier (`tier_names`, read from the live engine) |
+| kit `fit_constants.availability_pool` | value map only | a row's `tier` wins; the value map is kept for weeks 1-9 |
+| kit `season_deck.py` Health group | value map only | a row's `tier` wins (`groupOf`) |
+
+**Blocking dependency (stated in the plan):** healthy 0.75 is the value risk carried in weeks 1-3. With rows keyed by
+value alone, week 10's healthy games would pool into the risk fit and show as "Injury risk" on the Week tab, with no
+error raised. The red-first deck test showed exactly that: Healthy read 0.88, and week 10's 0.75 row sat under
+Injury risk. Rows now name their tier, and the value map is used only for rows that don't.
+
+## 2. Verification (EVIDENCE)
+
+| Check | Result (evidence: the command output, this session) |
+|---|---|
+| Deck tests red first | test_patches failures=1; test_card 2 of 103 (`MILD` and the page twin) |
+| Deck tests after | test_bracket, test_patches, test_pool, test_schedule, test_season_cv, test_windows OK; test_card 103 of 103; test_draft 67 of 67 |
+| Engine fingerprint (`test_season_cv`) | failed as expected (models sha 3d65e38a2a74c817 → 3aaeb258fdf9bb1a); re-pinned, the old values kept in the comment |
+| Known answer | the new engine with `{"avail": [0.80, 0.65]}` reproduces all four `_t8065_s11` files: `teams` identical (seeds 2026, 2027 × draft, season CV) |
+| New references, seat 10 title | draft CV 22.90 / 22.98 → 24.05 / 25.11; season CV 22.53 / 22.55 → 22.83 / 23.98 (draft configuration) |
+| Kit tests red first | TierNames errors=2, TierField errors=1, AvailabilityTierNames failures=1 |
+| Kit tests pinned to the old tiers | test_fit_constants (risk/healthy 0.65/0.80 → 0.59/0.75), test_tag_overrides (healthy 0.80 → 0.75), test_weekly_preview (band labels and the fake engine's values recomputed) |
+| Kit full suite | 1,403 OK (2 skipped) |
+| 12-15 title share, old tiers (the patch) | 27.27 / 26.89, mean 27.08: the morning brief's figure, reproduced exactly |
+| 12-15 title share, new tiers | 28.29 / 28.66, mean 28.48 |
+| Sweep on the committed engine (deck f664f5b) | baseline 27.37 / 28.28, within 3 SE of its 10k reference on both seeds; MC SE 0.54 |
+
+The first new-tier sweep ran on the uncommitted tree and recorded itself as deck 4fcd92b, a fingerprint that does not
+name the engine it ran on. It was rerun on the committed f664f5b. That rerun reproduced every figure and is the record
+kept here (`redteam-2026-12-15-tiers/sweep.json`).
+
+## 3. Bands, and why the shock band grew (EVIDENCE, then INFERENCE)
+
+| Constant / variant (source: each column's sweep.json; 12-14 on season/daily) | 12-14 sweep (12-14 inputs, old tiers) | control (12-15 inputs, old tiers) | this change (12-15 inputs, new tiers) |
+|---|---|---|---|
+| baseline (6,000 × 2) | — | 26.62 / 26.70 | 27.37 / 28.28 |
+| TEAM_WEEK_SHOCK no shock | +5.28 | +8.16 | +9.20 |
+| TEAM_WEEK_SHOCK old 0.06 | +3.19 | +4.53 | +4.98 |
+| TEAM_WEEK_SHOCK 0.13 | -0.55 | -1.02 | -1.18 |
+| risk, the old value (0.75 → 0.65 now) | -2.31 | -2.20 | -1.49 |
+| risk, the lower variant (0.56 → 0.53 now) | +2.16 | +2.46 | +2.23 |
+| healthy, the old value (0.88 → 0.80 now) | -0.34 | +0.50 | +0.71 |
+| healthy, the other variant (0.78 → 0.70 now) | +0.17 | +0.00 | -0.17 |
+
+- EVIDENCE: the shock's no-shock shift went from +5.3 to +8.2 on the old tiers once the inputs moved from 12-14 to
+  12-15, then to +9.2 on the new tiers. The difference between the last two is +1.0. Its MC error is about 0.76
+  (0.54 × √2), so that step is 1.4 SE.
+- INFERENCE: the inputs drive the larger shock band, the tier change at most a little. This is the same day the title
+  share jumped 22.6 → 27.1 (after-report-2026-12-15-title-jump.md): SNOWTIME's IL moves and the week-7 schedule.
+- Not attempted: which 12-15 input moves the shock band. That would take a sweep per input, the trace's method.
+
+`weekly_availability` is FRAGILE: +0.7 (healthy at the old 0.80) / -0.2 (healthy at the mirror 0.70) / -1.5 (risk at
+the old 0.65) / +2.2 (risk at the mirror 0.53); the title share of 28.5 ± 0.3 (MC) lies within that band.
+`TEAM_WEEK_SHOCK` is FRAGILE: +9.2 (no shock) / +5.0 (old 0.06) / -1.2 (0.13); the same headline lies within it.
+`PCT_MIX_INFL` is SENSITIVE (+1.2 / -0.7) and `GAMES_PER_WEEK` is SENSITIVE (-0.4 / +1.1).
+
+## 4. Bounds
+
+- **Out of scope by design:**
+  - the mild tier, which stays 0.79 and is now **above** healthy 0.75. A "minor knock" player would get more games than
+    a healthy one. The Council kept 0.79 on 2026-11-16 on n = 26 (0.885 measured). Not touched; decision 2 below.
+  - the shock constant itself.
+  - the draft-day tools (`hoops.availability`, the board's 1.0 / 0.78), which the simulator does not read.
+- **In scope and unverified:**
+  - the values rest on weeks 1-7. fit_week8 (Monday 12-21) adds a week before the merge on 12-28; this PR does not
+    re-fit to it (NOT-ATTEMPTED: it does not exist yet). If week 8 moves either tier by more than 2 SE, the values
+    here are a week stale. Decision 1 covers it.
+  - the deck's `test_gates.py` was cut short twice by my own branch switching; its result on the branch is given in
+    the PR body.
+
+## 5. Decisions for the owner
+
+1. **Merge on 12-28 at 0.75 / 0.59 (Recommended)**, or re-fit to fit_week8 first if it moves a tier by more than 2 SE.
+   The merge goes by your word, the deck PR first and then the kit PR.
+2. **Mild at 0.79, now above healthy:** keep it (the Council's 2026-11-16 vote), or set it to healthy's 0.75 until it
+   has its own sample. Nothing changes until you pick.
+
+## 6. Provenance
+
+The main session of 2026-12-15, session model A. Records in `report/after-reports/redteam-2026-12-15-tiers/`:
+- `sweep.json` and `sweep.log`: the sweep on deck f664f5b, with its pinned inputs;
+- `control-old-tiers/`: the same sweep on deck 4fcd92b;
+- `title_old_tiers.json` and `title_new_tiers.json`, from `title_ab.py`.
+The known-answer runs were compared in scratch and not committed; the comparison is the table in §2.

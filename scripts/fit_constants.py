@@ -89,8 +89,10 @@ def shock_estimate(rows, boots=500, seed=0):
     return out
 
 
-# Every value each tier has been assumed at (constants_registry.json weekly_availability record): the accuracy
-# card keys its rows by the assumed value, so a tier's weeks before a value change carry the old key.
+# Every value each tier was assumed at before the accuracy card's rows named their tier (constants_registry.json
+# weekly_availability record): such a row is keyed by the assumed value alone, so a tier's weeks before a value change
+# carry the old key. From week 10 (D-AV-1, owner 2026-12-15) each row carries "tier", which wins: healthy is then 0.75,
+# the value risk had in weeks 1-3, so this map must never be read for a row that names its tier.
 VALUE_TIER = {"0.88": "healthy", "0.80": "healthy", "0.75": "risk", "0.65": "risk", "0.79": "mild"}
 
 
@@ -102,7 +104,7 @@ def availability_pool(weeks, live=None):
     acc = {}
     for w in weeks:
         for t, a in w.items():
-            k = live.get(VALUE_TIER.get(t), t) if live else t
+            k = live.get(a.get("tier") or VALUE_TIER.get(t), t) if live else t
             r = acc.setdefault(k, dict(assumed=float(k) if k != t else a["assumed"], played=0, team_games=0, by={}))
             r["played"] += a["played"]; r["team_games"] += a["team_games"]
             r["by"][t] = r["by"].get(t, 0) + a["team_games"]

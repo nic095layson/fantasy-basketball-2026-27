@@ -89,6 +89,18 @@ class Availability(unittest.TestCase):
         self.assertEqual(sorted(a), ["0.80", "0.88"])
 
 
+class TierField(unittest.TestCase):
+    def test_a_named_row_pools_by_its_name_not_its_value(self):
+        # D-AV-1 (owner 2026-12-15): healthy 0.75 is risk's pre-2026-11-16 value; a row that names its tier pools by the
+        # name, and a row without one (weeks 1-9) keeps the value map, where 0.75 is risk
+        weeks = [{"0.75": dict(assumed=0.75, played=55, team_games=96)},
+                 {"0.75": dict(assumed=0.75, played=700, team_games=900, tier="healthy"),
+                  "0.59": dict(assumed=0.59, played=60, team_games=100, tier="risk")}]
+        a = FC.availability_pool(weeks, live=dict(healthy="0.75", risk="0.59", mild="0.79"))
+        self.assertEqual(a["0.75"]["n"], 900); self.assertEqual(a["0.75"]["played"], 700)
+        self.assertEqual(a["0.59"]["n"], 196); self.assertEqual(a["0.59"]["pooled_from"], {"0.75": 96, "0.59": 100})
+
+
 class Gate(unittest.TestCase):
     def test_fewer_than_four_weeks_is_reported_not_proposed(self):
         self.assertEqual(FC.proposal_status(1), "too few weeks to propose (1 of 4)")
@@ -129,7 +141,7 @@ class BoardComparison(unittest.TestCase):
     def test_the_instruments_are_read_from_the_engines(self):
         i = FC.board_instruments()
         self.assertEqual(i["risk"]["deck"], 0.78); self.assertEqual(i["mild"]["deck"], 0.85)
-        self.assertAlmostEqual(i["risk"]["simulator"], round(0.65 / 0.80, 4))   # live tiers, owner pick 2026-11-16
+        self.assertAlmostEqual(i["risk"]["simulator"], round(0.59 / 0.75, 4))   # live tiers, owner pick 2026-12-15 (0.65 / 0.80 before)
         self.assertIn("kit", i["risk"])
 
     def test_the_weekly_record_carries_the_comparison(self):

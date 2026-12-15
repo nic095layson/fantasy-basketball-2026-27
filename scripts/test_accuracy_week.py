@@ -62,6 +62,24 @@ class Availability(unittest.TestCase):
         self.assertEqual(a["0.00"]["played"], 0)
 
 
+class TierNames(unittest.TestCase):
+    """D-AV-1 (owner 2026-12-15, "Re-fit to measured, Monday"): healthy moves to 0.75, the value risk had before
+    2026-11-16, so a row keyed by value alone cannot say its tier; each row carries the tier name of its week's engine."""
+    def test_each_row_names_its_tier(self):
+        tier = {"A": 0.75, "C": 0.59, "M": 0.79, "D": 0.0}
+        team = {n: "X" for n in tier}
+        a = AW.grade_availability(tier, team, {"A": 2, "C": 1, "M": 1}, {"X": 3},
+                                  names={"0.75": "healthy", "0.59": "risk", "0.79": "mild", "0.00": "out"})
+        self.assertEqual({k: r["tier"] for k, r in a.items()}, {"0.75": "healthy", "0.59": "risk", "0.79": "mild", "0.00": "out"})
+
+    def test_the_names_are_read_from_the_live_engine(self):
+        import co_gm as CG
+        n = AW.tier_names(CG.arena)
+        self.assertEqual(n[f"{CG.arena.weekly_availability({'note': ''}):.2f}"], "healthy")
+        self.assertEqual(n[f"{CG.arena.weekly_availability({'note': 'inj-knee-risk'}):.2f}"], "risk")
+        self.assertEqual(n["0.00"], "out")
+
+
 class Matchups(unittest.TestCase):
     def week(self):
         t = {}
