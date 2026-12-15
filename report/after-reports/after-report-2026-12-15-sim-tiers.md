@@ -111,7 +111,7 @@ new tiers or the `_t7559_s11` references; the other seven ran unchanged.
 | A-6 Draymond Green for Braun | conditional (negative only with no shock) | conditional, the same way (-0.05 / +0.22) |
 | A-7 constants | 53 = 53 | 54 = 54 |
 | A-8 draft sweep | shock FRAGILE, tiers SENSITIVE | the same tiers (shock +6.3 / +2.9 / -0.3) |
-| A-9 spec-built attacker | PASS | **FAIL on pwins, 12 of 12 seats**; every other section PASS |
+| A-9 spec-built attacker | PASS | FAIL on pwins (12 of 12 seats), then PASS on every section after the spec amendment below |
 | A-10 IL-return known answers | 4 of 4 PASS | 4 of 4 PASS (never = brief 21.36 / 20.95) |
 | A-11 drop-order robustness | rule's pick last | rule's pick last; top two pairs swapped, still a near-tie |
 | A-12 availability consistency | 0 contradictions | 0 contradictions; week_matchup differs (recomputed on the new engine) |
@@ -129,8 +129,15 @@ new tiers or the `_t7559_s11` references; the other seven ran unchanged.
 failed `never_equals_brief_headline` (19.97 / 20.54 vs 21.36 / 20.95). Run from the 11-12 records checkout, as on
 11-16, it passes exactly. The failed run is not kept.
 
-**The attacks gate (`run_attacks --check`) now reads PASS, 12 CURRENT.** It judges each record's engine, not its
-verdict, so it passes with A-9's record saying FAIL. That is a gap in the checker, not fixed here (decision 3).
+**A-9 amended (owner, 2026-12-15: "Amend A-9 spec"):**
+- SPEC.md §5 now gives `pwins` the card's shared-shock term: each counting category's variance plus
+  0.11²·(mu_m² + mu_o²). `pcat` is unchanged. attacker.py was edited to match by this session, so independence is not
+  fresh for that term.
+- Rerun on f664f5b: every section PASS, pwins 12 of 12 within 1e-9 (the tolerance unchanged), season max |z| 2.14.
+- The FAIL records are kept as `*_pre-2026-12-15-pwins.json`.
+
+**The attacks gate (`run_attacks --check`) reads PASS, 12 CURRENT.** It judges each record's engine, not its verdict:
+before the amendment it passed with A-9's record saying FAIL. That gap in the checker is not fixed here (decision 3).
 
 ## 4. Bounds
 
@@ -153,10 +160,8 @@ verdict, so it passes with A-9's record saying FAIL. That is a gap in the checke
 2. **Mild at 0.79, now above healthy:** keep it (the Council's 2026-11-16 vote), or set it to healthy's 0.75 until it
    has its own sample. Nothing changes until you pick.
 
-3. **A-9's spec:** amend SPEC.md §5 to carry the card's shock term, so the attacker matches the method the Council
-   approved on 2026-11-16 (Recommended). A session that has read the engine would write it, so independence would not
-   be fresh. Or keep the FAIL on record. Separately, the attack runner could also read each record's verdict, so a FAIL
-   cannot sit under a PASS line; that is a checker change, not built.
+3. **A-9's spec: DECIDED 2026-12-15 ("Amend A-9 spec"), done (§3a).** Still open: the attack runner could also read
+   each record's verdict, so a FAIL cannot sit under a PASS line. That is a checker change, not built.
 
 ## 6. Provenance
 

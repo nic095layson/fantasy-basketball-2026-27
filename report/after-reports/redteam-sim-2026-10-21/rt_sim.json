@@ -9,7 +9,7 @@
   "season_z": 3
  },
  "fingerprint": {
-  "kit_head": "4d5274c",
+  "kit_head": "2a1044d",
   "deck_head": "f664f5b",
   "engine_commit": "b10f07f"
  },
@@ -46,69 +46,8 @@
   },
   "pwins": {
    "n": 12,
-   "diff": [
-    {
-     "seat": "1",
-     "engine": 4.711651446030192,
-     "attacker": 4.7651713164304095
-    },
-    {
-     "seat": "2",
-     "engine": 4.733163353643717,
-     "attacker": 4.771799765500972
-    },
-    {
-     "seat": "3",
-     "engine": 4.7549946941685555,
-     "attacker": 4.859930504767216
-    },
-    {
-     "seat": "4",
-     "engine": 4.497369592296128,
-     "attacker": 4.482617897157122
-    },
-    {
-     "seat": "5",
-     "engine": 4.497736545772302,
-     "attacker": 4.486836471085655
-    },
-    {
-     "seat": "6",
-     "engine": 4.8704987606044,
-     "attacker": 4.979453022151766
-    },
-    {
-     "seat": "7",
-     "engine": 3.7756082539202027,
-     "attacker": 3.6739157322971105
-    },
-    {
-     "seat": "8",
-     "engine": 4.317564821759179,
-     "attacker": 4.255071082631835
-    },
-    {
-     "seat": "9",
-     "engine": 3.9793270562801437,
-     "attacker": 3.8725971687267564
-    },
-    {
-     "seat": "10",
-     "engine": 5.312495482298234,
-     "attacker": 5.380845446493895
-    },
-    {
-     "seat": "11",
-     "engine": 4.522694379238318,
-     "attacker": 4.5236872858402535
-    },
-    {
-     "seat": "12",
-     "engine": 4.026895613988628,
-     "attacker": 3.9480743069170074
-    }
-   ],
-   "pass": false
+   "diff": [],
+   "pass": true
   },
   "season": {
    "engine_seasons": 20000,
@@ -321,5 +260,5 @@
   "S6 reseed: the four QF winners sorted by original seed s1<s2<s3<s4; semis s1 v s4 and s2 v s3 (higher seed first); final with the higher original seed listed first.",
   "S6 shares are fractions of N seasons (title count / N, playoff appearances / N), not percentages."
  ],
- "verdict": "FAIL"
+ "verdict": "PASS"
 }

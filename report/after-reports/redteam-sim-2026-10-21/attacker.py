@@ -289,12 +289,21 @@ def main():
                 pc[A + "|" + B] = pcat(models[A], models[B])
     out["pcat"] = pc
     pw = {}
+    S = 0.11  # SPEC.md section 5 as amended 2026-12-15 (edited by a session that had read the engine)
     for A in seats:
         tot = 0.0
         opps = [B for B in seats if B != A]
         for B in opps:
+            m, o = models[A], models[B]
             for c in CATS:
-                tot += pc[A + "|" + B][c]
+                v = m[c][1] + o[c][1]
+                if c in COUNTING:
+                    v += S * S * (m[c][0] ** 2 + o[c][0] ** 2)
+                s = math.sqrt(v)
+                if s == 0:
+                    s = 1e-9
+                P = 0.5 * (1 + math.erf((m[c][0] - o[c][0]) / s / math.sqrt(2)))
+                tot += (1 - P) if c == "TO" else P
         pw[A] = tot / len(opps)
     out["pwins"] = pw
     t, p = season_mc(seats, models, N, seed)

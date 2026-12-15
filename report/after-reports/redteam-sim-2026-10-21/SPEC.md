@@ -107,9 +107,16 @@ For team models `m` and `o`, category `c`: `d = (mu_m − mu_o) / sqrt(var_m + v
 square root is 0, use 1e-9. `P = Φ(d)`, the standard normal CDF, computed as
 `0.5·(1 + erf(d/√2))`. For TO, the probability is `1 − P`.
 
-`pwins(m, opponents)` is the sum over opponents and over the 9 categories of that
-probability, divided by the number of opponents: expected categories won per week against
-an average opponent.
+`pwins(m, opponents)` is the sum over opponents and over the 9 categories of a probability
+computed the same way, divided by the number of opponents: expected categories won per week
+against an average opponent. For `pwins` only, each **counting** category's variance carries the
+§6 shared games shock: `var_m + var_o + s²·(mu_m² + mu_o²)`, with `s = 0.11` (the shock's SD),
+so the card's edge is the season simulation's marginal. FG% and FT% are unchanged, and `pcat`
+(the per-pair output) does not carry the term.
+
+(The shock term in `pwins` was added on 2026-12-15 by a session that had read the engine, to
+match the card change approved by the Council on 2026-11-16, owner: "Have council deliberate
+the two open decisions and proceed"; owner 2026-12-15: "Amend A-9 spec".)
 
 ## 6. Season Monte Carlo (stochastic; compared within sampling error, not exactly)
 

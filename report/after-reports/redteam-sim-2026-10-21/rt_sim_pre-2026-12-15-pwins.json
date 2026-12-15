@@ -1,0 +1,325 @@
+{
+ "tolerances": {
+  "exact": [
+   "hash",
+   "weights",
+   "availability (non out-*)"
+  ],
+  "abs_or_rel": 1e-09,
+  "season_z": 3
+ },
+ "fingerprint": {
+  "kit_head": "4d5274c",
+  "deck_head": "f664f5b",
+  "engine_commit": "b10f07f"
+ },
+ "sections": {
+  "availability": {
+   "n": 335,
+   "diff_non_out": [],
+   "diff_out_predicted": [],
+   "pass": true
+  },
+  "hash": {
+   "n": 603,
+   "diff": [],
+   "n_diff": 0,
+   "pass": true
+  },
+  "weights": {
+   "n": 155,
+   "diff": [],
+   "n_diff": 0,
+   "pass": true
+  },
+  "models": {
+   "n": 216,
+   "diff": [],
+   "n_diff": 0,
+   "pass": true
+  },
+  "pcat": {
+   "n": 1188,
+   "diff": [],
+   "n_diff": 0,
+   "pass": true
+  },
+  "pwins": {
+   "n": 12,
+   "diff": [
+    {
+     "seat": "1",
+     "engine": 4.711651446030192,
+     "attacker": 4.7651713164304095
+    },
+    {
+     "seat": "2",
+     "engine": 4.733163353643717,
+     "attacker": 4.771799765500972
+    },
+    {
+     "seat": "3",
+     "engine": 4.7549946941685555,
+     "attacker": 4.859930504767216
+    },
+    {
+     "seat": "4",
+     "engine": 4.497369592296128,
+     "attacker": 4.482617897157122
+    },
+    {
+     "seat": "5",
+     "engine": 4.497736545772302,
+     "attacker": 4.486836471085655
+    },
+    {
+     "seat": "6",
+     "engine": 4.8704987606044,
+     "attacker": 4.979453022151766
+    },
+    {
+     "seat": "7",
+     "engine": 3.7756082539202027,
+     "attacker": 3.6739157322971105
+    },
+    {
+     "seat": "8",
+     "engine": 4.317564821759179,
+     "attacker": 4.255071082631835
+    },
+    {
+     "seat": "9",
+     "engine": 3.9793270562801437,
+     "attacker": 3.8725971687267564
+    },
+    {
+     "seat": "10",
+     "engine": 5.312495482298234,
+     "attacker": 5.380845446493895
+    },
+    {
+     "seat": "11",
+     "engine": 4.522694379238318,
+     "attacker": 4.5236872858402535
+    },
+    {
+     "seat": "12",
+     "engine": 4.026895613988628,
+     "attacker": 3.9480743069170074
+    }
+   ],
+   "pass": false
+  },
+  "season": {
+   "engine_seasons": 20000,
+   "engine_seed": 1021,
+   "attacker_seasons": 20000,
+   "same_seed_stream_check": {
+    "seed": 20261021,
+    "playoff_shares_identical": 12,
+    "of": 12
+   },
+   "attacker_seed": 20261021,
+   "rows": [
+    {
+     "seat": "1",
+     "share": "title",
+     "engine": 0.1141,
+     "attacker": 0.11475,
+     "z": -0.2
+    },
+    {
+     "seat": "1",
+     "share": "playoffs",
+     "engine": 0.86695,
+     "attacker": 0.8647,
+     "z": 0.66
+    },
+    {
+     "seat": "2",
+     "share": "title",
+     "engine": 0.11665,
+     "attacker": 0.11995,
+     "z": -1.02
+    },
+    {
+     "seat": "2",
+     "share": "playoffs",
+     "engine": 0.8754,
+     "attacker": 0.87915,
+     "z": -1.14
+    },
+    {
+     "seat": "3",
+     "share": "title",
+     "engine": 0.12475,
+     "attacker": 0.12095,
+     "z": 1.16
+    },
+    {
+     "seat": "3",
+     "share": "playoffs",
+     "engine": 0.88235,
+     "attacker": 0.879,
+     "z": 1.03
+    },
+    {
+     "seat": "4",
+     "share": "title",
+     "engine": 0.0603,
+     "attacker": 0.06365,
+     "z": -1.39
+    },
+    {
+     "seat": "4",
+     "share": "playoffs",
+     "engine": 0.72315,
+     "attacker": 0.72855,
+     "z": -1.21
+    },
+    {
+     "seat": "5",
+     "share": "title",
+     "engine": 0.0622,
+     "attacker": 0.0614,
+     "z": 0.33
+    },
+    {
+     "seat": "5",
+     "share": "playoffs",
+     "engine": 0.72955,
+     "attacker": 0.7307,
+     "z": -0.26
+    },
+    {
+     "seat": "6",
+     "share": "title",
+     "engine": 0.1487,
+     "attacker": 0.14845,
+     "z": 0.07
+    },
+    {
+     "seat": "6",
+     "share": "playoffs",
+     "engine": 0.92355,
+     "attacker": 0.92535,
+     "z": -0.68
+    },
+    {
+     "seat": "7",
+     "share": "title",
+     "engine": 0.00245,
+     "attacker": 0.0024,
+     "z": 0.1
+    },
+    {
+     "seat": "7",
+     "share": "playoffs",
+     "engine": 0.1199,
+     "attacker": 0.122,
+     "z": -0.64
+    },
+    {
+     "seat": "8",
+     "share": "title",
+     "engine": 0.03265,
+     "attacker": 0.03425,
+     "z": -0.89
+    },
+    {
+     "seat": "8",
+     "share": "playoffs",
+     "engine": 0.57815,
+     "attacker": 0.5764,
+     "z": 0.35
+    },
+    {
+     "seat": "9",
+     "share": "title",
+     "engine": 0.0097,
+     "attacker": 0.0088,
+     "z": 0.94
+    },
+    {
+     "seat": "9",
+     "share": "playoffs",
+     "engine": 0.26685,
+     "attacker": 0.26335,
+     "z": 0.79
+    },
+    {
+     "seat": "10",
+     "share": "title",
+     "engine": 0.2516,
+     "attacker": 0.2478,
+     "z": 0.88
+    },
+    {
+     "seat": "10",
+     "share": "playoffs",
+     "engine": 0.98925,
+     "attacker": 0.99135,
+     "z": -2.14
+    },
+    {
+     "seat": "11",
+     "share": "title",
+     "engine": 0.0671,
+     "attacker": 0.0673,
+     "z": -0.08
+    },
+    {
+     "seat": "11",
+     "share": "playoffs",
+     "engine": 0.75135,
+     "attacker": 0.75375,
+     "z": -0.56
+    },
+    {
+     "seat": "12",
+     "share": "title",
+     "engine": 0.0098,
+     "attacker": 0.0103,
+     "z": -0.5
+    },
+    {
+     "seat": "12",
+     "share": "playoffs",
+     "engine": 0.29355,
+     "attacker": 0.2857,
+     "z": 1.73
+    }
+   ],
+   "max_abs_z": 2.14,
+   "n_over_3": 0,
+   "pass": true
+  }
+ },
+ "attacker_choices": [
+  "S1 tag: note.lower(), then cut at the first character c with c.isspace() or c == '(' (Python str.isspace = Unicode whitespace); no strip of leading whitespace; in this fixture every cut lands on an ASCII space or '('.",
+  "S1 tag: punctuation left in the tag is kept, so 'inj-risk;' fails rule 4 (does not end with '-risk', does not equal 'inj-risk') and lands on rule 6 (contains 'risk') = 0.75; 'out-retired;' still starts with 'out-' = 0.0; 'acl-recovery-jan26' fails rule 3 and lands on rule 5 = 0.0.",
+  "S1 tag: notes that begin with a date ('10/8: ...', '9/30: ...') have the date as their tag, which matches no rule, so a = 0.88 regardless of any injury wording later in the note (taken literally: everything after the cut is prose).",
+  "S1 tags such as 'unsigned', 'waived', 'traded' do not start with 'out-' and get 0.88 (rule 1 tests the prefix only, not the prose meaning).",
+  "S2 hash: k and salt reduced mod 2^32 before imul (all fixture values are small non-negative ints); the string is hashed exactly as it appears in the JSON (no Unicode normalization), as UTF-16LE code units (surrogate pairs would be two units).",
+  "S3 games: sequential if/elif on u: u<0.08 -> 2, elif u<0.63 -> 3, elif u<0.98 -> 4, else 5.",
+  "S3 day pick: the 'sum of W over the days still available' and the cumulative walk are both float sums in ascending day order; strict r < cumulative; fallback to the last available day only if no day qualifies.",
+  "S3 every player listed in the roster takes part in the daily fill (a = 0 players draw games but never play, so they get w = 1.0 and contribute 0 to S4 because g = 0).",
+  "S3 'played' counts every played game whether or not the player started; slots are reset every day of every trial; the z_sum-desc/name-asc order uses Python string comparison (code point order) for name ties.",
+  "S3 specific slots are scanned in the listed order PG, SG, G, SF, PF, F, C, C (eligibility PG={PG}, SG={SG}, G={PG,SG}, SF={SF}, PF={PF}, F={SF,PF}, C={C}); then Util, Util.",
+  "S4 every roster player is summed (no lineup cap beyond w); arithmetic evaluated left to right as written, squares computed as t*t (not pow), 1.15^2 as 1.15*1.15, gvar as (3.5*a)*(1-a).",
+  "S4 FG%/FT%: the 'FGA = 1 if it is 0' substitution is applied to the team (weighted, games-scaled) attempt total, in both p and var.",
+  "S5 pcat['A|B'][TO] = 1 - Phi(d) with d = (mu_A - mu_B)/sqrt(var_A+var_B), i.e. the probability A has fewer turnovers; Phi via math.erf; sqrt == 0 replaced by 1e-9.",
+  "S5 pwins: summed over opponents in seat order, categories in S0 order, using the TO-flipped value, divided by 11.",
+  "S6 RNG: Python random.Random(seed) (Mersenne Twister); normals via random.gauss; Normal(1, 0.06) read as mean 1, standard deviation 0.06; Normal(mean, sigma) with sigma the standard deviation.",
+  "S6 TO is a counting category, so its mean IS multiplied by the games shock; FG% and FT% are not. sigma is never scaled by the shock.",
+  "S6 sigma_c = sqrt(var_c) if that is > 0, else 1e-6.",
+  "S6 per matchup draw order: s_a, s_b, then for each category in S0 order X_a then X_b (affects only the random stream, not the distribution).",
+  "S6 an exact tie X_a == X_b (probability zero) counts as a win for neither in wins_a, so b is credited via 9 - wins_a.",
+  "S6 weekly pairing: random.shuffle of the seat list ['1'..'12'] then pairs (0,1),(2,3),...,(10,11); standings are total category wins over the 17 regular weeks only.",
+  "S6 seeding tie-break: each team gets an independent U(0,1) key each season; sort by (-record, key), equivalent to a uniformly random order among tied teams.",
+  "S6 playoffs use the same matchup model as the regular season (fresh shocks and draws); the first-listed team (higher seed) advances on wins_a >= 5, otherwise the other team advances.",
+  "S6 reseed: the four QF winners sorted by original seed s1<s2<s3<s4; semis s1 v s4 and s2 v s3 (higher seed first); final with the higher original seed listed first.",
+  "S6 shares are fractions of N seasons (title count / N, playoff appearances / N), not percentages."
+ ],
+ "verdict": "FAIL"
+}
