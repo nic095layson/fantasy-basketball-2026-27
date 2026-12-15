@@ -1,5 +1,11 @@
 # After-report 2026-12-15: the 3 PM Today's games table and the status-row floor (D-HO-1, D-HO-2)
 
+Pull window: 2026-12-15 → 2026-12-15 (no pull: kit main ae0642f5, season/daily records read only).
+
+Runner impact: code-only. The afternoon deck build and the status gate change; neither prompt changes.
+
+Pool rows touched: none
+
 **Request (owner, 2026-12-15):** "Can you please also proceed with Fixes #'s 2 - 6?" Fix 5 on the health report
 was D-HO-1 (the 3 PM table lists the 5 AM roster) and D-HO-2 (the status gate has no floor). On the card the owner
 picked "Fail under 10 rows" for D-HO-2 and "New claude/ branches (Recommended)" for the branches.
@@ -14,7 +20,7 @@ every status file on season/daily. The real 12-10 afternoon (commit 82e5ebc6) wa
 with today's game, a player moved to IL after 5 AM leaves the table, and the record names him (`refresh.to_il`). The
 status gate now fails a file with fewer than 10 rows; all 105 status files on season/daily pass it.
 
-## D-HO-1: the afternoon table
+## 1. D-HO-1: the afternoon table
 
 | | Before | After |
 |---|---|---|
@@ -37,7 +43,7 @@ Jerome and not Jaden McDaniels. `today_now` holds 13 rows: McDaniels `MIN @ SAC`
 - The fixture first broke the morning test, because a morning build refuses a rostered player who is not on the
   board. That test now builds from the plain fixture.
 
-## D-HO-2: the floor
+## 2. D-HO-2: the floor
 
 - `status_feed.MIN_ROWS = 10`. `gate(rows)` = the floor, then the existing receipt `check(rows)`. `main --check` now calls `gate`.
 - Basis: the 104 files of 10-15 to 12-14 hold 16 to 53 rows (OPEN.md D-HO-2). The replay on 2026-12-15 read 105
@@ -49,7 +55,7 @@ Jerome and not Jaden McDaniels. `today_now` holds 13 rows: McDaniels `MIN @ SAC`
   the morning run instead of reading every player healthy. The afternoon's check is non-fatal, so there it reports a
   FAIL.
 
-## Two follow-on changes the first full suite asked for
+## 3. Two follow-on changes the first full suite asked for
 
 The first full run read 1,407 tests with 2 failures. Both test files pass on clean main, so both failures were this
 change's:
@@ -62,7 +68,7 @@ change's:
 The checker change is a blocking dependency, not an extra. Without it, A-12 would judge a 3 PM page's "has a game
 today" against the 5 AM rows the page no longer shows.
 
-## Bounds
+## 4. Bounds
 
 - **Out of scope by design:** the 3 PM lineup, waiver pairs and title odds stay the 5 AM run's (owner 2026-10-28).
   Only the Today's games table changed.
@@ -70,10 +76,10 @@ today" against the 5 AM rows the page no longer shows.
   real league day with under 10 flagged players would now stop the morning run. That case was not seen in 105 files
   (NOT-ATTEMPTED beyond that record).
 
-## Decisions for the owner
+## 5. Decisions for the owner
 
 None new. The merge is by the owner's word, per the merge law.
 
-## Provenance
+## 6. Provenance
 
 The main session of 2026-12-15, session model A. Replay worktree at season/daily 82e5ebc6, in scratch, not committed.
