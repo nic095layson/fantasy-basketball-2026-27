@@ -1,13 +1,13 @@
 {
- "ran_at_utc": "2026-12-15T00:50:12Z",
+ "ran_at_utc": "2026-12-15T00:59:27Z",
  "inputs": {
   "scripts/season_deck.py": "110a5ed5274045066e8fed82433526278f8b368cfa7f913dbd60a7d49ca5a8c1",
   "scripts/test_season_deck.py": "3b1948ac3b78bbb0d8fe2dae411bb2a3d990d2478f6c2947f1921a62bb495116",
-  "scripts/redteam/avail_consistency.py": "42ee23111b9aa22497d936dc9ef9bdee7d0caf9aa1d19e1f1ddff8a0a7eb6de7",
+  "scripts/redteam/avail_consistency.py": "7854f312b7fcf8ffebdfa6dc132563512042dc4005b50e46b6c752c26adfc1cb",
   "scripts/test_redteam_avail.py": "e469ac0623dabfc3448c4f4b2b3344dfdcf053588764a8d05782dbc67b09556f",
-  "scripts/redteam/attacks.json": "924f6eca20ecfbc216bd5677d09eada407272a0acb0a69652643891fc05c2952",
-  "report/after-reports/avail-fallback-2026-12-15/a12.json": "7c36944d6c6de81aac5848a6629596d636c529f8f2e5c71f0d16ae23eaf58bbb",
-  "report/corrections-log.md": "150c5677e55dcd500c201ad68773bee0b7cf21424ba423bb50c3a8778551ba8f"
+  "scripts/redteam/attacks.json": "1860a45f5b46e6776b301157b868cb5fd405cde953106f38e72c4bcffc2e83c3",
+  "report/after-reports/avail-fallback-2026-12-15/a12.json": "810465ed8083df125a4446f5723dde7f7b395791e62bf5a7fc5c6bcc15dd2837",
+  "report/corrections-log.md": "28a172c547241d08b5f80646c2097a49710c25b3ecf05f7f0fd7fc554e9bc6f5"
  },
  "gates": [
   {
@@ -21,7 +21,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 267 tests in 154.003s",
+    "Ran 267 tests in 135.556s",
     "OK"
    ]
   },
@@ -36,7 +36,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 13 tests in 9.358s",
+    "Ran 13 tests in 8.021s",
     "OK"
    ]
   },
@@ -51,7 +51,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 16 tests in 1.219s",
+    "Ran 16 tests in 1.047s",
     "OK"
    ]
   },
@@ -66,7 +66,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 17 tests in 5.708s",
+    "Ran 17 tests in 5.050s",
     "OK"
    ]
   },
@@ -112,5 +112,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "f8bf474c79c0de1f50462ecc5aeea1d7a88b3571"
+ "base_commit": "b4344eff2d59768f6d48521c369b25e45f8057e5"
 }

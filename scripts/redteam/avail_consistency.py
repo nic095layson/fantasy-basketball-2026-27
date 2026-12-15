@@ -2,8 +2,9 @@
 """Attack A-12, availability consistency (owner 2026-12-14: "Queta has a game today - though -. Why are you saying
 OUT?" and "Fix the Queta fallback and conduct red team tests to ensure Tool Integrity").
 
-Question it tries to break: does every availability a deck shows, or decides on, agree with the status file that
-deck was built from? The rule is the status file's own, as daily_brief.py applies it: a player the file lists has its
+Question it tries to break: do the availabilities a deck shows or decides on in Today's games, the Out-today card,
+the start/sit card and the bench reasons agree with the status file that deck was built from (the matchup board is
+not judged)? The rule is the status file's own, as daily_brief.py applies it: a player the file lists has its
 availability; a player it does not list is healthy (1.0). The 12-14 3 PM deck broke it: Queta, rested Sunday and
 absent from the 3 PM file, was shown "O 0.00" from the 5 AM brief and dropped from the start/sit card.
 

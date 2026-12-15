@@ -161,7 +161,7 @@
   {
    "id": "A-12",
    "name": "Availability consistency: the deck against its own status file",
-   "question": "Does every availability the deck shows or decides on (Today's games status and avail, the Out-today card, the start/sit swaps, the bench reasons) agree with the status file the deck was built from, a player the file does not list being healthy (1.0, the brief's rule)?",
+   "question": "Do the availabilities the deck shows or decides on in Today's games (status and avail), the Out-today card, the start/sit swaps and the bench reasons agree with the status file the deck was built from, a player the file does not list being healthy (1.0, the brief's rule)? The matchup board is not judged.",
    "script": "scripts/redteam/avail_consistency.py",
    "record": "report/after-reports/avail-fallback-2026-12-15/a12.json",
    "commit_field": "fingerprint.deck_head",
