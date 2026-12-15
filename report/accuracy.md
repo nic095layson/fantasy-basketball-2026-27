@@ -65,14 +65,14 @@ Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate repla
 
 ## Forecasts
 
-| week | your P(win) | result | daily card Brier vs lead | league matchups scored | league Brier (flat 3.5) | league Brier (real games) |
+| week | your P(win) | result | daily card Brier vs lead | league matchups scored | league Brier (real games, primary) | league Brier (flat 3.5, shadow) |
 |---|---|---|---|---|---|---|
 | 1 | 0.606 | 3 cats | 0.034 vs 0.174 | 0 | – | – |
 | 2 | 0.576 | 7 cats | 0.145 vs 0.294 | 0 | – | – |
-| 3 | 0.847 | 7 cats | 0.124 vs 0.155 | 6 | 0.222 | 0.191 |
-| 4 | 0.410 | 4 cats | 0.134 vs 0.176 | 6 | 0.217 | 0.163 |
-| 5 | 0.759 | 6 cats | 0.123 vs 0.230 | 6 | 0.162 | 0.144 |
-| 6 | 0.583 | 6 cats | 0.202 vs 0.329 | 6 | 0.297 | 0.281 |
-| 7 | 0.619 | 8 cats | 0.161 vs 0.264 | 6 | 0.279 | 0.280 |
+| 3 | 0.847 | 7 cats | 0.124 vs 0.155 | 6 | 0.191 | 0.222 |
+| 4 | 0.410 | 4 cats | 0.134 vs 0.176 | 6 | 0.163 | 0.217 |
+| 5 | 0.759 | 6 cats | 0.123 vs 0.230 | 6 | 0.144 | 0.162 |
+| 6 | 0.583 | 6 cats | 0.202 vs 0.329 | 6 | 0.281 | 0.297 |
+| 7 | 0.619 | 8 cats | 0.161 vs 0.264 | 6 | 0.280 | 0.279 |
 
-Switch rule (D-RG-1, pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word.
+Switch rule (D-RG-1, pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word. D-RG-1 met over weeks 3-6 (validation report 2026-12-10); switched on the owner's word 2026-12-10 ("Switch now"). Your P(win) is on real games from the first week whose ledger row says method "real games"; the flat forecast is kept beside it as a shadow.
