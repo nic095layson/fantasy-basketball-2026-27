@@ -35,12 +35,13 @@ with the first matching rule winning:
    player is excluded. This tier order mirrors the ranking engine's availability rule.
 2. the tag contains `mild`: **0.79**
 3. the tag ends with `-recovery`: **0.0**
-4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.65**
+4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.59**
 5. the tag contains `recovery`: **0.0**
-6. the tag contains `risk`: **0.65**
-7. anything else: **0.80**
+6. the tag contains `risk`: **0.59**
+7. anything else: **0.75**
 
-(Rules 4, 6 and 7 were 0.75, 0.75 and 0.88 until the owner's pick of 2026-11-16.)
+(Rules 4, 6 and 7 were 0.75, 0.75 and 0.88 until the owner's pick of 2026-11-16, then 0.65, 0.65 and 0.80 until the
+owner's pick of 2026-12-15.)
 
 The order is deliberate: a risk tag followed by a parenthetical mentioning recovery is a
 risk, because the parenthetical is not part of the tag.

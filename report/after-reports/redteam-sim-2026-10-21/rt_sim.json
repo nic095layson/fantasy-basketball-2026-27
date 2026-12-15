@@ -9,9 +9,9 @@
   "season_z": 3
  },
  "fingerprint": {
-  "kit_head": "7ba438d",
-  "deck_head": "56230e9",
-  "engine_commit": "ecb60cb"
+  "kit_head": "4d5274c",
+  "deck_head": "f664f5b",
+  "engine_commit": "b10f07f"
  },
  "sections": {
   "availability": {
@@ -46,8 +46,69 @@
   },
   "pwins": {
    "n": 12,
-   "diff": [],
-   "pass": true
+   "diff": [
+    {
+     "seat": "1",
+     "engine": 4.711651446030192,
+     "attacker": 4.7651713164304095
+    },
+    {
+     "seat": "2",
+     "engine": 4.733163353643717,
+     "attacker": 4.771799765500972
+    },
+    {
+     "seat": "3",
+     "engine": 4.7549946941685555,
+     "attacker": 4.859930504767216
+    },
+    {
+     "seat": "4",
+     "engine": 4.497369592296128,
+     "attacker": 4.482617897157122
+    },
+    {
+     "seat": "5",
+     "engine": 4.497736545772302,
+     "attacker": 4.486836471085655
+    },
+    {
+     "seat": "6",
+     "engine": 4.8704987606044,
+     "attacker": 4.979453022151766
+    },
+    {
+     "seat": "7",
+     "engine": 3.7756082539202027,
+     "attacker": 3.6739157322971105
+    },
+    {
+     "seat": "8",
+     "engine": 4.317564821759179,
+     "attacker": 4.255071082631835
+    },
+    {
+     "seat": "9",
+     "engine": 3.9793270562801437,
+     "attacker": 3.8725971687267564
+    },
+    {
+     "seat": "10",
+     "engine": 5.312495482298234,
+     "attacker": 5.380845446493895
+    },
+    {
+     "seat": "11",
+     "engine": 4.522694379238318,
+     "attacker": 4.5236872858402535
+    },
+    {
+     "seat": "12",
+     "engine": 4.026895613988628,
+     "attacker": 3.9480743069170074
+    }
+   ],
+   "pass": false
   },
   "season": {
    "engine_seasons": 20000,
@@ -63,173 +124,173 @@
     {
      "seat": "1",
      "share": "title",
-     "engine": 0.1158,
-     "attacker": 0.1196,
-     "z": -1.18
+     "engine": 0.1141,
+     "attacker": 0.11475,
+     "z": -0.2
     },
     {
      "seat": "1",
      "share": "playoffs",
-     "engine": 0.8733,
-     "attacker": 0.87405,
-     "z": -0.23
+     "engine": 0.86695,
+     "attacker": 0.8647,
+     "z": 0.66
     },
     {
      "seat": "2",
      "share": "title",
-     "engine": 0.12365,
-     "attacker": 0.12235,
-     "z": 0.4
+     "engine": 0.11665,
+     "attacker": 0.11995,
+     "z": -1.02
     },
     {
      "seat": "2",
      "share": "playoffs",
-     "engine": 0.8831,
-     "attacker": 0.8836,
-     "z": -0.16
+     "engine": 0.8754,
+     "attacker": 0.87915,
+     "z": -1.14
     },
     {
      "seat": "3",
      "share": "title",
-     "engine": 0.1244,
-     "attacker": 0.1248,
-     "z": -0.12
+     "engine": 0.12475,
+     "attacker": 0.12095,
+     "z": 1.16
     },
     {
      "seat": "3",
      "share": "playoffs",
-     "engine": 0.8821,
-     "attacker": 0.87665,
-     "z": 1.67
+     "engine": 0.88235,
+     "attacker": 0.879,
+     "z": 1.03
     },
     {
      "seat": "4",
      "share": "title",
-     "engine": 0.06325,
-     "attacker": 0.0597,
-     "z": 1.48
+     "engine": 0.0603,
+     "attacker": 0.06365,
+     "z": -1.39
     },
     {
      "seat": "4",
      "share": "playoffs",
-     "engine": 0.72345,
-     "attacker": 0.72775,
-     "z": -0.96
+     "engine": 0.72315,
+     "attacker": 0.72855,
+     "z": -1.21
     },
     {
      "seat": "5",
      "share": "title",
-     "engine": 0.06255,
-     "attacker": 0.06265,
-     "z": -0.04
+     "engine": 0.0622,
+     "attacker": 0.0614,
+     "z": 0.33
     },
     {
      "seat": "5",
      "share": "playoffs",
-     "engine": 0.73375,
-     "attacker": 0.73845,
-     "z": -1.07
+     "engine": 0.72955,
+     "attacker": 0.7307,
+     "z": -0.26
     },
     {
      "seat": "6",
      "share": "title",
-     "engine": 0.15285,
-     "attacker": 0.1549,
-     "z": -0.57
+     "engine": 0.1487,
+     "attacker": 0.14845,
+     "z": 0.07
     },
     {
      "seat": "6",
      "share": "playoffs",
-     "engine": 0.924,
-     "attacker": 0.92855,
-     "z": -1.74
+     "engine": 0.92355,
+     "attacker": 0.92535,
+     "z": -0.68
     },
     {
      "seat": "7",
      "share": "title",
-     "engine": 0.0022,
-     "attacker": 0.00165,
-     "z": 1.25
+     "engine": 0.00245,
+     "attacker": 0.0024,
+     "z": 0.1
     },
     {
      "seat": "7",
      "share": "playoffs",
-     "engine": 0.11275,
-     "attacker": 0.11535,
-     "z": -0.82
+     "engine": 0.1199,
+     "attacker": 0.122,
+     "z": -0.64
     },
     {
      "seat": "8",
      "share": "title",
-     "engine": 0.0388,
-     "attacker": 0.038,
-     "z": 0.42
+     "engine": 0.03265,
+     "attacker": 0.03425,
+     "z": -0.89
     },
     {
      "seat": "8",
      "share": "playoffs",
-     "engine": 0.607,
-     "attacker": 0.6006,
-     "z": 1.31
+     "engine": 0.57815,
+     "attacker": 0.5764,
+     "z": 0.35
     },
     {
      "seat": "9",
      "share": "title",
-     "engine": 0.0081,
-     "attacker": 0.0079,
-     "z": 0.22
+     "engine": 0.0097,
+     "attacker": 0.0088,
+     "z": 0.94
     },
     {
      "seat": "9",
      "share": "playoffs",
-     "engine": 0.24175,
-     "attacker": 0.2375,
-     "z": 1.0
+     "engine": 0.26685,
+     "attacker": 0.26335,
+     "z": 0.79
     },
     {
      "seat": "10",
      "share": "title",
-     "engine": 0.2339,
-     "attacker": 0.2347,
-     "z": -0.19
+     "engine": 0.2516,
+     "attacker": 0.2478,
+     "z": 0.88
     },
     {
      "seat": "10",
      "share": "playoffs",
-     "engine": 0.98705,
-     "attacker": 0.98855,
-     "z": -1.37
+     "engine": 0.98925,
+     "attacker": 0.99135,
+     "z": -2.14
     },
     {
      "seat": "11",
      "share": "title",
-     "engine": 0.0639,
-     "attacker": 0.0645,
-     "z": -0.24
+     "engine": 0.0671,
+     "attacker": 0.0673,
+     "z": -0.08
     },
     {
      "seat": "11",
      "share": "playoffs",
-     "engine": 0.74645,
-     "attacker": 0.74955,
-     "z": -0.71
+     "engine": 0.75135,
+     "attacker": 0.75375,
+     "z": -0.56
     },
     {
      "seat": "12",
      "share": "title",
-     "engine": 0.0106,
-     "attacker": 0.00925,
-     "z": 1.36
+     "engine": 0.0098,
+     "attacker": 0.0103,
+     "z": -0.5
     },
     {
      "seat": "12",
      "share": "playoffs",
-     "engine": 0.2853,
-     "attacker": 0.2794,
-     "z": 1.31
+     "engine": 0.29355,
+     "attacker": 0.2857,
+     "z": 1.73
     }
    ],
-   "max_abs_z": 1.74,
+   "max_abs_z": 2.14,
    "n_over_3": 0,
    "pass": true
   }
@@ -260,5 +321,5 @@
   "S6 reseed: the four QF winners sorted by original seed s1<s2<s3<s4; semis s1 v s4 and s2 v s3 (higher seed first); final with the higher original seed listed first.",
   "S6 shares are fractions of N seasons (title count / N, playoff appearances / N), not percentages."
  ],
- "verdict": "PASS"
+ "verdict": "FAIL"
 }

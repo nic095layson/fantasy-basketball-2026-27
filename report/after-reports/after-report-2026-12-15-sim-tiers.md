@@ -94,6 +94,44 @@ the old 0.65) / +2.2 (risk at the mirror 0.53); the title share of 28.5 ± 0.3 (
 `TEAM_WEEK_SHOCK` is FRAGILE: +9.2 (no shock) / +5.0 (old 0.06) / -1.2 (0.13); the same headline lies within it.
 `PCT_MIX_INFL` is SENSITIVE (+1.2 / -0.7) and `GAMES_PER_WEEK` is SENSITIVE (-0.4 / +1.1).
 
+## 3a. The 12 red-team attacks, rerun on the new engine (owner, 2026-12-15: "Rerun attacks now")
+
+Each attack was rerun as on 2026-11-16, on deck f664f5b. The old records are kept as `*_pre-2026-12-15-tiers.json`
+and each attack has a history row in `scripts/redteam/attacks.json`. A-1, A-3, A-5, A-6 and A-9 were repointed to the
+new tiers or the `_t7559_s11` references; the other seven ran unchanged.
+
+| Attack (evidence: each record, this session) | Before (0.80 / 0.65) | Now (0.75 / 0.59) |
+|---|---|---|
+| A-1 known answers | exact | exact to the last digit |
+| A-2 board join | 0 line differences | 0 (309 joined) |
+| A-3 card vs simulator | max gap 0.0029 / 0.0036, rank 1.0 | 0.0031 / 0.0037, rank 1.0 |
+| A-4 ties per matchup | 0.162 / 0.162 | 0.165 / 0.167 |
+| A-5 harness baseline | within 3 SE | within 3 SE (24.65 / 24.80 vs 24.05 / 25.11) |
+| A-6 Jalen Johnson for Durant | positive everywhere (smallest +0.67) | positive everywhere (smallest +0.25) |
+| A-6 Draymond Green for Braun | conditional (negative only with no shock) | conditional, the same way (-0.05 / +0.22) |
+| A-7 constants | 53 = 53 | 54 = 54 |
+| A-8 draft sweep | shock FRAGILE, tiers SENSITIVE | the same tiers (shock +6.3 / +2.9 / -0.3) |
+| A-9 spec-built attacker | PASS | **FAIL on pwins, 12 of 12 seats**; every other section PASS |
+| A-10 IL-return known answers | 4 of 4 PASS | 4 of 4 PASS (never = brief 21.36 / 20.95) |
+| A-11 drop-order robustness | rule's pick last | rule's pick last; top two pairs swapped, still a near-tie |
+| A-12 availability consistency | 0 contradictions | 0 contradictions; week_matchup differs (recomputed on the new engine) |
+
+**A-9 (EVIDENCE):**
+- The FAIL comes from the 2026-11-16 card change, not from this one. The kit's `co_gm.pwins` gained the shared-shock
+  variance term in 193d1b4 (2026-11-16 22:59 UTC), and SPEC.md §5 never did.
+- A-9's last PASS ran on kit 7ba438d at 21:32 UTC, 87 minutes before that change. Its record stayed CURRENT because
+  the attack runner reads each record's engine fingerprint, and the change was to the kit, not the deck engine.
+- The same comparison with the engine's shock term switched off passes pwins 12 of 12 exactly.
+- The tier numbers in SPEC.md §2 and attacker.py were edited by this session, so the attacker's independence is not
+  fresh for them (as on 11-16).
+
+**A-10:** my first run used the kit worktree, which read today's `league_schedule.json` instead of the 11-12 one, and it
+failed `never_equals_brief_headline` (19.97 / 20.54 vs 21.36 / 20.95). Run from the 11-12 records checkout, as on
+11-16, it passes exactly. The failed run is not kept.
+
+**The attacks gate (`run_attacks --check`) now reads PASS, 12 CURRENT.** It judges each record's engine, not its
+verdict, so it passes with A-9's record saying FAIL. That is a gap in the checker, not fixed here (decision 3).
+
 ## 4. Bounds
 
 - **Out of scope by design:**
@@ -114,6 +152,11 @@ the old 0.65) / +2.2 (risk at the mirror 0.53); the title share of 28.5 ± 0.3 (
    The merge goes by your word, the deck PR first and then the kit PR.
 2. **Mild at 0.79, now above healthy:** keep it (the Council's 2026-11-16 vote), or set it to healthy's 0.75 until it
    has its own sample. Nothing changes until you pick.
+
+3. **A-9's spec:** amend SPEC.md §5 to carry the card's shock term, so the attacker matches the method the Council
+   approved on 2026-11-16 (Recommended). A session that has read the engine would write it, so independence would not
+   be fresh. Or keep the FAIL on record. Separately, the attack runner could also read each record's verdict, so a FAIL
+   cannot sit under a PASS line; that is a checker change, not built.
 
 ## 6. Provenance
 
