@@ -1,104 +1,25 @@
 {
- "ran_at_utc": "2026-12-16T17:11:20Z",
- "inputs": {
-  "report/after-reports/after-report-2026-12-16-title-drop.md": "c7fa5a964fc8377039bbb7040a8813b145e7fe956a23286a79e8f62426e76659",
-  "report/after-reports/title-drop-2026-12-16/sweep_2026-12-14_season.json": "1ab4603ff52a00b0067ab839238e6ad5dfaadd66cfc784a0b921d2b695cfddfe"
- },
+ "ran_at_utc": "2026-12-16T19:57:08Z",
+ "inputs": {},
  "gates": [
   {
-   "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/d2a/report/after-reports/after-report-2026-12-16-title-drop.md",
+   "name": "COMPARE-SEARCH",
+   "cmd": "python3 -m unittest scripts.test_season_deck scripts.test_deck_render_check",
    "cwd": ".",
-   "pass_re": "^REPORT GATE: PASS",
+   "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-16-title-drop.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "OK",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-16-title-drop.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
-   ]
-  },
-  {
-   "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/d2a/report/after-reports/after-report-2026-12-16-title-drop.md",
-   "cwd": ".",
-   "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
-   "exit": 0,
-   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
-   ]
-  },
-  {
-   "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d8f42d06 merges into origin/season/daily (8dde5fae) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d8f42d06 merges into origin/season/daily (8dde5fae) with no conflict"
-   ]
-  },
-  {
-   "name": "RECORDS-MERGE",
-   "cmd": "python3 scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d8f42d06 merges into origin/season/daily (8dde5fae) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d8f42d06 merges into origin/season/daily (8dde5fae) with no conflict"
-   ]
-  },
-  {
-   "name": "redteam constants",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/redteam/check_constants.py --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
-   "cwd": ".",
-   "pass_re": "^CONSTANTS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
-   ]
-  },
-  {
-   "name": "redteam bands",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/d2a/report/after-reports/after-report-2026-12-16-title-drop.md --sweep /tmp/claude-0/s/173003010486/scratchpad/d2a/report/after-reports/title-drop-2026-12-16/sweep_2026-12-14_season.json",
-   "cwd": ".",
-   "pass_re": "^BANDS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "BANDS CHECK: PASS \u2014 2 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK, arena.weekly_availability); engine 4fcd92b",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "BANDS CHECK: PASS \u2014 2 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK, arena.weekly_availability); engine 4fcd92b"
-   ]
-  },
-  {
-   "name": "redteam attacks",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
-   "cwd": ".",
-   "pass_re": "^ATTACKS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
+    "----------------------------------------------------------------------",
+    "Ran 279 tests in 130.446s",
+    "OK"
    ]
   },
   {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/d2a/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kitcs/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -112,5 +33,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "d8f42d060608459704e134ea5c479898a9a3dc1b"
+ "base_commit": "17259f5bf657e138b8ab0d5260d582dd8d4039cc"
 }
