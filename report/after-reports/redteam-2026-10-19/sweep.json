@@ -6,14 +6,14 @@
  ],
  "workers": 4,
  "mc_se_points": 0.535,
- "engine_commit": "f664f5b",
+ "engine_commit": "bf1e140",
  "state": "arena/data/states/draft_state_100.json",
  "pool": "arena/results/players_v69.csv",
  "owner_seat": 10,
- "registry_sha256": "fecb88ba78a7",
+ "registry_sha256": "cd29e84d0872",
  "reference_10k": {
-  "2026": 22.83,
-  "2027": 23.98
+  "2026": 22.54,
+  "2027": 22.85
  },
  "baseline_within_3se": {
   "2026": true,
@@ -23,142 +23,142 @@
  "variants": {
   "baseline": {
    "title": {
-    "2026": 23.2,
-    "2027": 23.85
+    "2026": 23.08,
+    "2027": 22.85
    },
    "playoff": {
-    "2026": 98.35,
-    "2027": 98.37
+    "2026": 98.03,
+    "2027": 97.98
    }
   },
   "bench weight 0.50": {
    "title": {
-    "2026": 23.2,
-    "2027": 23.85
+    "2026": 23.08,
+    "2027": 22.85
    },
    "playoff": {
-    "2026": 98.35,
-    "2027": 98.37
+    "2026": 98.03,
+    "2027": 97.98
    }
   },
   "bench weight 1.00 (F07's flip)": {
    "title": {
-    "2026": 23.2,
-    "2027": 23.85
+    "2026": 23.08,
+    "2027": 22.85
    },
    "playoff": {
-    "2026": 98.35,
-    "2027": 98.37
+    "2026": 98.03,
+    "2027": 97.98
    }
   },
   "binomial floor only (1.0)": {
    "title": {
-    "2026": 24.75,
-    "2027": 24.78
+    "2026": 24.27,
+    "2027": 23.95
    },
    "playoff": {
-    "2026": 98.7,
-    "2027": 98.65
+    "2026": 98.33,
+    "2027": 98.4
    }
   },
   "inflation 1.30": {
    "title": {
-    "2026": 23.0,
-    "2027": 22.47
+    "2026": 21.57,
+    "2027": 21.57
    },
    "playoff": {
-    "2026": 98.28,
-    "2027": 97.95
+    "2026": 97.88,
+    "2027": 97.7
    }
   },
   "no shared games shock (0.0)": {
    "title": {
-    "2026": 30.35,
-    "2027": 29.33
+    "2026": 28.18,
+    "2027": 27.88
    },
    "playoff": {
-    "2026": 99.68,
-    "2027": 99.58
+    "2026": 99.5,
+    "2027": 99.55
    }
   },
   "shock at the old 0.06": {
    "title": {
-    "2026": 25.95,
-    "2027": 26.8
+    "2026": 25.82,
+    "2027": 25.58
    },
    "playoff": {
-    "2026": 99.3,
-    "2027": 99.33
+    "2026": 99.13,
+    "2027": 98.95
    }
   },
   "shock at the fit + 2 SE (0.13)": {
    "title": {
-    "2026": 23.1,
-    "2027": 23.43
+    "2026": 21.67,
+    "2027": 22.38
    },
    "playoff": {
-    "2026": 97.92,
-    "2027": 98.08
+    "2026": 97.62,
+    "2027": 97.8
    }
   },
   "healthy at the old 0.80": {
    "title": {
-    "2026": 23.62,
-    "2027": 23.05
+    "2026": 22.35,
+    "2027": 22.08
    },
    "playoff": {
-    "2026": 98.3,
-    "2027": 98.28
+    "2026": 98.0,
+    "2027": 98.02
    }
   },
   "healthy at the mirror 0.70": {
    "title": {
-    "2026": 24.93,
-    "2027": 25.05
+    "2026": 24.2,
+    "2027": 24.42
    },
    "playoff": {
-    "2026": 98.53,
-    "2027": 98.62
+    "2026": 98.27,
+    "2027": 98.28
    }
   },
   "risk at the old 0.65": {
    "title": {
-    "2026": 23.53,
-    "2027": 23.6
+    "2026": 22.55,
+    "2027": 22.85
    },
    "playoff": {
-    "2026": 98.1,
-    "2027": 98.28
+    "2026": 97.8,
+    "2027": 98.05
    }
   },
   "risk at the mirror 0.53": {
    "title": {
-    "2026": 24.52,
-    "2027": 24.63
+    "2026": 23.5,
+    "2027": 23.57
    },
    "playoff": {
-    "2026": 98.67,
-    "2027": 98.65
+    "2026": 98.45,
+    "2027": 98.35
    }
   },
   "3.0 games per healthy week": {
    "title": {
-    "2026": 23.2,
-    "2027": 23.27
+    "2026": 22.45,
+    "2027": 23.0
    },
    "playoff": {
-    "2026": 98.18,
-    "2027": 98.02
+    "2026": 97.88,
+    "2027": 97.72
    }
   },
   "4.0 games per healthy week": {
    "title": {
-    "2026": 24.05,
-    "2027": 23.77
+    "2026": 23.22,
+    "2027": 23.1
    },
    "playoff": {
-    "2026": 98.57,
-    "2027": 98.48
+    "2026": 98.33,
+    "2027": 98.28
    }
   }
  },
@@ -192,123 +192,123 @@
     {
      "label": "binomial floor only (1.0)",
      "shift": {
-      "2026": 1.55,
-      "2027": 0.93
+      "2026": 1.19,
+      "2027": 1.1
      },
-     "shift_mean": 1.24,
+     "shift_mean": 1.15,
      "tier": "SENSITIVE"
     },
     {
      "label": "inflation 1.30",
      "shift": {
-      "2026": -0.2,
-      "2027": -1.38
+      "2026": -1.51,
+      "2027": -1.28
      },
-     "shift_mean": -0.79,
-     "tier": "ROBUST"
+     "shift_mean": -1.4,
+     "tier": "SENSITIVE"
     }
    ],
    "tier": "SENSITIVE",
-   "max_abs_shift": 1.24
+   "max_abs_shift": 1.4
   },
   "arena.TEAM_WEEK_SHOCK": {
    "variants": [
     {
      "label": "no shared games shock (0.0)",
      "shift": {
-      "2026": 7.15,
-      "2027": 5.48
+      "2026": 5.1,
+      "2027": 5.03
      },
-     "shift_mean": 6.32,
+     "shift_mean": 5.06,
      "tier": "FRAGILE"
     },
     {
      "label": "shock at the old 0.06",
      "shift": {
-      "2026": 2.75,
-      "2027": 2.95
+      "2026": 2.74,
+      "2027": 2.73
      },
-     "shift_mean": 2.85,
+     "shift_mean": 2.74,
      "tier": "FRAGILE"
     },
     {
      "label": "shock at the fit + 2 SE (0.13)",
      "shift": {
-      "2026": -0.1,
-      "2027": -0.42
+      "2026": -1.41,
+      "2027": -0.47
      },
-     "shift_mean": -0.26,
+     "shift_mean": -0.94,
      "tier": "ROBUST"
     }
    ],
    "tier": "FRAGILE",
-   "max_abs_shift": 6.32
+   "max_abs_shift": 5.06
   },
   "arena.weekly_availability": {
    "variants": [
     {
      "label": "healthy at the old 0.80",
      "shift": {
-      "2026": 0.42,
-      "2027": -0.8
+      "2026": -0.73,
+      "2027": -0.77
      },
-     "shift_mean": -0.19,
+     "shift_mean": -0.75,
      "tier": "ROBUST"
     },
     {
      "label": "healthy at the mirror 0.70",
      "shift": {
-      "2026": 1.73,
-      "2027": 1.2
+      "2026": 1.12,
+      "2027": 1.57
      },
-     "shift_mean": 1.46,
+     "shift_mean": 1.35,
      "tier": "SENSITIVE"
     },
     {
      "label": "risk at the old 0.65",
      "shift": {
-      "2026": 0.33,
-      "2027": -0.25
+      "2026": -0.53,
+      "2027": 0.0
      },
-     "shift_mean": 0.04,
+     "shift_mean": -0.27,
      "tier": "ROBUST"
     },
     {
      "label": "risk at the mirror 0.53",
      "shift": {
-      "2026": 1.32,
-      "2027": 0.78
+      "2026": 0.42,
+      "2027": 0.72
      },
-     "shift_mean": 1.05,
-     "tier": "SENSITIVE"
+     "shift_mean": 0.57,
+     "tier": "ROBUST"
     }
    ],
    "tier": "SENSITIVE",
-   "max_abs_shift": 1.46
+   "max_abs_shift": 1.35
   },
   "arena.GAMES_PER_WEEK": {
    "variants": [
     {
      "label": "3.0 games per healthy week",
      "shift": {
-      "2026": 0.0,
-      "2027": -0.58
+      "2026": -0.63,
+      "2027": 0.15
      },
-     "shift_mean": -0.29,
+     "shift_mean": -0.24,
      "tier": "ROBUST"
     },
     {
      "label": "4.0 games per healthy week",
      "shift": {
-      "2026": 0.85,
-      "2027": -0.08
+      "2026": 0.14,
+      "2027": 0.25
      },
-     "shift_mean": 0.39,
+     "shift_mean": 0.2,
      "tier": "ROBUST"
     }
    ],
    "tier": "ROBUST",
-   "max_abs_shift": 0.39
+   "max_abs_shift": 0.24
   }
  },
  "fragile": [

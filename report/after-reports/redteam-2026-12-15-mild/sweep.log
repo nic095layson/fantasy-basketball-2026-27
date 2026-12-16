@@ -1,0 +1,16 @@
+SWEEP: 6,000 seasons x seeds [2026, 2027] on deck bf1e140; MC SE 0.54; baseline within 3 SE of the 10k reference: {'2026': True, '2027': True}
+baseline                                              26.22 /  27.12
+bench weight 0.50                                     26.22 /  27.12   shift +0.00  ROBUST    [arena.BENCH_WEIGHT]
+bench weight 1.00 (F07's flip)                        26.22 /  27.12   shift +0.00  ROBUST    [arena.BENCH_WEIGHT]
+binomial floor only (1.0)                             27.20 /  28.57   shift +1.21  SENSITIVE [arena.PCT_MIX_INFL]
+inflation 1.30                                        25.82 /  26.40   shift -0.56  ROBUST    [arena.PCT_MIX_INFL]
+no shared games shock (0.0)                           35.28 /  35.65   shift +8.79  FRAGILE   [arena.TEAM_WEEK_SHOCK]
+shock at the old 0.06                                 31.22 /  31.07   shift +4.47  FRAGILE   [arena.TEAM_WEEK_SHOCK]
+shock at the fit + 2 SE (0.13)                        25.37 /  26.10   shift -0.94  ROBUST    [arena.TEAM_WEEK_SHOCK]
+healthy at the old 0.80                               27.32 /  27.52   shift +0.75  ROBUST    [arena.weekly_availability]
+healthy at the mirror 0.70                            26.30 /  27.23   shift +0.10  ROBUST    [arena.weekly_availability]
+risk at the old 0.65                                  25.40 /  25.80   shift -1.07  SENSITIVE [arena.weekly_availability]
+risk at the mirror 0.53                               28.08 /  29.60   shift +2.17  FRAGILE   [arena.weekly_availability]
+3.0 games per healthy week                            25.72 /  26.80   shift -0.41  ROBUST    [arena.GAMES_PER_WEEK]
+4.0 games per healthy week                            27.77 /  27.75   shift +1.09  SENSITIVE [arena.GAMES_PER_WEEK]
+FRAGILE: ['arena.TEAM_WEEK_SHOCK', 'arena.weekly_availability']   SENSITIVE: ['arena.PCT_MIX_INFL', 'arena.GAMES_PER_WEEK']
