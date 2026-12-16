@@ -2867,6 +2867,85 @@ def season_board_dom(html_path, clicks):
             b.close()
 
 
+class CompareSearch(unittest.TestCase):
+    """Owner 2026-12-16 (screenshot of the Board's Compare card: "update this function on the Season tool to be
+    searchable"): each pick is a search box on a shared suggestion list (name, team and rank; accents optional). A box
+    picks a player only on an exact board name, any case; typing keeps focus; Reset clears both. Display only."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.fx = fixtures(self.d)
+        b = json.load(open(self.fx["board"]))
+        b["board"].append(dict(b["board"][1], rank=4, name="Nikola Jokić", team="DEN"))
+        b["n_rows"] = len(b["board"])
+        json.dump(b, open(self.fx["board"], "w"))
+        html, _, _ = SD.build(self.fx, date="2026-10-21")
+        self.p = os.path.join(self.d, "deck.html")
+        with open(self.p, "w", encoding="utf-8") as f:
+            f.write(html)
+
+    def run_page(self, steps):
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b, exe, tried = DRC._launch(pw)
+            try:
+                pg = b.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(self.p), wait_until="load")
+                pg.click("nav.tabs button:has-text('Board')")
+                out = steps(pg)
+                out["errors"] = errs
+                return out
+            finally:
+                b.close()
+
+    @staticmethod
+    def card(pg):
+        return pg.evaluate("() => document.querySelector('#cmp-a').closest('.card').innerText")
+
+    def test_the_picks_are_search_boxes_on_one_list_of_every_board_player(self):
+        d = self.run_page(lambda pg: dict(
+            types=pg.evaluate("() => ['#cmp-a','#cmp-b'].map(s=>{const e=document.querySelector(s); return [e.tagName, e.type, e.getAttribute('list')]})"),
+            opts=pg.evaluate("() => [...document.querySelectorAll('#cmp-list option')].map(o=>[o.value,o.label])"),
+            selects=pg.evaluate("() => document.querySelectorAll('#pane-board select#cmp-a, #pane-board select#cmp-b').length"),
+            text=self.card(pg)))
+        self.assertEqual(d["errors"], [])
+        self.assertEqual(d["types"], [["INPUT", "search", "cmp-list"]] * 2)
+        self.assertEqual(d["selects"], 0)
+        self.assertEqual([o[0] for o in d["opts"]], ["Alpha Man", "Free Agent", "Bench Guy", "Nikola Jokić"])
+        self.assertEqual(d["opts"][0][1], "1. DEN")
+        self.assertEqual(d["opts"][3][1], "4. DEN · nikola jokic")          # the plain spelling is searchable too
+        self.assertIn("Pick two players.", d["text"])
+
+    def test_typing_two_names_draws_the_chart_and_keeps_focus(self):
+        def steps(pg):
+            pg.click("#cmp-a"); pg.keyboard.type("alpha man")              # any case
+            focus = pg.evaluate("() => document.activeElement.id")
+            pg.click("#cmp-b"); pg.keyboard.type("nikola jokic")            # accents optional
+            return dict(focus=focus, text=self.card(pg),
+                        vals=pg.evaluate("() => [document.querySelector('#cmp-a').value, document.querySelector('#cmp-b').value]"))
+        d = self.run_page(steps)
+        self.assertEqual(d["errors"], [])
+        self.assertEqual(d["focus"], "cmp-a")
+        self.assertIn("Alpha Man (z", d["text"]); self.assertIn("vs Nikola Jokić (z", d["text"])
+        self.assertNotIn("Pick two players.", d["text"])
+        self.assertEqual(d["vals"], ["alpha man", "nikola jokic"])           # what was typed stays as typed
+
+    def test_a_partial_name_picks_nobody_and_reset_clears_both(self):
+        def steps(pg):
+            pg.fill("#cmp-a", "Alpha Man"); pg.fill("#cmp-b", "Free")
+            partial = self.card(pg)
+            pg.fill("#cmp-b", "Free Agent")
+            both = self.card(pg)
+            pg.click("#bd-reset")
+            return dict(partial=partial, both=both, after=self.card(pg),
+                        vals=pg.evaluate("() => [document.querySelector('#cmp-a').value, document.querySelector('#cmp-b').value]"))
+        d = self.run_page(steps)
+        self.assertEqual(d["errors"], [])
+        self.assertIn("Pick two players.", d["partial"])
+        self.assertIn("Alpha Man (z", d["both"]); self.assertIn("vs Free Agent (z", d["both"])
+        self.assertIn("Pick two players.", d["after"]); self.assertEqual(d["vals"], ["", ""])
+
+
 class PuntView(unittest.TestCase):
     """Owner 2026-11-12 (card: "Punt-aware build view"): category chips on the Board; a category switched off leaves
     every player's sum, the table adds a fit column and sorts by it. Display only: # and z adj never change."""
