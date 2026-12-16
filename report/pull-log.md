@@ -287,3 +287,4 @@ A pull that is not pushed to main did not happen — see DATA-PULL.md §0.
 | 2026-12-11 | owner request "add Total Games played per team ... and ... games played by each player"; no pull: kit main d7da4cb1, records branch season/daily 12-11 records, read only | 0 | 0 | 0 | after-report-2026-12-11-today-games-played.md |
 | 2026-12-13 | owner question "who should I start or intentionally bench to statistically secure wins" and "log it and the results"; no pull: season/daily 7fb5c079 records, read only | 0 | 0 | 0 | after-report-2026-12-13-sunday-bench.md |
 | 2026-12-15 | owner request "provide a report on why title share jumped from 22.6 to 27 overnight"; no pull: season/daily 68f7b2c and 69de01f records, read only | 0 | 0 | 0 | after-report-2026-12-15-title-jump.md |
+| 2026-12-16 | owner request "Explain the title drop", pick "Show both figures" (D2a); no pull: season/daily 69de01f and 8dde5fa records, read only | 0 | 0 | 0 | after-report-2026-12-16-title-drop.md |
