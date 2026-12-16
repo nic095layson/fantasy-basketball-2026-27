@@ -1,12 +1,12 @@
 {
- "ran_at_utc": "2026-12-15T19:05:54Z",
+ "ran_at_utc": "2026-12-16T18:58:53Z",
  "inputs": {
   "report/after-reports/after-report-2026-12-15-long-week-fit.md": "623433287dc0450d39ecc023d723f269201c016b77f5009cf75e8225a3f2e8d5"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-long-week-fit.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
@@ -19,7 +19,7 @@
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-long-week-fit.md",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -32,15 +32,28 @@
   },
   {
    "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/records_merge_check.py",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/records_merge_check.py",
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD b39b66d4 merges into origin/season/daily (69de01fe) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD f2084be5 merges into origin/season/daily (8dde5fae) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD b39b66d4 merges into origin/season/daily (69de01fe) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD f2084be5 merges into origin/season/daily (8dde5fae) with no conflict"
+   ]
+  },
+  {
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD f2084be5 merges into origin/season/daily (8dde5fae) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD f2084be5 merges into origin/season/daily (8dde5fae) with no conflict"
    ]
   },
   {
@@ -54,26 +67,13 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 27 tests in 2.028s",
+    "Ran 27 tests in 2.223s",
     "OK"
    ]
   },
   {
-   "name": "RECORDS-MERGE",
-   "cmd": "python3 scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD b39b66d4 merges into origin/season/daily (69de01fe) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD b39b66d4 merges into origin/season/daily (69de01fe) with no conflict"
-   ]
-  },
-  {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -87,5 +87,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "b39b66d4270a8bea194292e47c70c8ad334ff170"
+ "base_commit": "f2084be527d82b7abb54c7ad9a7fb1e3842beba5"
 }
