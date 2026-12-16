@@ -518,6 +518,19 @@ class MethodStamp(unittest.TestCase):
         self.assertEqual(DB.method_md(None), [])
 
 
+
+class IlReturnBeside(unittest.TestCase):
+    """D2a (owner 2026-12-16, "Show both figures"): the title line carries the IL-return figure (ESPN's dates) beside
+    the headline, read from il_return.py's record; display only, the headline is unchanged."""
+    REC = {"scenarios": {"never": {"title": 24.75, "playoffs": 100.0}, "on_time": {"title": 24.66, "playoffs": 100.0}}}
+
+    def test_the_figure_is_printed_beside_the_headline(self):
+        self.assertEqual(DB.il_beside(self.REC), " · if IL players return on ESPN's dates ≈24.7% (scenario, not a forecast)")
+
+    def test_no_record_or_no_on_time_scenario_prints_nothing(self):
+        self.assertEqual(DB.il_beside(None), "")
+        self.assertEqual(DB.il_beside({"scenarios": {"never": {"title": 24.75}}}), "")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
 
