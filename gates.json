@@ -1,7 +1,7 @@
 {
- "ran_at_utc": "2026-12-16T00:02:31Z",
+ "ran_at_utc": "2026-12-16T00:02:45Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "d52437122ad78fbf3e97f9879f241aaf31b597ec8854d963934e8f9599eb80a4",
+  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "e4c1345b323c195f4fd4d4d5e12b4fe69a5c7b698e4a3b555cfb10cd0e73deac",
   "report/after-reports/redteam-2026-12-15-mild/sweep.json": "b11b30e77333c77bda95d56d6e3e3754859f7e0bddb2044f97f86a947087d173"
  },
  "gates": [
@@ -10,14 +10,12 @@
    "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/after-report-2026-12-15-sim-tiers.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
-   "exit": 1,
-   "pass_line": "",
-   "verdict": "FAIL",
-   "why": "exit 1",
+   "exit": 0,
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-15-sim-tiers.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "verdict": "PASS",
+   "why": "",
    "tail": [
-    "  line 165: transaction row has 0 outlet source(s) and no [SINGLE-SOURCE] label \u2014 '| Owner title share, 12-15 inputs, 10,000 seasons \u00d7 2 seeds | **28.48 \u2192 27.32** (28.29 / 2'",
-    "  line 166: transaction row has 0 outlet source(s) and no [SINGLE-SOURCE] label \u2014 \"| Same, the sweep's baseline (6,000 \u00d7 2) | 27.37 / 28.28 \u2192 26.22 / 27.12; within 3 SE of i\"",
-    "  line 167: transaction row has 0 outlet source(s) and no [SINGLE-SOURCE] label \u2014 '| Draft-day reference, seat 10 (draft CV, then season CV) | 24.05 / 25.11 \u2192 22.66 / 24.11;'"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-15-sim-tiers.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
@@ -40,11 +38,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d2f32aa1 merges into origin/season/daily (7696fc7b) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 85c8f0b1 merges into origin/season/daily (7696fc7b) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d2f32aa1 merges into origin/season/daily (7696fc7b) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 85c8f0b1 merges into origin/season/daily (7696fc7b) with no conflict"
    ]
   },
   {
@@ -53,11 +51,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d2f32aa1 merges into origin/season/daily (7696fc7b) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 85c8f0b1 merges into origin/season/daily (7696fc7b) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d2f32aa1 merges into origin/season/daily (7696fc7b) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 85c8f0b1 merges into origin/season/daily (7696fc7b) with no conflict"
    ]
   },
   {
@@ -104,17 +102,16 @@
    "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kit2/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
-   "exit": 1,
-   "pass_line": "",
-   "verdict": "FAIL",
-   "why": "exit 1",
+   "exit": 0,
+   "pass_line": "CLAIM GATE: PASS",
+   "verdict": "PASS",
+   "why": "",
    "tail": [
-    " - CL-7 expected SUPPORTED, now FALSIFIED :: the kit report gate has run and passed through scripts/gates.py",
-    "     latest 'kit check_report' row (2026-12-16T00:02:29Z) is FAIL",
-    "CLAIM GATE: FAIL"
+    "CLAIM GATE: 7 claim(s), 7 as expected, 0 changed",
+    "CLAIM GATE: PASS"
    ]
   }
  ],
- "verdict": "FAIL",
- "base_commit": "d2f32aa19018ca054f32c5fa89186b179058d672"
+ "verdict": "PASS",
+ "base_commit": "85c8f0b1c1b4b3bafb6d5377a05ea8e93145f9f0"
 }
