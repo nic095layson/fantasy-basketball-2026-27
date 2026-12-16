@@ -294,5 +294,34 @@ class MorningStep(unittest.TestCase):
         self.assertEqual(s["pass_re"], r"^TITLE WATCH: PASS")
 
 
+
+class IlReturnBeside(unittest.TestCase):
+    """D2a (owner 2026-12-16, "Show both figures"): beside the headline's change, the IL-return figure (ESPN's dates)
+    of both days and its change, read from each brief's il_return record; a brief without it reads as before."""
+    def b(self, date, a, c, il):
+        r = brief(date, a, c, MOVES)
+        if il is not None:
+            r["il_return"] = {"scenarios": {"never": {"title": (a + c) / 2}, "on_time": {"title": il}}}
+        return r
+
+    def test_both_days_figures_and_their_change(self):
+        r = TW.check(self.b("2026-12-16", 24.56, 24.94, 24.66), self.b("2026-12-15", 27.27, 26.89, 21.5), merges=[])
+        self.assertAlmostEqual(r["il_title"], 24.66); self.assertAlmostEqual(r["prev_il_title"], 21.5)
+        self.assertAlmostEqual(r["il_delta"], 3.16)
+        line = TW.pass_line(r, "x")
+        self.assertIn("if IL players return on ESPN's dates 24.7% (was 21.5%, +3.2)", line)
+        md = "\n".join(TW.render(r))
+        self.assertIn("| | title share | if IL players return on ESPN's dates |", md)
+        self.assertIn("| 2026-12-15 | 27.1% | 21.5% |", md)
+        self.assertIn("| 2026-12-16 | 24.8% | 24.7% |", md)
+        self.assertIn("| change | -2.3 (band ±0.9) | +3.2 |", md)
+
+    def test_a_brief_without_the_record_reads_as_before(self):
+        r = TW.check(self.b("2026-12-16", 24.56, 24.94, None), self.b("2026-12-15", 27.27, 26.89, 21.5), merges=[])
+        self.assertIsNone(r["il_title"]); self.assertIsNone(r["il_delta"])
+        self.assertNotIn("IL players return", TW.pass_line(r, "x"))
+        md = "\n".join(TW.render(r))
+        self.assertIn("| | title share |\n|---|---|", md)
+
 if __name__ == "__main__":
     unittest.main()

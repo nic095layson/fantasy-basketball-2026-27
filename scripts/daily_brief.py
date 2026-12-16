@@ -121,6 +121,15 @@ def odds_line(a, b, n):
     return f"{m:.1f}% ± {e:.1f} (avg of 2 runs × {n:,} seasons)"
 
 
+def il_beside(ilr):
+    """D2a (owner 2026-12-16, "Show both figures"): the IL-return figure on ESPN's dates, printed beside the headline
+    so a rival's short IL stash is read against both (on 12-15 and 12-16 one rival's stash moves swung the headline
+    +4.5 / -2.3 while this figure rose 19.5 / 21.5 / 24.7). Read from il_return.py's record; display only, the headline
+    is unchanged and nothing is averaged. No record or no on-time scenario: nothing."""
+    t = (((ilr or {}).get("scenarios") or {}).get("on_time") or {}).get("title")
+    return "" if t is None else f" · if IL players return on ESPN's dates ≈{t:.1f}% (scenario, not a forecast)"
+
+
 def scan_noise(share, seasons, runs=len(SEEDS)):
     """The sampling error of a DIFFERENCE between two title shares (points, 95%), each the average of `runs` runs of
     `seasons` seasons: odds_line's error for one share, times the square root of two."""
@@ -524,7 +533,7 @@ def main():
           + f", {r['value_per_game']:+.2f} per game"
           + (f" — {waiver_note(r['player'], winfo)}" if waiver_note(r["player"], winfo) else "") for r in stream] or ["- none"]
     L += role_watch_md(rw)
-    L += ["", "## Title odds (real schedule)", "", f"- Title: {odds_line(base[SEEDS[0]]['champ'], base[SEEDS[1]]['champ'], a.seasons)}",
+    L += ["", "## Title odds (real schedule)", "", f"- Title: {odds_line(base[SEEDS[0]]['champ'], base[SEEDS[1]]['champ'], a.seasons)}{il_beside(ilr)}",
           f"- Playoffs: {(base[SEEDS[0]]['playoff'] + base[SEEDS[1]]['playoff']) / 2:.1f}%",
           f"- {band_line(date=a.date)}"] + method_md(method) + ([f"- {sim_absent_line(absent)}"] if absent else []) + (
           ["", "### If IL players return (scenario range)", ""] + ["- " + x if not x.startswith("- ") else x for x in ilr["lines"]] if ilr else []) + ["",
