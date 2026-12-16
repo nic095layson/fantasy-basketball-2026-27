@@ -1,0 +1,125 @@
+{
+ "method": "title_run.py (from the 12-15 title-jump report), 10,000 seasons x seeds 2026/2027, deck 4fcd92b; base = 69de01f (12-15 morning records), each variant replaces the named input(s) with 8dde5fa's (12-16 morning records)",
+ "labels": {
+  "AA": "12-15 state, 12-15 lines",
+  "AB": "12-15 state, 12-16 lines",
+  "BA": "12-16 state, 12-15 lines",
+  "BB": "12-16 state, 12-16 lines",
+  "T_SNOW": "12-15 + SNOWTIME's 12-16 team",
+  "T_JOKER": "12-15 + Looking Cool Joker's 12-16 team",
+  "T_ANONG": "12-15 + ANONG's 12-16 team",
+  "T_PODZ": "12-15 + Podz's 12-16 team",
+  "T_OWN": "12-15 + the owner's 12-16 team (statuses only)",
+  "T_JOHN": "12-15 + John's Cool Team's 12-16 team",
+  "T_OTHER": "12-15 teams, 12-16 other league_state fields",
+  "T_SIX": "12-15 + the six teams with slot-only changes",
+  "T_LUKA": "12-15 with Luka Doncic's slot set to PG (12-16's)",
+  "T_NOTSNOW": "12-16 state with SNOWTIME at 12-15"
+ },
+ "runs": {
+  "AA": {
+   "root": "AA",
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "AB": {
+   "root": "AB",
+   "by_seed": {
+    "2026": 27.61,
+    "2027": 27.44
+   },
+   "mean": 27.52
+  },
+  "BA": {
+   "root": "BA",
+   "by_seed": {
+    "2026": 24.39,
+    "2027": 24.64
+   },
+   "mean": 24.52
+  },
+  "BB": {
+   "root": "BB",
+   "by_seed": {
+    "2026": 24.56,
+    "2027": 24.94
+   },
+   "mean": 24.75
+  },
+  "T_ANONG": {
+   "root": "T_ANONG",
+   "by_seed": {
+    "2026": 26.9,
+    "2027": 27.35
+   },
+   "mean": 27.12
+  },
+  "T_JOHN": {
+   "root": "T_JOHN",
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "T_JOKER": {
+   "root": "T_JOKER",
+   "by_seed": {
+    "2026": 27.15,
+    "2027": 27.23
+   },
+   "mean": 27.19
+  },
+  "T_LUKA": {
+   "root": "T_LUKA",
+   "by_seed": {
+    "2026": 21.86,
+    "2027": 22.42
+   },
+   "mean": 22.14
+  },
+  "T_OTHER": {
+   "root": "T_OTHER",
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "T_OWN": {
+   "root": "T_OWN",
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "T_PODZ": {
+   "root": "T_PODZ",
+   "by_seed": {
+    "2026": 26.76,
+    "2027": 27.32
+   },
+   "mean": 27.04
+  },
+  "T_SIX": {
+   "root": "T_SIX",
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "T_SNOW": {
+   "root": "T_SNOW",
+   "by_seed": {
+    "2026": 24.86,
+    "2027": 25.59
+   },
+   "mean": 25.23
+  }
+ }
+}

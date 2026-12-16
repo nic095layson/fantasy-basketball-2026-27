@@ -45,6 +45,11 @@ def _share(b):
     return sum(t.values()) / len(t) if t else None
 
 
+def _il(b):
+    """D2a (owner 2026-12-16, "Show both figures"): the brief's IL-return figure on ESPN's dates, or None."""
+    return (((b or {}).get("il_return") or {}).get("scenarios") or {}).get("on_time", {}).get("title")
+
+
 def _err(p, n):
     return 196 * math.sqrt(p / 100 * (1 - p / 100) / (2 * n))
 
@@ -211,6 +216,7 @@ def check(brief, prev, merges, owner_seat=OWNER_SEAT, method=None):
     title, n = _share(brief), int(brief.get("seasons") or 0)
     rec = dict(date=brief.get("date"), title=title, seasons=n, prev_date=None, prev_title=None, delta=None, band=None,
                moved=None, gap_days=None, merges=merges, method_changes=list(method or []),
+               il_title=_il(brief), prev_il_title=None, il_delta=None,
                moves=[dict(m, owner=m.get("seat") == owner_seat) for m in brief.get("league_moves") or []
                       if any(m.get(k) for k in ("added", "dropped", "to_il", "from_il"))])
     if prev is None or title is None or _share(prev) is None or not n or not prev.get("seasons"):
@@ -219,7 +225,17 @@ def check(brief, prev, merges, owner_seat=OWNER_SEAT, method=None):
     band = math.sqrt(_err(title, n) ** 2 + _err(pt, int(prev["seasons"])) ** 2)
     rec.update(prev_date=prev.get("date"), prev_title=pt, delta=title - pt, band=band, moved=abs(title - pt) > band,
                gap_days=(dt.date.fromisoformat(brief["date"]) - dt.date.fromisoformat(prev["date"])).days)
+    if rec["il_title"] is not None and _il(prev) is not None:
+        rec.update(prev_il_title=_il(prev), il_delta=rec["il_title"] - _il(prev))
     return rec
+
+
+def _il_text(rec):
+    """The IL-return figures beside the headline's (D2a), or '' when either brief lacks them."""
+    if rec.get("il_delta") is None:
+        return ""
+    return (f"; if IL players return on ESPN's dates {rec['il_title']:.1f}% (was {rec['prev_il_title']:.1f}%, "
+            f"{rec['il_delta']:+.1f})")
 
 
 def _move_text(m):
@@ -250,7 +266,7 @@ def pass_line(rec, out):
             else head + f"no title share on the brief; wrote {out}"
     gap = f", {rec['gap_days']} days earlier" if rec["gap_days"] != 1 else ""
     base = (f"title {rec['title']:.1f}% (was {rec['prev_title']:.1f}% on {rec['prev_date']}{gap}), "
-            f"{rec['delta']:+.1f} against a band of ±{rec['band']:.1f}")
+            f"{rec['delta']:+.1f} against a band of ±{rec['band']:.1f}{_il_text(rec)}")
     if not rec["moved"]:
         meth = (" (METHOD CHANGE between the runs: " + "; ".join(rec["method_changes"]) + ")") if rec.get("method_changes") else ""
         return head + base + f": within the band{meth}{_walk_short(rec)}; wrote {out}"
@@ -261,8 +277,16 @@ def render(rec):
     L = [f"## Title watch — {rec['date']}", ""]
     if rec["moved"] is None:
         return L + ["No earlier brief to compare with."]
-    L += ["| | title share |", "|---|---|", f"| {rec['prev_date']} | {rec['prev_title']:.1f}% |", f"| {rec['date']} | {rec['title']:.1f}% |",
-          f"| change | {rec['delta']:+.1f} (band ±{rec['band']:.1f}) |", ""]
+    if rec.get("il_delta") is not None:
+        L += ["| | title share | if IL players return on ESPN's dates |", "|---|---|---|",
+              f"| {rec['prev_date']} | {rec['prev_title']:.1f}% | {rec['prev_il_title']:.1f}% |",
+              f"| {rec['date']} | {rec['title']:.1f}% | {rec['il_title']:.1f}% |",
+              f"| change | {rec['delta']:+.1f} (band ±{rec['band']:.1f}) | {rec['il_delta']:+.1f} |", "",
+              "The second column is a scenario (IL players back on ESPN's dates), not a forecast. A short IL stash counts "
+              "for the rest of the season in the headline, and only until ESPN's return date here.", ""]
+    else:
+        L += ["| | title share |", "|---|---|", f"| {rec['prev_date']} | {rec['prev_title']:.1f}% |", f"| {rec['date']} | {rec['title']:.1f}% |",
+              f"| change | {rec['delta']:+.1f} (band ±{rec['band']:.1f}) |", ""]
     if rec.get("method_changes"):
         L += ["**Method change between the two runs.** The two figures were not made the same way:", ""]
         L += [f"- {m}" for m in rec["method_changes"]] + [""]
