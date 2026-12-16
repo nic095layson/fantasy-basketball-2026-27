@@ -1392,11 +1392,24 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     noteMore("Fit for your build: switch a category off to leave it out of every player's value",
       "A category you are conceding should not count for or against a player. With one or more switched off, the table adds a fit column (the sum of the categories still on, with the board's own availability discount) and sorts by it. My build switches off the categories where your team ranks "+WEAK+"th or worse of "+NTEAMS+" today, with IL players counting nothing."+(ANY_IL?" Full health does the same with every team's IL players counted as active (those the board ranks), before any cuts to make room: use it to tell a category that is weak for good from one that is weak only while someone is hurt.":"")+" The # and z adj columns never change, and the simulator does not read this."),
     chips, catBox, tbl);
-  function cmpRender(){ const a=ca&&rows.find(r=>r.name===ca), b=cb&&rows.find(r=>r.name===cb);
-    const sel=(id,val,on)=>h("select",{id:id,onchange:(e)=>on(e.target.value)},h("option",{value:""},"pick a player"),
-      rows.map(r=>h("option",{value:r.name,...(r.name===val?{selected:""}:{})},r.rank+". "+r.name)));
-    cmp.replaceChildren(h("h2",{},"Compare"),
-      h("div",{class:"pick"},h("div",{},sel("cmp-a",ca,v=>{ca=v;cmpRender();})),h("div",{},sel("cmp-b",cb,v=>{cb=v;cmpRender();}))),
+  // owner 2026-12-16 (screenshot of the Compare card, "update this function on the Season tool to be searchable"): each
+  // pick is a search box on the browser's own suggestion list; typing narrows it by name, team or rank, accents
+  // optional. A box picks a player only when its text is exactly one board name (any case); otherwise it picks nobody.
+  // The boxes are built once, so typing keeps focus; display only.
+  const fold=(t)=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const cmpList=h("datalist",{id:"cmp-list"},rows.map(r=>h("option",{value:r.name,label:r.rank+". "+r.team+(fold(r.name)!==r.name.toLowerCase()?" · "+fold(r.name):"")})));
+  const cmpFind=(t)=>{ const k=fold(t.trim()); return k? (rows.find(r=>fold(r.name)===k)||null) : null; };
+  const cmpBox=(id,set)=>{ const el=h("input",{type:"search",id:id,class:"field",list:"cmp-list",placeholder:"Search a player",autocomplete:"off",
+      oninput:()=>{ const r=cmpFind(el.value); set(r?r.name:null); cmpBody(); }});
+    return el; };
+  const inA=cmpBox("cmp-a",v=>{ca=v;}), inB=cmpBox("cmp-b",v=>{cb=v;});
+  const cmpOut=h("div",{});
+  cmp.replaceChildren(h("h2",{},"Compare"),h("div",{class:"pick"},h("div",{},inA),h("div",{},inB)),cmpList,cmpOut);
+  function cmpRender(){
+    for(const [el,v] of [[inA,ca],[inB,cb]]) if(document.activeElement!==el && (cmpFind(el.value)||{}).name!==v) el.value=v||"";
+    cmpBody(); }
+  function cmpBody(){ const a=ca&&rows.find(r=>r.name===ca), b=cb&&rows.find(r=>r.name===cb);
+    cmpOut.replaceChildren(
       (a&&b)? h("div",{},
         h("p",{class:"note"},a.name+" (z ",zv(a.z_adj),", left bars) vs "+b.name+" (z ",zv(b.z_adj),", right bars)"),
         h("div",{class:"cmp"},CATS.map(c=>[
