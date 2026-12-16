@@ -156,7 +156,7 @@ before the amendment it passed with A-9's record saying FAIL. That gap in the ch
 
 **Results (EVIDENCE: the records named, this session):**
 
-| Check | Result |
+| Check (evidence: the record or run named, this session) | Result |
 |---|---|
 | Known answer, four reference files | **exact**: teams identical, seat for seat |
 | Deck tests (test_patches, test_card 103, test_season_cv re-pinned, test_gates 54) | all pass |
@@ -183,7 +183,7 @@ Mild is not swept: it covers one player, and the band moves healthy and risk onl
 **The 12 attacks, rerun on deck bf1e140** (old records `*_pre-2026-12-15-mild.json`; a history row each in
 `scripts/redteam/attacks.json`): `run_attacks --check` gives PASS, 12 CURRENT.
 
-| Attack | Before (mild 0.79) | Now (mild 0.75) |
+| Attack (evidence: each record, this session) | Before (mild 0.79) | Now (mild 0.75) |
 |---|---|---|
 | A-1 known answers | exact | exact (spec mild 0.75) |
 | A-2 board join | 0 differences | 0 |
