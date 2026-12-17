@@ -40,3 +40,7 @@ Waiver:
 Matchup-live parser (the kit reads FantasyBot's outlook as structured data; today it came back as prose):
 1. **Leave it and watch tomorrow's run (Recommended).** It is non-fatal, and the Yahoo pull still gives the week view.
 2. Ask for a fix to scripts/matchup_live.py so it handles the new format. That is an engine change and needs your go.
+
+## Correction (added 2026-12-17, owner request)
+
+The FantasyBot line above is wrong on one point. The outlook did return its structured record, but as an object at `mcpMeta.structuredContent`; only the text shown was prose. `matchup_live.py` read only JSON text, so it missed a record that was there (Runner after-report 2026-12-17, PR #340, finding F6). The reader was fixed on main in PR #341 (commit 9189765, merged 2026-12-17T18:02Z), and season/daily carries it from the 2026-12-17 afternoon merge. The 12-17 matchup_live record was not re-run and stays absent.
