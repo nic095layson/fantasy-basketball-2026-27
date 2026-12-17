@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-17T12:40:54Z",
-   "pull_file": "data/source/flaim/pull_2026-12-17.json",
-   "pull_sha256": "dd49bad3797ec90b09ade44bd597fae3c2bddd2591652637ceb607dcc7ca42ad",
+   "since": "2026-12-17T23:03:34Z",
+   "pull_file": "data/source/flaim/pull_2026-12-17_pm.json",
+   "pull_sha256": "d565066a4985b82860c6eeeb61b7f4f6b1eddcdf63c9a3ea84b328580a499b19",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-17.transcribed.csv",
-   "sha256": "a6b832eb4a3c3758eb4293e95a327002648827f8c9bb24bf5b94a1a04813651f",
+   "file": "data/source/flaim/rosters_2026-12-17_pm.transcribed.csv",
+   "sha256": "82974447a9b34d9fb69999efc923189481a7e6c87b4aa32ea0a75a876188ec67",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -308,7 +308,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Zach Edey",
@@ -391,7 +391,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Paolo Banchero",
@@ -501,7 +501,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Derik Queen",
@@ -677,7 +677,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Zion Williamson",
@@ -747,7 +747,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Davion Mitchell",
@@ -769,7 +769,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Norman Powell",
@@ -1233,7 +1233,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Isaiah Joe",
@@ -1245,7 +1245,7 @@
       "SG",
       "SF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Amen Thompson",
@@ -1696,7 +1696,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Dillon Brooks",
@@ -1754,7 +1754,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "CJ McCollum",
@@ -1998,21 +1998,9 @@
    "name": "KEL'EL YAXEL HALQUETA",
    "players": [
     {
-     "player": "Tyrese Haliburton",
-     "yahoo_name": "Tyrese Haliburton",
-     "slot": "PG",
-     "yahoo_nba_team": "IND",
-     "pool_team": "IND",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": "Q"
-    },
-    {
      "player": "Cam Spencer",
      "yahoo_name": "Cam Spencer",
-     "slot": "SG",
+     "slot": "PG",
      "yahoo_nba_team": "MEM",
      "pool_team": "MEM",
      "positions": [
@@ -2020,18 +2008,6 @@
       "SG"
      ],
      "status": null
-    },
-    {
-     "player": "Collin Gillespie",
-     "yahoo_name": "Collin Gillespie",
-     "slot": "G",
-     "yahoo_nba_team": "PHX",
-     "pool_team": "PHX",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": "O"
     },
     {
      "player": "Kevin Durant",
@@ -2047,16 +2023,16 @@
      "status": null
     },
     {
-     "player": "PJ Washington",
-     "yahoo_name": "P.J. Washington",
+     "player": "Yaxel Lendeborg",
+     "yahoo_name": "Yaxel Lendeborg",
      "slot": "PF",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
+     "yahoo_nba_team": "GSW",
+     "pool_team": "GSW",
      "positions": [
-      "PF",
-      "C"
+      "SF",
+      "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Miles Bridges",
@@ -2102,29 +2078,16 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
-     "player": "Kyrie Irving",
-     "yahoo_name": "Kyrie Irving",
+     "player": "Jaden McDaniels",
+     "yahoo_name": "Jaden McDaniels",
      "slot": "UTIL",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
      "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": "Q"
-    },
-    {
-     "player": "Yaxel Lendeborg",
-     "yahoo_name": "Yaxel Lendeborg",
-     "slot": "BN",
-     "yahoo_nba_team": "GSW",
-     "pool_team": "GSW",
-     "positions": [
-      "SF",
-      "PF"
+      "SF"
      ],
      "status": null
     },
@@ -2140,15 +2103,52 @@
      "status": null
     },
     {
-     "player": "Jaden McDaniels",
-     "yahoo_name": "Jaden McDaniels",
+     "player": "Tyrese Haliburton",
+     "yahoo_name": "Tyrese Haliburton",
      "slot": "BN",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
+     "yahoo_nba_team": "IND",
+     "pool_team": "IND",
      "positions": [
-      "SF"
+      "PG",
+      "SG"
      ],
-     "status": null
+     "status": "O"
+    },
+    {
+     "player": "Kyrie Irving",
+     "yahoo_name": "Kyrie Irving",
+     "slot": "BN",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O"
+    },
+    {
+     "player": "Collin Gillespie",
+     "yahoo_name": "Collin Gillespie",
+     "slot": "BN",
+     "yahoo_nba_team": "PHX",
+     "pool_team": "PHX",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "D"
+    },
+    {
+     "player": "PJ Washington",
+     "yahoo_name": "P.J. Washington",
+     "slot": "BN",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": "O"
     },
     {
      "player": "Kawhi Leonard",
@@ -2240,7 +2240,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Jalen Green",
@@ -2358,7 +2358,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
     }
    ],
    "empty_slots": [],
