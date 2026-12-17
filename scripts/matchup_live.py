@@ -43,6 +43,11 @@ def extract_outlook(transcript, since=None):
                 if isinstance(j, dict) and "myLeftToPlay" in j:
                     found = j
         elif isinstance(x, dict):
+            # Runner after-report 2026-12-17 F6 (owner D1): FantasyBot's text is now prose and the record rides as
+            # an object (mcpMeta.structuredContent); take the object itself when it is this league's outlook
+            if "myLeftToPlay" in x and LEAGUE in str(x.get("leagueName", "")):
+                found = x
+                return
             for v in x.values():
                 walk(v)
         elif isinstance(x, list):
