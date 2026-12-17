@@ -1,10 +1,10 @@
 {
- "ran_at_utc": "2026-12-16T19:57:08Z",
+ "ran_at_utc": "2026-12-17T17:49:02Z",
  "inputs": {},
  "gates": [
   {
-   "name": "COMPARE-SEARCH",
-   "cmd": "python3 -m unittest scripts.test_season_deck scripts.test_deck_render_check",
+   "name": "MATCHUP-LIVE",
+   "cmd": "python3 -m unittest scripts.test_matchup_live scripts.test_morning scripts.test_league_live",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -13,13 +13,13 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 279 tests in 130.446s",
+    "Ran 73 tests in 2.328s",
     "OK"
    ]
   },
   {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kitcs/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kml/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -33,5 +33,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "17259f5bf657e138b8ab0d5260d582dd8d4039cc"
+ "base_commit": "9189765c9a2680a1e5a6adfc56a26dfe3ba86bcd"
 }
