@@ -288,3 +288,4 @@ A pull that is not pushed to main did not happen — see DATA-PULL.md §0.
 | 2026-12-13 | owner question "who should I start or intentionally bench to statistically secure wins" and "log it and the results"; no pull: season/daily 7fb5c079 records, read only | 0 | 0 | 0 | after-report-2026-12-13-sunday-bench.md |
 | 2026-12-15 | owner request "proceed with Fixes #'s 2 - 6" (fix 6: D-CL-1, D-PB-1); no pull: kit main ae0642f5, read only | 0 | 0 | 0 | after-report-2026-12-15-records-cl-pb.md |
 | 2026-12-16 | owner request "Explain the title drop", pick "Show both figures" (D2a); no pull: season/daily 69de01f and 8dde5fa records, read only | 0 | 0 | 0 | after-report-2026-12-16-title-drop.md |
+| 2026-12-17 | owner request "Provide after report for main" (Runner runs 12-12 to 12-17 morning, matchup-live HALT traced); no pull: kit main 28628a6, records branch season/daily 0a55b16..ded3b78, read only | 0 | 0 | 0 | after-report-2026-12-17-runner-12-12-to-12-17.md |
