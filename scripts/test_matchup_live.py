@@ -92,5 +92,67 @@ class SinceGuard(unittest.TestCase):
         self.assertIn("MATCHUP LIVE: HALT", r.stdout)
         self.assertEqual(os.listdir(out_dir), [])
 
+class StructuredContent(unittest.TestCase):
+    """Runner after-report 2026-12-17 F6 (owner pick D1, "Approve small fix"): since 2026-12-17 FantasyBot's text
+    content is a prose summary and the record rides as an object at mcpMeta.structuredContent (shape observed in a
+    MAIN-session call the same day). The reader takes the object; the 12-16 shape (a JSON string) still reads."""
+
+    def write(self, lines):
+        import json, tempfile
+        fd, tr = tempfile.mkstemp(suffix=".jsonl")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            for l in lines:
+                f.write(json.dumps(l) + "\n")
+        self.addCleanup(os.remove, tr)
+        return tr
+
+    @staticmethod
+    def shape_1217(ts, payload):
+        prose = 'In "' + ML.LEAGUE + '", Dec 14 - Dec 20 vs THEM: projected 4-5-0 on categories (37% to win the matchup).'
+        return {"type": "user", "timestamp": ts,
+                "message": {"content": [{"tool_use_id": "t1", "type": "tool_result", "content": [{"type": "text", "text": prose}]}]},
+                "toolUseResult": [{"type": "text", "text": prose}],
+                "mcpMeta": {"structuredContent": payload}}
+
+    @staticmethod
+    def shape_1216(ts, payload):
+        import json
+        return {"type": "user", "timestamp": ts,
+                "message": {"content": [{"type": "tool_result", "content": [{"type": "text", "text": json.dumps(payload)}]}]}}
+
+    def test_the_1217_object_shape_reads(self):
+        tr = self.write([self.shape_1217("2026-12-17T12:41:48Z", outlook(oppTeamName="OBJECT OPP", myLeftToPlay=18))])
+        r = ML.extract_outlook(tr, since="2026-12-17T12:40:00Z")
+        self.assertIsNotNone(r)
+        self.assertEqual((r["oppTeamName"], r["myLeftToPlay"]), ("OBJECT OPP", 18))
+        self.assertEqual(ML.record(r)["my_left_to_play"], 18)
+
+    def test_the_1216_string_shape_still_reads(self):
+        tr = self.write([self.shape_1216("2026-12-16T12:41:51Z", outlook(oppTeamName="STRING OPP"))])
+        self.assertEqual(ML.extract_outlook(tr, since="2026-12-16T12:40:00Z")["oppTeamName"], "STRING OPP")
+
+    def test_the_newest_wins_across_shapes_and_since_still_guards(self):
+        tr = self.write([self.shape_1216("2026-12-16T12:41:51Z", outlook(oppTeamName="YESTERDAY")),
+                         self.shape_1217("2026-12-17T12:41:48Z", outlook(oppTeamName="TODAY"))])
+        self.assertEqual(ML.extract_outlook(tr)["oppTeamName"], "TODAY")
+        self.assertIsNone(ML.extract_outlook(tr, since="2026-12-18T12:40:00Z"))
+
+    def test_another_leagues_object_is_not_taken(self):
+        other = outlook(leagueName="OTHER LEAGUE")
+        line = self.shape_1217("2026-12-17T12:41:48Z", other)
+        line["message"]["content"][0]["content"][0]["text"] += " " + ML.LEAGUE   # the line names this league elsewhere
+        self.assertIsNone(ML.extract_outlook(self.write([line])))
+
+    def test_the_cli_records_the_object_shape(self):
+        import json, subprocess, tempfile
+        tr = self.write([self.shape_1217("2026-12-17T12:41:48Z", outlook(oppTeamName="CLI OPP"))])
+        out_dir = tempfile.mkdtemp()
+        p = subprocess.run([sys.executable, ML.__file__, "--date", "2026-12-17", "--transcript", tr, "--since",
+                            "2026-12-17T12:40:00Z", "--out-dir", out_dir, "--pin-dir", out_dir], capture_output=True, text=True)
+        self.assertIn("MATCHUP LIVE: PASS", p.stdout, p.stdout + p.stderr)
+        rec = json.load(open(os.path.join(out_dir, "matchup_live_2026-12-17.json"), encoding="utf-8"))
+        self.assertEqual(rec["opp_team"], "CLI OPP")
+
+
 if __name__ == "__main__":
     unittest.main()
