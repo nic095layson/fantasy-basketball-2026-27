@@ -1,8 +1,8 @@
 # Start/sit calls — followed, and how the night went
 
-As of 2026-12-15: 40 days on the ledger — 37 agreed (no move suggested), 3 with a suggestion, 0 without a brief.
+As of 2026-12-16: 41 days on the ledger — 37 agreed (no move suggested), 4 with a suggestion, 0 without a brief.
 
-Pairs 4 (lineup on record for 4): start followed 2, sit followed 0, both 0; night went the kit's way 0, against 2, no grade 2.
+Pairs 6 (lineup on record for 6): start followed 4, sit followed 1, both 1; night went the kit's way 0, against 3, no grade 3.
 
 | day | start | sit | gap | start followed | sit followed | night | z gap |
 |---|---|---|---|---|---|---|---|
@@ -47,6 +47,8 @@ Pairs 4 (lineup on record for 4): start followed 2, sit followed 0, both 0; nigh
 | 2026-12-13 | — | — | — | agreed | | | |
 | 2026-12-14 | Jaden McDaniels | Collin Gillespie | 3.77 | yes | no | against | -5.05 |
 | 2026-12-15 | — | — | — | agreed | | | |
+| 2026-12-16 | Jaden McDaniels | Collin Gillespie | – | yes | yes | no grade | – |
+| 2026-12-16 | Kel'el Ware | Neemias Queta | 3.23 | yes | no | against | -7.88 |
 
 Method: week_matchup_<day>.json lineup_today.moves; locked = pinned Flaim daily block (get_roster as of the day); night = start's box-line z minus the sit's, hoops.zscores over the day's box lines (engine rule).
 Caveat: the night is the outcome, not a verdict: per-game z noise sd 3.65 vs a 0.5 line (red team, decision_grade.py).

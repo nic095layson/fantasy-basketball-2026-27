@@ -1,19 +1,19 @@
 {
- "as_of": "2026-12-15",
- "days": 40,
+ "as_of": "2026-12-16",
+ "days": 41,
  "days_agreed": 37,
- "days_graded": 3,
+ "days_graded": 4,
  "days_no_brief": 0,
- "pairs": 4,
- "pairs_with_lineup": 4,
- "start_followed": 2,
- "sit_followed": 0,
- "both_followed": 0,
+ "pairs": 6,
+ "pairs_with_lineup": 6,
+ "start_followed": 4,
+ "sit_followed": 1,
+ "both_followed": 1,
  "night_kit": 0,
- "night_against": 2,
- "night_no_grade": 2,
+ "night_against": 3,
+ "night_no_grade": 3,
  "night_no_box": 0,
- "gap_sum_followed": 3.77,
+ "gap_sum_followed": 7.0,
  "gap_sum_ignored": 6.29,
  "rows": [
   {
@@ -298,6 +298,33 @@
    "status": "agreed",
    "lineup_record": true,
    "pairs": []
+  },
+  {
+   "date": "2026-12-16",
+   "status": "graded",
+   "lineup_record": true,
+   "pairs": [
+    {
+     "start": "Jaden McDaniels",
+     "sit": "Collin Gillespie",
+     "kind": "empty",
+     "gap": null,
+     "start_followed": true,
+     "sit_followed": true,
+     "night": "no grade",
+     "z_gap": null
+    },
+    {
+     "start": "Kel'el Ware",
+     "sit": "Neemias Queta",
+     "kind": "better",
+     "gap": 3.23,
+     "start_followed": true,
+     "sit_followed": false,
+     "night": "against",
+     "z_gap": -7.88
+    }
+   ]
   }
  ],
  "method": {
@@ -306,6 +333,6 @@
   "night": "start's box-line z minus the sit's, hoops.zscores over the day's box lines (engine rule)",
   "caveat": "the night is the outcome, not a verdict: per-game z noise sd 3.65 vs a 0.5 line (red team, decision_grade.py)"
  },
- "start_followed_rate": 0.5,
- "sit_followed_rate": 0.0
+ "start_followed_rate": 0.667,
+ "sit_followed_rate": 0.167
 }
