@@ -545,6 +545,28 @@ def today_dom(html_path):
             b.close()
 
 
+def info_tap(html_path, clicks=1, key=None):
+    """Owner 2026-12-18 (card "Tap to expand"): the first ⓘ on the Today pane, clicked (or keyed) `clicks` times; its
+    full text must then show inline in the visible text, and a second press must hide it again."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b, exe, tried = DRC._launch(p)
+        try:
+            pg = b.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+            pg.goto("file://" + os.path.abspath(html_path), wait_until="load")
+            m = pg.locator("#pane-today .more").first
+            full = m.get_attribute("title")
+            for _ in range(clicks):
+                if key: m.focus(); pg.keyboard.press(key)
+                else: m.click()
+            return dict(errors=errs, full=full, expanded=m.get_attribute("aria-expanded"),
+                        text=pg.evaluate("() => document.getElementById('pane-today').innerText"))
+        finally:
+            b.close()
+
+
 def _row(slot, player, team, today, td=None, games=0, status=None):
     return dict(slot=slot, player=player, team=team, positions=["PG"], status=status, today=today, games=games,
                 to_date=None if td is None else dict(dict(fgm=0, fga=0, ftm=0, fta=0, tpm=0, pts=0, reb=0, ast=0, stl=0,
@@ -937,8 +959,32 @@ class WeekMatchupCard(unittest.TestCase):
         self.assertIn("Yahoo's scoreboard", dom["text"])
         self.assertIn("rebuild agrees on all 11", dom["text"])
         # 2026-10-26 (wording pass, item 10): the figures stay visible in the short line; the sentence is the hover
-        self.assertIn("(Yahoo: 32 v 33)", dom["text"])
+        # owner 2026-12-18 (card "Label both counts"): each count says what it counts, so the gap explains itself
+        self.assertIn("(best lineup) · Yahoo, as set: 32 v 33", dom["text"])
+        self.assertNotIn("(Yahoo: 32 v 33)", dom["text"])
         self.assertNotIn("rebuilt from box scores", dom["text"])
+
+    def test_an_info_mark_opens_its_full_text_inline_on_a_tap_and_closes_on_a_second(self):
+        r = week_matchup_record()
+        r["to_date_source"] = dict(source="yahoo", reason=None, rebuild_agrees=True, differences=[],
+                                   yahoo_games_remaining=dict(me=32, opp=33))
+        p = self.page(r)
+        one = info_tap(p, 1)
+        self.assertEqual(one["errors"], [])
+        self.assertTrue(one["full"])
+        self.assertEqual(one["expanded"], "true")
+        self.assertIn(one["full"], one["text"])
+        two = info_tap(p, 2)
+        self.assertEqual(two["expanded"], "false")
+        self.assertNotIn(two["full"], two["text"])
+
+    def test_an_info_mark_opens_from_the_keyboard(self):
+        r = week_matchup_record()
+        r["to_date_source"] = dict(source="yahoo", reason=None, rebuild_agrees=True, differences=[],
+                                   yahoo_games_remaining=dict(me=32, opp=33))
+        k = info_tap(self.page(r), 1, key="Enter")
+        self.assertEqual(k["errors"], [])
+        self.assertIn(k["full"], k["text"])
 
     def test_a_rebuild_difference_is_named_stat_by_stat(self):
         r = week_matchup_record()
