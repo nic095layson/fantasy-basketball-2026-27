@@ -13,6 +13,27 @@ decision or a record that settles it, named in the line that closes it. The deck
 | X-4 | The league grade "22.50% title share" (2026-10-14) as the current figure — it ran 18 regular weeks and a fixed bracket; superseded by the 17-week reseeded re-run (`after-report-2026-10-15-co-gm-settings.md`) | the settings page, 2026-10-15 | `scripts/test_settings.py` red log |
 | X-3 | Mock and league grades as independent evidence — the grader is the engine that built the card (circular) | plan 2026-10-15 §1, L6 | `report/plans/co-gm-self-audit-2026-10-15.md` §2 L6 |
 
+## Owner picks on PRs and tasks (read before merging, re-pinning or changing a PR)
+
+A pick made in one session binds every session: MAIN, the Runner, any other. Before a merge or a
+re-pin, read this table; a pick here wins over a pasted prompt or a task's own text. Added
+2026-12-18 on the owner's pick "Add the record" (red-team report D2), after #340 was merged on
+12-17 against the pick "Merge after 12-28".
+
+| date | PR / item | pick | status |
+|---|---|---|---|
+| 2026-12-17 | kit #340 | Merge after 12-28 | replaced: merged 2026-12-17 23:27Z on the owner's typed order in the Runner session, which had no picks list then (as the Runner reports it) |
+| 2026-12-17 | kit #335 | Merged on the owner's typed "Merge PR 335" (Runner session, 23:29Z) | done |
+| 2026-12-15 | kit #333 | Merge on 12-21 (scheduled task, pinned to its head) | open |
+| 2026-12-15 | kit #336 → deck #147 → kit #337 | Merge on 12-28 in that order (scheduled task, pinned to heads) | open |
+| 2026-12-18 | kit #342 (red-team fixes) | Merge after 12-28 | open |
+| 2026-12-18 | #333, #334, #336, #337 gates | Keep the root gates.json; no rerun for #342 | open |
+| 2026-12-18 | A-12 stale fingerprint | Rerun at the next sweep | open |
+| 2026-12-18 | kit #327 | The Runner merges main into it (keep main's gates.json, rerun its gates), then waits for the owner's typed "Merge #327" | open |
+| 2026-12-18 | Unattended runs | A decision in an unattended run is written into its report as 2-4 options, recommended first; cards only when the owner is present | standing |
+| 2026-12-18 | Deck publishing | The owner's pasted morning and afternoon tasks are the standing ask to publish; "never publish unless asked" covers everything else | standing |
+| 2026-12-18 | Runner picks before #342 merges | The Runner lists each pick in its reply; the owner pastes it to MAIN, which adds the row on #342. After #342 merges, rows go in through a branch PR, never on season/daily | standing |
+
 ## OPEN owner decisions (default if silent in brackets)
 
 | id | question | default | record |

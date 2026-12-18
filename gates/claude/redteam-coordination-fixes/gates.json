@@ -1,0 +1,106 @@
+{
+ "ran_at_utc": "2026-12-18T01:21:53Z",
+ "inputs": {
+  "report/after-reports/after-report-2026-12-18-redteam-coordination.md": "3d33db80e4b9db73fa9bc685ecddd46a2bdc0f19edd34e1206fc300505630e8c"
+ },
+ "gates": [
+  {
+   "name": "kit check_report",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/kfx/report/after-reports/after-report-2026-12-18-redteam-coordination.md",
+   "cwd": ".",
+   "pass_re": "^REPORT GATE: PASS",
+   "exit": 0,
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-18-redteam-coordination.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "REPORT GATE: PASS \u2014 after-report-2026-12-18-redteam-coordination.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+   ]
+  },
+  {
+   "name": "claim receipts",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kfx/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/kfx/report/after-reports/after-report-2026-12-18-redteam-coordination.md",
+   "cwd": ".",
+   "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
+   "exit": 0,
+   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
+   ]
+  },
+  {
+   "name": "kit records_merge_check",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kfx/scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 8cd3fe29 merges into origin/season/daily (2bdfda41) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD 8cd3fe29 merges into origin/season/daily (2bdfda41) with no conflict"
+   ]
+  },
+  {
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 8cd3fe29 merges into origin/season/daily (2bdfda41) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD 8cd3fe29 merges into origin/season/daily (2bdfda41) with no conflict"
+   ]
+  },
+  {
+   "name": "REDTEAM-FIX-TESTS",
+   "cmd": "python3 -m unittest scripts.test_gates_runner scripts.test_league_live scripts.test_matchup_live scripts.test_morning scripts.test_check_claims scripts.test_merge_drivers",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 109 tests in 2.569s",
+    "OK"
+   ]
+  },
+  {
+   "name": "TURN-GATES-SELFTEST",
+   "cmd": "python3 hooks/selftest-turn-gates.py",
+   "cwd": ".",
+   "pass_re": "^== [0-9]+ cases: [0-9]+ pass, 0 fail ==",
+   "exit": 0,
+   "pass_line": "== 1449 cases: 1449 pass, 0 fail ==",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "rt18_ctl-plain-option                                    | B2 2026-12-18 control  | allow              | allow              | pass",
+    "rt18_pin-refusal-explains-the-plain-option-rule          | B2 2026-12-18 pin      | deny +hint         | deny +hint         | pass",
+    "== 1449 cases: 1449 pass, 0 fail =="
+   ]
+  },
+  {
+   "name": "kit check_claims --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kfx/scripts/check_claims.py --gate",
+   "cwd": ".",
+   "pass_re": "^CLAIM GATE: PASS",
+   "exit": 0,
+   "pass_line": "CLAIM GATE: PASS",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CLAIM GATE: 7 claim(s), 7 as expected, 0 changed",
+    "CLAIM GATE: PASS"
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "base_commit": "8cd3fe2980a155750b16d7d1b90b873372287e0d"
+}

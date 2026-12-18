@@ -90,6 +90,49 @@ def transcript_line(ts, payload):
     return json.dumps(d) + "\n"
 
 
+def structured_line(ts, payload, prose="Your roster in the league (prose summary)."):
+    """The FantasyBot result shape observed 2026-12-17/18 (red-team B4): prose text, the record as an object at
+    mcpMeta.structuredContent (get_matchup_outlook and get_my_roster, both observed from the MAIN session)."""
+    return json.dumps({"type": "user", "timestamp": ts,
+                       "message": {"role": "user", "content": [{"type": "tool_result", "content": [{"type": "text", "text": prose}]}]},
+                       "toolUseResult": [{"type": "text", "text": prose}],
+                       "mcpMeta": {"structuredContent": payload}}) + "\n"
+
+
+class StructuredContent(unittest.TestCase):
+    """Red-team 2026-12-18 B4: the FantasyBot fallback read only JSON text, so with FantasyBot's new result shape a
+    Flaim-incomplete morning would halt with the rosters delivered. The object shape reads; the text shape still does."""
+
+    def write(self, lines):
+        fd, tr = tempfile.mkstemp(suffix=".jsonl")
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.writelines(lines)
+        self.addCleanup(os.remove, tr)
+        return tr
+
+    def test_my_roster_and_a_rival_team_read_from_the_object(self):
+        tr = self.write([structured_line("2026-12-18T12:41:00Z", mine([("PG", "Obj Guy", "MEM", "PG/SG", None)], [("Bench Obj", "IND", "PG", "Out")], [])),
+                         structured_line("2026-12-18T12:41:05Z", team("Rival Obj", [("Rival Man", "BOS", "C", True, None, None)]))])
+        pull = league_live.extract_pull(tr, since="2026-12-18T12:40:00Z")
+        self.assertEqual(pull["mine"]["starters"][0]["player"]["name"], "Obj Guy")
+        self.assertIn("Rival Obj", pull["teams"])
+        rows = league_live.to_rows(pull)
+        self.assertIn("Obj Guy", [r["player"] for r in rows]); self.assertIn("Rival Man", [r["player"] for r in rows])
+
+    def test_the_text_shape_still_reads_and_the_newest_wins_across_shapes(self):
+        tr = self.write([transcript_line("2026-12-16T12:41:00Z", mine([("PG", "Text Guy", "NYK", "PG", None)], [], [])),
+                         structured_line("2026-12-18T12:41:00Z", mine([("PG", "Obj Guy", "MEM", "PG", None)], [], []))])
+        self.assertEqual(league_live.extract_pull(tr)["mine"]["starters"][0]["player"]["name"], "Obj Guy")
+        self.assertEqual(league_live.extract_pull(tr, since="2026-12-19T00:00:00Z")["mine"], None)
+        tr2 = self.write([transcript_line("2026-12-16T12:41:00Z", mine([("PG", "Text Guy", "NYK", "PG", None)], [], []))])
+        self.assertEqual(league_live.extract_pull(tr2)["mine"]["starters"][0]["player"]["name"], "Text Guy")
+
+    def test_another_leagues_object_is_not_taken(self):
+        other = mine([("PG", "Other Guy", "MEM", "PG", None)], [], []); other["leagueName"] = "OTHER LEAGUE"
+        tr = self.write([structured_line("2026-12-18T12:41:00Z", other, prose="names " + league_live.LEAGUE)])
+        self.assertIsNone(league_live.extract_pull(tr)["mine"])
+
+
 class SinceGuard(unittest.TestCase):
     """GAUNTLET 2026-10-21 item 7: a persistent runner session keeps every day's pulls in one transcript. With
     --since, only entries at or after the run's start count, so a skipped or partial pull halts instead of
