@@ -795,6 +795,15 @@
    "status": "uncalibrated",
    "record": "report/after-reports/after-report-2026-11-12-punt-trending-threes.md",
    "decision": "D-TS-1 (owner 2026-11-12, card \"Split threes into attempts and %\"): the weekly accuracy card (report/accuracy.json, column candidate_threes) is the calibration — the candidate replaces nothing until its MAE on threes made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word"
+  },
+  {
+   "module": "status_feed",
+   "name": "MIN_ROWS",
+   "value": 10,
+   "role": "the status gate's floor: a status file with fewer rows fails --check (a pull that lost the status field reads every player healthy)",
+   "status": "uncalibrated",
+   "record": "owner pick 2026-12-15 (\"Fail under 10 rows\", D-HO-2); basis: the 104 status files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42), and all 105 through 12-15 pass at 10; a gate, not read by the simulator, so no title band",
+   "decision": "D-HO-2 (re-set if a real league day carries fewer than 10 flagged rows)"
   }
  ]
 }

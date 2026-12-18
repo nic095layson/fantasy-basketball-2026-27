@@ -173,6 +173,11 @@ class A12(unittest.TestCase):
         self.assertEqual(r["T"], [])
 
     def test_reading_no_table_row_on_any_deck_is_a_checker_failure_not_a_pass(self):
+        # D-HO-1 (2026-12-15): the 3 PM table lists the 3 PM roster, so an empty table needs every one of the owner's
+        # players in an IL slot as well as an empty brief
+        lg = json.load(open(self.fx["league_state"]))
+        for p in lg["teams"][0]["players"]: p["slot"] = "IL"
+        json.dump(lg, open(self.fx["league_state"], "w"))
         self.build(today=[])
         with self.assertRaises(SystemExit) as cm:
             AC.main(["--root", self.root, "--decks", "report/season/deck_*_pm.html",

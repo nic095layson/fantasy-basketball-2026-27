@@ -107,7 +107,8 @@ def check_deck(path, root):
     out_ = lambda n: (exp(n) or 0) <= 0
     code = lambda n: st[n].get("yahoo_status") if n in st else None
     gone = set((D.get("refresh") or {}).get("gone") or [])
-    today = {r[0]: r for r in (D.get("brief") or {}).get("today") or []}
+    # D-HO-1 (2026-12-15): a 3 PM page shows the 3 PM roster's rows (today_now); judge the rows the page shows
+    today = {r[0]: r for r in (D.get("today_now") or (D.get("brief") or {}).get("today") or [])}
     game = lambda n: bool(n in today and today[n][2])
     out = dict(deck=os.path.relpath(path, root), T=[], O=[], S=[], B=[], M=[], E=None,
                checked=dict(table_rows=0, skipped_gone=0, starters=None, bench_reasons=0, slots="judged",
