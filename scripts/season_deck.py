@@ -607,7 +607,7 @@ select,input[type=search],input[type=text]{background:var(--surface); color:var(
 .posrow{display:flex; flex-wrap:wrap; gap:2px 12px; justify-content:center}
 .poschip{display:inline-flex; gap:3px; align-items:baseline; font-size:13.5px} .poschip b{font-weight:600}
 .poschip.moved span{color:var(--mine); font-weight:600}
-.more{cursor:help; color:var(--ink2)} .how summary{cursor:pointer; font-family:var(--disp); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+.more{cursor:pointer; color:var(--ink2)} .moretext{display:block; margin:.25em 0; font-size:.92em; color:var(--ink2); font-weight:400; text-transform:none; letter-spacing:normal} .how summary{cursor:pointer; font-family:var(--disp); font-weight:600; letter-spacing:.04em; text-transform:uppercase}
 @media (max-width:640px){ .h2row:has(.positions){flex-wrap:wrap} .positions{flex-basis:100%; order:3} }  /* phone: the counts take their own line under the title */
 .plist{border:1px solid var(--line); border-radius:6px; height:230px; overflow-y:auto; padding:4px; box-sizing:border-box}
 .plist label{display:flex; gap:8px; align-items:center; padding:6px 8px; border-radius:4px; font-size:13.5px; min-height:32px}
@@ -716,8 +716,20 @@ function swapMath(inRows, outRows, cats){
 function tier(x, lo, hi){ const a=Math.abs(x); return a<lo?"low":(a<hi?"medium":"high"); }
 function bandLine(){ if(!D.bands.length) return "no FRAGILE constant — engine "+(D.band_engine||"?"); return D.bands.map(b=>b.name.replace("arena.","")+" is "+b.tier+": "+b.variants.map(v=>v.shift+" ("+v.label+")").join(" / ")).join("; ")+" title points — engine "+(D.band_engine||"?"); }
 // owner 2026-10-26 (item 10, "concise and precise"): a short visible note; the full definition it replaces stays on
-// the page as the hover title of a trailing ⓘ (long-press on a phone)
-function more(full){ return full? h("span",{class:"more",title:full,tabindex:"0","aria-label":full}," ⓘ") : null; }
+// the page as the hover title of a trailing ⓘ. Owner 2026-12-18 (card "Tap to expand"): a title shows on no phone or
+// tablet, so a tap, click, Enter or Space opens the full text inline after the mark and a second press closes it; the
+// title stays for a mouse hover. The press stops at the mark, so a mark in a sortable header or a <summary> does
+// not also sort the table or fold the section.
+function more(full){
+  if(!full) return null;
+  const m=h("span",{class:"more",title:full,tabindex:"0",role:"button","aria-expanded":"false","aria-label":"more: "+full}," ⓘ");
+  const flip=(e)=>{ e.preventDefault(); e.stopPropagation();
+    const nx=m.nextSibling;
+    if(nx&&nx.classList&&nx.classList.contains("moretext")){ nx.remove(); m.setAttribute("aria-expanded","false"); }
+    else { m.after(h("span",{class:"moretext"},full)); m.setAttribute("aria-expanded","true"); } };
+  m.addEventListener("click",flip);
+  m.addEventListener("keydown",(e)=>{ if(e.key==="Enter"||e.key===" ") flip(e); });
+  return m; }
 // owner 2026-10-31: the IL-return scenario range under the title tile, faded like a projection; never in the tile
 function ilReturn(r){ if(!r||!r.scenarios) return null; const S=r.scenarios; const slips=["on_time","late_2","late_4"].filter(k=>S[k]); const vals=slips.map(k=>S[k].title);
   // owner 2026-11-02 (runner finding 3; council): one "if they return" row with its range, since the slip rows sit within one error bar, and the room rule's band
@@ -820,7 +832,8 @@ function weekCard(){ const W=D.week_matchup, wk=D.brief.week;
         h("span",{class:"proj"},"faded = projected final through "+W.window[1])),
       tbl, srcLine,
       h("p",{},"Projected "+P.wins+"–"+P.losses+"–"+P.ties+(W.exp_cats!=null?" · "+W.exp_cats.toFixed(2)+" cats":"")+" · games left "+G.me.remaining_started+" v "+G.opp.remaining_started+
-          (yahoo&&S.yahoo_games_remaining? " (Yahoo: "+S.yahoo_games_remaining.me+" v "+S.yahoo_games_remaining.opp+")":""),
+          // owner 2026-12-18 (card "Label both counts"): each count says what it counts, so the gap reads on its own
+          (yahoo&&S.yahoo_games_remaining? " (best lineup) · Yahoo, as set: "+S.yahoo_games_remaining.me+" v "+S.yahoo_games_remaining.opp:""),
         more("Projected "+P.wins+"–"+P.losses+"–"+P.ties+" (W–L–T)."+(W.exp_cats!=null?" Expected categories this week: "+W.exp_cats.toFixed(2)+" of 9.":"")+" "+games)),
       W.missing_days.length? h("p",{class:"note zneg"},"No box scores on file for "+W.missing_days.join(", ")+(yahoo? ": the rebuild cross-check lacks those days." : ": those days are not in the to-date totals.")):null,
       (W.unpooled_active||[]).length? h("p",{class:"note zneg"},"Not counted (no pool row, so no box-score join or projection): "+W.unpooled_active.join(", ")+"."):null,
