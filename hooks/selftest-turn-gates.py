@@ -3985,6 +3985,30 @@ P("d4b_ctl-repository-path-in-a-bracket", "D4 follow-up control", "allow", [owne
 P("d4b_ctl-pr-word-in-a-bracket", "D4 follow-up control", "allow", [owner("Merge the fix (PR 34).")])
 P("d4b_pin-other-word-in-a-label-bracket", "D4 follow-up pin", "deny [merge-word]", [owner("Merge #34 (library, risky).")])
 
+# red-team 2026-12-18 B2: three of the owner's merge clicks (#338, #339, #341) were read as a hold, because each
+# option carried more than the order ("at ad023c0", ", re-pin"). The policy stands (a click grants only on a plain
+# order); the refusal now says so, so the next card is written plainly instead of re-asked the same way.
+P("rt18_pin-option-with-a-head-sha", "B2 2026-12-18 pin", "deny [merge-word]",
+  flat(ok(), click("Merge PR #34 at head abc1234 now?", ["Merge #34 at abc1234 (Recommended)", "Hold #34"],
+                   "Merge #34 at abc1234 (Recommended)")))
+P("rt18_pin-option-with-a-follow-up", "B2 2026-12-18 pin", "deny [merge-word]",
+  flat(ok(), click("When should #34 merge?", ["Merge #34 now, re-pin (Recommended)", "Merge after 12-28"],
+                   "Merge #34 now, re-pin (Recommended)")))
+P("rt18_ctl-plain-option", "B2 2026-12-18 control", "allow",
+  flat(ok(), click("When should #34 merge?", ["Merge #34 (Recommended)", "Hold #34"], "Merge #34 (Recommended)")))
+
+
+def _rt18_reason_names_the_plain_rule(ctx):
+    rows = flat(ok(), click("Merge PR #34 at head abc1234 now?", ["Merge #34 at abc1234 (Recommended)", "Hold #34"],
+                            "Merge #34 at abc1234 (Recommended)"))
+    verdict, text = pre_verdict(ctx.pre(rows, MERGE, mi(34), False, ""))
+    hint = "plain order" in text and "\"Merge #34 (Recommended)\"" in text and "description" in text
+    return ("%s%s" % (verdict, " +hint" if hint else " -hint"), verdict == "deny" and hint)
+
+
+case("rt18_pin-refusal-explains-the-plain-option-rule", "B2 2026-12-18 pin", "deny +hint",
+     _rt18_reason_names_the_plain_rule)
+
 
 # ------------------------------------------------------------------ the runner
 def print_needs(hooks, wiring):
