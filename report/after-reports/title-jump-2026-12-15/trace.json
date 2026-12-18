@@ -1,0 +1,148 @@
+{
+ "question": "Why did the owner's title share move from 22.6% (brief 2026-12-14) to 27.1% (brief 2026-12-15)?",
+ "method": "co_gm.rosters + co_gm.run_league_sim, seeds 2026 and 2027, 10,000 seasons each, SEASON_POOL = the root's data/season/pool_season.csv; the 12-14 morning-run commit 68f7b2c with one or more input files replaced by the 12-15 morning-run commit 69de01f's. Sim code (scripts/co_gm.py, scripts/daily_brief.py) identical between the two commits (git diff --quiet); deck main 4fcd92b4 both days.",
+ "inputs": {
+  "s": "data/league_schedule.json (played: week 7 added on 12-15)",
+  "t": "data/league_state.json (rosters and IL slots)",
+  "l": "data/season/pool_season.csv (season lines)"
+ },
+ "runs": {
+  "tr_A": {
+   "by_seed": {
+    "2026": 22.56,
+    "2027": 22.67
+   },
+   "mean": 22.62
+  },
+  "tr_B": {
+   "by_seed": {
+    "2026": 27.27,
+    "2027": 26.89
+   },
+   "mean": 27.08
+  },
+  "tr_Blines": {
+   "by_seed": {
+    "2026": 25.07,
+    "2027": 24.76
+   },
+   "mean": 24.91
+  },
+  "tr_Bsched": {
+   "by_seed": {
+    "2026": 22.89,
+    "2027": 23.52
+   },
+   "mean": 23.2
+  },
+  "tr_Bstate": {
+   "by_seed": {
+    "2026": 25.3,
+    "2027": 25.69
+   },
+   "mean": 25.5
+  },
+  "tr_lines_own": {
+   "by_seed": {
+    "2026": 23.56,
+    "2027": 23.78
+   },
+   "mean": 23.67
+  },
+  "tr_lines_rivals": {
+   "by_seed": {
+    "2026": 23.74,
+    "2027": 23.19
+   },
+   "mean": 23.46
+  },
+  "tr_schedlines": {
+   "by_seed": {
+    "2026": 25.87,
+    "2027": 26.23
+   },
+   "mean": 26.05
+  },
+  "tr_schedstate": {
+   "by_seed": {
+    "2026": 26.02,
+    "2027": 26.66
+   },
+   "mean": 26.34
+  },
+  "tr_statelines": {
+   "by_seed": {
+    "2026": 26.47,
+    "2027": 26.62
+   },
+   "mean": 26.55
+  },
+  "tr_t1": {
+   "by_seed": {
+    "2026": 22.56,
+    "2027": 22.47
+   },
+   "mean": 22.52
+  },
+  "tr_t11": {
+   "by_seed": {
+    "2026": 23.52,
+    "2027": 23.53
+   },
+   "mean": 23.52
+  },
+  "tr_t3": {
+   "by_seed": {
+    "2026": 24.23,
+    "2027": 24.67
+   },
+   "mean": 24.45
+  },
+  "tr_t5": {
+   "by_seed": {
+    "2026": 22.84,
+    "2027": 22.85
+   },
+   "mean": 22.84
+  },
+  "tr_t7": {
+   "by_seed": {
+    "2026": 22.88,
+    "2027": 22.67
+   },
+   "mean": 22.77
+  },
+  "tr_BsnowA": {
+   "by_seed": {
+    "2026": 25.37,
+    "2027": 25.44
+   },
+   "mean": 25.41
+  }
+ },
+ "shapley": {
+  "s": 0.7,
+  "t": 2.1,
+  "l": 1.66
+ },
+ "shapley_sum": 4.46,
+ "observed": 4.46,
+ "roster_by_team": {
+  "tr_t1": -0.1,
+  "tr_t3": 1.83,
+  "tr_t5": 0.22,
+  "tr_t7": 0.15,
+  "tr_t11": 0.9
+ },
+ "lines_split": {
+  "tr_lines_own": 1.05,
+  "tr_lines_rivals": 0.84
+ },
+ "baseline_reproduces_brief": true,
+ "reversal_check": {
+  "what": "12-15 inputs with SNOWTIME WHITE WALKERS' 12-14 roster (Doncic and Barrett active, Harper and Holiday IL; 13 active, legal)",
+  "mean": 25.41,
+  "vs_12_15": -1.67,
+  "discarded": "a first try moved Doncic and Barrett to the bench without a drop: 15 active against the limit of 13, an illegal roster; its figure was discarded unquoted"
+ }
+}
