@@ -80,6 +80,37 @@ class BoxScores(unittest.TestCase):
             self.assertEqual((day, who), ("2026-10-21", {"Darius Acuff Jr.": ("SAC", False)}))
 
 
+class MinutesForm(unittest.TestCase):
+    """Owner 2026-12-18 (council, card "Labels and horizons"): a line built on few games, or minutes that have moved,
+    is labelled beside a move. Hand-set thresholds: under FORM_THIN_GAMES games is thin; last-5 minutes at least
+    FORM_TREND above or below the season average is a trend."""
+
+    def test_under_eight_games_is_thin(self):
+        self.assertEqual(WM.form_label([15, 22]), dict(kind="thin", games=2))
+
+    def test_steady_minutes_carry_no_label(self):
+        self.assertIsNone(WM.form_label([28] * 12))
+
+    def test_falling_and_rising_minutes_are_named_with_both_averages(self):
+        self.assertEqual(WM.form_label([30] * 10 + [18] * 5),
+                         dict(kind="falling", games=15, last5=18.0, season=26.0))
+        self.assertEqual(WM.form_label([20] * 10 + [30] * 5)["kind"], "rising")
+
+    def test_minutes_are_read_from_every_earlier_box_score_under_the_cards_spelling(self):
+        with tempfile.TemporaryDirectory() as d:
+            for i, day in enumerate(("2026-12-13", "2026-12-15", "2026-12-18")):
+                dump(dict(games=[dict(espn_id="g1", season_type=2)],
+                          players=[dict(name="P.J. Washington", pool_name="PJ Washington", dnp=False, game="g1",
+                                        min=30 + i, **box()),
+                                   dict(name="Tobias Harris", pool_name="Tobias Harris", dnp=i == 1, game="g1",
+                                        min=15, **box())]),
+                     os.path.join(d, f"{day}.json"))
+            got = WM.minutes_form(d, "2026-12-18", ["PJ Washington", "Tobias Harris", "Nobody"])
+        # the day itself is not read (its games are not played at the morning run); a DNP is not a game
+        self.assertEqual(got, {"PJ Washington": dict(kind="thin", games=2), "Tobias Harris": dict(kind="thin", games=1),
+                               "Nobody": dict(kind="thin", games=0)})
+
+
 class ToDate(unittest.TestCase):
     def test_sums_the_rostered_players_who_played_and_nobody_else(self):
         roster = [dict(player="A", positions=["C"], value=2.0), dict(player="B", positions=["PG"], value=1.0)]

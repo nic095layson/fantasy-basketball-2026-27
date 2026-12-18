@@ -1,10 +1,10 @@
 {
- "ran_at_utc": "2026-12-18T19:19:51Z",
+ "ran_at_utc": "2026-12-18T19:56:39Z",
  "inputs": {},
  "gates": [
   {
-   "name": "DECK-INFO-TAP",
-   "cmd": "python3 -m unittest scripts.test_season_deck",
+   "name": "FORM-LABELS",
+   "cmd": "python3 -m unittest scripts.test_week_matchup scripts.test_season_deck",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -13,7 +13,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 272 tests in 192.309s",
+    "Ran 548 tests in 212.233s",
     "OK"
    ]
   },
@@ -33,5 +33,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "4e89b4299469bf26d12217632242208f1cfac701"
+ "base_commit": "7a7111db2b48a53116d14cf46c4e1f1b227e029a"
 }
