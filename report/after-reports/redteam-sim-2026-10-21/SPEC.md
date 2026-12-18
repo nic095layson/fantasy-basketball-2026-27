@@ -33,14 +33,15 @@ with the first matching rule winning:
 
 1. the tag starts with `out-` (season-ending, unsigned, retired or overseas): **0.0**, the
    player is excluded. This tier order mirrors the ranking engine's availability rule.
-2. the tag contains `mild`: **0.79**
+2. the tag contains `mild`: **0.75** (0.79 until the owner's 2026-12-15 pick "Set to 0.75, = healthy")
 3. the tag ends with `-recovery`: **0.0**
-4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.65**
+4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.59**
 5. the tag contains `recovery`: **0.0**
-6. the tag contains `risk`: **0.65**
-7. anything else: **0.80**
+6. the tag contains `risk`: **0.59**
+7. anything else: **0.75**
 
-(Rules 4, 6 and 7 were 0.75, 0.75 and 0.88 until the owner's pick of 2026-11-16.)
+(Rules 4, 6 and 7 were 0.75, 0.75 and 0.88 until the owner's pick of 2026-11-16, then 0.65, 0.65 and 0.80 until the
+owner's pick of 2026-12-15.)
 
 The order is deliberate: a risk tag followed by a parenthetical mentioning recovery is a
 risk, because the parenthetical is not part of the tag.
@@ -106,9 +107,16 @@ For team models `m` and `o`, category `c`: `d = (mu_m − mu_o) / sqrt(var_m + v
 square root is 0, use 1e-9. `P = Φ(d)`, the standard normal CDF, computed as
 `0.5·(1 + erf(d/√2))`. For TO, the probability is `1 − P`.
 
-`pwins(m, opponents)` is the sum over opponents and over the 9 categories of that
-probability, divided by the number of opponents: expected categories won per week against
-an average opponent.
+`pwins(m, opponents)` is the sum over opponents and over the 9 categories of a probability
+computed the same way, divided by the number of opponents: expected categories won per week
+against an average opponent. For `pwins` only, each **counting** category's variance carries the
+§6 shared games shock: `var_m + var_o + s²·(mu_m² + mu_o²)`, with `s = 0.11` (the shock's SD),
+so the card's edge is the season simulation's marginal. FG% and FT% are unchanged, and `pcat`
+(the per-pair output) does not carry the term.
+
+(The shock term in `pwins` was added on 2026-12-15 by a session that had read the engine, to
+match the card change approved by the Council on 2026-11-16, owner: "Have council deliberate
+the two open decisions and proceed"; owner 2026-12-15: "Amend A-9 spec".)
 
 ## 6. Season Monte Carlo (stochastic; compared within sampling error, not exactly)
 

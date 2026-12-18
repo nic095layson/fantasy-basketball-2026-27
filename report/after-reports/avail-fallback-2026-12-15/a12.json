@@ -1,17 +1,17 @@
 {
  "attack": "A-12",
  "mode": "rebuild",
- "made_utc": "2026-12-15T00:55:14Z",
+ "made_utc": "2026-12-18T19:22:51Z",
  "rule": "a player the build's status file lists has its availability; one it does not list is healthy (1.0) (daily_brief.py)",
  "fingerprint": {
-  "deck_head": "ecb60cb",
+  "deck_head": "9a924f2",
   "kit_sha256": {
-   "scripts/season_deck.py": "110a5ed5274045066e8fed82433526278f8b368cfa7f913dbd60a7d49ca5a8c1",
+   "scripts/season_deck.py": "3578eb694f8f3e2093f99916261d950555a727720b8cc5250a6b05041fb34771",
    "scripts/redteam/avail_consistency.py": "7854f312b7fcf8ffebdfa6dc132563512042dc4005b50e46b6c752c26adfc1cb"
   }
  },
  "verdict": "PASS",
- "records_rev": "origin/season/daily",
+ "records_rev": "59efbdb",
  "records_commit": "59efbdb",
  "inputs": {
   "same": [
@@ -34,10 +34,11 @@
    "season_lines",
    "status",
    "sweep",
-   "week_matchup",
    "yahoo_pull"
   ],
-  "differ": [],
+  "differ": [
+   "week_matchup"
+  ],
   "note": "week_matchup_<date>_pm is re-computed by the build's 3 PM lineup refresh, so it may differ"
  },
  "totals": {

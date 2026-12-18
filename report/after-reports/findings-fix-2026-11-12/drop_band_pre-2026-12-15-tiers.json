@@ -1,0 +1,552 @@
+{
+ "attack": "F4 drop-order decision robustness",
+ "date": "2026-11-12",
+ "seasons": 6000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "returns": {
+  "Tyrese Haliburton": "2026-11-21",
+  "Kawhi Leonard": "2026-11-23"
+ },
+ "espn_file": "espn_injuries_2026-11-12.json",
+ "windows_seat10": {
+  "rule's pick": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "PJ Washington": [
+    1,
+    5
+   ]
+  },
+  "Queta + Cam Johnson": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Cameron Johnson": [
+    1,
+    5
+   ]
+  },
+  "Champagnie + Queta": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Julian Champagnie": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    5
+   ]
+  },
+  "Champagnie + Cam Johnson": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Julian Champagnie": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Cameron Johnson": [
+    1,
+    5
+   ]
+  }
+ },
+ "variants": [
+  {
+   "label": "baseline",
+   "constant": null,
+   "patch": null
+  },
+  {
+   "label": "binomial floor only (1.0)",
+   "constant": "arena.PCT_MIX_INFL",
+   "patch": {
+    "const": {
+     "PCT_MIX_INFL": 1.0
+    }
+   }
+  },
+  {
+   "label": "inflation 1.30",
+   "constant": "arena.PCT_MIX_INFL",
+   "patch": {
+    "const": {
+     "PCT_MIX_INFL": 1.3
+    }
+   }
+  },
+  {
+   "label": "no shared games shock (0.0)",
+   "constant": "arena.TEAM_WEEK_SHOCK",
+   "patch": {
+    "const": {
+     "TEAM_WEEK_SHOCK": 0.0
+    }
+   }
+  },
+  {
+   "label": "shock at the old 0.06",
+   "constant": "arena.TEAM_WEEK_SHOCK",
+   "patch": {
+    "const": {
+     "TEAM_WEEK_SHOCK": 0.06
+    }
+   }
+  },
+  {
+   "label": "shock at the fit + 2 SE (0.13)",
+   "constant": "arena.TEAM_WEEK_SHOCK",
+   "patch": {
+    "const": {
+     "TEAM_WEEK_SHOCK": 0.13
+    }
+   }
+  },
+  {
+   "label": "healthy at the old 0.88",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.88,
+     0.65
+    ]
+   }
+  },
+  {
+   "label": "healthy at the unfloored fit (0.78)",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.78,
+     0.65
+    ]
+   }
+  },
+  {
+   "label": "risk at the old 0.75",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.8,
+     0.75
+    ]
+   }
+  },
+  {
+   "label": "risk at the unfloored fit (0.56)",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.8,
+     0.56
+    ]
+   }
+  },
+  {
+   "label": "3.0 games per healthy week",
+   "constant": "arena.GAMES_PER_WEEK",
+   "patch": {
+    "games": 3.0
+   }
+  },
+  {
+   "label": "4.0 games per healthy week",
+   "constant": "arena.GAMES_PER_WEEK",
+   "patch": {
+    "games": 4.0
+   }
+  }
+ ],
+ "title_by_seed": {
+  "rule's pick": {
+   "baseline": {
+    "2026": 24.8,
+    "2027": 23.466666666666665
+   },
+   "binomial floor only (1.0)": {
+    "2026": 25.516666666666666,
+    "2027": 24.85
+   },
+   "inflation 1.30": {
+    "2026": 23.983333333333334,
+    "2027": 22.65
+   },
+   "no shared games shock (0.0)": {
+    "2026": 30.583333333333332,
+    "2027": 30.75
+   },
+   "shock at the old 0.06": {
+    "2026": 28.566666666666666,
+    "2027": 27.25
+   },
+   "shock at the fit + 2 SE (0.13)": {
+    "2026": 23.383333333333333,
+    "2027": 22.966666666666665
+   },
+   "healthy at the old 0.88": {
+    "2026": 23.65,
+    "2027": 21.95
+   },
+   "healthy at the unfloored fit (0.78)": {
+    "2026": 25.35,
+    "2027": 23.766666666666666
+   },
+   "risk at the old 0.75": {
+    "2026": 24.7,
+    "2027": 23.716666666666665
+   },
+   "risk at the unfloored fit (0.56)": {
+    "2026": 24.35,
+    "2027": 23.9
+   },
+   "3.0 games per healthy week": {
+    "2026": 24.683333333333334,
+    "2027": 23.666666666666668
+   },
+   "4.0 games per healthy week": {
+    "2026": 25.0,
+    "2027": 24.15
+   }
+  },
+  "Queta + Cam Johnson": {
+   "baseline": {
+    "2026": 26.45,
+    "2027": 25.1
+   },
+   "binomial floor only (1.0)": {
+    "2026": 26.566666666666666,
+    "2027": 25.866666666666667
+   },
+   "inflation 1.30": {
+    "2026": 25.6,
+    "2027": 23.866666666666667
+   },
+   "no shared games shock (0.0)": {
+    "2026": 33.266666666666666,
+    "2027": 32.31666666666667
+   },
+   "shock at the old 0.06": {
+    "2026": 30.266666666666666,
+    "2027": 28.566666666666666
+   },
+   "shock at the fit + 2 SE (0.13)": {
+    "2026": 24.666666666666668,
+    "2027": 24.316666666666666
+   },
+   "healthy at the old 0.88": {
+    "2026": 25.65,
+    "2027": 23.916666666666668
+   },
+   "healthy at the unfloored fit (0.78)": {
+    "2026": 27.0,
+    "2027": 25.25
+   },
+   "risk at the old 0.75": {
+    "2026": 26.233333333333334,
+    "2027": 25.733333333333334
+   },
+   "risk at the unfloored fit (0.56)": {
+    "2026": 26.55,
+    "2027": 25.666666666666668
+   },
+   "3.0 games per healthy week": {
+    "2026": 25.7,
+    "2027": 25.033333333333335
+   },
+   "4.0 games per healthy week": {
+    "2026": 27.5,
+    "2027": 25.15
+   }
+  },
+  "Champagnie + Queta": {
+   "baseline": {
+    "2026": 26.633333333333333,
+    "2027": 25.116666666666667
+   },
+   "binomial floor only (1.0)": {
+    "2026": 27.216666666666665,
+    "2027": 26.133333333333333
+   },
+   "inflation 1.30": {
+    "2026": 25.65,
+    "2027": 24.05
+   },
+   "no shared games shock (0.0)": {
+    "2026": 32.43333333333333,
+    "2027": 32.53333333333333
+   },
+   "shock at the old 0.06": {
+    "2026": 30.416666666666668,
+    "2027": 28.6
+   },
+   "shock at the fit + 2 SE (0.13)": {
+    "2026": 25.333333333333332,
+    "2027": 24.533333333333335
+   },
+   "healthy at the old 0.88": {
+    "2026": 25.15,
+    "2027": 23.45
+   },
+   "healthy at the unfloored fit (0.78)": {
+    "2026": 26.683333333333334,
+    "2027": 25.75
+   },
+   "risk at the old 0.75": {
+    "2026": 26.333333333333332,
+    "2027": 25.083333333333332
+   },
+   "risk at the unfloored fit (0.56)": {
+    "2026": 26.066666666666666,
+    "2027": 25.283333333333335
+   },
+   "3.0 games per healthy week": {
+    "2026": 25.766666666666666,
+    "2027": 24.966666666666665
+   },
+   "4.0 games per healthy week": {
+    "2026": 27.0,
+    "2027": 25.9
+   }
+  },
+  "Champagnie + Cam Johnson": {
+   "baseline": {
+    "2026": 25.483333333333334,
+    "2027": 24.933333333333334
+   },
+   "binomial floor only (1.0)": {
+    "2026": 26.65,
+    "2027": 26.216666666666665
+   },
+   "inflation 1.30": {
+    "2026": 24.616666666666667,
+    "2027": 23.916666666666668
+   },
+   "no shared games shock (0.0)": {
+    "2026": 31.816666666666666,
+    "2027": 32.46666666666667
+   },
+   "shock at the old 0.06": {
+    "2026": 29.416666666666668,
+    "2027": 28.7
+   },
+   "shock at the fit + 2 SE (0.13)": {
+    "2026": 24.766666666666666,
+    "2027": 23.85
+   },
+   "healthy at the old 0.88": {
+    "2026": 24.583333333333332,
+    "2027": 23.416666666666668
+   },
+   "healthy at the unfloored fit (0.78)": {
+    "2026": 25.55,
+    "2027": 25.0
+   },
+   "risk at the old 0.75": {
+    "2026": 25.283333333333335,
+    "2027": 24.25
+   },
+   "risk at the unfloored fit (0.56)": {
+    "2026": 25.283333333333335,
+    "2027": 24.683333333333334
+   },
+   "3.0 games per healthy week": {
+    "2026": 25.4,
+    "2027": 24.666666666666668
+   },
+   "4.0 games per healthy week": {
+    "2026": 25.9,
+    "2027": 24.85
+   }
+  }
+ },
+ "title": {
+  "rule's pick": {
+   "baseline": 24.13,
+   "binomial floor only (1.0)": 25.18,
+   "inflation 1.30": 23.32,
+   "no shared games shock (0.0)": 30.67,
+   "shock at the old 0.06": 27.91,
+   "shock at the fit + 2 SE (0.13)": 23.17,
+   "healthy at the old 0.88": 22.8,
+   "healthy at the unfloored fit (0.78)": 24.56,
+   "risk at the old 0.75": 24.21,
+   "risk at the unfloored fit (0.56)": 24.12,
+   "3.0 games per healthy week": 24.18,
+   "4.0 games per healthy week": 24.57
+  },
+  "Queta + Cam Johnson": {
+   "baseline": 25.77,
+   "binomial floor only (1.0)": 26.22,
+   "inflation 1.30": 24.73,
+   "no shared games shock (0.0)": 32.79,
+   "shock at the old 0.06": 29.42,
+   "shock at the fit + 2 SE (0.13)": 24.49,
+   "healthy at the old 0.88": 24.78,
+   "healthy at the unfloored fit (0.78)": 26.12,
+   "risk at the old 0.75": 25.98,
+   "risk at the unfloored fit (0.56)": 26.11,
+   "3.0 games per healthy week": 25.37,
+   "4.0 games per healthy week": 26.32
+  },
+  "Champagnie + Queta": {
+   "baseline": 25.88,
+   "binomial floor only (1.0)": 26.67,
+   "inflation 1.30": 24.85,
+   "no shared games shock (0.0)": 32.48,
+   "shock at the old 0.06": 29.51,
+   "shock at the fit + 2 SE (0.13)": 24.93,
+   "healthy at the old 0.88": 24.3,
+   "healthy at the unfloored fit (0.78)": 26.22,
+   "risk at the old 0.75": 25.71,
+   "risk at the unfloored fit (0.56)": 25.68,
+   "3.0 games per healthy week": 25.37,
+   "4.0 games per healthy week": 26.45
+  },
+  "Champagnie + Cam Johnson": {
+   "baseline": 25.21,
+   "binomial floor only (1.0)": 26.43,
+   "inflation 1.30": 24.27,
+   "no shared games shock (0.0)": 32.14,
+   "shock at the old 0.06": 29.06,
+   "shock at the fit + 2 SE (0.13)": 24.31,
+   "healthy at the old 0.88": 24.0,
+   "healthy at the unfloored fit (0.78)": 25.27,
+   "risk at the old 0.75": 24.77,
+   "risk at the unfloored fit (0.56)": 24.98,
+   "3.0 games per healthy week": 25.03,
+   "4.0 games per healthy week": 25.38
+  }
+ },
+ "order": {
+  "baseline": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "binomial floor only (1.0)": [
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "Queta + Cam Johnson",
+   "rule's pick"
+  ],
+  "inflation 1.30": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "no shared games shock (0.0)": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "shock at the old 0.06": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "shock at the fit + 2 SE (0.13)": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "healthy at the old 0.88": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "healthy at the unfloored fit (0.78)": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "risk at the old 0.75": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "risk at the unfloored fit (0.56)": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "3.0 games per healthy week": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "4.0 games per healthy week": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ]
+ },
+ "spread_best_minus_rule": {
+  "baseline": 1.75,
+  "binomial floor only (1.0)": 1.49,
+  "inflation 1.30": 1.53,
+  "no shared games shock (0.0)": 2.12,
+  "shock at the old 0.06": 1.6,
+  "shock at the fit + 2 SE (0.13)": 1.76,
+  "healthy at the old 0.88": 1.98,
+  "healthy at the unfloored fit (0.78)": 1.66,
+  "risk at the old 0.75": 1.77,
+  "risk at the unfloored fit (0.56)": 1.99,
+  "3.0 games per healthy week": 1.19,
+  "4.0 games per healthy week": 1.88
+ },
+ "fingerprint": {
+  "deck_head": "56230e9",
+  "records_head": "0e21df1",
+  "state_sha256": "333c2a3ac834e0cc7567eef20ad1f330685f0cd9bc46e488683c573f3299065c",
+  "pool_sha256": "c0646017ccf43fc679d3c8eeb641890e041c9507d3985c2ea236e39c8b89494b",
+  "schedule_sha256": "11e5bece158aa1803bfc3b885176e0e2b49db829478e2a0a53c578496fd39757",
+  "kit_sha256": {
+   "report/after-reports/findings-fix-2026-11-12/drop_band.py": "84a865f9cd28a9614ea24fa3e459638945c510f81781f3f5015fd2f8a19c9507"
+  }
+ }
+}
