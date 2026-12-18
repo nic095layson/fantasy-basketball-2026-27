@@ -57,6 +57,12 @@ struck through, so the history reads.
   the board (strong in FG%, rebounds, blocks, turnovers; weak in five), but worth more to this roster than his rank,
   because rebounds are its weak category (the 11-23 team-level scan valued keeping him over Andrew Wiggins). Before a
   drop, read the player's category line and the team-level scan, not the rank alone.
+- Daily lineups, his goal: "I want to secure as many category wins today- who should I start or intentionally bench
+  to statistically secure wins" (2026-12-13).
+- Benching rule: "you can bench as many players as you want. Roster limits stand (total number of players), but you
+  can choose to bench all players that have games if you wish" (2026-12-13). *(session reading)* The BN count caps
+  bench slots, not who may sit: an active slot can be left without a player who has a game (corrections-log row
+  2026-12-13).
 
 ## 4. Core players
 

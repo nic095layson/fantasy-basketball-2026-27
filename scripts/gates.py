@@ -172,6 +172,13 @@ def redteam_gates(report, sweep, deck):
     ]
 
 
+def default_gates():
+    """Gates every report run carries. Owner pick 2026-12-10 ("Add gates.py check"): the head must merge into the
+    records branch season/daily with no conflict (the 12-07 incident, report/corrections-log.md)."""
+    return [{"name": "kit records_merge_check", "cwd": KIT, "pass_re": r"^RECORDS MERGE: PASS",
+             "cmd": [sys.executable, os.path.join(KIT, "scripts", "records_merge_check.py")]}]
+
+
 def claims_gate():
     """D-CLAIM-1 (b), owner "build council's fixes" 2026-10-21: the claim registry as a gate — it passes only when
     every claim's verdict equals its recorded `expected`, so a known-false claim does not block, a CHANGE does. Runs
@@ -248,7 +255,7 @@ def main():
     inputs = [os.path.abspath(p) for p in a.input]
     if a.report:
         report = os.path.abspath(a.report)
-        specs = report_gates(report, deck) + audit_gates(report, replay=a.replay) + specs
+        specs = report_gates(report, deck) + audit_gates(report, replay=a.replay) + default_gates() + specs
         inputs = [report] + inputs
     if a.redteam:
         if not a.report:

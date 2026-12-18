@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-12T00:25:56Z",
+ "ran_at_utc": "2026-12-17T23:28:58Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-12-runner-12-09-to-12-11.md": "9f7790e29e25965bca5078fca6ce220a8add3d502a37602b26b1f1f267c6d0e3"
+  "report/after-reports/after-report-2026-12-15-records-cl-pb.md": "a7fbeb01615431f47382cca4207b20fbc173d2fbf89f4d292439981db8b6fe06"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-12-runner-12-09-to-12-11.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-records-cl-pb.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-12-runner-12-09-to-12-11.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-15-records-cl-pb.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-12-runner-12-09-to-12-11.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-15-records-cl-pb.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-12-runner-12-09-to-12-11.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-records-cl-pb.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -31,16 +31,16 @@
    ]
   },
   {
-   "name": "attacks",
-   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/-home-user-fantasy-basketball-2026-27/f7b74300-8501-5e41-b8c5-d2c75dd06ce4/scratchpad/deckfull",
+   "name": "kit records_merge_check",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/records_merge_check.py",
    "cwd": ".",
-   "pass_re": "^ATTACKS CHECK: PASS",
+   "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD aa349365 merges into origin/season/daily (2bdfda41) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "ATTACKS CHECK: PASS \u2014 11 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 11"
+    "RECORDS MERGE: PASS \u2014 HEAD aa349365 merges into origin/season/daily (2bdfda41) with no conflict"
    ]
   },
   {
@@ -59,5 +59,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "f48f3087d6bb0c6b73875e814818091460cf71d2"
+ "base_commit": "aa349365c54ca59530eedd601c558bcf512260f7"
 }

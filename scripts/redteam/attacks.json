@@ -157,6 +157,22 @@
     "2026-11-16 (owner: \"Re-run the stale attacks on the new engine\", after the availability tiers 0.80 / 0.65, deck 9a009af): re-run on the same 11-12 records (state, pool, schedule sha equal to the old record) with the registry's new band overlaid. Finding: the top two pairs swap at baseline (Champagnie + Queta 29.51 vs Queta + Cam Johnson 29.42; was 27.93 vs 28.10), the best pair is now split 11 / 9 / 2 across the 22 seed-runs (was 18 / 3 / 1), and the rule's pick is last in 21 of 22 (was 22). The top two were within 0.2 points before and are within 0.1 now: a near-tie on both engines. Old record drop_band_pre-2026-11-16-tiers.json",
     "2026-11-16 (Council on the shock fit, owner: \"Have council deliberate the shock fit and proceed\"; TEAM_WEEK_SHOCK 0.06 -> 0.11, deck ecb60cb): re-run on the same 11-12 records with the new band; rule's pick last in 24 of 24 seed-runs; best pair Champagnie + Queta 13, Queta + Cam Johnson 9, Champagnie + Cam Johnson 2 (baseline 25.88 / 25.77 / 25.21: still a near-tie at the top). Old record drop_band_pre-2026-11-16-shock.json"
    ]
+  },
+  {
+   "id": "A-12",
+   "name": "Availability consistency: the deck against its own status file",
+   "question": "Do the availabilities the deck shows or decides on in Today's games (status and avail), the Out-today card, the start/sit swaps and the bench reasons agree with the status file the deck was built from, a player the file does not list being healthy (1.0, the brief's rule)? The matchup board is not judged.",
+   "script": "scripts/redteam/avail_consistency.py",
+   "record": "report/after-reports/avail-fallback-2026-12-15/a12.json",
+   "commit_field": "fingerprint.deck_head",
+   "kit_files": [
+    "scripts/season_deck.py",
+    "scripts/redteam/avail_consistency.py"
+   ],
+   "added": "2026-12-15",
+   "history": [
+    "2026-12-15 (owner 2026-12-14: \"Queta has a game today - though -. Why are you saying OUT?\" then \"Fix the Queta fallback and conduct red team tests to ensure Tool Integrity\"): first record. The 12-14 afternoon page re-built with the fixed season_deck.py on the records of season/daily 59efbdb (21 of 21 pinned inputs hash-identical to the published build): 0 contradictions; the published page 4 (Irving D 0.25, Queta O 0.00 and Haliburton O 0.00 shown from the 5 AM brief where the 3 PM file had O 0.00, not listed and Q 0.50; and an empty start/sit card where the closest swap, Queta for PJ Washington at -0.036, was allowed). Incidence on the published pages, each built by its own day's engine: 23 of 45 afternoon pages (2026-10-29 to 12-14) contradicted their status file (33 Today's-games rows, 2 false Out-today cards: Ty Jerome 11-21 and Derrick White 11-22, 1 missed swap: 12-14); 0 of 55 morning pages (10-20 to 12-14). Records a12_history_pm.json and a12_history_am.json beside a12.json. Re-run with --rebuild <date> whenever scripts/season_deck.py changes"
+   ]
   }
  ]
 }
