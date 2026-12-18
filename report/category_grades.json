@@ -1,0 +1,198 @@
+{
+ "weeks_final": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "methods": {
+  "flat": {
+   "weeks": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "by_cat": {
+    "FG%": {
+     "n": 30,
+     "brier": 0.22116112183333325,
+     "calls": 30,
+     "hits": 22,
+     "hit_rate": 0.7333333333333333,
+     "confidence": 0.6602199999999999
+    },
+    "FT%": {
+     "n": 30,
+     "brier": 0.17573049558333337,
+     "calls": 30,
+     "hits": 20,
+     "hit_rate": 0.6666666666666666,
+     "confidence": 0.6905816666666666
+    },
+    "3PTM": {
+     "n": 30,
+     "brier": 0.21435741116666668,
+     "calls": 29,
+     "hits": 20,
+     "hit_rate": 0.6896551724137931,
+     "confidence": 0.7561879310344828
+    },
+    "PTS": {
+     "n": 30,
+     "brier": 0.223190573,
+     "calls": 30,
+     "hits": 20,
+     "hit_rate": 0.6666666666666666,
+     "confidence": 0.64551
+    },
+    "REB": {
+     "n": 30,
+     "brier": 0.21199673950000003,
+     "calls": 30,
+     "hits": 21,
+     "hit_rate": 0.7,
+     "confidence": 0.6751633333333333
+    },
+    "AST": {
+     "n": 30,
+     "brier": 0.21835830616666665,
+     "calls": 30,
+     "hits": 18,
+     "hit_rate": 0.6,
+     "confidence": 0.68046
+    },
+    "ST": {
+     "n": 30,
+     "brier": 0.19535206624999996,
+     "calls": 29,
+     "hits": 22,
+     "hit_rate": 0.7586206896551724,
+     "confidence": 0.6521637931034484
+    },
+    "BLK": {
+     "n": 30,
+     "brier": 0.22373886999999998,
+     "calls": 28,
+     "hits": 18,
+     "hit_rate": 0.6428571428571429,
+     "confidence": 0.668601785714286
+    },
+    "TO": {
+     "n": 30,
+     "brier": 0.2320360486666667,
+     "calls": 30,
+     "hits": 19,
+     "hit_rate": 0.6333333333333333,
+     "confidence": 0.6319933333333335
+    }
+   },
+   "all": {
+    "n": 270,
+    "brier": 0.21288018135185166,
+    "calls": 266,
+    "hits": 180,
+    "hit_rate": 0.6766917293233082,
+    "confidence": 0.6732364661654137
+   },
+   "note": null
+  },
+  "real_games": {
+   "weeks": [
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "by_cat": {
+    "FG%": {
+     "n": 30,
+     "brier": 0.2221075563333334,
+     "calls": 30,
+     "hits": 22,
+     "hit_rate": 0.7333333333333333,
+     "confidence": 0.6574800000000001
+    },
+    "FT%": {
+     "n": 30,
+     "brier": 0.17333401875000004,
+     "calls": 30,
+     "hits": 20,
+     "hit_rate": 0.6666666666666666,
+     "confidence": 0.6830716666666667
+    },
+    "3PTM": {
+     "n": 30,
+     "brier": 0.20166396908333326,
+     "calls": 29,
+     "hits": 21,
+     "hit_rate": 0.7241379310344828,
+     "confidence": 0.7781431034482761
+    },
+    "PTS": {
+     "n": 30,
+     "brier": 0.19608141483333333,
+     "calls": 30,
+     "hits": 18,
+     "hit_rate": 0.6,
+     "confidence": 0.67433
+    },
+    "REB": {
+     "n": 30,
+     "brier": 0.2052443031666667,
+     "calls": 30,
+     "hits": 23,
+     "hit_rate": 0.7666666666666667,
+     "confidence": 0.6721733333333332
+    },
+    "AST": {
+     "n": 30,
+     "brier": 0.19536782616666665,
+     "calls": 30,
+     "hits": 22,
+     "hit_rate": 0.7333333333333333,
+     "confidence": 0.6619833333333334
+    },
+    "ST": {
+     "n": 30,
+     "brier": 0.21420938741666667,
+     "calls": 29,
+     "hits": 19,
+     "hit_rate": 0.6551724137931034,
+     "confidence": 0.6691827586206894
+    },
+    "BLK": {
+     "n": 30,
+     "brier": 0.2015517271666667,
+     "calls": 28,
+     "hits": 19,
+     "hit_rate": 0.6785714285714286,
+     "confidence": 0.6902410714285713
+    },
+    "TO": {
+     "n": 30,
+     "brier": 0.22314211125,
+     "calls": 30,
+     "hits": 17,
+     "hit_rate": 0.5666666666666667,
+     "confidence": 0.6403983333333334
+    }
+   },
+   "all": {
+    "n": 270,
+    "brier": 0.20363359046296306,
+    "calls": 266,
+    "hits": 181,
+    "hit_rate": 0.6804511278195489,
+    "confidence": 0.6803845864661653
+   },
+   "note": null
+  }
+ },
+ "method": "p = recorded pre-week chance that seat a wins the category; outcome 1 / 0 / 0.5 (tie), TO low wins; Brier (p - outcome)^2, 0.25 = coin flip; calls exclude 50% forecasts and tied categories"
+}

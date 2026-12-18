@@ -1,0 +1,24 @@
+# Morning run — 2026-12-14 (Monday)
+
+- MORNING: PASS — 2026-12-14: 27 steps; brief report/briefs/brief_2026-12-14.md; record report/briefs/morning_2026-12-14.json
+- T0 2026-12-14T12:41:04Z; step 4 ran `morning.py --since <T0>`. Repos already attached; deck clone pulled (already up to date); branch reset to origin/season/daily, merge of origin/main already up to date; no stash.
+- Flaim: tools present; 12 of 12 rosters returned, each called on its own (no retries); current matchups (week 8), last week's matchups (week 7, final), free agents (100), league info and standings returned; dated team-11 roster for 2026-12-13 returned. **Process note:** that dated team-11 roster call was sent in one batch with the matchups, free-agent, standings and outlook calls rather than on its own; all returned. FantasyBot: tools present; outlook only (1 call), returned.
+- LEAGUE LIVE: PASS — rosters from Flaim (Yahoo), pinned data/source/flaim/pull_2026-12-14.json; 4 not in the deck pool (simulated once the season lines give an auto row, 3+ games): Charles Bassey (Podz save the league, BN), Danny Wolf (MAXEYDRIVERBMYSHRINK4THEHR, PF), Ousmane Dieng (MAXEYDRIVERBMYSHRINK4THEHR, BN), Matisse Thybulle (John's Cool Team, SG)
+- WEEK MATCHUP: PASS — 2026-12-14: week 8 vs John's Cool Team; to date from Yahoo (rebuild agrees); to date 0 day(s), 0 missing; projected 7-2-0; pickups: no finished low-value player; pool pool_season.csv; wrote report/briefs/week_matchup_2026-12-14.json
+- League moves (data/news/league_moves_2026-12-14.json, 5 teams): SNOWTIME added Shead, dropped Kris Murray, Harper to IL, Doncic off IL; Cade n em added Julian Champagnie, dropped Klay Thompson; Podz added Reed Sheppard, dropped Buddy Hield; MAXEY added Tobias Harris, Franz Wagner to IL; John's Cool Team: Jalen Johnson to IL, LaVine off IL.
+- MATCHUP LIVE: PASS — week 8, games left 38 mine / 42 John's Cool Team
+- TAG OUTCOMES: PASS — 2026-12-13: 34 flagged player(s) 18 no game, 1 played, 14 sat, 1 unresolved; data/status/tag_outcomes.jsonl
+- MINUTES LINE: PASS — 2026-12-14: 342 players, 307 with games; ratio >= 1.10 for 12, <= 0.90 for 21; 37 unscaled (no preseason mpg); full candidate from the blend (PTS/REB/AST switched in season lines), wrote pool_season_mt.csv, projections_season_mt.csv
+- Monday season sweep: SWEEP: 6,000 seasons x seeds [2026, 2027] on deck 4fcd92b; MC SE 0.54; baseline within 3 SE of the 10k reference: {'2026': True, '2027': True}
+- Manager log: frozen (owner 2026-12-07).
+- SCOREBOARD INTAKE (week 7, proposals only): see the full line in the run log; you 8-1-0 vs ROOKS FTW; accuracy week 7: 255 players, points 12.94 projected / 12.01 actual; fit through week 7: shock 0.2319 ± 0.0226 (live 0.11), level 1.181; board comparison mild 1.02 ± 0.08 vs deck 0.85, risk 0.78 ± 0.02 vs deck 0.78.
+- Lineup: PG Kyrie Irving (D, check before lock) · SG White · G Durant · SF McDaniels · PF Washington · F Bridges · C Collins · C Ware · Util Lendeborg · Util Spencer; bench Gillespie. Haliburton and Queta are Out.
+- Top waiver pair: add Alex Caruso, drop Neemias Queta: +0.057 cats/week; title 24.3% (+1.6), outside the ±0.8 sampling band. The hold check flags Queta (19 straight starts).
+- Waiver scan status: Status from Yahoo and ESPN. Set aside as Out: Jalen Williams, Cason Wallace, Justin Champagnie, Bradley Beal, Dean Wade.
+- Title 22.6% ± 0.6 (TITLE WATCH: -0.9 against a band of ±0.8: MOVED, five teams changed rosters). Structural band from today's sweep: TEAM_WEEK_SHOCK is FRAGILE: +5.3 (no shock) / +3.2 (old 0.06) / -0.6 (fit + 2 SE); weekly_availability is FRAGILE: -2.3 (risk at the old 0.75) / +2.2 (risk at the unfloored fit). IL-return scenario ≈19.5%; ROOM_RULE_ON is FRAGILE: -7.2 (rule off).
+- Movers: data/season/season_lines_2026-12-14.json lists 311 players with moved lines; 169 unpooled players with games (list in the same file); 4 auto rows added for rostered players the pool lacked (Bassey, Wolf, Dieng, Thybulle).
+- SEASON DECK: PASS — 2026-12-14: report/season/deck_2026-12-14.html (7 panes, 316 board rows, 38 status rows; record deck_record_2026-12-14.json pins 21 inputs; render: 7 tabs, 0 page errors)
+- Publish: v144 at https://claude.ai/artifact/Az6vPGzG6TLWrPjdAWL2pe; built bytes found in the live page.
+- WROTE: 54 path(s).
+- Trade offer (Lendeborg + Bridges + White for Mobley + Bane): not on the rosters.
+- Failures: none. Stash: none.

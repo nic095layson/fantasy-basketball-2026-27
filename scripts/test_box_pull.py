@@ -157,6 +157,35 @@ class Reconcile(unittest.TestCase):
         self.assertEqual(rec["espn_only"], ["Some Guard (ATL)"])
 
 
+class Disputed(unittest.TestCase):
+    """Owner 2026-12-02 ("Backfill + box-score tiebreak", then "Also add the box-score disputed-cell flag"): a cell
+    the two outlets disagree on is flagged on its player line; the value stays ESPN's (record only)."""
+    A = Reconcile.A
+
+    def test_disputed_cells_ride_on_the_player_line_espn_value_kept(self):
+        e = [dict(self.A), dict(self.A, name="Other Wing", team="BOS")]
+        b = [dict(self.A, reb=4, fga=14), dict(self.A, name="Other Wing", team="BOS")]
+        rows = B.mark_disputed([dict(r) for r in e], B.reconcile(e, b))
+        self.assertEqual(rows[0]["disputed"], {"fga": {"espn": 15, "bref": 14}, "reb": {"espn": 5, "bref": 4}})
+        self.assertEqual((rows[0]["reb"], rows[0]["fga"]), (5, 15))
+        self.assertNotIn("disputed", rows[1])
+
+    def test_same_name_other_team_is_not_marked(self):
+        e = [dict(self.A), dict(self.A, team="BOS")]
+        b = [dict(self.A, reb=6), dict(self.A, team="BOS")]
+        rows = B.mark_disputed([dict(r) for r in e], B.reconcile(e, b))
+        self.assertIn("disputed", rows[0]); self.assertNotIn("disputed", rows[1])
+
+    def test_single_source_marks_nothing(self):
+        rows = B.mark_disputed([dict(self.A)], {})
+        self.assertNotIn("disputed", rows[0])
+
+    def test_counts(self):
+        rec = dict(mismatched=[dict(name="x", team="A", cells={"reb": [1, 2], "ast": [3, 4]}),
+                               dict(name="y", team="B", cells={"blk": [0, 1]})])
+        self.assertEqual(B.dispute_counts(rec), (2, 3))
+
+
 class Resolve(unittest.TestCase):
     POOL = ["PJ Washington", "Nikola Jokic", "Herbert Jones", "Kristaps Porzingis"]
 
