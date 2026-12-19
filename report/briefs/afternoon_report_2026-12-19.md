@@ -17,8 +17,8 @@
 ## Open decisions for David (carried from the 12-19 morning report, unchanged)
 
 1. Title-drop trace (19.4%, −6.3 since 12-18):
-   - (Recommended) Ask MAIN to split the −6.3 between the merges (#327, #334, #343) and the roster moves.
+   - (Recommended) Ask MAIN for a short trace that splits the −6.3 between the #334 method change and the roster moves.
    - Take it as is.
-2. Waiver, Alex Caruso for Tobias Harris (+0.9 title; the deck's noise read is 0.77):
+2. Waiver, Alex Caruso for Tobias Harris (title 20.3%, +0.9, against a ±0.8 noise band; Caruso is Q, ESPN's earliest return 2026-12-20):
    - (Recommended) Hold and recheck at tomorrow's morning run.
    - Add Caruso for Harris.
