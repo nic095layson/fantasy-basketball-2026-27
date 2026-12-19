@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-19T12:40:43Z",
-   "pull_file": "data/source/flaim/pull_2026-12-19.json",
-   "pull_sha256": "c425fb970da855db959bc3d6b4f44ec9a10518de5766c09609e9b194844deb2a",
+   "since": "2026-12-19T23:03:29Z",
+   "pull_file": "data/source/flaim/pull_2026-12-19_pm.json",
+   "pull_sha256": "21ca8931a2de8615290f714c41d7e39d80ace7f6868a4402456c3e182959a50b",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-19.transcribed.csv",
-   "sha256": "bca66298579474ee21363b50b93244b5a5fdad984c76f4d2f082188f1d730581",
+   "file": "data/source/flaim/rosters_2026-12-19_pm.transcribed.csv",
+   "sha256": "9e0196478db73382b73c4141a136d3dc8a31a239f766da1a11b4d2249760ec6c",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -63,11 +63,11 @@
      "status": null
     },
     {
-     "player": "Luka Doncic",
-     "yahoo_name": "Luka Dončić",
+     "player": "Jrue Holiday",
+     "yahoo_name": "Jrue Holiday",
      "slot": "SG",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
+     "yahoo_nba_team": "POR",
+     "pool_team": "POR",
      "positions": [
       "PG",
       "SG"
@@ -208,11 +208,11 @@
      "status": null
     },
     {
-     "player": "Jrue Holiday",
-     "yahoo_name": "Jrue Holiday",
+     "player": "Luka Doncic",
+     "yahoo_name": "Luka Dončić",
      "slot": "IL",
-     "yahoo_nba_team": "POR",
-     "pool_team": "POR",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
      "positions": [
       "PG",
       "SG"
@@ -307,7 +307,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Bam Adebayo",
@@ -367,7 +367,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Zach Edey",
@@ -452,7 +452,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "P"
     },
     {
      "player": "Tre Jones",
@@ -464,14 +464,14 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
-     "player": "Pelle Larsson",
-     "yahoo_name": "Pelle Larsson",
+     "player": "Aaron Nesmith",
+     "yahoo_name": "Aaron Nesmith",
      "slot": "SF",
-     "yahoo_nba_team": "MIA",
-     "pool_team": "MIA",
+     "yahoo_nba_team": "IND",
+     "pool_team": "IND",
      "positions": [
       "SG",
       "SF"
@@ -479,14 +479,12 @@
      "status": null
     },
     {
-     "player": "Michael Porter Jr.",
-     "yahoo_name": "Michael Porter Jr.",
+     "player": "Santi Aldama",
+     "yahoo_name": "Santi Aldama",
      "slot": "PF",
-     "yahoo_nba_team": "NOP",
-     "pool_team": "NOP",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
      "positions": [
-      "SG",
-      "SF",
       "PF"
      ],
      "status": null
@@ -501,7 +499,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Jaren Jackson Jr.",
@@ -549,6 +547,19 @@
      "status": null
     },
     {
+     "player": "Michael Porter Jr.",
+     "yahoo_name": "Michael Porter Jr.",
+     "slot": "BN",
+     "yahoo_nba_team": "NOP",
+     "pool_team": "NOP",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": null
+    },
+    {
      "player": "Payton Pritchard",
      "yahoo_name": "Payton Pritchard",
      "slot": "BN",
@@ -568,18 +579,6 @@
      "positions": [
       "PF",
       "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Aaron Nesmith",
-     "yahoo_name": "Aaron Nesmith",
-     "slot": "BN",
-     "yahoo_nba_team": "IND",
-     "pool_team": "IND",
-     "positions": [
-      "SG",
-      "SF"
      ],
      "status": null
     },
@@ -618,8 +617,8 @@
    "added_since_draft": [
     "Aaron Nesmith",
     "Jakob Poeltl",
-    "Pelle Larsson",
     "Rui Hachimura",
+    "Santi Aldama",
     "Tre Jones"
    ],
    "dropped_since_draft": [
@@ -653,7 +652,7 @@
       "SG",
       "SF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Davion Mitchell",
@@ -664,7 +663,7 @@
      "positions": [
       "PG"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Ace Bailey",
@@ -700,7 +699,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "D"
     },
     {
      "player": "Anthony Davis",
@@ -794,7 +793,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Anthony Edwards",
@@ -1144,7 +1143,7 @@
       "SG",
       "SF"
      ],
-     "status": "D"
+     "status": "O"
     },
     {
      "player": "Kyshawn George",
@@ -1320,7 +1319,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Khaman Maluach",
@@ -1379,7 +1378,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Myles Turner",
@@ -1475,7 +1474,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Matas Buzelis",
