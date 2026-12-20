@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-20",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 20.965,
+  "on_time": 23.935000000000002
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Tobias Harris",
+   "never": {
+    "title": 21.76,
+    "d_title": 0.8
+   },
+   "on_time": {
+    "title": 24.02,
+    "d_title": 0.0849999999999973
+   },
+   "week": null
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Alex Caruso",
+    "Tobias Harris"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Tobias Harris"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Tobias Harris",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 0.6050000000000004
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 0.7749999999999986
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 1.0450000000000017
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.8900000000000006
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.6050000000000004,
+  "high": 1.0450000000000017
+ },
+ "notes": [
+  "Alex Caruso for Tobias Harris: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-20.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-20"
+ }
+}
