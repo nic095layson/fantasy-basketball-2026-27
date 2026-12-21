@@ -18,7 +18,9 @@ Adopted 2026-10-15 from the Co-GM self-audit (`report/plans/co-gm-self-audit-202
 6. **No hand-typed figures.** Writers read records. Monte-Carlo figures run twice (two
    seeds); odds carry their error.
 7. **gates.json or no merge.** Every gate run goes through `scripts/gates.py` (kit), which
-   writes each gate's PASS line and exit code to `gates.json`; a gate that exits 0 without
+   writes each gate's PASS line and exit code to `gates.json` (since 2026-12-18 the branch's own
+   `gates/<branch>/gates.json`, owner pick "Per-branch file": one record per pull request, so a merge never
+   leaves the others conflicting on it); a gate that exits 0 without
    its PASS line is a FAIL (the 10/15 empty-log near-miss). Every PR body quotes
    `gates.json`; a merge whose head commit lacks a PASS `gates.json` is refused. This holds for a change built in
    the Runner's conversation as for any session's (owner 2026-11-23, Council 4-1, after kit #298 merged without one).

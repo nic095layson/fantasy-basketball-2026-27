@@ -108,6 +108,15 @@ def extract_pull(transcript, since=None):
                     elif "starters" in j:
                         mine = j
         elif isinstance(x, dict):
+            # red-team 2026-12-18 B4: FantasyBot now sends prose text and the record as an object
+            # (mcpMeta.structuredContent); take this league's object itself, as matchup_live does since #341
+            if LEAGUE in str(x.get("leagueName", "")):
+                if x.get("mode") == "team" and x.get("found") and x.get("teamName"):
+                    teams[x["teamName"]] = x
+                    return
+                if "starters" in x:
+                    mine = x
+                    return
             for v in x.values():
                 walk(v)
         elif isinstance(x, list):

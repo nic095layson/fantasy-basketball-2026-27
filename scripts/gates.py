@@ -18,6 +18,13 @@ registry (scripts/check_claims.py --gate, D-CLAIM-1) runs last on every invocati
     python3 scripts/gates.py --quote [--out gates.json]     # PR-body block
     python3 scripts/gates.py --verify [--report R] [--out gates.json]  # exit 1 unless PASS, fresh, covering R
 
+Where the record goes (owner pick 2026-12-18, "Per-branch file", red-team B1): with --out left at its default or
+given as the kit's own gates.json, a run writes gates/<branch>/gates.json, so no two pull requests share the file
+and a merge into main never leaves the others conflicting on it. --verify and --quote read this branch's file;
+on a detached checkout (a scheduled task's checkout of a head) they read the per-branch file, or a legacy root
+gates.json, whose base commit is HEAD or HEAD's first parent, never another branch's record. Any other --out path
+is used as given.
+
 Exit codes: 0 PASS, 1 FAIL, 2 usage error.
 """
 import argparse
@@ -35,6 +42,58 @@ import run_ledger  # noqa: E402
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DECK_DEFAULT = os.environ.get("DECK_REPO") or os.path.join(KIT, "..", "yahoo-fantasy-basketball")
+
+
+LEGACY_OUT = os.path.join(KIT, "gates.json")
+GATES_DIR = os.path.join(KIT, "gates")
+
+
+def _git(*args):
+    p = subprocess.run(["git", "-C", KIT] + list(args), capture_output=True, text=True)
+    return p.stdout.strip() if p.returncode == 0 else ""
+
+
+def kit_branch():
+    """The kit checkout's branch, or None on a detached HEAD or outside git."""
+    b = _git("rev-parse", "--abbrev-ref", "HEAD")
+    return b if b and b != "HEAD" else None
+
+
+def branch_out(branch):
+    """gates/<branch>/gates.json: one record per branch, so pull requests never edit the same file (red-team B1)."""
+    return os.path.join(GATES_DIR, *[part for part in branch.split("/") if part not in ("", ".", "..")], "gates.json")
+
+
+def _base(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return str(json.load(f).get("base_commit") or "")
+    except (OSError, ValueError):
+        return ""
+
+
+def resolve_out(out, mode):
+    """(path, root) for a run (mode "write") or a read ("verify" / "quote"). Only the kit's own gates.json path is
+    redirected; any other path is used as given, its folder being the root its inputs are recorded against."""
+    if os.path.abspath(out) != LEGACY_OUT:
+        return out, os.path.dirname(os.path.abspath(out))
+    branch = kit_branch()
+    if branch:
+        mine = branch_out(branch)
+        if mode == "write" or os.path.exists(mine):
+            return mine, KIT
+    if mode == "write":
+        return LEGACY_OUT, KIT                  # detached HEAD: no branch to name the file after
+    heads = {h for h in (_git("rev-parse", "HEAD"), _git("rev-parse", "HEAD^1")) if h}
+    found = []
+    for dirpath, _dirs, files in os.walk(GATES_DIR):
+        if "gates.json" in files:
+            found.append(os.path.join(dirpath, "gates.json"))
+    found.append(LEGACY_OUT)
+    for cand in found:
+        if os.path.exists(cand) and _base(cand) in heads:
+            return cand, KIT
+    return (branch_out(branch) if branch else LEGACY_OUT), KIT    # nothing of this head's: verify says so
 
 
 def sha256(path):
@@ -234,11 +293,11 @@ def main():
     ap.add_argument("--quote", action="store_true")
     ap.add_argument("--verify", action="store_true")
     a = ap.parse_args()
-    root = os.path.dirname(os.path.abspath(a.out))
+    a.out, root = resolve_out(a.out, "verify" if a.verify else "quote" if a.quote else "write")
 
     if a.verify:
         ok, problems = verify(a.out, root, report=a.report)
-        print("GATES VERIFY: PASS — gates.json is PASS and its inputs are unchanged" if ok
+        print(f"GATES VERIFY: PASS — {os.path.relpath(a.out, KIT)} is PASS and its inputs are unchanged" if ok
               else "GATES VERIFY: FAIL\n  " + "\n  ".join(problems))
         sys.exit(0 if ok else 1)
     if a.quote:
@@ -270,6 +329,7 @@ def main():
     if not a.no_claims:
         specs = specs + [claims_gate()]
     rec = run_all(specs, inputs, root, ledger=a.ledger or None)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1)
         f.write("\n")
