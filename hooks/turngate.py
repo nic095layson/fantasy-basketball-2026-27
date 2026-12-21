@@ -516,7 +516,9 @@ REASON_MERGE_WORD = ("the owner has not ordered the merge of PR #%d in this turn
                      "condition, a report, a question, more words after the order) and any message typed while you "
                      "work that is not itself such an order do not count. The word covers only the pull requests "
                      "named and ends when you stop. Ask with a card whose merge option names #%d, and merge only on "
-                     "that answer.")
+                     "that answer. Write that option as a plain order, \"Merge #%d\" or \"Merge #%d (Recommended)\": "
+                     "any other words in it (a head sha, \"then re-pin\", a condition) make the click read as a hold, "
+                     "so put them in the option's description (red-team 2026-12-18 B2).")
 REASON_BARE_NUMBER = ("the owner's word for #%d names no repository, and it was already used in this turn for #%d of "
                       "another repository (%s), so it does not cover this call (%s). A word that names only a number is "
                       "good for one repository. Ask the owner with a card that names the repository (owner/repo#%d), "
@@ -2756,7 +2758,7 @@ def merge_decision(model, acts, agent_id=None, call_id=None):
                 return _deny("target-unknown", REASON_TARGET_UNKNOWN % (a.note or a.route))
             covering = [g for g in word["prs"] if _same_pr(g, (a.repo, a.pr))]
             if not covering:
-                return _deny("merge-word", REASON_MERGE_WORD % (a.pr, a.pr, a.pr, a.pr))
+                return _deny("merge-word", REASON_MERGE_WORD % ((a.pr,) * 6))
             if BARE_NUMBER_ONE_REPOSITORY and all(g[0] is None for g in covering):
                 other = [r for r in model.merges_made(a.pr, call_id) if not _same_repository(r, a.repo)]
                 if other:                           # the word for a bare #n was used in another repository (AM-7)
