@@ -168,6 +168,55 @@ class BoardComparison(unittest.TestCase):
 
 
 
+class LongWeeks(unittest.TestCase):
+    """Owner picks 2026-12-15 ("Fix the fit code", then "Games ratio, long weeks"; D-W7-1): a Yahoo matchup longer
+    than 7 days is scored against an expectation scaled by its real game count, the week's NBA team-games over the
+    mean of the fit's own 7-day weeks. Week 7 (11-30 to 12-13, the Cup window) had 148 team-games against 98-108 in
+    weeks 2-6: unscaled, every team read about 1.66x its one-week expectation and the fit jumped from 0.123 to 0.232."""
+    DAYS = {1: 6, 2: 7, 3: 7, 7: 14}
+    GAMES = {1: 86, 2: 100, 3: 102, 7: 148}
+
+    def test_only_a_week_longer_than_7_days_is_scaled_by_its_games_over_the_7_day_mean(self):
+        s = FC.long_week_scales([1, 2, 3, 7], self.DAYS, self.GAMES)
+        self.assertEqual(set(s), {7})                        # week 1 (6 days) and the 7-day weeks are untouched
+        self.assertEqual(s[7]["days"], 14); self.assertEqual(s[7]["team_games"], 148)
+        self.assertAlmostEqual(s[7]["standard"], 101.0)
+        self.assertAlmostEqual(s[7]["scale"], 148 / 101.0)
+
+    def test_a_long_week_that_cannot_be_measured_is_left_out_not_fitted_unscaled(self):
+        s = FC.long_week_scales([7], {7: 14}, {7: 148})      # no 7-day week to compare with
+        self.assertIsNone(s[7]["scale"]); self.assertIn("no 7-day week", s[7]["note"])
+        s = FC.long_week_scales([2, 7], {2: 7, 7: 14}, {2: 100})   # no box-score games for the long week
+        self.assertIsNone(s[7]["scale"]); self.assertIn("no box-score games", s[7]["note"])
+
+    def test_scaling_puts_a_long_week_on_the_normal_weeks_level(self):
+        rows = synthetic(12, 0.0, 3)
+        long_rows = [{c: dict(actual=r[c]["actual"] * 1.46, mu=r[c]["mu"], var=r[c]["var"]) for c in CATS} for r in rows]
+        scaled = FC.scale_rows(long_rows, 1.46)
+        for a, b in zip(rows, scaled):
+            self.assertAlmostEqual(FC.factor(a), FC.factor(b))
+            self.assertAlmostEqual(FC.model_term(b), FC.model_term(a) / 1.46)   # var x L, mu^2 x L^2
+
+    def test_a_scaled_long_week_does_not_inflate_the_shock(self):
+        normal = synthetic(60, 0.10, 11)
+        raw_long = [{c: dict(actual=r[c]["actual"] * 1.5, mu=r[c]["mu"], var=r[c]["var"]) for c in CATS} for r in synthetic(12, 0.10, 12)]
+        bad = FC.shock_estimate(normal + raw_long, boots=50, seed=1)["shock"]
+        good = FC.shock_estimate(normal + FC.scale_rows(raw_long, 1.5), boots=50, seed=1)["shock"]
+        self.assertGreater(bad, 0.2)
+        self.assertLess(abs(good - 0.10), 0.04)
+
+    def test_the_week_lengths_come_from_the_kit_calendar(self):
+        self.assertEqual(FC.week_days(1), 6); self.assertEqual(FC.week_days(2), 7)
+        self.assertEqual(FC.week_days(7), 14); self.assertEqual(FC.week_days(17), 14)
+
+    def test_the_record_carries_its_long_weeks(self):
+        d = tempfile.mkdtemp(); acc = os.path.join(d, "accuracy.json")
+        json.dump({"weeks": {}}, open(acc, "w"))
+        r = FC.run(1, weeks_dir=d, snapshots=d, accuracy=acc, out_dir=os.path.join(d, "fits"), boots=10, actuals_dir=d)
+        self.assertEqual(r["long_weeks"], {})
+        self.assertIn("long_weeks", r["method"])
+
+
 class CardShock(unittest.TestCase):
     """Council 2026-11-16 (owner: "Have council deliberate the two open decisions and proceed"), 5-0: the card's
     per-category edge is the simulator's marginal, so a counting category carries the shared games shock's variance
