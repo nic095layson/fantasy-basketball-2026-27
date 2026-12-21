@@ -124,3 +124,16 @@ the week are proposed as additions to this file in that report and enter it thro
 - *(session framing, adopted by the owner 2026-11-18)* This season is the measuring season: its graded weeks turn
   hand-set constants into measured ones, which feed the season-end calibration (scheduled 2027-03-22) and the 2027-28
   Draft Deck; every feature held back keeps that record clean.
+
+## 10. The whole picture, not only the arithmetic
+
+- "I appreciate all the arithmetic that you are sharing, but you also need to expand your perspective to have a
+  wholistic, complete picture angle for future seasons" (2026-12-18, card answer "Harris for Gillespie").
+- *(dated example, 2026-12-18)* Collin Gillespie (out) or PJ Washington for Tobias Harris: the kit's team model rated
+  Gillespie and PJ as tied (season cost +0.483 v +0.475), and the board ranked PJ lower. The tiebreaker was a role
+  read the model does not hold: the Suns had just acquired Dejounte Murray, a guard who would take Gillespie's
+  minutes, and Harris had played only 2 games (15 and 22 minutes). The owner chose Harris for Gillespie.
+- What entered the system (council verdict 4-1, card "Labels and horizons (Recommended)", 2026-12-18): the "Best adds
+  this week" table labels a name that has played fewer than 8 games this season or whose last-5 minutes are 20% or
+  more off his season average (both thresholds hand-set, not fitted), beside the season column that table already
+  shows. Ranking drops by team fit was not built: on the 12-18 roster it left the bottom six in the board's order.

@@ -794,6 +794,12 @@ function waiverChip(name){ const N=D.waiver_notes, r=N&&N.by&&N.by[name]; if(!r|
   const t=[r.waiver_date?"on waivers until "+r.waiver_date:null, r.own_drop_date?"you dropped him "+r.own_drop_date:null].filter(Boolean).join(" · ");
   return h("span",{class:"wvchip"}," · ",h("span",{class:"chip warn"},t)); }
 // ---- This week's adds (owner 2026-10-22, P1): free agents by the change in expected categories won this week ----
+// owner 2026-12-18: a line resting on few games, or minutes that have moved, is said beside the name (week_matchup form_label)
+function formChip(form,name){
+  const f=(form||{})[name]; if(!f) return "";
+  if(f.kind==="thin") return " · "+f.games+" game"+(f.games===1?"":"s")+" this season";
+  return " · minutes "+(f.kind==="falling"?"down":"up")+": "+f.last5.toFixed(1)+" last 5 v "+f.season.toFixed(1);
+}
 function thisWeek(W){ const K=W.pickups, TW=K&&K.this_week; if(!TW) return null;
   if(TW.status!=="ran") return h("p",{class:"note"},"This week's adds: "+(TW.status==="no drop candidate"?"no lower-valued player to drop.":"no free agent to score."));
   const moved=(dc)=>Object.keys(dc).filter(c=>Math.abs(dc[c])>=0.005).sort((a,b)=>Math.abs(dc[b])-Math.abs(dc[a])).map(c=>c+" "+swk(dc[c],2)).join(", ")||"none";
@@ -802,8 +808,8 @@ function thisWeek(W){ const K=W.pickups, TW=K&&K.this_week; if(!TW) return null;
       more("Each free agent in place of the lower-valued player whose drop helps most, by the change in expected categories won against "+W.opponent.name+" ("+TW.pool_size+" scored; best "+Math.min(8,TW.rows.length)+" shown). Games: \"today\" = drop and add before tip today (his team plays today and that timing is better); \"from tomorrow\" = keep the drop's game tonight and swap after it.")),
     TW.rows.length? h("div",{class:"tablebox"},h("table",{},
       h("tr",{},h("th",{},"move"),h("th",{class:"num",title:"Δ cats = the change in expected categories won this week (the sum of the nine changes in each category's chance); categories moved = those changes, largest first; season = the change in expected weekly categories over the season against the other eleven teams, the cost or gain beyond this week. Chances are normal approximations on the projected finals, with the variation of each remaining game (season per-game CV); the league allows 4 adds a week."},"Δ cats",more("Δ cats = the change in expected categories won this week (the sum of the nine changes in each category's chance); categories moved = those changes, largest first; season = the change in expected weekly categories over the season against the other eleven teams, the cost or gain beyond this week. Chances are normal approximations on the projected finals, with the variation of each remaining game (season per-game CV); the league allows 4 adds a week.")),h("th",{class:"num"},"games"),h("th",{class:"num"},"drop's part"),h("th",{class:"num"},"season"),h("th",{},"categories moved")),
-      TW.rows.slice(0,8).map(r=>h("tr",{},h("td",{style:"white-space:normal;min-width:9em"},r.add+" ("+r.team+")"+(r.status?" · "+r.status:"")+(r.missed?" · sat out "+r.missed:""),waiverChip(r.add),
-          h("div",{class:"note"},"for "+r.drop,goneChip(r.drop))),
+      TW.rows.slice(0,8).map(r=>h("tr",{},h("td",{style:"white-space:normal;min-width:9em"},r.add+" ("+r.team+")"+(r.status?" · "+r.status:"")+(r.missed?" · sat out "+r.missed:"")+formChip(TW.form,r.add),waiverChip(r.add),
+          h("div",{class:"note"},"for "+r.drop+formChip(TW.form,r.drop),goneChip(r.drop))),
         h("td",{class:"num"},swk(r.d_exp,2)),h("td",{class:"num"},String(r.games)+(r.timing==="same day"?" · today":r.timing==="after waivers"?" · from "+(r.waiver_date||"waivers"):r.timing?" · from tomorrow":""),
           r.other_timing? h("div",{class:"note"},r.other_timing.games+" if "+r.other_timing.timing) : null),h("td",{class:"num"},swk(r.d_exp_drop,2)),
         h("td",{class:"num"},r.season_d_ecw==null?"—":swk(r.season_d_ecw,3)),h("td",{style:"white-space:normal;min-width:10em"},moved(r.d_cat)))))) : h("div",{class:"zero"},"No free agent has a playable game after today."),

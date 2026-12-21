@@ -1031,6 +1031,16 @@ class WeekMatchupCard(unittest.TestCase):
         for s in ("Free Agent", "for Bench Guy", "+0.54", "BLK +0.43", "REB +0.12", "−0.03", "+0.012", "Idle Man"):
             self.assertIn(s, dom["text"])
 
+    def test_the_this_week_scan_labels_a_thin_line_and_a_minutes_trend(self):
+        # owner 2026-12-18 (council, "Labels and horizons"): Harris's 2 games and Gillespie's minutes, shown by the move
+        k = dict(week_matchup_record()["pickups"], this_week=dict(TW, form={
+            "Free Agent": dict(kind="thin", games=2),
+            "Bench Guy": dict(kind="falling", games=20, last5=18.0, season=26.5)}))
+        dom = today_dom(self.page(week_matchup_record(k)))
+        self.assertEqual(dom["errors"], [])
+        for s in ("2 games this season", "minutes down: 18.0 last 5 v 26.5"):
+            self.assertIn(s, dom["text"])
+
     def test_the_this_week_scan_says_when_to_make_each_move(self):
         # owner 2026-11-16 ("Price both timings"): a same-day swap is labelled, and the other timing's starts shown
         rows = [dict(TW["rows"][0], timing="same day", games=4, other_timing=dict(timing="after tonight", d_exp=0.4, games=3)),
