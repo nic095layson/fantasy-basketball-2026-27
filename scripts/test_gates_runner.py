@@ -176,5 +176,83 @@ class ReportGatesFollowThePoolLine(unittest.TestCase):
         self.assertEqual(names(G.report_gates("/x/r.md", "/deck", exempt=True)), ["kit check_report"])
 
 
+class PerBranchRecord(unittest.TestCase):
+    """Owner pick 2026-12-18, "Per-branch file" (red-team B1: 20 merge-main-and-rerun-gates commits in six days,
+    because every pull request rewrote the one root gates.json). A run writes gates/<branch>/gates.json; two
+    branches' records merge without conflict; a detached checkout of a head reads only that head's record."""
+
+    def setUp(self):
+        import shutil, subprocess
+        self.sp = subprocess
+        self.d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(self.d, "scripts"))
+        here = os.path.dirname(os.path.abspath(__file__))
+        for f in ("gates.py", "run_ledger.py"):
+            shutil.copy(os.path.join(here, f), os.path.join(self.d, "scripts", f))
+        self.git("init", "-q", "-b", "main")
+        open(os.path.join(self.d, "input.txt"), "w").write("x\n")
+        self.git("add", "-A"); self.git("commit", "-q", "-m", "base")
+
+    def git(self, *args):
+        return self.sp.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "-c", "commit.gpgsign=false", *args],
+                           cwd=self.d, capture_output=True, text=True)
+
+    def gates(self, *args):
+        return self.sp.run([PY, os.path.join(self.d, "scripts", "gates.py"), "--no-claims", "--ledger", "", *args],
+                           cwd=self.d, capture_output=True, text=True)
+
+    def run_on(self, branch, *extra):
+        self.git("checkout", "-q", "-b", branch, "main")
+        r = self.gates("--gate", branch.replace("/", "-") + "::kit::^OK::" + PY + " -c \"print('OK')\"", "--input", "input.txt", *extra)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.git("add", "-A"); self.git("commit", "-q", "-m", "gates " + branch)
+        return r
+
+    def test_a_run_writes_its_branch_file_not_the_root_one(self):
+        self.run_on("claude/one")
+        self.assertTrue(os.path.exists(os.path.join(self.d, "gates", "claude", "one", "gates.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "gates.json")))
+
+    def test_the_old_habit_of_out_gates_json_lands_in_the_branch_file_too(self):
+        self.run_on("claude/habit", "--out", "gates.json")
+        self.assertTrue(os.path.exists(os.path.join(self.d, "gates", "claude", "habit", "gates.json")))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "gates.json")))
+
+    def test_two_branches_merge_into_main_without_a_conflict(self):
+        self.run_on("claude/one"); self.run_on("claude/two")
+        self.git("checkout", "-q", "main")
+        for b in ("claude/one", "claude/two"):
+            m = self.git("merge", "--no-edit", b)
+            self.assertEqual(m.returncode, 0, m.stdout + m.stderr)
+        self.assertEqual(self.git("diff", "--name-only", "--diff-filter=U").stdout.strip(), "")
+
+    def test_verify_on_the_branch_reads_its_own_record(self):
+        self.run_on("claude/one")
+        v = self.gates("--verify")
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
+        self.assertIn("gates/claude/one/gates.json is PASS", v.stdout)
+
+    def test_a_detached_head_reads_its_own_record_and_never_another_branchs(self):
+        self.run_on("claude/one"); one = self.git("rev-parse", "HEAD").stdout.strip()
+        self.run_on("claude/two")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "--no-edit", "--no-ff", "claude/one"); self.git("merge", "--no-edit", "--no-ff", "claude/two")
+        self.git("checkout", "-q", "--detach", one)            # a scheduled task's checkout of #one's head
+        v = self.gates("--verify")
+        self.assertEqual(v.returncode, 0, v.stdout + v.stderr)
+        self.assertIn("gates/claude/one/gates.json", v.stdout)
+        self.git("checkout", "-q", "--detach", "main")         # main's HEAD is a merge commit: no record is its own
+        v2 = self.gates("--verify")
+        self.assertEqual(v2.returncode, 1, v2.stdout)
+
+    def test_an_explicit_other_path_is_used_as_given(self):
+        out = os.path.join(tempfile.mkdtemp(), "elsewhere.json")
+        self.git("checkout", "-q", "-b", "claude/x", "main")
+        r = self.gates("--gate", "OK::kit::^OK::" + PY + " -c \"print('OK')\"", "--out", out)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertTrue(os.path.exists(out))
+        self.assertFalse(os.path.exists(os.path.join(self.d, "gates")))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
