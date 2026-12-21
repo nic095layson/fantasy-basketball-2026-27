@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-21T18:56:18Z",
+ "ran_at_utc": "2026-12-21T19:01:46Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-21-usage-line.md": "626b0c210157c77e81e4756f63e39812e4874e430e14ea66cdb2ef45f2979159"
+  "report/after-reports/after-report-2026-12-15-afternoon-roster-status-floor.md": "62736ab410a19afc40ac7c6042d5f7231ad6744528c78a2ad2d8853168169ec2"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/kus/report/after-reports/after-report-2026-12-21-usage-line.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-afternoon-roster-status-floor.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-21-usage-line.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-15-afternoon-roster-status-floor.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-21-usage-line.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-15-afternoon-roster-status-floor.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/kus/report/after-reports/after-report-2026-12-21-usage-line.md",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /home/user/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-15-afternoon-roster-status-floor.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -32,19 +32,32 @@
   },
   {
    "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/records_merge_check.py",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/records_merge_check.py",
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict"
    ]
   },
   {
-   "name": "USAGE-LINE-SUITE",
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict"
+   ]
+  },
+  {
+   "name": "FULL-SUITE",
    "cmd": "python3 -m unittest discover -s scripts -p 'test_*.py'",
    "cwd": ".",
    "pass_re": "^OK",
@@ -54,21 +67,8 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 1434 tests in 210.619s",
+    "Ran 1442 tests in 213.596s",
     "OK (skipped=2)"
-   ]
-  },
-  {
-   "name": "REDTEAM",
-   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
-   "cwd": ".",
-   "pass_re": "^ATTACKS CHECK: PASS",
-   "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
    ]
   },
   {
@@ -77,29 +77,16 @@
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28"
-   ]
-  },
-  {
-   "name": "RECORDS-MERGE",
-   "cmd": "python3 scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict"
+    "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29"
    ]
   },
   {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /home/user/fantasy-basketball-2026-27/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -113,5 +100,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "22ec4c75df438f23eb5675dc337105a33a769abc"
+ "base_commit": "1580df6b2d59c749578f1436b1107ef2ecb37ea7"
 }
