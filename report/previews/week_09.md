@@ -17,3 +17,5 @@ Structural band: P(win) 18.9% to 29.9% across the declared-band constants, one a
 | TO | 58.6 | 72.1 | 79% |
 
 _Rosters as of 2026-12-20; lines season pool; Q/O statuses not applied to the weekly model; a two-week matchup (weeks 7, 17) is modelled as one week._
+
+**Moves since these rosters (2026-12-20), through 2026-12-21:** none for either team.

@@ -4,18 +4,18 @@ Each recorded chance that a team wins a category, scored on the week's final lin
 
 | category | flat: n | Brier | favourite right | stated | real games: n | Brier | favourite right | stated |
 |---|---|---|---|---|---|---|---|---|
-| FG% | 30 | 0.221 | 22 of 30 | 0.66 | 30 | 0.222 | 22 of 30 | 0.66 |
-| FT% | 30 | 0.176 | 20 of 30 | 0.69 | 30 | 0.173 | 20 of 30 | 0.68 |
-| 3PTM | 30 | 0.214 | 20 of 29 | 0.76 | 30 | 0.202 | 21 of 29 | 0.78 |
-| PTS | 30 | 0.223 | 20 of 30 | 0.65 | 30 | 0.196 | 18 of 30 | 0.67 |
-| REB | 30 | 0.212 | 21 of 30 | 0.68 | 30 | 0.205 | 23 of 30 | 0.67 |
-| AST | 30 | 0.218 | 18 of 30 | 0.68 | 30 | 0.195 | 22 of 30 | 0.66 |
-| ST | 30 | 0.195 | 22 of 29 | 0.65 | 30 | 0.214 | 19 of 29 | 0.67 |
-| BLK | 30 | 0.224 | 18 of 28 | 0.67 | 30 | 0.202 | 19 of 28 | 0.69 |
-| TO | 30 | 0.232 | 19 of 30 | 0.63 | 30 | 0.223 | 17 of 30 | 0.64 |
-| **all** | 270 | 0.213 | 180 of 266 | 0.67 | 270 | 0.204 | 181 of 266 | 0.68 |
+| FG% | 36 | 0.227 | 24 of 36 | 0.66 | 36 | 0.229 | 24 of 36 | 0.66 |
+| FT% | 36 | 0.183 | 25 of 36 | 0.67 | 36 | 0.181 | 24 of 36 | 0.67 |
+| 3PTM | 36 | 0.231 | 22 of 35 | 0.74 | 36 | 0.231 | 23 of 35 | 0.77 |
+| PTS | 36 | 0.234 | 21 of 36 | 0.63 | 36 | 0.226 | 18 of 36 | 0.66 |
+| REB | 36 | 0.213 | 25 of 36 | 0.66 | 36 | 0.219 | 26 of 36 | 0.67 |
+| AST | 36 | 0.199 | 24 of 36 | 0.69 | 36 | 0.180 | 27 of 36 | 0.67 |
+| ST | 36 | 0.218 | 24 of 35 | 0.64 | 36 | 0.246 | 20 of 35 | 0.66 |
+| BLK | 36 | 0.220 | 22 of 34 | 0.67 | 36 | 0.204 | 23 of 34 | 0.70 |
+| TO | 36 | 0.228 | 22 of 36 | 0.63 | 36 | 0.214 | 21 of 36 | 0.64 |
+| **all** | 324 | 0.217 | 209 of 320 | 0.67 | 324 | 0.214 | 206 of 320 | 0.68 |
 
-flat: weeks 3, 4, 5, 6, 7.
-real games: weeks 3, 4, 5, 6, 7.
+flat: weeks 3, 4, 5, 6, 7, 8.
+real games: weeks 3, 4, 5, 6, 7, 8.
 
 Small samples: one week is 54 forecasts, 6 per category. Read a category as weak only when it stays above the coin flip over several weeks.
