@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-21T17:45:39Z",
+ "ran_at_utc": "2026-12-21T19:19:40Z",
  "inputs": {
   "../../../report/after-reports/after-report-2026-12-18-redteam-coordination.md": "3d33db80e4b9db73fa9bc685ecddd46a2bdc0f19edd34e1206fc300505630e8c"
  },
@@ -36,11 +36,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 881c76e1 merges into origin/season/daily (1fb194ee) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a1ce79e4 merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 881c76e1 merges into origin/season/daily (1fb194ee) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD a1ce79e4 merges into origin/season/daily (1fb194ee) with no conflict"
    ]
   },
   {
@@ -49,11 +49,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 881c76e1 merges into origin/season/daily (1fb194ee) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a1ce79e4 merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 881c76e1 merges into origin/season/daily (1fb194ee) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD a1ce79e4 merges into origin/season/daily (1fb194ee) with no conflict"
    ]
   },
   {
@@ -67,7 +67,7 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 109 tests in 3.488s",
+    "Ran 109 tests in 3.313s",
     "OK"
    ]
   },
@@ -87,6 +87,21 @@
    ]
   },
   {
+   "name": "FULL-SUITE",
+   "cmd": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK (skipped=2)",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 1443 tests in 226.786s",
+    "OK (skipped=2)"
+   ]
+  },
+  {
    "name": "kit check_claims --gate",
    "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kfx/scripts/check_claims.py --gate",
    "cwd": ".",
@@ -102,5 +117,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "881c76e182c33a70ba5717cd6f29bfe3a9691108"
+ "base_commit": "a1ce79e4af9903ed17ed65e053fb72400902581c"
 }
