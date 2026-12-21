@@ -1,20 +1,20 @@
 {
- "ran_at_utc": "2026-12-21T18:29:35Z",
+ "ran_at_utc": "2026-12-21T19:09:14Z",
  "inputs": {},
  "gates": [
   {
    "name": "FORM-LABELS",
-   "cmd": "python3 -m unittest scripts.test_week_matchup scripts.test_season_deck scripts.test_status_feed",
+   "cmd": "python3 -m unittest discover -s scripts -p 'test_*.py'",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK",
+   "pass_line": "OK (skipped=2)",
    "verdict": "PASS",
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 563 tests in 180.138s",
-    "OK"
+    "Ran 1439 tests in 211.039s",
+    "OK (skipped=2)"
    ]
   },
   {
@@ -36,11 +36,11 @@
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
+    "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28"
    ]
   },
   {
@@ -59,5 +59,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "6c7f746ccaeda13c0d1ddb390719033c98dfb879"
+ "base_commit": "8fa4f38ee93d804dc5c7c306cd4b9ba30d943b44"
 }
