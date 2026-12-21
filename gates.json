@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-21T18:31:46Z",
+ "ran_at_utc": "2026-12-21T19:01:46Z",
  "inputs": {
   "report/after-reports/after-report-2026-12-15-afternoon-roster-status-floor.md": "62736ab410a19afc40ac7c6042d5f7231ad6744528c78a2ad2d8853168169ec2"
  },
@@ -36,11 +36,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 7bdf1990 merges into origin/season/daily (1fb194ee) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 7bdf1990 merges into origin/season/daily (1fb194ee) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict"
    ]
   },
   {
@@ -49,11 +49,39 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 7bdf1990 merges into origin/season/daily (1fb194ee) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 7bdf1990 merges into origin/season/daily (1fb194ee) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 1580df6b merges into origin/season/daily (1fb194ee) with no conflict"
+   ]
+  },
+  {
+   "name": "FULL-SUITE",
+   "cmd": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK (skipped=2)",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 1442 tests in 213.596s",
+    "OK (skipped=2)"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29"
    ]
   },
   {
@@ -72,5 +100,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "7bdf1990ebf97ee1b2fea279871812015c12c6c9"
+ "base_commit": "1580df6b2d59c749578f1436b1107ef2ecb37ea7"
 }
