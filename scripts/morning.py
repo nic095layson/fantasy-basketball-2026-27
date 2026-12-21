@@ -100,6 +100,10 @@ def steps(date, fetch=True, seasons=10000, since=None):
            # lines just written; candidate only (the Sunday snapshot and the Monday accuracy card grade it); non-fatal
            dict(name="threes line", cmd=[PY, os.path.join(HERE, "threes_line.py"), "--date", date], cwd=KIT,
                 pass_re=r"^THREES LINE: PASS", env={}, fatal=False),
+           # owner 2026-12-21 (card: "Shadow candidate now (Recommended)"): the usage-share candidate line, from the season
+           # lines just written; candidate only (the Sunday snapshot and the Monday accuracy card grade it); non-fatal
+           dict(name="usage line", cmd=[PY, os.path.join(HERE, "usage_line.py"), "--date", date], cwd=KIT,
+                pass_re=r"^USAGE LINE: PASS", env={}, fatal=False),
            dict(name="season board", cmd=[PY, os.path.join(HERE, "season_board.py"), "--date", date], cwd=KIT, pass_re=r"^SEASON BOARD: PASS", env={}),
            dict(name="status feed", cmd=["bash", "-c", f"{shlex.quote(PY)} {shlex.quote(os.path.join(HERE, 'status_feed.py'))} --date {date} && "
                                                   f"{shlex.quote(PY)} {shlex.quote(os.path.join(HERE, 'status_feed.py'))} --check "

@@ -1,25 +1,25 @@
 {
- "ran_at_utc": "2026-12-18T19:22:21Z",
+ "ran_at_utc": "2026-12-21T18:56:18Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-15-long-week-fit.md": "623433287dc0450d39ecc023d723f269201c016b77f5009cf75e8225a3f2e8d5"
+  "report/after-reports/after-report-2026-12-21-usage-line.md": "626b0c210157c77e81e4756f63e39812e4874e430e14ea66cdb2ef45f2979159"
  },
  "gates": [
   {
    "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/kus/report/after-reports/after-report-2026-12-21-usage-line.md",
    "cwd": ".",
    "pass_re": "^REPORT GATE: PASS",
    "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-15-long-week-fit.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-21-usage-line.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-15-long-week-fit.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+    "REPORT GATE: PASS \u2014 after-report-2026-12-21-usage-line.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
    ]
   },
   {
    "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/kus/report/after-reports/after-report-2026-12-21-usage-line.md",
    "cwd": ".",
    "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
    "exit": 0,
@@ -32,15 +32,56 @@
   },
   {
    "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/records_merge_check.py",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/records_merge_check.py",
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict"
+   ]
+  },
+  {
+   "name": "USAGE-LINE-SUITE",
+   "cmd": "python3 -m unittest discover -s scripts -p 'test_*.py'",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK (skipped=2)",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 1434 tests in 210.619s",
+    "OK (skipped=2)"
+   ]
+  },
+  {
+   "name": "REDTEAM",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 57 registered = 57 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 28"
    ]
   },
   {
@@ -49,31 +90,16 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict"
-   ]
-  },
-  {
-   "name": "FIT-LONGWEEKS",
-   "cmd": "python3 -m unittest scripts.test_fit_constants",
-   "cwd": ".",
-   "pass_re": "^OK",
-   "exit": 0,
-   "pass_line": "OK",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "----------------------------------------------------------------------",
-    "Ran 27 tests in 2.418s",
-    "OK"
+    "RECORDS MERGE: PASS \u2014 HEAD 22ec4c75 merges into origin/season/daily (1fb194ee) with no conflict"
    ]
   },
   {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kus/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -87,5 +113,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "07e2e887614b0430dff3f6d5d57d8912489c9fd2"
+ "base_commit": "22ec4c75df438f23eb5675dc337105a33a769abc"
 }
