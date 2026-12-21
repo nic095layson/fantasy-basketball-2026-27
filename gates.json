@@ -1,64 +1,10 @@
 {
- "ran_at_utc": "2026-12-18T19:22:21Z",
- "inputs": {
-  "report/after-reports/after-report-2026-12-15-long-week-fit.md": "623433287dc0450d39ecc023d723f269201c016b77f5009cf75e8225a3f2e8d5"
- },
+ "ran_at_utc": "2026-12-21T17:01:36Z",
+ "inputs": {},
  "gates": [
   {
-   "name": "kit check_report",
-   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
-   "cwd": ".",
-   "pass_re": "^REPORT GATE: PASS",
-   "exit": 0,
-   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-15-long-week-fit.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "REPORT GATE: PASS \u2014 after-report-2026-12-15-long-week-fit.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
-   ]
-  },
-  {
-   "name": "claim receipts",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/wt333/report/after-reports/after-report-2026-12-15-long-week-fit.md",
-   "cwd": ".",
-   "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
-   "exit": 0,
-   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
-   ]
-  },
-  {
-   "name": "kit records_merge_check",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict"
-   ]
-  },
-  {
-   "name": "RECORDS-MERGE",
-   "cmd": "python3 scripts/records_merge_check.py",
-   "cwd": ".",
-   "pass_re": "^RECORDS MERGE: PASS",
-   "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict",
-   "verdict": "PASS",
-   "why": "",
-   "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 07e2e887 merges into origin/season/daily (00e70880) with no conflict"
-   ]
-  },
-  {
-   "name": "FIT-LONGWEEKS",
-   "cmd": "python3 -m unittest scripts.test_fit_constants",
+   "name": "OFS-TIER",
+   "cmd": "python3 -m unittest scripts.test_status_feed scripts.test_flaim_live scripts.test_league_live",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
@@ -67,13 +13,39 @@
    "why": "",
    "tail": [
     "----------------------------------------------------------------------",
-    "Ran 27 tests in 2.418s",
+    "Ran 66 tests in 0.863s",
     "OK"
    ]
   },
   {
+   "name": "REDTEAM",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 54 registered = 54 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 25"
+   ]
+  },
+  {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/wt333/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kdeck/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -87,5 +59,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "07e2e887614b0430dff3f6d5d57d8912489c9fd2"
+ "base_commit": "7e69176eb148f96938642aa05d42fdfbc7fa61ee"
 }
