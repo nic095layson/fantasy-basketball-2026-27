@@ -93,6 +93,9 @@ Other managers, as told to the owner:
   recommendation he has declined unless the evidence has changed, and says what changed.
 - Positional balance is judged with the deck's positional counter, not by impression (2026-11-11; the session had
   called the roster guard-heavy and the counter showed 7 guards, 8 forwards, 4 centers).
+- "Was that the right call to make? You're not just agreeing with me?" (2026-12-18, after taking Harris for PJ on the
+  session's card; owner card 2026-12-21 "Add the quote"). *(session reading)* When he proposes a move, it is priced
+  against every standing option, the session's own earlier pick included, before the session agrees.
 
 ## 7. Upkeep (owner's card, 2026-11-12: "Weekly review + playbook")
 
