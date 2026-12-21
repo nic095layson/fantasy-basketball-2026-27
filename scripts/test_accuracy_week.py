@@ -171,6 +171,37 @@ class ThreesCandidate(unittest.TestCase):
         self.assertIn("1.00 / 2.00", [l for l in t.splitlines() if l.startswith("| 3 |")][0]); self.assertIn("2.00 / 2.00", t)
         self.assertIn("D-TS-1", md)
 
+class UsageCandidate(unittest.TestCase):
+    """Owner 2026-12-21 (card: "Shadow candidate now (Recommended)"): the usage-share snapshot is graded beside the
+    in-season line on points; a week without it names the gap; the card prints the comparison and the D-US-1 rule."""
+    def setUp(self):
+        import csv, tempfile
+        self.d = tempfile.mkdtemp()
+        for name, pts in (("lines_week9.csv", "10"), ("lines_week9_usg.csv", "12")):
+            with open(os.path.join(self.d, name), "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=["player", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg_pct", "fga", "ft_pct", "fta"])
+                w.writeheader(); w.writerow(dict(player="A", pts=pts, reb="0", ast="0", stl="0", blk="0", tpm="0", tov="0", fg_pct="0.5", fga="10", ft_pct="0.8", fta="2"))
+        self.games = {"A": [box(12), box(12)]}
+
+    def test_the_candidate_is_graded_on_points_and_a_missing_file_is_named(self):
+        g = AW.grade_snapshots(9, self.games, self.d)
+        self.assertAlmostEqual(g["in_season"]["cats"]["pts"]["mae"], 2.0); self.assertAlmostEqual(g["candidate_usage"]["cats"]["pts"]["mae"], 0.0)
+        os.remove(os.path.join(self.d, "lines_week9_usg.csv"))
+        self.assertIn("note", AW.grade_snapshots(9, self.games, self.d)["candidate_usage"])
+
+    def test_the_card_prints_the_usage_table_and_an_older_week_reads_no_snapshot(self):
+        g = AW.grade_snapshots(9, self.games, self.d)
+        pre = dict(players=1, cats=g["in_season"]["cats"])
+        rest = dict(availability={}, owner={}, matchups={})
+        rec = dict(weeks={"8": dict(rest, lines=dict(preseason=pre, in_season=g["in_season"])), "9": dict(rest, lines=dict(preseason=pre, **g))})
+        md = AW.render(rec)
+        self.assertIn("## Player lines: points per game, usage-share candidate", md)
+        t = md.split("## Player lines: points per game, usage-share candidate")[1].split("##")[0]
+        self.assertIn("no snapshot", [l for l in t.splitlines() if l.startswith("| 8 |")][0])
+        self.assertIn("12.00 / 12.00", [l for l in t.splitlines() if l.startswith("| 9 |")][0])
+        self.assertIn("D-US-1", md)
+
+
 class RealWeekOne(unittest.TestCase):
     """The back-fill reproduces the 2026-10-27 audit (preseason lines, players with 2+ games, Oct 20-25)."""
     def test_week_one_matches_the_audit(self):
