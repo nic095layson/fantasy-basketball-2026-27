@@ -10,6 +10,11 @@
                        (the categories treated as independent under no shock, A2). shock = sqrt(Var(f) - model term);
                        a bootstrap over team-weeks gives the standard error. A non-positive excess reports
                        "no shock detectable at this sample", never a clamped number.
+                       Long weeks (owner picks 2026-12-15, "Fix the fit code" and "Games ratio, long weeks"; D-W7-1):
+                       a matchup longer than 7 days on the kit calendar has its mu and var scaled by L = the week's NBA
+                       team-games over the mean team-games of the fit's own 7-day weeks (both from the box scores'
+                       game lists), because the model is a one-week model. A long week whose L cannot be measured is
+                       left out of the fit with a note, never fitted unscaled.
   weekly_availability  the share of his NBA team's games a player plays by the tier the simulator assumes, pooled
                        over the finished weeks from the accuracy card's availability rows (report/accuracy.json),
                        with the binomial standard error and whether the live value sits within 2 SE.
@@ -50,6 +55,63 @@ TAG_NOTES = {"risk": "inj-knee-risk", "mild": "inj-acl-mild"}   # one representa
 
 class FitError(Exception):
     pass
+
+
+def week_days(week):
+    """The number of days in a Yahoo week, from the kit calendar (report/schedule/build_schedule.weeks)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("build_schedule", os.path.join(KIT, "report", "schedule", "build_schedule.py"))
+    bs = importlib.util.module_from_spec(spec); spec.loader.exec_module(bs)
+    for n, s, e in bs.weeks():
+        if n == week:
+            return (e - s).days + 1
+    raise FitError(f"week {week} is not on the kit calendar")
+
+
+def team_games(week, actuals_dir):
+    """NBA team-games in a Yahoo week: two per game in the box-score files' game lists dated in that week."""
+    import co_gm as CG
+    import glob
+    n = 0
+    for f in glob.glob(os.path.join(actuals_dir, "*.json")):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        try:
+            if CG.week_of(d["date"])[0] != week:
+                continue
+        except (ValueError, KeyError):
+            continue
+        n += 2 * len(d.get("games") or [])
+    return n
+
+
+def long_week_scales(weeks, days, games):
+    """{week: {days, team_games, standard, scale, note}} for the weeks longer than 7 days. scale = the week's
+    team-games over the mean of the 7-day weeks' team-games; None, with a note, when it cannot be measured."""
+    std = [games[w] for w in weeks if days.get(w) == 7 and games.get(w)]
+    out = {}
+    for w in weeks:
+        if days.get(w, 7) <= 7:
+            continue
+        r = dict(days=days[w], team_games=games.get(w) or 0, standard=(sum(std) / len(std)) if std else None, scale=None)
+        if not std:
+            r["note"] = f"week {w}: no 7-day week with box-score games to compare with; left out of the fit"
+        elif not games.get(w):
+            r["note"] = f"week {w}: no box-score games for the week; left out of the fit"
+        else:
+            r["scale"] = games[w] / r["standard"]
+        out[w] = r
+    return out
+
+
+def scale_rows(rows, L):
+    """A long week's rows with the one-week model's mu and var scaled by L (games, and so mean and variance, x L)."""
+    out = []
+    for r in rows:
+        n = {c: dict(actual=r[c]["actual"], mu=r[c]["mu"] * L, var=r[c]["var"] * L) for c in COUNTING}
+        n.update({k: v for k, v in r.items() if k not in COUNTING})
+        out.append(n)
+    return out
 
 
 def factor(row):
@@ -306,13 +368,23 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
     """Fit on every finished week up to and including `week` that has its inputs; write the week's record."""
     rows, notes, weeks_used = [], [], []
     in_week = {}
+    by_week = {}
     for w in range(1, week + 1):
         r, n = team_week_rows(w, weeks_dir, snapshots)
         notes.append(f"week {w}: {n}")
         if r:
-            rows += r; weeks_used.append(w)
-            for seat, fct in in_week_factors(w, weeks_dir, snapshots, actuals_dir).items():
-                in_week.setdefault(seat, []).append(fct)
+            by_week[w] = r
+    days = {w: week_days(w) for w in by_week}
+    long_weeks = long_week_scales(sorted(by_week), days, {w: team_games(w, actuals_dir) for w in by_week}) \
+        if any(d > 7 for d in days.values()) else {}
+    for w, r in by_week.items():
+        if w in long_weeks:
+            if long_weeks[w]["scale"] is None:
+                notes.append(long_weeks[w]["note"]); continue
+            r = scale_rows(r, long_weeks[w]["scale"])
+        rows += r; weeks_used.append(w)
+        for seat, fct in in_week_factors(w, weeks_dir, snapshots, actuals_dir).items():
+            in_week.setdefault(seat, []).append(fct)
     shock = shock_estimate([{c: r[c] for c in COUNTING} for r in rows], boots=boots, seed=week) if rows else dict(n=0, shock=None, se=None, note="no team-weeks")
     acc = json.load(open(accuracy, encoding="utf-8"))["weeks"] if os.path.exists(accuracy) else {}
     avail = availability_pool([acc[k]["availability"] for k in sorted(acc, key=int) if int(k) <= week and acc[k].get("availability")],
@@ -321,12 +393,15 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
     rec = dict(week=week, weeks_used=weeks_used, status=proposal_status(len(weeks_used)), notes=notes,
                team_week_shock=dict(live=CG.arena.TEAM_WEEK_SHOCK, **shock, level_relative=level_relative(shock, level(rows))),
                level=level(rows),
+               long_weeks={str(w): v for w, v in long_weeks.items()},
                in_week=dict(by_team=in_week, **between_team_f(in_week),
                             reopen="Council 2026-11-16: re-open per-team streaming in the simulator when F clears its 95% line"),
                weekly_availability=avail,
                board_comparison=board_comparison(avail, board_instruments()),
                method=dict(shock="f = mean over 7 counting cats of actual/mu per team-week; Var(f) = shock^2 + mean(mean_c var/mu^2)/7 "
                                  "(cats independent under no shock, A2); shock = sqrt(excess); bootstrap SE over team-weeks",
+                           long_weeks="a week longer than 7 days has mu and var scaled by its NBA team-games over the mean of the "
+                                      "fit's 7-day weeks (box-score game lists); unmeasurable, it is left out (owner 2026-12-15, D-W7-1)",
                            availability="pooled share of team games played per tier, binomial SE, keyed and judged by the tier's live "
                                         "value; weeks under an earlier value pool in (pooled_from, Council 2026-11-16); from report/accuracy.json",
                            board_comparison="realized tier/healthy ratio, delta-method SE, beside deck, simulator and kit-board ratios; frozen preseason tags",
