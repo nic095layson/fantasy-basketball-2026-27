@@ -40,7 +40,10 @@ TIERS = {None: ("healthy", 1.00), "Q": ("questionable", 0.50), "O": ("out", 0.00
          "NA": ("not active", 0.00),
          # 2026-10-21: D seen on the Flaim available-player list (Isaiah Stewart); the owner: "Stewart's 'D' means
          # 'Doubtful'". 0.25 is a stated default, halfway between Q and O as P sits above Q, D-IS-10
-         "D": ("doubtful", 0.25)}
+         "D": ("doubtful", 0.25),
+         # 2026-12-21: OFS (out for season) seen on Yahoo through Flaim (Goga Bitadze) halted LEAGUE LIVE three runs;
+         # the owner's card "OFS = out, 0.0 (Recommended)". 0.00 like O and NA, D-IS-11
+         "OFS": ("out for season", 0.00)}
 
 
 def tier(letter):
@@ -126,7 +129,7 @@ def gate(rows):
 def check(rows):
     problems = []
     for r in rows:
-        if r.get("yahoo_status") not in ("Q", "O", "P", "NA", "D"):
+        if r.get("yahoo_status") not in ("Q", "O", "P", "NA", "D", "OFS"):
             continue
         dated = [x for x in r.get("receipts", []) if x.get("captured") or x.get("date")]
         if r["availability"] >= 1.0 and not dated:

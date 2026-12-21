@@ -110,6 +110,17 @@ class Doubtful(unittest.TestCase):
             SF.tier("ZZ")
 
 
+
+class OfsTier(unittest.TestCase):
+    """Owner 2026-12-21 (card "OFS = out, 0.0 (Recommended)"): Yahoo's OFS tag (out for season; Goga Bitadze on the
+    MAXEY roster) halted LEAGUE LIVE three runs running on the unknown-letter guard. Tiered out at 0.00 like O and NA,
+    D-IS-11. It is a flagged letter, so the dated-receipt check covers it. An unknown letter still refuses."""
+    def test_ofs_is_tiered_out_and_needs_a_dated_receipt(self):
+        self.assertEqual(SF.tier("OFS"), ("out for season", 0.00))
+        self.assertEqual(len(SF.check([{"player": "X", "yahoo_status": "OFS", "availability": 1.0, "receipts": []}])), 1)
+        with self.assertRaises(ValueError):
+            SF.tier("ZZ")
+
 class FlaimReceipts(unittest.TestCase):
     """Owner 2026-10-21 ("Build A, B, C, D"): when the rosters came from Flaim, every flagged player's receipt names
     the Yahoo read through Flaim and the pinned pull, with its sha256 — not an owner upload that never happened."""
