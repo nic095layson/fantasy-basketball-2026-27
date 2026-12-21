@@ -175,7 +175,9 @@ def grade_snapshots(week, games, snapshots):
     for key, name, what in (("in_season", f"lines_week{week}.csv", "in-season snapshot"),
                             ("candidate_minutes", f"lines_week{week}_mt.csv", "minutes-trend candidate snapshot"),
                             # owner 2026-11-12: the threes-split candidate (threes_line.py), graded on threes made
-                            ("candidate_threes", f"lines_week{week}_3s.csv", "threes-split candidate snapshot")):
+                            ("candidate_threes", f"lines_week{week}_3s.csv", "threes-split candidate snapshot"),
+                            # owner 2026-12-21 (card "Shadow candidate now"): the usage-share candidate (usage_line.py), graded on points
+                            ("candidate_usage", f"lines_week{week}_usg.csv", "usage-share candidate snapshot")):
         p = os.path.join(snapshots, name)
         out[key] = grade_lines(_lines(p), games) if os.path.exists(p) else dict(note=f"no {what} recorded before this week")
     return out
@@ -250,6 +252,14 @@ def render(rec):
         L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("tpm", {})) for x in ("in_season", "candidate_threes")) + " |")
     L += ["", "Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate replaces nothing until its MAE on threes "
           "made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word."]
+    L += ["", "## Player lines: points per game, usage-share candidate (projected / actual, bias, MAE, rank correlation)", "",
+          "| week | players | in-season | bias | MAE | rank | usage-share candidate | bias | MAE | rank |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for k in sorted(rec["weeks"], key=int):
+        r = rec["weeks"][k]["lines"]
+        L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("pts", {})) for x in ("in_season", "candidate_usage")) + " |")
+    L += ["", "Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replaces nothing until its MAE on points "
+          "beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word."]
     L += ["", "## Availability: share of team games played, by the tier the simulator assumes", "",
           "| week | tier | assumed | played / team games | share |", "|---|---|---|---|---|"]
     for k in sorted(rec["weeks"], key=int):

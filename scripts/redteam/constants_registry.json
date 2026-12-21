@@ -799,6 +799,33 @@
    "status": "uncalibrated",
    "record": "report/after-reports/after-report-2026-11-12-punt-trending-threes.md",
    "decision": "D-TS-1 (owner 2026-11-12, card \"Split threes into attempts and %\"): the weekly accuracy card (report/accuracy.json, column candidate_threes) is the calibration — the candidate replaces nothing until its MAE on threes made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word"
+  },
+  {
+   "module": "usage_line",
+   "name": "HALF_LIFE",
+   "value": 5.0,
+   "role": "games over which the recency weight on a player's usage halves (the usage forecast of the candidate line); the minutes line's value, on the owner's card",
+   "status": "uncalibrated",
+   "record": "report/after-reports/after-report-2026-12-21-usage-line.md",
+   "decision": "D-US-1 (owner 2026-12-21, cards \"Shadow candidate now (Recommended)\" and \"Match minutes line (Recommended)\"): the weekly accuracy card (report/accuracy.json, column candidate_usage) is the calibration — the candidate replaces nothing until its MAE on points beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word"
+  },
+  {
+   "module": "usage_line",
+   "name": "PRIOR_GAMES",
+   "value": 3.0,
+   "role": "games the 2025-26 USG% is worth in the usage forecast; the blend's own points prior (season_lines.PRIOR_GAMES['PTS']) is the denominator's, read live; the minutes line's value, on the owner's card",
+   "status": "uncalibrated",
+   "record": "report/after-reports/after-report-2026-12-21-usage-line.md",
+   "decision": "D-US-1 (owner 2026-12-21, cards \"Shadow candidate now (Recommended)\" and \"Match minutes line (Recommended)\"): the weekly accuracy card (report/accuracy.json, column candidate_usage) is the calibration — the candidate replaces nothing until its MAE on points beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word"
+  },
+  {
+   "module": "usage_line",
+   "name": "MIN_PRIOR_MP",
+   "value": 250,
+   "role": "2025-26 minutes below which a player's prior USG% is not used (he keeps the live line)",
+   "status": "uncalibrated",
+   "record": "report/after-reports/after-report-2026-12-21-usage-line.md",
+   "decision": "D-US-1 (owner 2026-12-21, cards \"Shadow candidate now (Recommended)\" and \"Match minutes line (Recommended)\"): the weekly accuracy card (report/accuracy.json, column candidate_usage) is the calibration — the candidate replaces nothing until its MAE on points beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word"
   }
  ]
 }
