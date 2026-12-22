@@ -7,8 +7,8 @@ data/status/status_*.json (availability tiers with receipts), report/schedule/ga
 
 Sections: the owner's players with games; the lineup by the daily-fill rule; the waiver scan
 (co_gm.waiver_pairs, lifted from waiver_moves.py, against the league state; the top 3 pairs
-checked in the league simulator on the real schedule); streaming candidates by games left
-this week; title odds on the real schedule (the average of two seeded runs, the error stated).
+checked in the league simulator); streaming candidates by games left this week; title odds (the average of two
+seeded runs, the error stated). The simulator plays the league's real matchups with every NBA team at 3.5 games a week.
 
     python3 scripts/daily_brief.py --date 2026-10-21 [--seasons 10000]
 Writes report/briefs/brief_<date>.md and brief_<date>.json (the numbers behind the note).
@@ -112,6 +112,29 @@ def band_line(path=None, date=None, deck=None):
     note = SR.stale_note(SR.stale(sw, deck or CG.DECK))   # owner 2026-11-17: a band from another engine says so
     return ("Structural band (" + SR.describe(sw, path, as_of=date) + ", deck " + str(sw.get("engine_commit", "?"))
             + (f"; {note}" if note else "") + "): " + ("; ".join(parts) if parts else "no FRAGILE constant") + ".")
+
+
+# owner 2026-12-22 (card "Fix it now"): the brief said "real schedule", which reads as the real NBA schedule. The simulator
+# plays the league's real matchups, with every NBA team at arena.GAMES_PER_WEEK's 3.5 games a week (a player's
+# availability comes on top); test_daily_brief holds the figure to the registry, so a changed simulator changes this label.
+SIM_BASIS = "real league matchups, every NBA team at 3.5 games a week"
+WEEK_PICKUP_POINTER = ("This scan prices swaps held all season. The best pickup for this week is on the week card (the WEEK MATCHUP "
+                       "line).")
+
+
+def title_heading():
+    return f"## Title odds ({SIM_BASIS})"
+
+
+def scan_head(n_pos, n_pairs, base_ecw, n_top, seasons, noise):
+    return (f"{n_pos} of {n_pairs} add/drop pairs raise expected weekly category wins if held all season (base {base_ecw:.3f}). "
+            f"Top {n_top} by weekly category wins, each checked in the simulator (avg of 2 runs × {seasons:,} seasons, "
+            f"{SIM_BASIS}; a title change within ±{noise:.1f} is inside sampling error):")
+
+
+def no_pair_line(n_pairs):
+    """Until 2026-12-22 this ended "Stand pat.", on four mornings whose week card held a swap worth +0.22 to +0.52 that week."""
+    return f"No add/drop pair raises expected weekly category wins if held all season ({n_pairs} scored): no one to add and keep."
 
 
 def odds_line(a, b, n):
@@ -430,7 +453,7 @@ def main():
         if len(top) == 3:
             break
 
-    # 5. title odds (and the waiver check) on the real schedule
+    # 5. title odds (and the waiver check): SIM_BASIS
     work = tempfile.mkdtemp()
     sims = {s: CG.run_league_sim(ros, s, a.seasons, work) for s in SEEDS}
     base = {s: sims[s]["teams"][str(CG.OWNER_SEAT)] for s in SEEDS}
@@ -521,9 +544,7 @@ def main():
     if "halt" in gate:
         L.append(f"**HALT** — {gate['halt']}. No pairs and no streaming list today: the scan never runs on the pool unchecked.")
     elif top:
-        L.append(f"{len(pos)} of {len(pairs)} add/drop pairs raise expected weekly category wins (base {base_ecw:.3f}). "
-                 f"Top {len(top)} by weekly category wins, each checked in the simulator (avg of 2 runs × {a.seasons:,} seasons, "
-                 f"real schedule; a title change within ±{read['noise']:.1f} is inside sampling error):")
+        L.append(scan_head(len(pos), len(pairs), base_ecw, len(top), a.seasons, read["noise"]))
         L += [f"- Add **{x['add']}** ({x['add_team']}), drop {x['drop']}: {x['d_ecw']:+.3f} cats/week; "
               f"title {x['title']:.1f}% ({x['d_title']:+.1f})" + read_note(read, i)
               + (f" — {add_flag(x['add_status'])}, check before claiming" if x.get("add_status") else "")
@@ -531,8 +552,9 @@ def main():
               for i, x in enumerate(top)]
         L += read_lines(read)
     else:
-        L.append(f"No add/drop pair raises expected weekly category wins ({len(pairs)} scored). Stand pat.")
+        L.append(no_pair_line(len(pairs)))
     if "halt" not in gate:
+        L.append(WEEK_PICKUP_POINTER)
         srcs = " and ".join(k.upper() if k == "espn" else "Yahoo" for k, v in gate["sources"].items() if v)
         miss = [("Yahoo's available list" if k == "yahoo" else "ESPN's injury feed") for k, v in gate["sources"].items() if not v]
         L.append(f"Status from {srcs}" + (f" ({', '.join(miss)} not read today)" if miss else "") + "."
@@ -551,7 +573,7 @@ def main():
           + f", {r['value_per_game']:+.2f} per game"
           + (f" — {waiver_note(r['player'], winfo)}" if waiver_note(r["player"], winfo) else "") for r in stream] or ["- none"]
     L += role_watch_md(rw)
-    L += ["", "## Title odds (real schedule)", "", f"- Title: {odds_line(base[SEEDS[0]]['champ'], base[SEEDS[1]]['champ'], a.seasons)}{il_beside(ilr)}",
+    L += ["", title_heading(), "", f"- Title: {odds_line(base[SEEDS[0]]['champ'], base[SEEDS[1]]['champ'], a.seasons)}{il_beside(ilr)}",
           f"- Playoffs: {(base[SEEDS[0]]['playoff'] + base[SEEDS[1]]['playoff']) / 2:.1f}%",
           f"- {band_line(date=a.date)}"] + method_md(method) + ([f"- {sim_absent_line(absent)}"] if absent else []) + (
           ["", "### If IL players return (scenario range)", ""] + ["- " + x if not x.startswith("- ") else x for x in ilr["lines"]] if ilr else []) + ["",

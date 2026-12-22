@@ -90,6 +90,12 @@ LINEUP_D_EXP = 0.05   # expected categories won this week that starting him toda
 FA_NOTICE_GAP = 1.0   # season value per game a free agent must beat my weakest non-IL player by
 FA_NOTICE_TOP = 3
 FA_NOTICE_D_EXP = 0.10  # expected categories this week the This Week table's best move must add to be named
+# owner 2026-12-22 (card "Fix it now"): the share of a swap's promised gain that came true, printed beside the promise.
+# Measured by replaying this card's formulas on weeks 2-6 and 8 for all 12 teams, scored on real box scores and lineups:
+# the day's best swap at FA_NOTICE_D_EXP or more delivered 0.47 of its promise (0.33 to 0.55 across eight ways of
+# choosing pickups). Display only: no ranking and no forecast reads it.
+# Record: report/after-reports/pickup-promise-2026-12-22/record.json
+PICKUP_DELIVERED = 0.5
 
 
 def _d(s):
@@ -605,6 +611,45 @@ def fa_notice(mine, fas, this_week_rows):
     return dict(rows=rows[:FA_NOTICE_TOP], this_week=top, gap=FA_NOTICE_GAP, d_exp=FA_NOTICE_D_EXP)
 
 
+def best_pickup(tw, adds):
+    """Owner 2026-12-22 (card "Fix it now"): the This Week table's best swap in one sentence, for the printed line the
+    morning report copies. From 11-02 to 12-22 the table held a swap worth FA_NOTICE_D_EXP or more on 46 of the 49
+    mornings it ranked any, and the morning report named that player on 9.
+      label   "keep" when the swap also raises the season column (season_d_ecw, at the two decimals printed), else "stream"
+      likely  the promised gain times PICKUP_DELIVERED
+      clears  the promised gain is at or over FA_NOTICE_D_EXP, the bar of the Today tab's notice
+    tw: pickups.this_week; adds: adds_this_week. Reads the scan's own first row; nothing is ranked or re-scored here."""
+    a, rows = adds or {}, (tw or {}).get("rows") or []
+    left = "pickups left not on record" if a.get("left") is None else f"{a['left']} of {a['limit']} pickups left"
+    out = dict(add=None, team=None, drop=None, timing=None, waiver_date=None, d_exp=None, likely=None, season_d_ecw=None,
+               label=None, clears=False)
+    who = ""
+    if rows:
+        r = rows[0]
+        s = None if r.get("season_d_ecw") is None else round(r["season_d_ecw"], 2) + 0.0      # + 0.0: never "-0.00"
+        out.update({k: r.get(k) for k in ("add", "team", "drop", "timing", "waiver_date", "d_exp", "season_d_ecw")},
+                   likely=r["d_exp"] * PICKUP_DELIVERED, label=None if s is None else "keep" if s > 0 else "stream",
+                   clears=r["d_exp"] >= FA_NOTICE_D_EXP)
+        flags = [r.get("team"), r.get("status"), r.get("missed") and f"sat out {r['missed']}"]
+        who = f"add {r['add']} ({', '.join(x for x in flags if x)}), drop {r['drop']}"
+    if a.get("left") == 0:
+        return dict(out, text=f"no pickups left ({a['used']} of {a['limit']} used)")
+    if not rows:
+        why = (tw or {}).get("status") or "no scan today"
+        return dict(out, text=("none, no free agent has a game left this week" if why == "ran" else f"not scored ({why})")
+                    + "; " + left)
+    if not out["clears"]:
+        near = int(r["d_exp"] * 100 + 1e-9) / 100      # cut, not rounded: a swap just under the bar never prints as on it
+        return dict(out, text=f"nothing at {FA_NOTICE_D_EXP:+.2f} categories or more this week (closest: {who}, {near:+.2f}); {left}")
+    when = {"same day": ", today before tip", "after tonight": ", after tonight's games",
+            "after waivers": f", on waivers until {r.get('waiver_date')}"}.get(r.get("timing"), "")
+    season = {"keep": f"keep, helps all season ({s:+.2f} categories a week)" if s is not None else "",
+              "stream": f"stream, this week only ({s:+.2f} categories a week if kept)" if s is not None else "",
+              None: "season effect not scored"}[out["label"]]
+    return dict(out, text=f"{who}{when}; {season}; promises {r['d_exp']:+.2f} categories this week, about "
+                          f"{out['likely']:+.2f} likely; {left}")
+
+
 def cat_values(t):
     return {"FG%": t["fgm"] / t["fga"] if t["fga"] else None, "FT%": t["ftm"] / t["fta"] if t["fta"] else None,
             "3PTM": t["tpm"], "PTS": t["pts"], "REB": t["reb"], "AST": t["ast"], "ST": t["stl"], "BLK": t["blk"],
@@ -1105,7 +1150,7 @@ def build(date, paths, capture=None):
         games=dict(me=games_block(me_td, me_rem, mine), opp=games_block(opp_td, opp_rem, theirs)),
         rebuild_rosters=dict(me={d: x["roster"] for d, x in me_td["days"].items()},
                              opp={d: x["roster"] for d, x in opp_td["days"].items()}),
-        pickups=pick, lineup_today=lineup_today, fa_notice=notice, unpooled_active=sorted(set(unpooled)), board=board,
+        pickups=pick, best_pickup=best_pickup(pick["this_week"], adds), lineup_today=lineup_today, fa_notice=notice, unpooled_active=sorted(set(unpooled)), board=board,
         method=dict(
             to_date=("Yahoo's week totals (get_matchups through Flaim, the morning pull); the box-score rebuild is the "
                      "cross-check" if src["source"] == "yahoo" else
@@ -1195,9 +1240,8 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False); f.write("\n")
     p, pk = rec["projected"], rec["pickups"]
-    pick = (f"pickups ran (drop {pk['drop']['player']}, {pk['pool_size']} free agents scored from the "
-            f"{'Yahoo list' if pk['pool']['source'] == 'yahoo' else 'kit pool'})" if pk["status"] == "ran"
-            else "pickups: no finished low-value player")
+    pick = (f"best pickup: {rec['best_pickup']['text']} ({pk['this_week']['pool_size']} free agents scored from the "
+            f"{'Yahoo list' if pk['pool']['source'] == 'yahoo' else 'kit pool'})")
     src = rec["to_date_source"]
     tds = ("to date from Yahoo (" + ("rebuild agrees" if src["rebuild_agrees"] else
                                      f"rebuild differs on {len(src['differences'])} stat(s)") + ")"
