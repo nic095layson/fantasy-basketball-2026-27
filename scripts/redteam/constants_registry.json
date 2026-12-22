@@ -808,8 +808,17 @@
    "status": "uncalibrated",
    "record": "owner pick 2026-12-15 (\"Fail under 10 rows\", D-HO-2); basis: the 104 status files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42), and all 105 through 12-15 pass at 10; a gate, not read by the simulator, so no title band",
    "decision": "D-HO-2 (re-set if a real league day carries fewer than 10 flagged rows)"
-   },
-   {
+  },
+  {
+   "module": "status_feed",
+   "name": "MIN_ROSTER",
+   "value": 12,
+   "role": "the roster read's floor: a team with fewer players halts the pull (a partly read roster offers its missing players as free agents)",
+   "status": "uncalibrated",
+   "record": "system check 2026-12-22, finding 1; basis: 111 Yahoo pulls on season/daily, 10-22 to 12-21, hold 13 to 15 players a team; a gate, not read by the simulator, so no title band",
+   "decision": "D-RF-1 (owner 2026-12-22, \"Build both fixes\"); re-set if a real team carries fewer than 12 players"
+  },
+  {
    "module": "usage_line",
    "name": "HALF_LIFE",
    "value": 5.0,

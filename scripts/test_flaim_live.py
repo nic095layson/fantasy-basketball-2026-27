@@ -14,6 +14,7 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import flaim_live as FL  # noqa: E402
+import status_feed  # noqa: E402
 
 KEY = FL.LEAGUE_KEY
 
@@ -74,7 +75,8 @@ def line(ts, payload):
 def twelve(ts, letters=None):
     letters = letters or {}
     return "".join(line(ts, roster(i, f"Team {i}", [(f"P{i}a", "BOS", "PG,SG", "PG", letters.get(i)),
-                                                      (f"P{i}b", "DEN", "C", "IL", "O")])) for i in range(1, 13))
+                                                      (f"P{i}b", "DEN", "C", "IL", "O")]
+                                    + [(f"P{i}-{j}", "MIA", "SF", "BN", None) for j in range(12)])) for i in range(1, 13))
 
 
 class Extract(unittest.TestCase):
@@ -213,6 +215,28 @@ class Extract(unittest.TestCase):
         pull = FL.extract_pull(self.write(twelve("2026-10-22T12:55:00Z", letters={4: "ZZZ"})))
         with self.assertRaisesRegex(FL.PullError, "ZZZ"):
             FL.check_pull(pull)
+
+
+class RosterFloor(unittest.TestCase):
+    """Owner 2026-12-22 ("Build both fixes", system check finding 1): the pull was judged by its team count alone, so a
+    rival cut to nine players passed every step and the brief offered his rostered stars as free agents."""
+    def pull(self, size=14):
+        return {"rosters": {f"{KEY}.t.{i}": roster(i, f"Team {i}", [(f"P{i}-{j}", "BOS", "PG", "BN", None) for j in range(size)])["data"]
+                            for i in range(1, 13)}}
+
+    def test_twelve_full_rosters_pass(self):
+        FL.check_pull(self.pull()); FL.check_pull(self.pull(status_feed.MIN_ROSTER))
+
+    def test_a_short_roster_halts_and_is_named(self):
+        for keep in (0, 9, status_feed.MIN_ROSTER - 1):
+            p = self.pull(); p["rosters"][f"{KEY}.t.3"]["players"] = p["rosters"][f"{KEY}.t.3"]["players"][:keep]
+            with self.assertRaisesRegex(FL.PullError, f"Team 3 has {keep} player"):
+                FL.check_pull(p)
+
+    def test_one_player_on_two_teams_halts_and_is_named(self):
+        p = self.pull(); p["rosters"][f"{KEY}.t.5"]["players"].append(dict(p["rosters"][f"{KEY}.t.2"]["players"][0]))
+        with self.assertRaisesRegex(FL.PullError, "P2-0 is on Team 2 and Team 5"):
+            FL.check_pull(p)
 
 
 class Rows(unittest.TestCase):
