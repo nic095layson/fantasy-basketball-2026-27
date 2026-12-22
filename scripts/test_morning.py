@@ -146,6 +146,17 @@ class MondaySweep(unittest.TestCase):
 class SundayForecasts(unittest.TestCase):
     """Owner 2026-10-27 (the weekly accuracy card): on the Sunday before a week, the morning records next week's
     forecasts (the owner's matchup and every matchup) and snapshots the season lines they rest on; non-fatal."""
+    def test_a_two_week_matchup_records_the_next_week_on_its_last_day_only(self):
+        # owner 2026-12-22 (council on the forecasting steps, step 4): on 2026-12-06, the middle Sunday of week 7, the
+        # morning recorded week 8 eight days early and the append-only ledger kept those rosters. Week 17 ends 2027-02-28,
+        # the day before week 18, the fantasy playoffs.
+        def wk(d):
+            st = [s for s in M.steps(d) if s["name"] == "next week forecasts"]
+            return st[0]["cmd"][st[0]["cmd"].index("--week") + 1] if st else None
+        self.assertIsNone(wk("2026-12-06")); self.assertEqual(wk("2026-12-13"), "8")
+        self.assertIsNone(wk("2027-02-21")); self.assertEqual(wk("2027-02-28"), "18")
+        self.assertEqual(wk("2026-12-20"), "9"); self.assertIsNone(wk("2026-12-19"))
+
     def test_a_sunday_records_next_weeks_forecasts(self):
         st = next((s for s in M.steps("2026-11-01") if s["name"] == "next week forecasts"), None)
         self.assertIsNotNone(st)
