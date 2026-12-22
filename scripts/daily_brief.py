@@ -313,7 +313,7 @@ def unpooled_line(state, by=None):
 
 
 def not_rated_line(date, season_dir=SEASON_DIR):
-    """Owner 2026-12-22 ("Full fix now"): who was rated automatically this morning, and who on Yahoo's list or playing
+    """Owner 2026-12-22 ("Full fix now"): how many were rated automatically this morning, and who on Yahoo's list or playing
     regular minutes still has no line, by name with the reason. None when the day's season-lines record has neither."""
     try:
         with open(os.path.join(season_dir, f"season_lines_{date}.json"), encoding="utf-8") as f:
@@ -324,7 +324,7 @@ def not_rated_line(date, season_dir=SEASON_DIR):
     if miss:
         parts.append(f"**Not rated ({len(miss)}):** " + "; ".join(f"{x['player']} ({x['team']}, {x['reason']})" for x in miss) + ".")
     if auto:
-        parts.append(f"Available and rated automatically ({len(auto)}): " + ", ".join(f"{x['player']} ({x['team']})" for x in auto) + ".")
+        parts.append(f"Available players rated automatically: {len(auto)} (names in data/season/season_lines_{date}.json).")
     return " ".join(parts) or None
 
 

@@ -355,7 +355,7 @@ class PoolCoverage(unittest.TestCase):
                        not_rated=[dict(player="Two Gamer", team="BOS", games=2, reason="2 games, needs 3")])
             p = os.path.join(d, "season_lines_2026-12-23.json"); json.dump(rec, open(p, "w"))
             self.assertEqual(DB.not_rated_line("2026-12-23", d), "**Not rated (1):** Two Gamer (BOS, 2 games, needs 3). "
-                                                                "Available and rated automatically (1): Bennett Stirtz (OKC).")
+                                                                "Available players rated automatically: 1 (names in data/season/season_lines_2026-12-23.json).")
             json.dump({}, open(p, "w")); self.assertIsNone(DB.not_rated_line("2026-12-23", d))
 
 
