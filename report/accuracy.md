@@ -32,6 +32,21 @@ Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces n
 
 Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate replaces nothing until its MAE on threes made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word.
 
+## Player lines: points per game, usage-share candidate (projected / actual, bias, MAE, rank correlation)
+
+| week | players | in-season | bias | MAE | rank | usage-share candidate | bias | MAE | rank |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 261 | no snapshot | | |  | no snapshot | | |  |
+| 2 | 252 | 12.89 / 11.86 | 8.7% | 3.46 | 0.79 | no snapshot | | |  |
+| 3 | 255 | 12.61 / 11.55 | 9.1% | 3.39 | 0.79 | no snapshot | | |  |
+| 4 | 240 | 12.62 / 12.41 | 1.7% | 3.21 | 0.77 | no snapshot | | |  |
+| 5 | 242 | 12.17 / 12.06 | 0.9% | 3.18 | 0.81 | no snapshot | | |  |
+| 6 | 238 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 | no snapshot | | |  |
+| 7 | 255 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 | no snapshot | | |  |
+| 8 | 246 | 12.27 / 12.19 | 0.6% | 3.05 | 0.85 | no snapshot | | |  |
+
+Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replaces nothing until its MAE on points beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word.
+
 ## Availability: share of team games played, by the tier the simulator assumes
 
 | week | tier | assumed | played / team games | share |

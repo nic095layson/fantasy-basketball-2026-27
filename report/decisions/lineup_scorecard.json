@@ -1,17 +1,17 @@
 {
- "as_of": "2026-12-20",
- "days": 45,
+ "as_of": "2026-12-21",
+ "days": 46,
  "days_agreed": 41,
- "days_graded": 4,
+ "days_graded": 5,
  "days_no_brief": 0,
- "pairs": 6,
- "pairs_with_lineup": 6,
- "start_followed": 4,
+ "pairs": 7,
+ "pairs_with_lineup": 7,
+ "start_followed": 5,
  "sit_followed": 1,
  "both_followed": 1,
  "night_kit": 0,
  "night_against": 3,
- "night_no_grade": 3,
+ "night_no_grade": 4,
  "night_no_box": 0,
  "gap_sum_followed": 7.0,
  "gap_sum_ignored": 6.29,
@@ -349,6 +349,23 @@
    "status": "agreed",
    "lineup_record": true,
    "pairs": []
+  },
+  {
+   "date": "2026-12-21",
+   "status": "graded",
+   "lineup_record": true,
+   "pairs": [
+    {
+     "start": "Jaden McDaniels",
+     "sit": "Neemias Queta",
+     "kind": "empty",
+     "gap": null,
+     "start_followed": true,
+     "sit_followed": false,
+     "night": "no grade",
+     "z_gap": null
+    }
+   ]
   }
  ],
  "method": {
@@ -357,6 +374,6 @@
   "night": "start's box-line z minus the sit's, hoops.zscores over the day's box lines (engine rule)",
   "caveat": "the night is the outcome, not a verdict: per-game z noise sd 3.65 vs a 0.5 line (red team, decision_grade.py)"
  },
- "start_followed_rate": 0.667,
- "sit_followed_rate": 0.167
+ "start_followed_rate": 0.714,
+ "sit_followed_rate": 0.143
 }
