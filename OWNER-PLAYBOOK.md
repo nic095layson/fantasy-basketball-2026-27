@@ -63,6 +63,13 @@ struck through, so the history reads.
   can choose to bench all players that have games if you wish" (2026-12-13). *(session reading)* The BN count caps
   bench slots, not who may sit: an active slot can be left without a player who has a game (corrections-log row
   2026-12-13).
+- Last-day pickups count even in a losing week (the session's lesson, added at his word: "Add that lesson to the
+  playbook", 2026-12-21). *(session reading)* The league scores every category, so 3-6 beats 2-7. On 2026-12-20 the
+  session advised Goodwin for Harris and Sheppard for Gillespie, both drops being out; neither pickup was made and
+  week 8 ended 2-7. With both started it ends 3-6: assists, lost by one (145 to 146), go to 150, and either player
+  alone flips them. On the last day, look for categories within one player's reach, not only at the chance to win the
+  week, and weigh the gain against what the dropped player is worth for the rest of the season (decision log
+  S-2026-12-20-02).
 
 ## 4. Core players
 
@@ -124,3 +131,16 @@ the week are proposed as additions to this file in that report and enter it thro
 - *(session framing, adopted by the owner 2026-11-18)* This season is the measuring season: its graded weeks turn
   hand-set constants into measured ones, which feed the season-end calibration (scheduled 2027-03-22) and the 2027-28
   Draft Deck; every feature held back keeps that record clean.
+
+## 10. The whole picture, not only the arithmetic
+
+- "I appreciate all the arithmetic that you are sharing, but you also need to expand your perspective to have a
+  wholistic, complete picture angle for future seasons" (2026-12-18, card answer "Harris for Gillespie").
+- *(dated example, 2026-12-18)* Collin Gillespie (out) or PJ Washington for Tobias Harris: the kit's team model rated
+  Gillespie and PJ as tied (season cost +0.483 v +0.475), and the board ranked PJ lower. The tiebreaker was a role
+  read the model does not hold: the Suns had just acquired Dejounte Murray, a guard who would take Gillespie's
+  minutes, and Harris had played only 2 games (15 and 22 minutes). The owner chose Harris for Gillespie.
+- What entered the system (council verdict 4-1, card "Labels and horizons (Recommended)", 2026-12-18): the "Best adds
+  this week" table labels a name that has played fewer than 8 games this season or whose last-5 minutes are 20% or
+  more off his season average (both thresholds hand-set, not fitted), beside the season column that table already
+  shows. Ranking drops by team fit was not built: on the 12-18 roster it left the bottom six in the board's order.

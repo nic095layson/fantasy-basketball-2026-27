@@ -140,6 +140,43 @@ def played(rec, names=None):
     return out
 
 
+# Owner 2026-12-18 (council verdict 4-1, card "Labels and horizons"): a move's add or drop is labelled when his line
+# rests on few games this season or his minutes have moved. Display only: no projection reads these. Both thresholds
+# are hand-set (stated to the owner before the first run), not fitted.
+FORM_THIN_GAMES = 8   # fewer games than this this season: the line is not yet proven
+FORM_TREND = 0.20     # last-5 minutes this far above or below the season average: a trend
+
+
+def form_label(mins):
+    """mins: a player's minutes, game by game in date order. {kind: thin, games} under FORM_THIN_GAMES games;
+    {kind: falling | rising, games, last5, season} when the last five games' average is FORM_TREND or more off the
+    season's; None otherwise."""
+    n = len(mins)
+    if n < FORM_THIN_GAMES:
+        return dict(kind="thin", games=n)
+    season, last = sum(mins) / n, sum(mins[-5:]) / 5
+    if season and abs(last / season - 1) >= FORM_TREND:
+        return dict(kind="rising" if last > season else "falling", games=n, last5=round(last, 1), season=round(season, 1))
+    return None
+
+
+def minutes_form(actuals_dir, before, names):
+    """{name: form_label} for each name, from every regular-season box score in actuals_dir dated before `before`
+    (the run's own day is not yet played), read under the card's spelling; a DNP is not a game."""
+    index, mins = BP.name_index(names), {}
+    for f in sorted(os.listdir(actuals_dir)) if os.path.isdir(actuals_dir) else []:
+        if not f.endswith(".json") or f[:-5] >= before:
+            continue
+        with open(os.path.join(actuals_dir, f), encoding="utf-8") as fh:
+            rec = json.load(fh)
+        regular = {g["espn_id"] for g in rec.get("games", []) if g.get("season_type") == 2}
+        for p in rec.get("players", []):
+            n = _card_name(p, index)
+            if n and not p.get("dnp") and p.get("game") in regular and p.get("min") is not None:
+                mins.setdefault(n, []).append(p["min"])
+    return {n: form_label(mins.get(n, [])) for n in names}
+
+
 def _fill(players):
     """co_gm.daily_lineup over dicts with player, positions, value, availability: (counted names, benched names)."""
     lineup, bench = CG.daily_lineup(players)
@@ -645,7 +682,7 @@ def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKU
     return out[:n]
 
 
-def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date, avail, lines):
+def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date, avail, lines, actuals_dir=None):
     """M8 on the morning's roster and pool: every free agent scored, best first, each with the season cost of his drop
     (co_gm.waiver_pairs' measure: expected weekly categories against the other eleven teams, season CV)."""
     drops = swap_candidates(by_value) if by_value else []
@@ -663,7 +700,9 @@ def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, d
     for r in rows:
         swapped = [x for x in mine if x["player"] != r["drop"]] + [by[r["add"]]]
         r["season_d_ecw"] = round(CG.pwins(CG.arena.team_week_model(swapped, cv), opp) - base, 4)
-    return dict(status="ran", drops=drops, rows=rows, no_games=no_games, pool_size=len(fas),
+    names = sorted({r["add"] for r in rows} | {r["drop"] for r in rows})
+    form = {n: f for n, f in minutes_form(actuals_dir, date, names).items() if f} if actuals_dir else {}
+    return dict(status="ran", drops=drops, rows=rows, no_games=no_games, pool_size=len(fas), form=form,
                 drop_alone={d: round(x, 4) for d, x in
                             scan_drop_alone(me_now, opp_now, opp_rem, by_value, drops, sched, date, avail, lines).items()})
 
@@ -1016,7 +1055,7 @@ def build(date, paths, capture=None):
         capture.update(mine=by_value, fas=fas, sched=sched, avail=dict(avail, **fa_avail), lines=lines, me_now=me_now,
                        opp_now=opp_now, opp_rem=opp_rem)
     pick["this_week"] = this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date,
-                                        dict(avail, **fa_avail), lines)
+                                        dict(avail, **fa_avail), lines, paths.get("actuals"))
 
     # today's lineup (owner 2026-10-22, the 3 PM check): Yahoo's slots against the best fill of today's games
     slot = {p["player"]: p["slot"] for p in me_t["players"]}
