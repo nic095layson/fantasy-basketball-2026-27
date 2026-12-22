@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-22T12:41:12Z",
-   "pull_file": "data/source/flaim/pull_2026-12-22.json",
-   "pull_sha256": "541913874b79265f85b3590556e53ff0eb1c6ed62a1332bc9407766ce4a576b5",
+   "since": "2026-12-22T23:03:34Z",
+   "pull_file": "data/source/flaim/pull_2026-12-22_pm.json",
+   "pull_sha256": "e12c1a42eaaf97678081ecb2fa55f06519632d8565b05669c544f9f835f115ff",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-22.transcribed.csv",
-   "sha256": "531a5a68f0da556368fb7bc154c4ab33985e8204d72619320add7e76d9aa2ac5",
+   "file": "data/source/flaim/rosters_2026-12-22_pm.transcribed.csv",
+   "sha256": "80d538c59a551a5c443c55cc1fcb1d9c78b6cd4f524fdfde8655159718618422",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -20,12 +20,28 @@
  "unpooled_il": {},
  "unpooled": [
   {
+   "player": "Kenrich Williams",
+   "fantasy_team": "ANONG NANGIANNIS?!",
+   "seat": 5,
+   "slot": "C",
+   "nba_team": "OKC",
+   "status": null
+  },
+  {
+   "player": "Morez Johnson Jr.",
+   "fantasy_team": "Thompson Telepathy",
+   "seat": 12,
+   "slot": "F",
+   "nba_team": "DAL",
+   "status": null
+  },
+  {
    "player": "Charles Bassey",
    "fantasy_team": "Podz save the league",
    "seat": 9,
    "slot": "C",
    "nba_team": "GSW",
-   "status": null
+   "status": "P"
   },
   {
    "player": "Matisse Thybulle",
@@ -220,7 +236,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     }
    ],
    "empty_slots": [],
@@ -316,23 +332,22 @@
      "status": null
     },
     {
-     "player": "Bam Adebayo",
-     "yahoo_name": "Bam Adebayo",
-     "slot": "C",
-     "yahoo_nba_team": "MIA",
-     "pool_team": "MIA",
-     "positions": [
-      "PF",
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Zach Edey",
      "yahoo_name": "Zach Edey",
      "slot": "C",
      "yahoo_nba_team": "MEM",
      "pool_team": "MEM",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Daniel Gafford",
+     "yahoo_name": "Daniel Gafford",
+     "slot": "C",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
      "positions": [
       "C"
      ],
@@ -363,6 +378,18 @@
      "status": "O"
     },
     {
+     "player": "Bam Adebayo",
+     "yahoo_name": "Bam Adebayo",
+     "slot": "BN",
+     "yahoo_nba_team": "MIA",
+     "pool_team": "MIA",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "Tari Eason",
      "yahoo_name": "Tari Eason",
      "slot": "BN",
@@ -373,7 +400,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Fred VanVleet",
@@ -383,17 +410,6 @@
      "pool_team": "HOU",
      "positions": [
       "PG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Daniel Gafford",
-     "yahoo_name": "Daniel Gafford",
-     "slot": "BN",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
-     "positions": [
-      "C"
      ],
      "status": null
     },
@@ -444,7 +460,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "D"
     },
     {
      "player": "Michael Porter Jr.",
@@ -527,7 +543,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Darius Garland",
@@ -538,7 +554,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "P"
     },
     {
      "player": "Josh Giddey",
@@ -644,7 +660,7 @@
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Andrew Nembhard",
@@ -846,16 +862,16 @@
      "status": null
     },
     {
-     "player": "Trey Murphy III",
-     "yahoo_name": "Trey Murphy III",
+     "player": "Ayo Dosunmu",
+     "yahoo_name": "Ayo Dosunmu",
      "slot": "SG",
-     "yahoo_nba_team": "BKN",
-     "pool_team": "NOP",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
      "positions": [
-      "SG",
-      "SF"
+      "PG",
+      "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Jamal Murray",
@@ -905,17 +921,6 @@
      "status": null
     },
     {
-     "player": "Rudy Gobert",
-     "yahoo_name": "Rudy Gobert",
-     "slot": "C",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
-     "positions": [
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Alex Sarr",
      "yahoo_name": "Alex Sarr",
      "slot": "C",
@@ -927,28 +932,27 @@
      "status": null
     },
     {
-     "player": "Ayo Dosunmu",
-     "yahoo_name": "Ayo Dosunmu",
+     "player": "Terrence Shannon Jr",
+     "yahoo_name": "Terrence Shannon Jr.",
      "slot": "UTIL",
      "yahoo_nba_team": "MIN",
      "pool_team": "MIN",
      "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF"
      ],
      "status": null
     },
     {
-     "player": "Landry Shamet",
-     "yahoo_name": "Landry Shamet",
+     "player": "Rudy Gobert",
+     "yahoo_name": "Rudy Gobert",
      "slot": "UTIL",
-     "yahoo_nba_team": "NYK",
-     "pool_team": "NYK",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
      "positions": [
-      "SG",
-      "SF"
+      "C"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Toumani Camara",
@@ -986,11 +990,11 @@
      "status": null
     },
     {
-     "player": "Terrence Shannon Jr",
-     "yahoo_name": "Terrence Shannon Jr.",
+     "player": "Trey Murphy III",
+     "yahoo_name": "Trey Murphy III",
      "slot": "IL",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
+     "yahoo_nba_team": "BKN",
+     "pool_team": "NOP",
      "positions": [
       "SG",
       "SF"
@@ -1011,12 +1015,22 @@
    ],
    "empty_slots": [],
    "unpooled_il": [],
-   "unpooled": [],
+   "unpooled": [
+    {
+     "player": "Kenrich Williams",
+     "slot": "C",
+     "nba_team": "OKC",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    }
+   ],
    "seat": 5,
    "manager": "Kyle",
    "draft_overlap": 11,
    "added_since_draft": [
-    "Landry Shamet",
     "Mitchell Robinson",
     "Sam Merrill",
     "Terrence Shannon Jr"
@@ -1088,7 +1102,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Naz Reid",
@@ -1122,7 +1136,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Mikel Brown Jr.",
@@ -1133,7 +1147,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Cedric Coward",
@@ -1267,11 +1281,11 @@
      "status": null
     },
     {
-     "player": "Jerami Grant",
-     "yahoo_name": "Jerami Grant",
+     "player": "De'Andre Hunter",
+     "yahoo_name": "De'Andre Hunter",
      "slot": "SF",
-     "yahoo_nba_team": "MEM",
-     "pool_team": "MEM",
+     "yahoo_nba_team": "SAC",
+     "pool_team": "SAC",
      "positions": [
       "SF",
       "PF"
@@ -1292,18 +1306,6 @@
      "status": null
     },
     {
-     "player": "De'Andre Hunter",
-     "yahoo_name": "De'Andre Hunter",
-     "slot": "F",
-     "yahoo_nba_team": "SAC",
-     "pool_team": "SAC",
-     "positions": [
-      "SF",
-      "PF"
-     ],
-     "status": null
-    },
-    {
      "player": "Day'Ron Sharpe",
      "yahoo_name": "Day'Ron Sharpe",
      "slot": "C",
@@ -1312,7 +1314,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Domantas Sabonis",
@@ -1370,7 +1372,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Amen Thompson",
@@ -1411,14 +1413,23 @@
    ],
    "empty_slots": [],
    "unpooled_il": [],
-   "unpooled": [],
+   "unpooled": [
+    {
+     "player": "Morez Johnson Jr.",
+     "slot": "F",
+     "nba_team": "DAL",
+     "positions": [
+      "PF"
+     ],
+     "status": null
+    }
+   ],
    "seat": 12,
    "manager": "Hegi",
    "draft_overlap": 10,
    "added_since_draft": [
     "De'Andre Hunter",
     "Isaiah Joe",
-    "Jerami Grant",
     "Myles Turner",
     "Wendell Carter Jr."
    ],
@@ -1588,7 +1599,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "P"
     }
    ],
    "seat": 9,
@@ -1693,6 +1704,18 @@
      "status": null
     },
     {
+     "player": "Cameron Boozer",
+     "yahoo_name": "Cameron Boozer",
+     "slot": "C",
+     "yahoo_nba_team": "MEM",
+     "pool_team": "MEM",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "Dillon Brooks",
      "yahoo_name": "Dillon Brooks",
      "slot": "UTIL",
@@ -1702,7 +1725,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Victor Wembanyama",
@@ -1713,7 +1736,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Ryan Rollins",
@@ -1747,18 +1770,6 @@
      "positions": [
       "SG",
       "SF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Cameron Boozer",
-     "yahoo_name": "Cameron Boozer",
-     "slot": "BN",
-     "yahoo_nba_team": "MEM",
-     "pool_team": "MEM",
-     "positions": [
-      "PF",
-      "C"
      ],
      "status": null
     },
@@ -1827,7 +1838,7 @@
       "SG",
       "SF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Darius Acuff Jr.",
@@ -1850,7 +1861,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "PJ Washington",
@@ -2084,7 +2095,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "John Collins",
@@ -2096,7 +2107,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Kel'el Ware",
@@ -2367,7 +2378,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
     }
    ],
    "empty_slots": [],
