@@ -154,6 +154,9 @@ def check_pull(pull):
     if unknown:
         raise PullError("Yahoo status letter(s) the kit does not tier: "
                         + "; ".join(f"{s} on {n} ({t})" for s, n, t in unknown) + " — add to status_feed.TIERS on the record, do not guess")
+    faults = status_feed.roster_faults({r.get("teamName"): [p.get("name") for p in r["players"]] for r in pull["rosters"].values()})
+    if faults:
+        raise PullError("roster check: " + "; ".join(faults))
 
 
 def to_rows(pull):
