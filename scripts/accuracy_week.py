@@ -73,15 +73,29 @@ def grade_lines(lines, games, min_games=MIN_GAMES):
     return out
 
 
-def grade_availability(tier, team, played, team_games):
-    """tier {name: assumed availability}; team {name: NBA team}; played {name: games}; team_games {team: games}."""
+# D-AV-1 (owner 2026-12-15, "Re-fit to measured, Monday"): healthy moves to 0.75, the value risk carried before
+# 2026-11-16, so a row keyed by value alone no longer says its tier. Each row names its tier as its week's engine
+# assigns it. The same day's "Set to 0.75, = healthy" puts healthy and mild both at 0.75, so from week 10 each row is
+# keyed by the tier NAME the engine gives the player (arena.weekly_tier), never by the value.
+
+
+def tier_names(arena, lines):
+    """{player: tier name} from the live engine's arena.weekly_tier."""
+    return {n: arena.weekly_tier(p) for n, p in lines.items()}
+
+
+def grade_availability(tier, team, played, team_games, names=None):
+    """tier {name: assumed availability}; team {name: NBA team}; played {name: games}; team_games {team: games};
+    names {player: tier name} (tier_names): with it each row is keyed by its tier name and carries "tier"; without it,
+    keyed by the assumed value as "0.00" (weeks 1-9)."""
     out = {}
     for n, t in tier.items():
         tg = team_games.get(team.get(n), 0)
         if not tg:
             continue
-        k = f"{t:.2f}"
-        r = out.setdefault(k, dict(assumed=round(t, 2), played=0, team_games=0, share=0.0))
+        k = names[n] if names else f"{t:.2f}"
+        r = out.setdefault(k, dict(assumed=round(t, 2), played=0, team_games=0, share=0.0,
+                                   **({"tier": k} if names else {})))
         r["played"] += played.get(n, 0); r["team_games"] += tg
     for r in out.values():
         r["share"] = r["played"] / r["team_games"]
@@ -186,7 +200,7 @@ def run(week, actuals=ACTUALS, out=OUT, frozen=FROZEN, weeks_dir=WEEKS, ledger=L
     import arena
     tier = {n: arena.weekly_availability(p) for n, p in flines.items()}
     row["availability"] = grade_availability(tier, {n: p["team"] for n, p in flines.items()},
-                                             {n: len(g) for n, g in games.items()}, team_games)
+                                             {n: len(g) for n, g in games.items()}, team_games, names=tier_names(arena, flines))
     led = json.load(open(ledger, encoding="utf-8")) if os.path.exists(ledger) else {"weeks": {}}
     dl = json.load(open(daily, encoding="utf-8")) if os.path.exists(daily) else {"weeks": {}}
     w = led["weeks"].get(str(week)) or {}

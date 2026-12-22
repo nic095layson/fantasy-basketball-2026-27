@@ -1682,7 +1682,7 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     const f2=(x)=>x==null?"–":x.toFixed(2), f3=(x)=>x==null?"–":x.toFixed(3), pc=(x)=>x==null?"–":x.toFixed(1)+"%";
     const card=h("div",{class:"card"},h("h2",{},"How close were our player projections?"),
       noteMore("Each finished week, every player with 2+ games is checked against what he actually did.",
-        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers: 0.88 healthy, 0.79 minor knock (mild), 0.75 injury risk, 0.00 out. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
+        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers (from week 10): 0.75 healthy, 0.75 minor knock (mild), 0.59 injury risk, 0.00 out or recovery. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
     if(!wks.length){ card.append(h("div",{class:"zero"},absentWhy("accuracy","accuracy.json")||"No week graded yet — the card fills at Monday's intake.")); p.append(card); return; }
     const cols=[["preseason","Draft-day line"],["in_season","Current line"],["candidate_minutes","Test line (minutes trend)"]];
     const L=(w,k)=>{ const l=(w.lines||{})[k]; return l&&l.cats&&l.cats.pts? l.cats.pts : null; };
@@ -1695,7 +1695,10 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     card.append(h("h3",{},"Points per game: projected / actual"),h("div",{class:"tablebox"},lt),
       noteMore("The test line was more accurate on PTS, REB and AST in weeks 2, 3 and 4; since 2026-11-16 the current line uses it for those three.",
         "Switch rule D-ML-1 (pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2-4; switched on PTS, REB and AST 2026-11-16 (owner: \"Switch now\")."));
+    // D-AV-1 (owner 2026-12-15): a row that names its tier is grouped by the name; healthy is 0.75 from week 10, the
+    // value risk had in weeks 1-3, so the value map below is for the rows of weeks 1-9 only
     const TIER={"0.80":"Healthy","0.88":"Healthy","0.79":"Minor knock","0.65":"Injury risk","0.75":"Injury risk","0.0":"Out","0.00":"Out","0":"Out"}, tierName=(t)=>TIER[t]||TIER[String(Number(t).toFixed(2))]||t;
+    const TNAME={healthy:"Healthy",mild:"Minor knock",risk:"Injury risk",out:"Out",recovery:"Out"}, groupOf=(t,v)=>v&&v.tier? (TNAME[v.tier]||v.tier) : tierName(t);
     // owner 2026-12-08 (card pick "4-row summary + detail"): one row per health group first (assumed now = the latest
     // graded week's value, season = every graded week pooled, last 2 wks = the two latest graded weeks pooled), the
     // week-by-week rows behind a closed toggle. The verdict compares the assumption only with the weeks graded under
@@ -1704,7 +1707,7 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     // games (a small group's gap is noise). Display only: nothing here feeds the simulator.
     const AV_MIN_GAMES=100, AV_GAP=0.05, wkNums=wks.map(w=>Number(w.week)), last2=new Set(wkNums.sort((a,z)=>z-a).slice(0,2));
     const grp={}, order=[];
-    wks.forEach(w=>Object.keys(w.availability||{}).forEach(t=>{ const v=w.availability[t], g=tierName(t);
+    wks.forEach(w=>Object.keys(w.availability||{}).forEach(t=>{ const v=w.availability[t], g=groupOf(t,v);
       if(!grp[g]){ grp[g]={p:0,n:0,lp:0,ln:0,now:null,nowWk:-1,rows:[]}; order.push(g); }
       const G=grp[g]; G.p+=v.played; G.n+=v.team_games;
       if(last2.has(Number(w.week))){ G.lp+=v.played; G.ln+=v.team_games; }
@@ -1723,7 +1726,7 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
         h("td",{class:"num"},l2==null?"–":f2(l2)),h("td",{class:"num"},G.n.toLocaleString("en-US")),h("td",{class:low?"zneg":""},verdict))); });
     const at=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{},"Health group"),h("th",{class:"num"},"We assume they play"),h("th",{},"Games played / team's games"),h("th",{class:"num"},"Actually played")));
     wks.forEach(w=>Object.keys(w.availability||{}).sort((a,z)=>Number(z)-Number(a)).forEach(t=>{ const v=w.availability[t];
-      at.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{},tierName(t)),h("td",{class:"num"},f2(v.assumed)),h("td",{},v.played+" / "+v.team_games),h("td",{class:"num"+(v.share<v.assumed-AV_GAP && v.team_games>=AV_MIN_GAMES?" zneg":"")},f2(v.share)))); }));
+      at.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{},groupOf(t,v)),h("td",{class:"num"},f2(v.assumed)),h("td",{},v.played+" / "+v.team_games),h("td",{class:"num"+(v.share<v.assumed-AV_GAP && v.team_games>=AV_MIN_GAMES?" zneg":"")},f2(v.share)))); }));
     card.append(h("h3",{},"Do players actually play as often as we assume?"),h("div",{class:"tablebox"},st),
       h("p",{class:"note"},"Season = every graded week pooled; last 2 wks = the two latest. The verdict uses only the weeks run on today's assumption. Red = 0.05 or more below it, on "+AV_MIN_GAMES+"+ games."),
       h("details",{id:"avail-detail"},h("summary",{},"Show weekly detail ("+(at.querySelectorAll("tr").length-1)+" rows)"),h("div",{class:"tablebox"},at)));

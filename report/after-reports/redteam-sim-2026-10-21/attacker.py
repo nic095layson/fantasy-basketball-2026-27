@@ -65,16 +65,16 @@ def availability(note):
     if t.startswith("out-"):
         return 0.0
     if "mild" in t:
-        return 0.79
+        return 0.75  # SPEC §2 rule 2 as amended 2026-12-15 (0.79 before; edited by a session that had read the engine)
     if t.endswith("-recovery"):
         return 0.0
     if t.endswith("-risk") or t == "risk" or t == "inj-risk":
-        return 0.65
+        return 0.59
     if "recovery" in t:
         return 0.0
     if "risk" in t:
-        return 0.65
-    return 0.80  # SPEC.md rules 4, 6, 7 as amended 2026-11-16 (edited by a session that had read the engine)
+        return 0.59
+    return 0.75  # SPEC.md rules 4, 6, 7 as amended 2026-12-15 (edited by a session that had read the engine)
 
 
 # ---------------------------------------------------------------- S2
@@ -289,12 +289,21 @@ def main():
                 pc[A + "|" + B] = pcat(models[A], models[B])
     out["pcat"] = pc
     pw = {}
+    S = 0.11  # SPEC.md section 5 as amended 2026-12-15 (edited by a session that had read the engine)
     for A in seats:
         tot = 0.0
         opps = [B for B in seats if B != A]
         for B in opps:
+            m, o = models[A], models[B]
             for c in CATS:
-                tot += pc[A + "|" + B][c]
+                v = m[c][1] + o[c][1]
+                if c in COUNTING:
+                    v += S * S * (m[c][0] ** 2 + o[c][0] ** 2)
+                s = math.sqrt(v)
+                if s == 0:
+                    s = 1e-9
+                P = 0.5 * (1 + math.erf((m[c][0] - o[c][0]) / s / math.sqrt(2)))
+                tot += (1 - P) if c == "TO" else P
         pw[A] = tot / len(opps)
     out["pwins"] = pw
     t, p = season_mc(seats, models, N, seed)
