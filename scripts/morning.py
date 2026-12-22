@@ -17,7 +17,8 @@ failed step stops the run and later steps are SKIPPED):
   4c matchup live (non-fatal)     scripts/matchup_live.py --date <today>       (FantasyBot matchup pin; owner 2026-10-20 item 2)
   5 daily brief on the season pool  SEASON_POOL=data/season/pool_season.csv scripts/daily_brief.py --date <today>
   5b week matchup (non-fatal)     scripts/week_matchup.py --date <today>       (Yahoo's totals to date + projected, Yahoo's
-                                   available-player list for the pickup scan; owner 2026-10-21)
+                                   available-player list for the pickup scan; owner 2026-10-21. Its line names the week's
+                                   best pickup, stream or keep, and the pickups left; owner 2026-12-22)
   5c league table, 5d form board (non-fatal)     scripts/league_table.py --date <today>       (all 12 teams' totals, ranks, all-play power ranking)
   6 season deck                   scripts/season_deck.py --date <today>        (render-checked before it is written)
 

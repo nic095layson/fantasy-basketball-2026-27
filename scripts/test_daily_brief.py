@@ -461,6 +461,41 @@ class ScanRead(unittest.TestCase):
         self.assertIsNone(DB.scan_read([], 14.1, 10000)); self.assertEqual(DB.read_lines(None), []); self.assertEqual(DB.read_note(None, 0), "")
 
 
+class ScanAndTitleWording(unittest.TestCase):
+    """Owner 2026-12-22 (card "Fix it now"): two labels gave wrong advice. "Title odds (real schedule)" read as the real
+    NBA schedule, while the simulator plays the league's real matchups with every NBA team at 3.5 games a week. And
+    "No add/drop pair raises expected weekly category wins. Stand pat." was printed on four mornings (11-12, 11-14, 11-24, 11-25)
+    whose week card held a swap worth +0.22 to +0.52 that week: the scan prices a swap held all season."""
+
+    def test_the_title_heading_says_what_the_simulator_plays(self):
+        h = DB.title_heading()
+        self.assertIn("Title odds", h); self.assertIn("real league matchups", h); self.assertNotIn("real schedule", h)
+
+    def test_the_games_figure_in_the_label_is_the_registered_constant(self):
+        reg = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "redteam", "constants_registry.json"), encoding="utf-8"))
+        g = next(e["value"] for e in reg["constants"] if (e["module"], e["name"]) == ("arena", "GAMES_PER_WEEK"))
+        self.assertIn(f"every NBA team at {g:g} games a week", DB.title_heading())   # a changed simulator fails here
+
+    def test_the_scan_says_its_pairs_are_season_long_swaps(self):
+        s = DB.scan_head(2, 520, 5.0803, 1, 10000, 0.79)
+        self.assertIn("2 of 520 add/drop pairs raise expected weekly category wins if held all season (base 5.080).", s)
+        self.assertIn("Top 1 by weekly category wins, each checked in the simulator (avg of 2 runs × 10,000 seasons, "
+                      "real league matchups, every NBA team at 3.5 games a week; a title change within ±0.8 is inside "
+                      "sampling error):", s)
+
+    def test_no_season_long_swap_is_not_advice_to_stand_pat(self):
+        s = DB.no_pair_line(520)
+        self.assertIn("No add/drop pair raises expected weekly category wins if held all season (520 scored)", s)
+        self.assertNotIn("tand pat", s)
+
+    def test_both_point_to_the_week_card_for_this_weeks_best_pickup(self):
+        self.assertIn("best pickup for this week", DB.WEEK_PICKUP_POINTER); self.assertIn("WEEK MATCHUP", DB.WEEK_PICKUP_POINTER)
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_brief.py"), encoding="utf-8").read()
+        self.assertEqual(src.count("L.append(WEEK_PICKUP_POINTER)"), 1)          # printed once, whichever line ran
+        self.assertIn("L.append(no_pair_line(len(pairs)))", src); self.assertIn("title_heading(), ", src)
+        self.assertNotIn("(real schedule)", src)
+
+
 class RoleWatch(unittest.TestCase):
     """Owner 2026-11-17 (picks "Starts watch", "Hold check on drops"): both lists reach the brief; a failure is said,
     never raised."""

@@ -1,0 +1,74 @@
+{
+ "ran_at_utc": "2026-12-22T21:41:24Z",
+ "inputs": {},
+ "gates": [
+  {
+   "name": "FULL-SUITE",
+   "cmd": "python3 /tmp/claude-0/s/173003010486/scratchpad/ptest.py",
+   "cwd": ".",
+   "pass_re": "^OK parallel suite",
+   "exit": 0,
+   "pass_line": "OK parallel suite: 1489 discovered, 1489 run, 360 classes, 0 failed",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "OK parallel suite: 1489 discovered, 1489 run, 360 classes, 0 failed"
+   ]
+  },
+  {
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 25c36e7a merges into origin/season/daily (bb5ca2f2) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD 25c36e7a merges into origin/season/daily (bb5ca2f2) with no conflict"
+   ]
+  },
+  {
+   "name": "REDTEAM",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/deckm",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 4fcd92b (engine files last changed ecb60cb), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck 4fcd92b; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33"
+   ]
+  },
+  {
+   "name": "kit check_claims --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/rfix/scripts/check_claims.py --gate",
+   "cwd": ".",
+   "pass_re": "^CLAIM GATE: PASS",
+   "exit": 0,
+   "pass_line": "CLAIM GATE: PASS",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CLAIM GATE: 7 claim(s), 7 as expected, 0 changed",
+    "CLAIM GATE: PASS"
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "base_commit": "25c36e7a1ce564391ea673dd7bc6bf764c76043c"
+}
