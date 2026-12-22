@@ -756,6 +756,33 @@
   },
   {
    "module": "season_lines",
+   "name": "AVAIL_GAMES",
+   "value": 5,
+   "role": "box-score games such a player needs (one on Yahoo's list needs AUTO_MIN_GAMES) (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
+   "name": "AVAIL_MIN",
+   "value": 15.0,
+   "role": "minutes a game over his last five games such a player needs (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
+   "name": "AVAIL_DAYS",
+   "value": 14,
+   "role": "days within which an unrostered player off Yahoo's list must have played to be rated automatically (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
    "name": "KIT_ROW_GP_QUANTILE",
    "value": 0.5,
    "role": "games played given to a kit row copied for a rostered deck-plane player with no kit row (kit #298, kit_rows_for_rostered): this quantile of the kit file's gp; 0.5 = the median",
@@ -808,8 +835,17 @@
    "status": "uncalibrated",
    "record": "owner pick 2026-12-15 (\"Fail under 10 rows\", D-HO-2); basis: the 104 status files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42), and all 105 through 12-15 pass at 10; a gate, not read by the simulator, so no title band",
    "decision": "D-HO-2 (re-set if a real league day carries fewer than 10 flagged rows)"
-   },
-   {
+  },
+  {
+   "module": "status_feed",
+   "name": "MIN_ROSTER",
+   "value": 12,
+   "role": "the roster read's floor: a team with fewer players halts the pull (a partly read roster offers its missing players as free agents)",
+   "status": "uncalibrated",
+   "record": "system check 2026-12-22, finding 1; basis: 111 Yahoo pulls on season/daily, 10-22 to 12-21, hold 13 to 15 players a team; a gate, not read by the simulator, so no title band",
+   "decision": "D-RF-1 (owner 2026-12-22, \"Build both fixes\"); re-set if a real team carries fewer than 12 players"
+  },
+  {
    "module": "usage_line",
    "name": "HALF_LIFE",
    "value": 5.0,

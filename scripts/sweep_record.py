@@ -35,7 +35,7 @@ def describe(rec, path, as_of=None):
             days = (datetime.date.fromisoformat(as_of) - datetime.date.fromisoformat(when)).days
             age = "made today; " if days == 0 else f"{days} day{'s' if days != 1 else ''} old; " if days > 0 else ""
         return (f"season sweep of {when} ({age}rosters of that date, season pool, "
-                + ("real schedule" if rec.get("schedule") else "practice schedule") + ")")
+                + ("real league matchups" if rec.get("schedule") else "practice schedule") + ")")
     return f"draft sweep of {when} (draft rosters, frozen pool)"
 
 

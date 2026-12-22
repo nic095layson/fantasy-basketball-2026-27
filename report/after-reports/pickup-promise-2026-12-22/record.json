@@ -1,0 +1,403 @@
+{
+ "date": "2026-12-22",
+ "question": "How much of a pickup's promised gain came true?",
+ "weeks": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  8
+ ],
+ "teams": 12,
+ "pairings_per_rule": 792,
+ "method": "Every team, each week, with only what was known that morning (rosters, Yahoo's available list, statuses, that week's season lines). Each swap scored on the real box scores and real daily lineups, as categories won against each of the other 11 teams' real final totals. Promised = the week card's own formulas (season lines, games left, availability, the ten-slot daily lineup, the chance of each category) run for every team from Monday's projected totals; the printed card also moves with each day's results. Left out: week 1 (Yahoo's available list was first saved on its second day), week 7 (a two-week matchup) and week 9 (unfinished).",
+ "constant": {
+  "name": "week_matchup.PICKUP_DELIVERED",
+  "value": 0.5,
+  "basis": "0.47 for the printed line's rule, rounded to a half; owner card 2026-12-22 \"Fix it now (Recommended)\""
+ },
+ "rules": {
+  "monday1": {
+   "rule": "one pickup, made Monday",
+   "promised": 0.39597,
+   "delivered": 0.13194,
+   "delivered_95": [
+    0.01397,
+    0.24992
+   ],
+   "ratio": 0.33322,
+   "ratio_leave_one_week_out": [
+    0.22078,
+    0.37697
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.4566,
+     "delivered": 0.0682,
+     "pickups": 1
+    },
+    "3": {
+     "promised": 0.2684,
+     "delivered": 0.0455,
+     "pickups": 1
+    },
+    "4": {
+     "promised": 0.3856,
+     "delivered": 0.3523,
+     "pickups": 1
+    },
+    "5": {
+     "promised": 0.4404,
+     "delivered": 0.1326,
+     "pickups": 1
+    },
+    "6": {
+     "promised": 0.4681,
+     "delivered": 0.0795,
+     "pickups": 1
+    },
+    "8": {
+     "promised": 0.3566,
+     "delivered": 0.1136,
+     "pickups": 1
+    }
+   }
+  },
+  "monday2": {
+   "rule": "two pickups, planned Monday",
+   "promised": 0.53258,
+   "delivered": 0.24306,
+   "delivered_95": [
+    0.08628,
+    0.39983
+   ],
+   "ratio": 0.45637,
+   "ratio_leave_one_week_out": [
+    0.36355,
+    0.51269
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.5868,
+     "delivered": 0.2462,
+     "pickups": 1.98
+    },
+    "3": {
+     "promised": 0.403,
+     "delivered": 0.2008,
+     "pickups": 2
+    },
+    "4": {
+     "promised": 0.5595,
+     "delivered": 0.5,
+     "pickups": 2
+    },
+    "5": {
+     "promised": 0.5921,
+     "delivered": 0.3068,
+     "pickups": 2
+    },
+    "6": {
+     "promised": 0.5579,
+     "delivered": 0.1061,
+     "pickups": 2
+    },
+    "8": {
+     "promised": 0.4962,
+     "delivered": 0.0985,
+     "pickups": 2
+    }
+   }
+  },
+  "monday3": {
+   "rule": "three pickups, planned Monday",
+   "promised": 0.65265,
+   "delivered": 0.32765,
+   "delivered_95": [
+    0.2219,
+    0.4334
+   ],
+   "ratio": 0.50203,
+   "ratio_leave_one_week_out": [
+    0.45751,
+    0.54682
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.7225,
+     "delivered": 0.2197,
+     "pickups": 3
+    },
+    "3": {
+     "promised": 0.547,
+     "delivered": 0.3447,
+     "pickups": 3
+    },
+    "4": {
+     "promised": 0.6704,
+     "delivered": 0.4811,
+     "pickups": 3
+    },
+    "5": {
+     "promised": 0.7112,
+     "delivered": 0.3939,
+     "pickups": 2.98
+    },
+    "6": {
+     "promised": 0.6581,
+     "delivered": 0.2273,
+     "pickups": 3
+    },
+    "8": {
+     "promised": 0.6067,
+     "delivered": 0.2992,
+     "pickups": 3
+    }
+   }
+  },
+  "monday4": {
+   "rule": "four pickups, planned Monday",
+   "promised": 0.72392,
+   "delivered": 0.35038,
+   "delivered_95": [
+    0.24871,
+    0.45205
+   ],
+   "ratio": 0.484,
+   "ratio_leave_one_week_out": [
+    0.44914,
+    0.52612
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.8041,
+     "delivered": 0.2765,
+     "pickups": 3.95
+    },
+    "3": {
+     "promised": 0.5752,
+     "delivered": 0.3333,
+     "pickups": 3.81
+    },
+    "4": {
+     "promised": 0.7638,
+     "delivered": 0.428,
+     "pickups": 3.97
+    },
+    "5": {
+     "promised": 0.7891,
+     "delivered": 0.4053,
+     "pickups": 3.86
+    },
+    "6": {
+     "promised": 0.7364,
+     "delivered": 0.2045,
+     "pickups": 3.99
+    },
+    "8": {
+     "promised": 0.6748,
+     "delivered": 0.4545,
+     "pickups": 3.86
+    }
+   }
+  },
+  "greedy0.05": {
+   "rule": "the best swap each day at +0.05 or more",
+   "promised": 0.53539,
+   "delivered": 0.26073,
+   "delivered_95": [
+    0.07968,
+    0.44178
+   ],
+   "ratio": 0.487,
+   "ratio_leave_one_week_out": [
+    0.38338,
+    0.56242
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.552,
+     "delivered": 0.0682,
+     "pickups": 2.27
+    },
+    "3": {
+     "promised": 0.4609,
+     "delivered": 0.2803,
+     "pickups": 3.12
+    },
+    "4": {
+     "promised": 0.594,
+     "delivered": 0.5606,
+     "pickups": 3.24
+    },
+    "5": {
+     "promised": 0.5735,
+     "delivered": 0.1174,
+     "pickups": 2.9
+    },
+    "6": {
+     "promised": 0.5597,
+     "delivered": 0.25,
+     "pickups": 2.35
+    },
+    "8": {
+     "promised": 0.4721,
+     "delivered": 0.2879,
+     "pickups": 3.05
+    }
+   }
+  },
+  "greedy0.10": {
+   "rule": "the best swap each day at +0.10 or more (the printed line's rule)",
+   "promised": 0.49325,
+   "delivered": 0.23359,
+   "delivered_95": [
+    0.06568,
+    0.40149
+   ],
+   "ratio": 0.47356,
+   "ratio_leave_one_week_out": [
+    0.38147,
+    0.56385
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.494,
+     "delivered": 0.0114,
+     "pickups": 1.64
+    },
+    "3": {
+     "promised": 0.4336,
+     "delivered": 0.2235,
+     "pickups": 2.43
+    },
+    "4": {
+     "promised": 0.5466,
+     "delivered": 0.4811,
+     "pickups": 2.25
+    },
+    "5": {
+     "promised": 0.559,
+     "delivered": 0.2083,
+     "pickups": 2.41
+    },
+    "6": {
+     "promised": 0.4918,
+     "delivered": 0.1477,
+     "pickups": 1.35
+    },
+    "8": {
+     "promised": 0.4345,
+     "delivered": 0.3295,
+     "pickups": 2.15
+    }
+   }
+  },
+  "greedy0.15": {
+   "rule": "the best swap each day at +0.15 or more",
+   "promised": 0.45307,
+   "delivered": 0.2197,
+   "delivered_95": [
+    0.06402,
+    0.37537
+   ],
+   "ratio": 0.48491,
+   "ratio_leave_one_week_out": [
+    0.40724,
+    0.56836
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.4658,
+     "delivered": 0.0379,
+     "pickups": 1.36
+    },
+    "3": {
+     "promised": 0.3762,
+     "delivered": 0.2008,
+     "pickups": 1.79
+    },
+    "4": {
+     "promised": 0.4861,
+     "delivered": 0.4091,
+     "pickups": 1.75
+    },
+    "5": {
+     "promised": 0.5467,
+     "delivered": 0.3788,
+     "pickups": 2.25
+    },
+    "6": {
+     "promised": 0.4716,
+     "delivered": 0.0985,
+     "pickups": 1.14
+    },
+    "8": {
+     "promised": 0.372,
+     "delivered": 0.1932,
+     "pickups": 2.05
+    }
+   }
+  },
+  "daily": {
+   "rule": "four pickups, plan remade each day",
+   "promised": 0.71625,
+   "delivered": 0.39457,
+   "delivered_95": [
+    0.27952,
+    0.50962
+   ],
+   "ratio": 0.55088,
+   "ratio_leave_one_week_out": [
+    0.49572,
+    0.59857
+   ],
+   "by_week": {
+    "2": {
+     "promised": 0.8043,
+     "delivered": 0.2765,
+     "pickups": 3.98
+    },
+    "3": {
+     "promised": 0.5723,
+     "delivered": 0.3485,
+     "pickups": 3.82
+    },
+    "4": {
+     "promised": 0.7647,
+     "delivered": 0.4356,
+     "pickups": 3.99
+    },
+    "5": {
+     "promised": 0.7727,
+     "delivered": 0.4432,
+     "pickups": 3.97
+    },
+    "6": {
+     "promised": 0.7156,
+     "delivered": 0.2955,
+     "pickups": 3.99
+    },
+    "8": {
+     "promised": 0.668,
+     "delivered": 0.5682,
+     "pickups": 3.85
+    }
+   }
+  }
+ },
+ "scripts": "as run from a scratch folder: build.py and build8.py (week inputs), plan7.py (the replay), plan_ci6.py (the summary), realized.py (the owner's own card). Weeks 3 to 6 were run with the version before weeks 2 and 8 were added; week 4 run with both gives identical results.",
+ "own_card_check": {
+  "what": "the figures the card actually printed, the owner's team only, weeks 3 to 8: each morning's best swap replayed on the real box scores and his real final score",
+  "mornings": 47,
+  "promised": 0.3,
+  "delivered": 0.18,
+  "delivered_95_by_week": [
+   -0.31,
+   0.89
+  ],
+  "read": "same direction, too noisy to settle the share alone",
+  "script": "realized.py"
+ }
+}

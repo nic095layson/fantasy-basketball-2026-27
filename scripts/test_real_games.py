@@ -50,6 +50,22 @@ class DriftCheck(unittest.TestCase):
         self.assertEqual(sorted(unscheduled), sorted({p["team"] for p in ros}))
 
 
+class PlayerGames(unittest.TestCase):
+    """Owner 2026-12-22 (card "Build the tag fix"): a player ruled out plays only his games from ESPN's return date."""
+    def test_no_player_overrides_changes_nothing(self):
+        r = roster(); g = {p["team"]: 4 for p in r}
+        self.assertEqual(RG.team_week_model_games(r, None, g), RG.team_week_model_games(r, None, g, by_player={}))
+
+    def test_a_player_out_all_week_leaves_the_model_and_frees_his_slot(self):
+        r = roster(); g = {p["team"]: 4 for p in r}; x = r[0]["player"]
+        self.assertEqual(RG.team_week_model_games(r, None, g, by_player={x: 0}), RG.team_week_model_games(r[1:], None, g))
+
+    def test_a_player_back_midweek_counts_his_later_games(self):
+        r = roster(); g = {p["team"]: 4 for p in r}; x = r[0]["player"]
+        full, part, none = (RG.team_week_model_games(r, None, g, by_player=b)[0]["PTS"] for b in ({}, {x: 2}, {x: 0}))
+        self.assertGreater(full, part); self.assertNotEqual(part, none)
+
+
 class WeekGames(unittest.TestCase):
     def test_each_nba_teams_games_in_the_fantasy_week_window(self):
         g = RG.week_games(3)                      # 2026-11-02 .. 2026-11-08 from report/schedule/games-2026-27.csv
