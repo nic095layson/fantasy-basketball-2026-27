@@ -312,6 +312,22 @@ def unpooled_line(state, by=None):
     return " ".join(parts)
 
 
+def not_rated_line(date, season_dir=SEASON_DIR):
+    """Owner 2026-12-22 ("Full fix now"): how many were rated automatically this morning, and who on Yahoo's list or playing
+    regular minutes still has no line, by name with the reason. None when the day's season-lines record has neither."""
+    try:
+        with open(os.path.join(season_dir, f"season_lines_{date}.json"), encoding="utf-8") as f:
+            rec = json.load(f)
+    except (OSError, ValueError):
+        return "**Pool coverage not checked:** no season-lines record for the day."
+    auto, miss, parts = rec.get("auto_available") or [], rec.get("not_rated") or [], []
+    if miss:
+        parts.append(f"**Not rated ({len(miss)}):** " + "; ".join(f"{x['player']} ({x['team']}, {x['reason']})" for x in miss) + ".")
+    if auto:
+        parts.append(f"Available players rated automatically: {len(auto)} (names in data/season/season_lines_{date}.json).")
+    return " ".join(parts) or None
+
+
 def transactions_lines(rec, my_team, opp_team):
     """Rostered players first (yours, then this week's opponent, then the league), then board players on no roster."""
     if rec is None:
@@ -487,6 +503,8 @@ def main():
              f"statuses from `{status_file}`; lines: {lines_label()}.")
     if unpooled_line(state, by):
         L += ["", unpooled_line(state, by)]
+    if not_rated_line(a.date):
+        L += ["", not_rated_line(a.date)]
     L += ["", "## Your players today", "", "| player | NBA | game | status | availability | games left this week |", "|---|---|---|---|---|---|"]
     for n, t, g, s, av, gl in rows_today:
         L.append(f"| {n} | {t} | {g or '—'} | {s or '—'} | {av:.2f} | {gl} |")

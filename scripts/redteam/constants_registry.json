@@ -756,6 +756,33 @@
   },
   {
    "module": "season_lines",
+   "name": "AVAIL_GAMES",
+   "value": 5,
+   "role": "box-score games such a player needs (one on Yahoo's list needs AUTO_MIN_GAMES) (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
+   "name": "AVAIL_MIN",
+   "value": 15.0,
+   "role": "minutes a game over his last five games such a player needs (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
+   "name": "AVAIL_DAYS",
+   "value": 14,
+   "role": "days within which an unrostered player off Yahoo's list must have played to be rated automatically (owner 2026-12-22, \"Full fix now\")",
+   "status": "uncalibrated",
+   "record": "season_lines.py available_rows",
+   "decision": "D-AP-2: hand-set gates on who gets an automatic line, not on the line itself; re-read in the offseason against who was picked up"
+  },
+  {
+   "module": "season_lines",
    "name": "KIT_ROW_GP_QUANTILE",
    "value": 0.5,
    "role": "games played given to a kit row copied for a rostered deck-plane player with no kit row (kit #298, kit_rows_for_rostered): this quantile of the kit file's gp; 0.5 = the median",

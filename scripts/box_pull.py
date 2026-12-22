@@ -129,6 +129,7 @@ def parse_espn_summary(summary):
                 ftm, fta = _split(st.get("freeThrowsMade-freeThrowsAttempted", "0-0")) if not dnp else (0, 0)
                 g = lambda k: 0 if dnp else _int(st.get(k))
                 rows.append(dict(name=a["athlete"]["displayName"], espn_id=str(a["athlete"].get("id")), team=team,
+                                 espn_pos=(a["athlete"].get("position") or {}).get("abbreviation"),
                                  starter=bool(a.get("starter")), dnp=dnp, min=mn, pts=g("points"), fgm=fgm, fga=fga,
                                  tpm=tpm, tpa=tpa, ftm=ftm, fta=fta, reb=g("rebounds"), ast=g("assists"),
                                  tov=g("turnovers"), stl=g("steals"), blk=g("blocks")))

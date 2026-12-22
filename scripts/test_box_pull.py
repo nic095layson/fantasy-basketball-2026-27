@@ -47,6 +47,7 @@ class Espn(unittest.TestCase):
         self.assertEqual((w["team"], w["min"], w["pts"], w["fgm"], w["fga"], w["tpm"], w["tpa"], w["ftm"], w["fta"],
                           w["reb"], w["ast"], w["tov"], w["stl"], w["blk"]), ("MIA", 15, 13, 4, 7, 1, 3, 4, 5, 2, 1, 0, 2, 0))
         self.assertTrue(w["starter"]); self.assertFalse(w["dnp"]); self.assertEqual(w["espn_id"], "3059319")
+        self.assertIn(w["espn_pos"], ("G", "F"))     # owner 2026-12-22: the position an automatic pool row needs
 
     def test_dashes_in_a_live_line_parse_as_zero_and_dnp(self):
         # seen live 2026-10-16: a listed athlete with stats ['--', '--', ...] (did not play, no DNP flag)
