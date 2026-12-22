@@ -256,6 +256,49 @@ class AutoRows(unittest.TestCase):
             self.assertEqual(rec2["auto_rows"], []); self.assertIn("New Guy", rec2["unpooled_with_games"])
             self.assertNotIn("New Guy", {r["player"] for r in csv.DictReader(open(os.path.join(d, "pool_season.csv")))})
 
+    def available(self, d, rows, listed=(), date="2026-11-05", state=None, days=("2026-11-04",), run_date=None):
+        """run() with the unrostered rule on; listed: (name, team, position) on Yahoo's available list."""
+        kit, deck = self.plane(d); pull = os.path.join(d, "pull.json")
+        with open(pull, "w") as f:
+            json.dump(dict(free_agents=dict(freeAgents=[dict(name=n, team=t, position=p) for n, t, p in listed])), f)
+        rec = S.run(date=run_date or date, actuals=[record(x, rows) for x in days], kit_csv=kit, deck_csv=deck, out_dir=d,
+                    state_json=state, pull_json=pull, rate_available=True)
+        return rec, {r["player"]: r for r in csv.DictReader(open(os.path.join(d, "pool_season.csv")))}
+
+    def test_a_listed_free_agent_the_pool_lacks_is_rated_from_three_games(self):
+        # owner 2026-12-22 ("Full fix now"): Bennett Stirtz was on Yahoo's list for weeks with 28 games and no line
+        with tempfile.TemporaryDirectory() as d:
+            rows = [dict(r, name="Listed Guy", pool_name=None) for r in box("x", 3, pts=30)]
+            rec, out = self.available(d, rows, [("Listed Guy", "OKC", "PG"), ("Two Gamer", "BOS", "C"), ("Plane 0", "LAL", "SG")])
+            self.assertEqual([a["player"] for a in rec["auto_available"]], ["Listed Guy"])
+            self.assertEqual((out["Listed Guy"]["pos"], out["Listed Guy"]["team"]), ("PG", "OKC"))
+            self.assertTrue(out["Listed Guy"]["note"].startswith(S.AVAILABLE_NOTE))
+            self.assertEqual([(x["player"], x["reason"]) for x in rec["not_rated"]], [("Two Gamer", "0 games, needs 3")])
+            self.assertEqual(rec["auto_rows"], []); self.assertNotIn("Listed Guy", rec["unpooled_with_games"])
+
+    def test_a_regular_off_yahoos_list_is_rated_with_his_espn_position(self):
+        with tempfile.TemporaryDirectory() as d:
+            mk = lambda n, k, m, **x: [dict(r, name=n, pool_name=None, min=m, **x) for r in box("x", k, pts=10)]
+            rows = mk("Regular", 5, 20, espn_pos="F") + mk("Four Games", 4, 30, espn_pos="G") + mk("Deep Bench", 6, 14, espn_pos="C") + mk("No Position", 5, 25)
+            rec, out = self.available(d, rows)
+            self.assertEqual([a["player"] for a in rec["auto_available"]], ["Regular"]); self.assertEqual(out["Regular"]["pos"], "SF,PF")
+            self.assertEqual([(x["player"], x["reason"]) for x in rec["not_rated"]], [("No Position", "position unknown until his next box score")])
+
+    def test_a_regular_who_has_not_played_for_two_weeks_is_left_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            rows = [dict(r, name="Gone", pool_name=None, min=30, espn_pos="G") for r in box("x", 5, pts=10)]
+            self.assertEqual(self.available(d, rows, run_date="2026-11-19")[0]["auto_available"], [])
+            self.assertEqual(len(self.available(d, rows, run_date="2026-11-18")[0]["auto_available"]), 1)
+
+    def test_a_rostered_player_keeps_the_rostered_rule_and_other_lines_do_not_move(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as e:
+            rows = [dict(r, name="New Guy", pool_name=None, min=30, espn_pos="G") for r in box("x", 5, pts=30)]
+            st = self.state(d); rec, out = self.available(d, rows, [("New Guy", "LAL", "SG")], state=st)
+            self.assertEqual([a["player"] for a in rec["auto_rows"]], ["New Guy"]); self.assertEqual(rec["auto_available"], [])
+            kit, deck = self.plane(e); off = S.run(date="2026-11-05", actuals=[record("2026-11-04", rows)], kit_csv=kit, deck_csv=deck, out_dir=e)
+            self.assertEqual(off["auto_available"], []); base = {r["player"]: r for r in csv.DictReader(open(os.path.join(e, "pool_season.csv")))}
+            self.assertEqual({k: v for k, v in out.items() if k != "New Guy"}, base)
+
     def rostered_state(self, d, names):
         p = os.path.join(d, "state.json")
         with open(p, "w") as f:

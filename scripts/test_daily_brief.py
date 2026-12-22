@@ -346,6 +346,19 @@ class Unpooled(unittest.TestCase):
         self.assertIsNone(DB.unpooled_line({"unpooled": []})); self.assertIsNone(DB.unpooled_line({}))
 
 
+class PoolCoverage(unittest.TestCase):
+    """Owner 2026-12-22 ("Full fix now"): an available player nobody rated is named with the reason, never only listed."""
+    def test_names_reasons_and_a_missing_record(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn("not checked", DB.not_rated_line("2026-12-23", d))
+            rec = dict(auto_available=[dict(player="Bennett Stirtz", team="OKC")],
+                       not_rated=[dict(player="Two Gamer", team="BOS", games=2, reason="2 games, needs 3")])
+            p = os.path.join(d, "season_lines_2026-12-23.json"); json.dump(rec, open(p, "w"))
+            self.assertEqual(DB.not_rated_line("2026-12-23", d), "**Not rated (1):** Two Gamer (BOS, 2 games, needs 3). "
+                                                                "Available and rated automatically (1): Bennett Stirtz (OKC).")
+            json.dump({}, open(p, "w")); self.assertIsNone(DB.not_rated_line("2026-12-23", d))
+
+
 class AutoRowsSimulated(unittest.TestCase):
     """Owner 2026-11-09 (pick "Simulate them"): a rostered player the intake carried as unpooled is simulated when the
     season pool has his row (the auto season line); a name with no row anywhere stays out and keeps the old label."""

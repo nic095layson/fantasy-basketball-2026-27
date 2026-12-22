@@ -151,7 +151,9 @@ def week_games(week, actuals):
 
 def _lines(path):
     with open(path, encoding="utf-8") as f:
-        return {r["player"]: r for r in csv.DictReader(f)}
+        # owner 2026-12-22: unrostered players rated automatically (season_lines.AVAILABLE_NOTE) are bench lines the
+        # weeks before never held; left out, the weekly line error stays comparable across weeks
+        return {r["player"]: r for r in csv.DictReader(f) if not (r.get("note") or "").startswith("auto: available")}
 
 
 def grade_snapshots(week, games, snapshots):
