@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-23T12:41:00Z",
-   "pull_file": "data/source/flaim/pull_2026-12-23.json",
-   "pull_sha256": "be2acec557e8bc2910e8eeaf6e19fd5c936e4053dd1d608ed2c28445a28b9198",
+   "since": "2026-12-23T23:04:04Z",
+   "pull_file": "data/source/flaim/pull_2026-12-23_pm.json",
+   "pull_sha256": "3c7be97c3c55874e2de69dffa26fb7d7cd7382b3ca3efc3d81afc321aae5950d",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-23.transcribed.csv",
-   "sha256": "102e10e17c9e87acc2ceec0d5788eb714f07f81d3f984c04db882471b7f1dd0b",
+   "file": "data/source/flaim/rosters_2026-12-23_pm.transcribed.csv",
+   "sha256": "8d2642406cf769bbcdd1306705a511f52ac2c83c05e61397932c0beb055c6964",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -41,7 +41,7 @@
    "seat": 9,
    "slot": "C",
    "nba_team": "GSW",
-   "status": null
+   "status": "P"
   },
   {
    "player": "Matisse Thybulle",
@@ -530,7 +530,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Darius Garland",
@@ -564,7 +564,7 @@
      "positions": [
       "PG"
      ],
-     "status": "D"
+     "status": "O"
     },
     {
      "player": "Michael Porter Jr.",
@@ -650,7 +650,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Andrew Nembhard",
@@ -697,7 +697,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Kelly Oubre Jr.",
@@ -709,7 +709,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Jarrett Allen",
@@ -732,7 +732,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Isaiah Hartenstein",
@@ -965,7 +965,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Sam Merrill",
@@ -1042,7 +1042,7 @@
      "positions": [
       "PG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Donovan Mitchell",
@@ -1297,18 +1297,6 @@
      "status": null
     },
     {
-     "player": "Domantas Sabonis",
-     "yahoo_name": "Domantas Sabonis",
-     "slot": "C",
-     "yahoo_nba_team": "SAC",
-     "pool_team": "SAC",
-     "positions": [
-      "PF",
-      "C"
-     ],
-     "status": "Q"
-    },
-    {
      "player": "Wendell Carter Jr.",
      "yahoo_name": "Wendell Carter Jr.",
      "slot": "C",
@@ -1320,14 +1308,13 @@
      "status": null
     },
     {
-     "player": "Isaiah Joe",
-     "yahoo_name": "Isaiah Joe",
-     "slot": "UTIL",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "player": "Day'Ron Sharpe",
+     "yahoo_name": "Day'Ron Sharpe",
+     "slot": "C",
+     "yahoo_nba_team": "BKN",
+     "pool_team": "BKN",
      "positions": [
-      "SG",
-      "SF"
+      "C"
      ],
      "status": null
     },
@@ -1339,6 +1326,30 @@
      "pool_team": "PHX",
      "positions": [
       "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Domantas Sabonis",
+     "yahoo_name": "Domantas Sabonis",
+     "slot": "UTIL",
+     "yahoo_nba_team": "SAC",
+     "pool_team": "SAC",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Isaiah Joe",
+     "yahoo_name": "Isaiah Joe",
+     "slot": "BN",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
+     "positions": [
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -1365,17 +1376,6 @@
       "SG"
      ],
      "status": "O"
-    },
-    {
-     "player": "Day'Ron Sharpe",
-     "yahoo_name": "Day'Ron Sharpe",
-     "slot": "BN",
-     "yahoo_nba_team": "BKN",
-     "pool_team": "BKN",
-     "positions": [
-      "C"
-     ],
-     "status": "Q"
     },
     {
      "player": "Myles Turner",
@@ -1589,7 +1589,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "P"
     }
    ],
    "seat": 9,
@@ -2019,16 +2019,17 @@
      "status": null
     },
     {
-     "player": "Collin Gillespie",
-     "yahoo_name": "Collin Gillespie",
+     "player": "Kevin Durant",
+     "yahoo_name": "Kevin Durant",
      "slot": "SG",
-     "yahoo_nba_team": "PHX",
-     "pool_team": "PHX",
+     "yahoo_nba_team": "HOU",
+     "pool_team": "HOU",
      "positions": [
-      "PG",
-      "SG"
+      "SG",
+      "SF",
+      "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Cam Spencer",
@@ -2062,7 +2063,7 @@
      "positions": [
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Yaxel Lendeborg",
@@ -2122,6 +2123,18 @@
      "status": null
     },
     {
+     "player": "Collin Gillespie",
+     "yahoo_name": "Collin Gillespie",
+     "slot": "BN",
+     "yahoo_nba_team": "PHX",
+     "pool_team": "PHX",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O"
+    },
+    {
      "player": "Kyrie Irving",
      "yahoo_name": "Kyrie Irving",
      "slot": "BN",
@@ -2144,19 +2157,6 @@
       "SG"
      ],
      "status": "O"
-    },
-    {
-     "player": "Kevin Durant",
-     "yahoo_name": "Kevin Durant",
-     "slot": "BN",
-     "yahoo_nba_team": "HOU",
-     "pool_team": "HOU",
-     "positions": [
-      "SG",
-      "SF",
-      "PF"
-     ],
-     "status": null
     },
     {
      "player": "Tyrese Haliburton",
