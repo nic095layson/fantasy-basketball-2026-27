@@ -47,7 +47,7 @@
    1. (Recommended) Set the kit's daily-fill lineup: Durant to G and White to SG, with Gillespie (O) out of SG.
    2. Leave Yahoo's lineup as it is.
 2. **Streaming pickup (Demin for Queta, this week only):**
-   1. (Recommended) Hold. The likely gain is +0.11 categories, and Queta is a season-long hold on the hold check.
+   1. (Recommended) Hold. The likely gain is +0.11 categories, and the brief's hold check marks Queta "HOLD?" (he started his last 21 games).
    2. Stream Demin before tip.
 3. **Caruso-for-Harris:**
    1. (Recommended) Hold until Caruso is off the O tag, then re-check. The +0.8 sits right at the noise level, and part of today's move is a method change.
