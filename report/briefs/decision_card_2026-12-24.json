@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-24",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 24.869999999999997,
+  "on_time": 26.619999999999997
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 25.21,
+    "d_title": 0.34
+   },
+   "on_time": {
+    "title": 26.340000000000003,
+    "d_title": -0.27999999999999403
+   },
+   "week": null
+  },
+  {
+   "add": "Tobias Harris",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 24.38,
+    "d_title": -0.49
+   },
+   "on_time": {
+    "title": 26.295,
+    "d_title": -0.32499999999999574,
+    "first_cut": {
+     "when": "Kawhi Leonard",
+     "return_date": "2027-02-26",
+     "week": 17
+    }
+   },
+   "week": {
+    "d_exp": 0.06500923820680393,
+    "p_5plus": 0.06538888203384638,
+    "d_p_5plus": 0.020691103737717244
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 0.3000000000000007
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": -0.11500000000000199
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 0.8399999999999999
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.48499999999999943
+   }
+  ],
+  "held": 3,
+  "holds": false,
+  "low": -0.11500000000000199,
+  "high": 0.8399999999999999
+ },
+ "notes": [
+  "Alex Caruso for Derik Queen: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-24.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-24"
+ }
+}
