@@ -1,0 +1,132 @@
+{
+ "date": "2026-12-01",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 17.6,
+  "on_time": 22.15
+ },
+ "pairs": [
+  {
+   "add": "Julian Champagnie",
+   "drop": "PJ Washington",
+   "never": {
+    "title": 18.79,
+    "d_title": 1.19
+   },
+   "on_time": {
+    "title": 23.145,
+    "d_title": 0.995000000000001
+   },
+   "week": {
+    "d_exp": 0.6157710256244506,
+    "p_5plus": 0.8977333108963195,
+    "d_p_5plus": 0.12214893008884276
+   }
+  },
+  {
+   "add": "Paul Reed",
+   "drop": "PJ Washington",
+   "never": {
+    "title": 18.11,
+    "d_title": 0.51
+   },
+   "on_time": {
+    "title": 23.939999999999998,
+    "d_title": 1.7899999999999991
+   },
+   "week": {
+    "d_exp": 0.3184365774211328,
+    "p_5plus": 0.8447258482023537,
+    "d_p_5plus": 0.06914146739487703
+   }
+  },
+  {
+   "add": "Kevin Porter Jr.",
+   "drop": "PJ Washington",
+   "never": {
+    "title": 17.34,
+    "d_title": -0.26
+   },
+   "on_time": {
+    "title": 21.985,
+    "d_title": -0.16499999999999915
+   },
+   "week": {
+    "d_exp": 0.3001530243453968,
+    "p_5plus": 0.8440487157342039,
+    "d_p_5plus": 0.06846433492672721
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Julian Champagnie",
+    "PJ Washington"
+   ],
+   [
+    "Paul Reed",
+    "PJ Washington"
+   ],
+   [
+    "Kevin Porter Jr.",
+    "PJ Washington"
+   ]
+  ],
+  "on_time": [
+   [
+    "Paul Reed",
+    "PJ Washington"
+   ],
+   [
+    "Julian Champagnie",
+    "PJ Washington"
+   ],
+   [
+    "Kevin Porter Jr.",
+    "PJ Washington"
+   ]
+  ]
+ },
+ "rank_flip": true,
+ "robust": {
+  "add": "Julian Champagnie",
+  "drop": "PJ Washington",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 0.495000000000001
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 1.5500000000000007
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 1.1900000000000013
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 1.3949999999999996
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.495000000000001,
+  "high": 1.5500000000000007
+ },
+ "notes": [],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-01.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-01"
+ }
+}
