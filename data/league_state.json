@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-24T12:41:02Z",
-   "pull_file": "data/source/flaim/pull_2026-12-24.json",
-   "pull_sha256": "ea34e5219482853a06c86879e06cbce0d92079879dbdc97f0c448da14b3a9845",
+   "since": "2026-12-24T23:03:46Z",
+   "pull_file": "data/source/flaim/pull_2026-12-24_pm.json",
+   "pull_sha256": "b242a50ed795755bec8afc1d71a534f82828923b504affecc7039820326fdb3c",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-24.transcribed.csv",
-   "sha256": "981d09de973cd0ee9fd03c13d230d34340681dbd580b151700a5f2e588604c81",
+   "file": "data/source/flaim/rosters_2026-12-24_pm.transcribed.csv",
+   "sha256": "97897c97ac1bdacb7f6b18ad1023a1bd21ab47045e17693e04b6c3bc716a397a",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -205,6 +205,18 @@
      "status": null
     },
     {
+     "player": "Kris Dunn",
+     "yahoo_name": "Kris Dunn",
+     "slot": "BN",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "LAC",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null
+    },
+    {
      "player": "Luka Doncic",
      "yahoo_name": "Luka Dončić",
      "slot": "IL",
@@ -238,6 +250,7 @@
    "added_since_draft": [
     "Jeremiah Fears",
     "Jrue Holiday",
+    "Kris Dunn",
     "Zaccharie Risacher"
    ],
    "dropped_since_draft": [
@@ -541,7 +554,7 @@
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Josh Giddey",
@@ -931,7 +944,7 @@
       "SG",
       "SF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Rudy Gobert",
@@ -1362,7 +1375,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "P"
     },
     {
      "player": "Amen Thompson",
@@ -1623,6 +1636,18 @@
      "status": null
     },
     {
+     "player": "Ryan Rollins",
+     "yahoo_name": "Ryan Rollins",
+     "slot": "SG",
+     "yahoo_nba_team": "MIL",
+     "pool_team": "MIL",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null
+    },
+    {
      "player": "Anthony Black",
      "yahoo_name": "Anthony Black",
      "slot": "G",
@@ -1705,21 +1730,9 @@
      "status": null
     },
     {
-     "player": "Ryan Rollins",
-     "yahoo_name": "Ryan Rollins",
-     "slot": "BN",
-     "yahoo_nba_team": "MIL",
-     "pool_team": "MIL",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "LaMelo Ball",
      "yahoo_name": "LaMelo Ball",
-     "slot": "BN",
+     "slot": "UTIL",
      "yahoo_nba_team": "MIN",
      "pool_team": "MIN",
      "positions": [
@@ -2113,7 +2126,7 @@
     {
      "player": "Ty Jerome",
      "yahoo_name": "Ty Jerome",
-     "slot": "BN",
+     "slot": "UTIL",
      "yahoo_nba_team": "MEM",
      "pool_team": "MEM",
      "positions": [
@@ -2403,6 +2416,11 @@
   }
  ],
  "nba_team_disagreements": [
+  {
+   "player": "Kris Dunn",
+   "yahoo": "DEN",
+   "pool": "LAC"
+  },
   {
    "player": "Trey Murphy III",
    "yahoo": "BKN",
