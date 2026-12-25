@@ -1,17 +1,17 @@
 {
- "as_of": "2026-12-24",
+ "as_of": "2026-12-25",
  "sources": {
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-24T23:03:46Z",
-   "pull_file": "data/source/flaim/pull_2026-12-24_pm.json",
-   "pull_sha256": "b242a50ed795755bec8afc1d71a534f82828923b504affecc7039820326fdb3c",
+   "since": "2026-12-25T12:40:55Z",
+   "pull_file": "data/source/flaim/pull_2026-12-25.json",
+   "pull_sha256": "730be9a2c5b2e99150a913f0c88c24ad5849a29afc6ec97b0b4da82a524df7b0",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-24_pm.transcribed.csv",
-   "sha256": "97897c97ac1bdacb7f6b18ad1023a1bd21ab47045e17693e04b6c3bc716a397a",
+   "file": "data/source/flaim/rosters_2026-12-25.transcribed.csv",
+   "sha256": "5539426f00ed899f2ea2c89812f453375d72239f29c89dd1439d32f577f5efd6",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -42,14 +42,6 @@
    "slot": "C",
    "nba_team": "GSW",
    "status": null
-  },
-  {
-   "player": "Matisse Thybulle",
-   "fantasy_team": "John's Cool Team",
-   "seat": 7,
-   "slot": "F",
-   "nba_team": "LAL",
-   "status": null
   }
  ],
  "standings": null,
@@ -60,11 +52,11 @@
    "name": "SNOWTIME WHITE WALKERS",
    "players": [
     {
-     "player": "James Harden",
-     "yahoo_name": "James Harden",
+     "player": "Kris Dunn",
+     "yahoo_name": "Kris Dunn",
      "slot": "PG",
-     "yahoo_nba_team": "CLE",
-     "pool_team": "CLE",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "LAC",
      "positions": [
       "PG",
       "SG"
@@ -178,6 +170,18 @@
       "SF",
       "PF"
      ],
+     "status": "Q"
+    },
+    {
+     "player": "James Harden",
+     "yahoo_name": "James Harden",
+     "slot": "BN",
+     "yahoo_nba_team": "CLE",
+     "pool_team": "CLE",
+     "positions": [
+      "PG",
+      "SG"
+     ],
      "status": null
     },
     {
@@ -205,18 +209,6 @@
      "status": null
     },
     {
-     "player": "Kris Dunn",
-     "yahoo_name": "Kris Dunn",
-     "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "LAC",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
      "player": "Luka Doncic",
      "yahoo_name": "Luka Dončić",
      "slot": "IL",
@@ -226,7 +218,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Jabari Smith Jr.",
@@ -310,11 +302,11 @@
      "status": null
     },
     {
-     "player": "Tristan da Silva",
-     "yahoo_name": "Tristan da Silva",
+     "player": "Derrick Jones Jr",
+     "yahoo_name": "Derrick Jones Jr.",
      "slot": "PF",
-     "yahoo_nba_team": "ORL",
-     "pool_team": "ORL",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "DEN",
      "positions": [
       "SF",
       "PF"
@@ -379,11 +371,11 @@
      "status": null
     },
     {
-     "player": "Derrick Jones Jr",
-     "yahoo_name": "Derrick Jones Jr.",
+     "player": "Tristan da Silva",
+     "yahoo_name": "Tristan da Silva",
      "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "DEN",
+     "yahoo_nba_team": "ORL",
+     "pool_team": "ORL",
      "positions": [
       "SF",
       "PF"
@@ -663,7 +655,7 @@
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Andrew Nembhard",
@@ -900,11 +892,11 @@
      "status": null
     },
     {
-     "player": "Collin Murray-Boyles",
-     "yahoo_name": "Collin Murray-Boyles",
+     "player": "Giannis Antetokounmpo",
+     "yahoo_name": "Giannis Antetokounmpo",
      "slot": "PF",
-     "yahoo_nba_team": "TOR",
-     "pool_team": "TOR",
+     "yahoo_nba_team": "MIA",
+     "pool_team": "MIA",
      "positions": [
       "PF",
       "C"
@@ -924,11 +916,11 @@
      "status": null
     },
     {
-     "player": "Alex Sarr",
-     "yahoo_name": "Alex Sarr",
+     "player": "Mitchell Robinson",
+     "yahoo_name": "Mitchell Robinson",
      "slot": "C",
-     "yahoo_nba_team": "WAS",
-     "pool_team": "WAS",
+     "yahoo_nba_team": "BOS",
+     "pool_team": "BOS",
      "positions": [
       "C"
      ],
@@ -944,7 +936,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Rudy Gobert",
@@ -952,6 +944,29 @@
      "slot": "UTIL",
      "yahoo_nba_team": "MIN",
      "pool_team": "MIN",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Collin Murray-Boyles",
+     "yahoo_name": "Collin Murray-Boyles",
+     "slot": "BN",
+     "yahoo_nba_team": "TOR",
+     "pool_team": "TOR",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Alex Sarr",
+     "yahoo_name": "Alex Sarr",
+     "slot": "BN",
+     "yahoo_nba_team": "WAS",
+     "pool_team": "WAS",
      "positions": [
       "C"
      ],
@@ -966,29 +981,6 @@
      "positions": [
       "SF",
       "PF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Giannis Antetokounmpo",
-     "yahoo_name": "Giannis Antetokounmpo",
-     "slot": "BN",
-     "yahoo_nba_team": "MIA",
-     "pool_team": "MIA",
-     "positions": [
-      "PF",
-      "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Mitchell Robinson",
-     "yahoo_name": "Mitchell Robinson",
-     "slot": "BN",
-     "yahoo_nba_team": "BOS",
-     "pool_team": "BOS",
-     "positions": [
-      "C"
      ],
      "status": null
     },
@@ -1047,27 +1039,25 @@
    "name": "Cade n em",
    "players": [
     {
-     "player": "Donovan Mitchell",
-     "yahoo_name": "Donovan Mitchell",
+     "player": "Jalen Brunson",
+     "yahoo_name": "Jalen Brunson",
      "slot": "PG",
-     "yahoo_nba_team": "CLE",
-     "pool_team": "CLE",
+     "yahoo_nba_team": "NYK",
+     "pool_team": "NYK",
      "positions": [
-      "PG",
-      "SG"
+      "PG"
      ],
      "status": null
     },
     {
-     "player": "Kyshawn George",
-     "yahoo_name": "Kyshawn George",
+     "player": "Quentin Grimes",
+     "yahoo_name": "Quentin Grimes",
      "slot": "SG",
-     "yahoo_nba_team": "WAS",
-     "pool_team": "WAS",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
      "positions": [
       "SG",
-      "SF",
-      "PF"
+      "SF"
      ],
      "status": null
     },
@@ -1143,13 +1133,14 @@
      "status": "O"
     },
     {
-     "player": "Jalen Brunson",
-     "yahoo_name": "Jalen Brunson",
+     "player": "Donovan Mitchell",
+     "yahoo_name": "Donovan Mitchell",
      "slot": "UTIL",
-     "yahoo_nba_team": "NYK",
-     "pool_team": "NYK",
+     "yahoo_nba_team": "CLE",
+     "pool_team": "CLE",
      "positions": [
-      "PG"
+      "PG",
+      "SG"
      ],
      "status": null
     },
@@ -1161,6 +1152,19 @@
      "pool_team": "BKN",
      "positions": [
       "PG"
+     ],
+     "status": null
+    },
+    {
+     "player": "Kyshawn George",
+     "yahoo_name": "Kyshawn George",
+     "slot": "BN",
+     "yahoo_nba_team": "WAS",
+     "pool_team": "WAS",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
      ],
      "status": null
     },
@@ -1182,18 +1186,6 @@
      "slot": "BN",
      "yahoo_nba_team": "ATL",
      "pool_team": "ATL",
-     "positions": [
-      "SG",
-      "SF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Quentin Grimes",
-     "yahoo_name": "Quentin Grimes",
-     "slot": "BN",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
      "positions": [
       "SG",
       "SF"
@@ -1296,17 +1288,16 @@
      "status": null
     },
     {
-     "player": "Ausar Thompson",
-     "yahoo_name": "Ausar Thompson",
+     "player": "LeBron James",
+     "yahoo_name": "LeBron James",
      "slot": "PF",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
      "positions": [
-      "SG",
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "P"
     },
     {
      "player": "Day'Ron Sharpe",
@@ -1354,6 +1345,19 @@
      "status": null
     },
     {
+     "player": "Ausar Thompson",
+     "yahoo_name": "Ausar Thompson",
+     "slot": "BN",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": null
+    },
+    {
      "player": "Coby White",
      "yahoo_name": "Coby White",
      "slot": "BN",
@@ -1364,18 +1368,6 @@
       "SG"
      ],
      "status": "Q"
-    },
-    {
-     "player": "LeBron James",
-     "yahoo_name": "LeBron James",
-     "slot": "BN",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
-     "positions": [
-      "SF",
-      "PF"
-     ],
-     "status": "P"
     },
     {
      "player": "Amen Thompson",
@@ -1458,14 +1450,15 @@
      "status": null
     },
     {
-     "player": "Daniss Jenkins",
-     "yahoo_name": "Daniss Jenkins",
+     "player": "Stephon Castle",
+     "yahoo_name": "Stephon Castle",
      "slot": "SG",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "yahoo_nba_team": "SAS",
+     "pool_team": "SAS",
      "positions": [
       "PG",
-      "SG"
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -1554,15 +1547,14 @@
      "status": null
     },
     {
-     "player": "Stephon Castle",
-     "yahoo_name": "Stephon Castle",
+     "player": "Daniss Jenkins",
+     "yahoo_name": "Daniss Jenkins",
      "slot": "BN",
-     "yahoo_nba_team": "SAS",
-     "pool_team": "SAS",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
      "positions": [
       "PG",
-      "SG",
-      "SF"
+      "SG"
      ],
      "status": null
     },
@@ -1891,17 +1883,6 @@
      "status": null
     },
     {
-     "player": "Nic Claxton",
-     "yahoo_name": "Nic Claxton",
-     "slot": "C",
-     "yahoo_nba_team": "CHI",
-     "pool_team": "CHI",
-     "positions": [
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Karl-Anthony Towns",
      "yahoo_name": "Karl-Anthony Towns",
      "slot": "C",
@@ -1912,6 +1893,17 @@
       "C"
      ],
      "status": null
+    },
+    {
+     "player": "Joel Embiid",
+     "yahoo_name": "Joel Embiid",
+     "slot": "C",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
+     "positions": [
+      "C"
+     ],
+     "status": "O"
     },
     {
      "player": "Tyrese Maxey",
@@ -1936,6 +1928,17 @@
      "status": "O"
     },
     {
+     "player": "Nic Claxton",
+     "yahoo_name": "Nic Claxton",
+     "slot": "BN",
+     "yahoo_nba_team": "CHI",
+     "pool_team": "CHI",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
      "player": "PJ Washington",
      "yahoo_name": "P.J. Washington",
      "slot": "BN",
@@ -1943,17 +1946,6 @@
      "pool_team": "DAL",
      "positions": [
       "PF",
-      "C"
-     ],
-     "status": "O"
-    },
-    {
-     "player": "Joel Embiid",
-     "yahoo_name": "Joel Embiid",
-     "slot": "BN",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
-     "positions": [
       "C"
      ],
      "status": "O"
@@ -2020,16 +2012,16 @@
    "name": "KEL'EL YAXEL HALQUETA",
    "players": [
     {
-     "player": "Kyrie Irving",
-     "yahoo_name": "Kyrie Irving",
+     "player": "Derrick White",
+     "yahoo_name": "Derrick White",
      "slot": "PG",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
+     "yahoo_nba_team": "BOS",
+     "pool_team": "BOS",
      "positions": [
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Collin Gillespie",
@@ -2136,16 +2128,16 @@
      "status": "O"
     },
     {
-     "player": "Derrick White",
-     "yahoo_name": "Derrick White",
+     "player": "Kyrie Irving",
+     "yahoo_name": "Kyrie Irving",
      "slot": "BN",
-     "yahoo_nba_team": "BOS",
-     "pool_team": "BOS",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
      "positions": [
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Kevin Durant",
@@ -2219,15 +2211,16 @@
    "name": "John's Cool Team",
    "players": [
     {
-     "player": "Trae Young",
-     "yahoo_name": "Trae Young",
+     "player": "Bones Hyland",
+     "yahoo_name": "Bones Hyland",
      "slot": "PG",
-     "yahoo_nba_team": "WAS",
-     "pool_team": "WAS",
+     "yahoo_nba_team": "MIN",
+     "pool_team": "MIN",
      "positions": [
-      "PG"
+      "PG",
+      "SG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Brandon Ingram",
@@ -2256,12 +2249,13 @@
      "status": null
     },
     {
-     "player": "Saddiq Bey",
-     "yahoo_name": "Saddiq Bey",
+     "player": "Christian Braun",
+     "yahoo_name": "Christian Braun",
      "slot": "SF",
-     "yahoo_nba_team": "NOP",
-     "pool_team": "NOP",
+     "yahoo_nba_team": "DEN",
+     "pool_team": "DEN",
      "positions": [
+      "SG",
       "SF",
       "PF"
      ],
@@ -2276,6 +2270,18 @@
      "positions": [
       "SF",
       "PF"
+     ],
+     "status": null
+    },
+    {
+     "player": "Jalen Green",
+     "yahoo_name": "Jalen Green",
+     "slot": "F",
+     "yahoo_nba_team": "NOP",
+     "pool_team": "NOP",
+     "positions": [
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -2324,27 +2330,25 @@
      "status": null
     },
     {
-     "player": "Christian Braun",
-     "yahoo_name": "Christian Braun",
+     "player": "Trae Young",
+     "yahoo_name": "Trae Young",
      "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "DEN",
+     "yahoo_nba_team": "WAS",
+     "pool_team": "WAS",
      "positions": [
-      "SG",
-      "SF",
-      "PF"
+      "PG"
      ],
      "status": null
     },
     {
-     "player": "Jalen Green",
-     "yahoo_name": "Jalen Green",
+     "player": "Saddiq Bey",
+     "yahoo_name": "Saddiq Bey",
      "slot": "BN",
      "yahoo_nba_team": "NOP",
      "pool_team": "NOP",
      "positions": [
-      "SG",
-      "SF"
+      "SF",
+      "PF"
      ],
      "status": null
     },
@@ -2371,34 +2375,11 @@
       "PF"
      ],
      "status": "O"
-    },
-    {
-     "player": "Bones Hyland",
-     "yahoo_name": "Bones Hyland",
-     "slot": "IL",
-     "yahoo_nba_team": "MIN",
-     "pool_team": "MIN",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
     }
    ],
    "empty_slots": [],
    "unpooled_il": [],
-   "unpooled": [
-    {
-     "player": "Matisse Thybulle",
-     "slot": "F",
-     "nba_team": "LAL",
-     "positions": [
-      "SG",
-      "SF"
-     ],
-     "status": null
-    }
-   ],
+   "unpooled": [],
    "seat": 7,
    "manager": "John",
    "draft_overlap": 10,
