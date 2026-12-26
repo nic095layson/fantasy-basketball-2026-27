@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-26T12:41:00Z",
-   "pull_file": "data/source/flaim/pull_2026-12-26.json",
-   "pull_sha256": "cf0f628f848bdd8d2977ee646f0b4b0c43bc64b53df585725c2d09fbcba6b1d3",
+   "since": "2026-12-26T23:03:54Z",
+   "pull_file": "data/source/flaim/pull_2026-12-26_pm.json",
+   "pull_sha256": "8d6d106c537315c53da1fb9625cab2576242d30c57cd13f8cb76bdd813d76e07",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-26.transcribed.csv",
-   "sha256": "77b569a86d7db5272995471802492d581b77b7f1f159ba5a94954e2cbe0e709f",
+   "file": "data/source/flaim/rosters_2026-12-26_pm.transcribed.csv",
+   "sha256": "5b5ec34e30f7ae4854ed0c2ae10f5d8d383520c4fb61319d62a0c56913142360",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -119,7 +119,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Mikal Bridges",
@@ -134,22 +134,22 @@
      "status": null
     },
     {
-     "player": "Walker Kessler",
-     "yahoo_name": "Walker Kessler",
+     "player": "Onyeka Okongwu",
+     "yahoo_name": "Onyeka Okongwu",
      "slot": "C",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
+     "yahoo_nba_team": "ATL",
+     "pool_team": "ATL",
      "positions": [
       "C"
      ],
      "status": null
     },
     {
-     "player": "Onyeka Okongwu",
-     "yahoo_name": "Onyeka Okongwu",
+     "player": "Ryan Kalkbrenner",
+     "yahoo_name": "Ryan Kalkbrenner",
      "slot": "C",
-     "yahoo_nba_team": "ATL",
-     "pool_team": "ATL",
+     "yahoo_nba_team": "CHA",
+     "pool_team": "CHA",
      "positions": [
       "C"
      ],
@@ -168,14 +168,13 @@
      "status": null
     },
     {
-     "player": "Kris Dunn",
-     "yahoo_name": "Kris Dunn",
-     "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "LAC",
+     "player": "Walker Kessler",
+     "yahoo_name": "Walker Kessler",
+     "slot": "UTIL",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
      "positions": [
-      "PG",
-      "SG"
+      "C"
      ],
      "status": null
     },
@@ -226,7 +225,7 @@
       "PF",
       "C"
      ],
-     "status": "O"
+     "status": "P"
     },
     {
      "player": "Luka Doncic",
@@ -238,7 +237,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
     }
    ],
    "empty_slots": [],
@@ -250,7 +249,7 @@
    "added_since_draft": [
     "Jeremiah Fears",
     "Jrue Holiday",
-    "Kris Dunn",
+    "Ryan Kalkbrenner",
     "Zaccharie Risacher"
    ],
    "dropped_since_draft": [
@@ -294,7 +293,7 @@
       "SG",
       "SF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Jaylen Brown",
@@ -522,7 +521,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Nikola Jokic",
@@ -712,7 +711,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Kelly Oubre Jr.",
@@ -1094,7 +1093,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Pascal Siakam",
@@ -1362,7 +1361,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "De'Andre Hunter",
@@ -1380,7 +1379,7 @@
      "player": "Amen Thompson",
      "yahoo_name": "Amen Thompson",
      "slot": "BN",
-     "yahoo_nba_team": "HOU",
+     "yahoo_nba_team": "ORL",
      "pool_team": "HOU",
      "positions": [
       "PG",
@@ -1725,7 +1724,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "LaMelo Ball",
@@ -1771,7 +1770,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "D"
     },
     {
      "player": "CJ McCollum",
@@ -2121,7 +2120,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Ty Jerome",
@@ -2418,14 +2417,14 @@
  ],
  "nba_team_disagreements": [
   {
-   "player": "Kris Dunn",
-   "yahoo": "DEN",
-   "pool": "LAC"
-  },
-  {
    "player": "Trey Murphy III",
    "yahoo": "BKN",
    "pool": "NOP"
+  },
+  {
+   "player": "Amen Thompson",
+   "yahoo": "ORL",
+   "pool": "HOU"
   },
   {
    "player": "Aaron Gordon",
