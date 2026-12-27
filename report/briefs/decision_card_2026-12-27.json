@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-27",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 22.565,
+  "on_time": 25.15
+ },
+ "pairs": [
+  {
+   "add": "Jakob Poeltl",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 23.34,
+    "d_title": 0.77
+   },
+   "on_time": {
+    "title": 25.295,
+    "d_title": 0.14500000000000313
+   },
+   "week": {
+    "d_exp": 0.0,
+    "p_5plus": 0.03845847675200557,
+    "d_p_5plus": 0.0
+   }
+  },
+  {
+   "add": "Tobias Harris",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 23.3,
+    "d_title": 0.73
+   },
+   "on_time": {
+    "title": 24.155,
+    "d_title": -0.9949999999999974
+   },
+   "week": {
+    "d_exp": 0.0,
+    "p_5plus": 0.03845847675200557,
+    "d_p_5plus": 0.0
+   }
+  },
+  {
+   "add": "Caleb Martin",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 22.73,
+    "d_title": 0.16
+   },
+   "on_time": {
+    "title": 25.015,
+    "d_title": -0.134999999999998,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": null
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Jakob Poeltl",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ],
+   [
+    "Caleb Martin",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "Jakob Poeltl",
+    "Derik Queen"
+   ],
+   [
+    "Caleb Martin",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": true,
+ "robust": {
+  "add": "Jakob Poeltl",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 1.4249999999999972
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 0.8049999999999962
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 1.375
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.6649999999999991
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.6649999999999991,
+  "high": 1.4249999999999972
+ },
+ "notes": [
+  "Caleb Martin for Derik Queen: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-27.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-27"
+ }
+}

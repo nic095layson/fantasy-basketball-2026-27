@@ -644,6 +644,81 @@
    },
    "recorded_at": "2026-12-20T12:41:56Z",
    "week_start": "2026-12-21"
+  },
+  "10": {
+   "week": 10,
+   "opponent_seat": 8,
+   "opponent_manager": "JCo",
+   "opponent_team": "Scottie’s Thotties",
+   "rosters_as_of": "2026-12-27",
+   "lines": "season pool",
+   "method": "real games, injury tags",
+   "injuries": {
+    "file": "espn_injuries_2026-12-27.json",
+    "out": {
+     "Isaiah Hartenstein": 4,
+     "Jalen Smith": 0,
+     "Kyrie Irving": 3,
+     "Ty Jerome": 1
+    }
+   },
+   "shadow": {
+    "method": "flat 3.5",
+    "p_win": 0.6067,
+    "exp_cats": 4.9559999999999995
+   },
+   "n_per_seed": 10000,
+   "seeds": [
+    2026,
+    2027
+   ],
+   "by_seed": {
+    "2026": {
+     "p_win": 0.7784,
+     "exp_cats": 5.6516,
+     "cat_p": {
+      "FG%": 0.3331,
+      "FT%": 0.7363,
+      "3PTM": 0.8015,
+      "PTS": 0.6593,
+      "REB": 0.7665,
+      "AST": 0.7583,
+      "ST": 0.598,
+      "BLK": 0.7387,
+      "TO": 0.2599
+     }
+    },
+    "2027": {
+     "p_win": 0.7844,
+     "exp_cats": 5.68,
+     "cat_p": {
+      "FG%": 0.3403,
+      "FT%": 0.7384,
+      "3PTM": 0.8109,
+      "PTS": 0.6695,
+      "REB": 0.7651,
+      "AST": 0.7574,
+      "ST": 0.597,
+      "BLK": 0.7491,
+      "TO": 0.2523
+     }
+    }
+   },
+   "p_win": 0.7814,
+   "exp_cats": 5.6658,
+   "cat_p": {
+    "FG%": 0.3367,
+    "FT%": 0.73735,
+    "3PTM": 0.8062,
+    "PTS": 0.6644,
+    "REB": 0.7658,
+    "AST": 0.7578499999999999,
+    "ST": 0.5974999999999999,
+    "BLK": 0.7439,
+    "TO": 0.2561
+   },
+   "recorded_at": "2026-12-27T12:44:26Z",
+   "week_start": "2026-12-28"
   }
  }
 }

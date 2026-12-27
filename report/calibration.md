@@ -13,3 +13,4 @@ Each week's prediction is recorded before the week starts and cannot be rewritte
 | 7 | ROOKS FTW (Noah) | 2026-11-29T12:44:48Z | 0.619 | 5.11 | W | 8 | 0.204 | 0.145 |
 | 8 | John's Cool Team (John) | 2026-12-06T12:42:35Z | 0.594 | 4.96 | L | 2 | 0.256 | 0.353 |
 | 9 | Cade n em (Martin) | 2026-12-20T12:41:56Z | 0.280 | 3.77 | pending | — | — | — |
+| 10 | Scottie’s Thotties (JCo) | 2026-12-27T12:44:26Z | 0.781 | 5.67 | pending | — | — | — |
