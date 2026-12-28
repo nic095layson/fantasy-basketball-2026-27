@@ -1,0 +1,516 @@
+{
+ "attack": "F4 drop-order decision robustness",
+ "date": "2026-11-12",
+ "seasons": 6000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "returns": {
+  "Tyrese Haliburton": "2026-11-21",
+  "Kawhi Leonard": "2026-11-23"
+ },
+ "espn_file": "espn_injuries_2026-11-12.json",
+ "windows_seat10": {
+  "rule's pick": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "PJ Washington": [
+    1,
+    5
+   ]
+  },
+  "Queta + Cam Johnson": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Cameron Johnson": [
+    1,
+    5
+   ]
+  },
+  "Champagnie + Queta": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Julian Champagnie": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Neemias Queta": [
+    1,
+    5
+   ]
+  },
+  "Champagnie + Cam Johnson": {
+   "Tyrese Haliburton": [
+    5,
+    17
+   ],
+   "Julian Champagnie": [
+    1,
+    4
+   ],
+   "Kawhi Leonard": [
+    6,
+    17
+   ],
+   "Cameron Johnson": [
+    1,
+    5
+   ]
+  }
+ },
+ "variants": [
+  {
+   "label": "baseline",
+   "constant": null,
+   "patch": null
+  },
+  {
+   "label": "binomial floor only (1.0)",
+   "constant": "arena.PCT_MIX_INFL",
+   "patch": {
+    "const": {
+     "PCT_MIX_INFL": 1.0
+    }
+   }
+  },
+  {
+   "label": "inflation 1.30",
+   "constant": "arena.PCT_MIX_INFL",
+   "patch": {
+    "const": {
+     "PCT_MIX_INFL": 1.3
+    }
+   }
+  },
+  {
+   "label": "no shared games shock (0.0)",
+   "constant": "arena.TEAM_WEEK_SHOCK",
+   "patch": {
+    "const": {
+     "TEAM_WEEK_SHOCK": 0.0
+    }
+   }
+  },
+  {
+   "label": "shared games shock doubled (0.12)",
+   "constant": "arena.TEAM_WEEK_SHOCK",
+   "patch": {
+    "const": {
+     "TEAM_WEEK_SHOCK": 0.12
+    }
+   }
+  },
+  {
+   "label": "no in-sim injury discount (risk 0.88 like healthy)",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.88,
+     0.88
+    ]
+   }
+  },
+  {
+   "label": "harsher risk tier (0.65)",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.88,
+     0.65
+    ]
+   }
+  },
+  {
+   "label": "healthy players play 0.95 of games",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.95,
+     0.75
+    ]
+   }
+  },
+  {
+   "label": "healthy players play 0.80 of games",
+   "constant": "arena.weekly_availability",
+   "patch": {
+    "avail": [
+     0.8,
+     0.75
+    ]
+   }
+  },
+  {
+   "label": "3.0 games per healthy week",
+   "constant": "arena.GAMES_PER_WEEK",
+   "patch": {
+    "games": 3.0
+   }
+  },
+  {
+   "label": "4.0 games per healthy week",
+   "constant": "arena.GAMES_PER_WEEK",
+   "patch": {
+    "games": 4.0
+   }
+  }
+ ],
+ "title_by_seed": {
+  "rule's pick": {
+   "baseline": {
+    "2026": 26.616666666666667,
+    "2027": 25.733333333333334
+   },
+   "binomial floor only (1.0)": {
+    "2026": 26.983333333333334,
+    "2027": 26.716666666666665
+   },
+   "inflation 1.30": {
+    "2026": 25.533333333333335,
+    "2027": 25.166666666666668
+   },
+   "no shared games shock (0.0)": {
+    "2026": 32.05,
+    "2027": 32.15
+   },
+   "shared games shock doubled (0.12)": {
+    "2026": 25.766666666666666,
+    "2027": 24.333333333333332
+   },
+   "no in-sim injury discount (risk 0.88 like healthy)": {
+    "2026": 22.616666666666667,
+    "2027": 21.283333333333335
+   },
+   "harsher risk tier (0.65)": {
+    "2026": 23.65,
+    "2027": 21.95
+   },
+   "healthy players play 0.95 of games": {
+    "2026": 22.083333333333332,
+    "2027": 20.65
+   },
+   "healthy players play 0.80 of games": {
+    "2026": 24.7,
+    "2027": 23.716666666666665
+   },
+   "3.0 games per healthy week": {
+    "2026": 26.166666666666668,
+    "2027": 25.433333333333334
+   },
+   "4.0 games per healthy week": {
+    "2026": 26.05,
+    "2027": 25.766666666666666
+   }
+  },
+  "Queta + Cam Johnson": {
+   "baseline": {
+    "2026": 27.783333333333335,
+    "2027": 26.366666666666667
+   },
+   "binomial floor only (1.0)": {
+    "2026": 28.6,
+    "2027": 27.083333333333332
+   },
+   "inflation 1.30": {
+    "2026": 26.85,
+    "2027": 25.25
+   },
+   "no shared games shock (0.0)": {
+    "2026": 33.666666666666664,
+    "2027": 33.53333333333333
+   },
+   "shared games shock doubled (0.12)": {
+    "2026": 27.35,
+    "2027": 25.6
+   },
+   "no in-sim injury discount (risk 0.88 like healthy)": {
+    "2026": 24.7,
+    "2027": 22.966666666666665
+   },
+   "harsher risk tier (0.65)": {
+    "2026": 25.65,
+    "2027": 23.916666666666668
+   },
+   "healthy players play 0.95 of games": {
+    "2026": 24.166666666666668,
+    "2027": 22.65
+   },
+   "healthy players play 0.80 of games": {
+    "2026": 26.233333333333334,
+    "2027": 25.733333333333334
+   },
+   "3.0 games per healthy week": {
+    "2026": 27.2,
+    "2027": 25.7
+   },
+   "4.0 games per healthy week": {
+    "2026": 28.133333333333333,
+    "2027": 27.116666666666667
+   }
+  },
+  "Champagnie + Queta": {
+   "baseline": {
+    "2026": 28.266666666666666,
+    "2027": 25.883333333333333
+   },
+   "binomial floor only (1.0)": {
+    "2026": 28.85,
+    "2027": 26.933333333333334
+   },
+   "inflation 1.30": {
+    "2026": 27.05,
+    "2027": 24.75
+   },
+   "no shared games shock (0.0)": {
+    "2026": 32.8,
+    "2027": 33.46666666666667
+   },
+   "shared games shock doubled (0.12)": {
+    "2026": 27.4,
+    "2027": 25.966666666666665
+   },
+   "no in-sim injury discount (risk 0.88 like healthy)": {
+    "2026": 24.866666666666667,
+    "2027": 22.333333333333332
+   },
+   "harsher risk tier (0.65)": {
+    "2026": 25.15,
+    "2027": 23.45
+   },
+   "healthy players play 0.95 of games": {
+    "2026": 23.966666666666665,
+    "2027": 22.633333333333333
+   },
+   "healthy players play 0.80 of games": {
+    "2026": 26.333333333333332,
+    "2027": 25.083333333333332
+   },
+   "3.0 games per healthy week": {
+    "2026": 27.683333333333334,
+    "2027": 25.666666666666668
+   },
+   "4.0 games per healthy week": {
+    "2026": 28.066666666666666,
+    "2027": 26.966666666666665
+   }
+  },
+  "Champagnie + Cam Johnson": {
+   "baseline": {
+    "2026": 27.183333333333334,
+    "2027": 25.833333333333332
+   },
+   "binomial floor only (1.0)": {
+    "2026": 28.1,
+    "2027": 27.083333333333332
+   },
+   "inflation 1.30": {
+    "2026": 26.233333333333334,
+    "2027": 24.983333333333334
+   },
+   "no shared games shock (0.0)": {
+    "2026": 32.916666666666664,
+    "2027": 32.516666666666666
+   },
+   "shared games shock doubled (0.12)": {
+    "2026": 26.533333333333335,
+    "2027": 25.566666666666666
+   },
+   "no in-sim injury discount (risk 0.88 like healthy)": {
+    "2026": 24.0,
+    "2027": 22.716666666666665
+   },
+   "harsher risk tier (0.65)": {
+    "2026": 24.583333333333332,
+    "2027": 23.416666666666668
+   },
+   "healthy players play 0.95 of games": {
+    "2026": 23.516666666666666,
+    "2027": 21.916666666666668
+   },
+   "healthy players play 0.80 of games": {
+    "2026": 25.283333333333335,
+    "2027": 24.25
+   },
+   "3.0 games per healthy week": {
+    "2026": 26.583333333333332,
+    "2027": 25.116666666666667
+   },
+   "4.0 games per healthy week": {
+    "2026": 27.15,
+    "2027": 25.983333333333334
+   }
+  }
+ },
+ "title": {
+  "rule's pick": {
+   "baseline": 26.18,
+   "binomial floor only (1.0)": 26.85,
+   "inflation 1.30": 25.35,
+   "no shared games shock (0.0)": 32.1,
+   "shared games shock doubled (0.12)": 25.05,
+   "no in-sim injury discount (risk 0.88 like healthy)": 21.95,
+   "harsher risk tier (0.65)": 22.8,
+   "healthy players play 0.95 of games": 21.37,
+   "healthy players play 0.80 of games": 24.21,
+   "3.0 games per healthy week": 25.8,
+   "4.0 games per healthy week": 25.91
+  },
+  "Queta + Cam Johnson": {
+   "baseline": 27.08,
+   "binomial floor only (1.0)": 27.84,
+   "inflation 1.30": 26.05,
+   "no shared games shock (0.0)": 33.6,
+   "shared games shock doubled (0.12)": 26.48,
+   "no in-sim injury discount (risk 0.88 like healthy)": 23.83,
+   "harsher risk tier (0.65)": 24.78,
+   "healthy players play 0.95 of games": 23.41,
+   "healthy players play 0.80 of games": 25.98,
+   "3.0 games per healthy week": 26.45,
+   "4.0 games per healthy week": 27.62
+  },
+  "Champagnie + Queta": {
+   "baseline": 27.07,
+   "binomial floor only (1.0)": 27.89,
+   "inflation 1.30": 25.9,
+   "no shared games shock (0.0)": 33.13,
+   "shared games shock doubled (0.12)": 26.68,
+   "no in-sim injury discount (risk 0.88 like healthy)": 23.6,
+   "harsher risk tier (0.65)": 24.3,
+   "healthy players play 0.95 of games": 23.3,
+   "healthy players play 0.80 of games": 25.71,
+   "3.0 games per healthy week": 26.68,
+   "4.0 games per healthy week": 27.52
+  },
+  "Champagnie + Cam Johnson": {
+   "baseline": 26.51,
+   "binomial floor only (1.0)": 27.59,
+   "inflation 1.30": 25.61,
+   "no shared games shock (0.0)": 32.72,
+   "shared games shock doubled (0.12)": 26.05,
+   "no in-sim injury discount (risk 0.88 like healthy)": 23.36,
+   "harsher risk tier (0.65)": 24.0,
+   "healthy players play 0.95 of games": 22.72,
+   "healthy players play 0.80 of games": 24.77,
+   "3.0 games per healthy week": 25.85,
+   "4.0 games per healthy week": 26.57
+  }
+ },
+ "order": {
+  "baseline": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "binomial floor only (1.0)": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "inflation 1.30": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "no shared games shock (0.0)": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "shared games shock doubled (0.12)": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "no in-sim injury discount (risk 0.88 like healthy)": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "harsher risk tier (0.65)": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "healthy players play 0.95 of games": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "healthy players play 0.80 of games": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "3.0 games per healthy week": [
+   "Champagnie + Queta",
+   "Queta + Cam Johnson",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ],
+  "4.0 games per healthy week": [
+   "Queta + Cam Johnson",
+   "Champagnie + Queta",
+   "Champagnie + Cam Johnson",
+   "rule's pick"
+  ]
+ },
+ "spread_best_minus_rule": {
+  "baseline": 0.9,
+  "binomial floor only (1.0)": 1.04,
+  "inflation 1.30": 0.7,
+  "no shared games shock (0.0)": 1.5,
+  "shared games shock doubled (0.12)": 1.63,
+  "no in-sim injury discount (risk 0.88 like healthy)": 1.88,
+  "harsher risk tier (0.65)": 1.98,
+  "healthy players play 0.95 of games": 2.04,
+  "healthy players play 0.80 of games": 1.77,
+  "3.0 games per healthy week": 0.88,
+  "4.0 games per healthy week": 1.71
+ },
+ "fingerprint": {
+  "deck_head": "f664f5b",
+  "records_head": "0e21df1",
+  "state_sha256": "333c2a3ac834e0cc7567eef20ad1f330685f0cd9bc46e488683c573f3299065c",
+  "pool_sha256": "c0646017ccf43fc679d3c8eeb641890e041c9507d3985c2ea236e39c8b89494b",
+  "schedule_sha256": "11e5bece158aa1803bfc3b885176e0e2b49db829478e2a0a53c578496fd39757",
+  "kit_sha256": {
+   "report/after-reports/findings-fix-2026-11-12/drop_band.py": "84a865f9cd28a9614ea24fa3e459638945c510f81781f3f5015fd2f8a19c9507"
+  }
+ }
+}
