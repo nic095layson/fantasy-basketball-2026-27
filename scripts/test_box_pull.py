@@ -260,13 +260,15 @@ class ScheduleCheck(unittest.TestCase):
         rc, line, rec = self.run_day([self.MIA, ("2", "Knicks at Suns", "NY", "PHX", "STATUS_IN_PROGRESS")],
                                      [("MIA", "ORL"), ("NYK", "PHO"), ("CHI", "ATL")])
         self.assertEqual(rc, 0)
-        self.assertIn("WARNING: 1 of 3 scheduled games saved; missing CHI at ATL (not on ESPN's scoreboard), "
-                      "NYK at PHX (STATUS_IN_PROGRESS)", line)
+        first, second = line.splitlines()                          # a line of its own: the PASS line reads as it always did
+        self.assertRegex(first, r"^BOX PULL: PASS — 2026-10-16: 1 games, .*; written "); self.assertNotIn("scheduled", first)
+        self.assertEqual(second, "SCHEDULE CHECK: WARNING: 1 of 3 scheduled games saved; missing CHI at ATL (not on ESPN's scoreboard), "
+                                 "NYK at PHX (STATUS_IN_PROGRESS)")
         self.assertEqual((rec["schedule_check"]["scheduled"], rec["schedule_check"]["saved"], len(rec["schedule_check"]["missing"])), (3, 1, 2))
 
     def test_a_full_day_says_nothing_more(self):
         rc, line, rec = self.run_day([self.MIA], [("MIA", "ORL")])
-        self.assertEqual(rc, 0); self.assertNotIn("WARNING", line)
+        self.assertEqual(rc, 0); self.assertNotIn("SCHEDULE CHECK", line)
         self.assertEqual(rec["schedule_check"], dict(scheduled=1, saved=1, missing=[], off=[], unlisted=[]))
 
     def test_a_postponed_game_is_named_and_is_no_warning(self):
@@ -291,7 +293,7 @@ class ScheduleCheck(unittest.TestCase):
 
     def test_with_no_schedule_file_the_check_says_it_did_not_run(self):
         rc, line, rec = self.run_day([self.MIA], None)
-        self.assertEqual(rc, 0); self.assertIn("schedule check not run: no schedule file", line)
+        self.assertEqual(rc, 0); self.assertIn("SCHEDULE CHECK: not run: no schedule file", line)
         self.assertIsNone(rec["schedule_check"]["scheduled"])
 
     def test_the_schedule_and_espn_speak_the_same_thirty_codes(self):

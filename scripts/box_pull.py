@@ -17,7 +17,7 @@ record with the receipts (URLs, fetch times, HTTP codes).
 Prints 'BOX PULL: PASS — ...' (exit 0) when every FINAL ESPN event yielded a box score and the record was written;
 'BOX PULL: FAIL' (exit 1) when a fetch failed or an event has no box score, in which case nothing is written.
 Since the owner's 2026-12-28 pick the regular-season games saved are counted against report/schedule/games-2026-27.csv:
-a scheduled game that is not in the record is named in the PASS line as a WARNING and kept in the record's schedule_check
+a scheduled game that is not in the record is named on a SCHEDULE CHECK line after the PASS line and kept in the record's schedule_check
 (run_watch turns it into the morning's ALERT), a postponed or canceled one is named without a warning, and a day the
 schedule lists games for with none saved is a FAIL. The schedule file is this season's, so no other season's date is checked.
 """
@@ -446,13 +446,13 @@ def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None, schedule=
 
 
 def check_words(c):
-    """schedule_check in the printed line's words; empty for a full day."""
+    """schedule_check in words, printed on a line of its own after the PASS line; empty for a full day."""
     if c["scheduled"] is None:
-        return "; schedule check not run: no schedule file"
+        return "not run: no schedule file"
     names = lambda rows: ", ".join(f"{m['game']} ({m['why']})" for m in rows)
-    return ((f"; WARNING: {c['saved']} of {c['scheduled']} scheduled games saved; missing {names(c['missing'])}" if c["missing"] else "")
-            + (f"; not played: {names(c['off'])}" if c["off"] else "")
-            + (f"; not on the schedule file: {', '.join(c['unlisted'])}" if c["unlisted"] else ""))
+    return "; ".join(([f"WARNING: {c['saved']} of {c['scheduled']} scheduled games saved; missing {names(c['missing'])}"] if c["missing"] else [])
+                     + ([f"not played: {names(c['off'])}"] if c["off"] else [])
+                     + ([f"not on the schedule file: {', '.join(c['unlisted'])}"] if c["unlisted"] else []))
 
 
 def main():
@@ -477,7 +477,9 @@ def main():
     print(f"BOX PULL: PASS — {a.date}: {len(rec['games'])} games, {rec['n_players']} player lines, {rec['n_pooled']} in the pool, "
           f"{len(rec['unpooled'])} unpooled; " + ("single-source (ESPN only)" if rec["single_source"] else
           f"two outlets: {r['matched']} matched, {len(r['mismatched'])} cells differ, {len(r['espn_only'])} ESPN-only, {len(r['bref_only'])} bref-only")
-          + check_words(rec["schedule_check"]) + f"; written {os.path.relpath(out, KIT)}")
+          + f"; written {os.path.relpath(out, KIT)}")
+    if check_words(rec["schedule_check"]):
+        print("SCHEDULE CHECK: " + check_words(rec["schedule_check"]))
     return 0
 
 
