@@ -31,8 +31,12 @@ SEEDS = IR.SEEDS
 OUTDIR = os.path.join(KIT, "report", "briefs")
 REGISTRY = os.path.join(HERE, "redteam", "constants_registry.json")
 BAND_CONSTANT = "weekly_availability"
+# 2026-12-28 (council 4-1 on the owner's word): the week card prices a pair from the day it is made; a same-day price holds
+# only when the swap is made before the add's game tips
+WEEK_TIMING = {"same day": ", made today before tip", "after waivers": ", from the day the add clears waivers"}
 LABEL = ("Display only: the brief's ranking and the headline title share are unchanged. The return world rests on "
-         "ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.")
+         "ESPN's dates and the room rule (a return fills an open roster spot first; with none open, the lowest-value "
+         "active player leaves), which is itself FRAGILE.")
 
 
 def band_variants(registry_path=REGISTRY, name=BAND_CONSTANT):
@@ -74,7 +78,7 @@ def build(brief, ilr, week, state, by, variants, seasons, sim, work, value=None,
     if il and ilr.get("weeks"):
         weeks = int(ilr["weeks"])
         ros_all = CG.rosters(state, by, include_il=True)
-        kw = {"value": value} if value else {}
+        kw = dict({"value": value} if value else {}, open_spots=IR.open_spots(state))
         jobs[("on", None)] = (ros_all, IR.windows_for(il, 0, ros_all, weeks, room=True, **kw), None)
         for i, x in enumerate(top):
             r = _swap(ros_all, x["add"], x["drop"], by)
@@ -115,7 +119,7 @@ def build(brief, ilr, week, state, by, variants, seasons, sim, work, value=None,
             add=x["add"], drop=x["drop"], never=dict(title=x["title"], d_title=x["d_title"]),
             on_time=dict(title=_mean(res[("on", i)]), d_title=_mean(res[("on", i)]) - base_on,
                          **({"first_cut": cuts[i]} if i in cuts else {})) if base_on is not None else None,
-            week=({k: wk[k] for k in ("d_exp", "p_5plus", "d_p_5plus")} if wk and wk.get("d_exp") is not None else None)))
+            week=({k: wk[k] for k in ("d_exp", "p_5plus", "d_p_5plus", "timing") if k in wk} if wk and wk.get("d_exp") is not None else None)))
     if base_on is not None:
         key = lambda world: [[p["add"], p["drop"]] for p in sorted(card["pairs"], key=lambda p: -p[world]["d_title"])]
         card["order"] = dict(never=key("never"), on_time=key("on_time"))
@@ -142,7 +146,8 @@ def render(card):
                  + (f"{p['on_time']['d_title']:+.1f}" + (f" ({p['add']} leaves when {p['on_time']['first_cut']['when']} returns)"
                                                            if p["on_time"].get("first_cut") else "")
                     if p["on_time"] else "not scored") + " | "
-                 + (f"{100 * wk['d_p_5plus']:+.1f} points ({wk['d_exp']:+.2f} categories)" if wk else "not shown") + " |")
+                 + (f"{100 * wk['d_p_5plus']:+.1f} points ({wk['d_exp']:+.2f} categories)" + WEEK_TIMING.get(wk.get("timing"), "")
+                    if wk else "not shown") + " |")
     L.append("")
     if on:
         L.append(f"Title share with no move: {card['base']['never']:.1f}% (never return), {card['base']['on_time']:.1f}% (return on time).")

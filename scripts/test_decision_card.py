@@ -11,6 +11,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -31,6 +32,12 @@ WEEK = {"date": "2026-11-10", "p_5plus": 0.82, "exp_cats": 5.6,
         "pair_checks": [{"add": "Collins", "drop": "Dunn", "d_exp": -0.05, "p_5plus": 0.81, "d_p_5plus": -0.01, "games": 3},
                         {"add": "Collins", "drop": "Cam", "d_exp": 0.13, "p_5plus": 0.85, "d_p_5plus": 0.03, "games": 3}]}
 VARIANTS = [("harsh", {"k": 1}), ("mild", {"k": 2})]
+
+
+def setUpModule():
+    """The toy league's active limit is seat 10's own three players: no spot open, so a return costs a player his place."""
+    p = mock.patch.object(DC.CG, "active_limit", lambda: 3)
+    p.start(); unittest.addModuleCleanup(p.stop)
 
 
 def fake_sim(calls):
@@ -80,6 +87,15 @@ class Build(unittest.TestCase):
             self.assertIn("Hurt", c["names"])                          # the IL player is on the roster handed over
             self.assertEqual(c["windows"][10]["Hurt"], (4, 17))        # from his ESPN week to the season's end
             self.assertEqual(len([n for n, (a, b) in c["windows"][10].items() if a == 1]), 1)   # one player leaves for him
+
+    def test_the_return_world_uses_an_open_roster_spot_before_anyone_leaves(self):
+        # owner 2026-12-28 (council 4-1): with a spot open on the active roster, Hurt's return costs nobody a place
+        with mock.patch.object(DC.CG, "active_limit", lambda: 4):
+            self.card()
+        w = [c for c in self.calls if c["windows"]]
+        self.assertTrue(w)
+        for c in w:
+            self.assertEqual(c["windows"][10], {"Hurt": (4, 17)})
 
     def test_the_top_pair_is_rescored_under_each_band_variant(self):
         c = self.card()
@@ -139,6 +155,17 @@ class Render(unittest.TestCase):
         line = DC.pass_line(c, "x.json")
         self.assertTrue(line.startswith("DECISION CARD: PASS — 2026-11-10: 2 pair(s)"))
         self.assertIn("order changes between the worlds", line); self.assertIn("top pair holds in 2 of 2", line)
+
+
+class WeekTiming(unittest.TestCase):
+    """Owner 2026-12-28 (council 4-1): a swap priced the same day counts only when it is made before tip, so the card says so."""
+    def test_a_same_day_price_is_labelled(self):
+        wk = dict(WEEK, pair_checks=[dict(WEEK["pair_checks"][0], timing="same day"), dict(WEEK["pair_checks"][1], timing="after tonight")])
+        c = DC.build(brief=BRIEF, ilr=ILR, week=wk, state=STATE, by=BY, variants=[], seasons=100, sim=fake_sim([]),
+                     work=tempfile.mkdtemp(), value=lambda p: p["adj"])
+        self.assertEqual([p["week"]["timing"] for p in c["pairs"]], ["same day", "after tonight"])
+        rows = [ln for ln in DC.render(c) if ln.startswith("| Collins")]
+        self.assertIn("(-0.05 categories), made today before tip |", rows[0]); self.assertIn("(+0.13 categories) |", rows[1])
 
 
 class FirstCut(unittest.TestCase):

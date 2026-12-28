@@ -10,8 +10,9 @@ into the headline.
 
 Method parameters (stated to the owner before the first run; registered in scripts/redteam/constants_registry.json):
   SLIPS         the grid, weeks after ESPN's date: 0, 2, 4 and never
-  ROOM_RULE     on a return the team's lowest-value active player (hoops.adj_value, the brief's own "weakest" rule)
-                leaves for the rest of the season, so the active roster stays its size; --no-room switches it off
+  ROOM_RULE     a return takes an open active spot when the team has one (since 2026-12-28); otherwise the team's
+                lowest-value active player (hoops.adj_value, the brief's own "weakest" rule) leaves for the rest of the
+                season, so no team carries more than the league's active limit; --no-room switches the rule off
   BLEND_WEIGHTS hand-set weights for the optional blended figure (UNCALIBRATED); the record carries it, the brief
                 does not show it unless the owner says so
 Dates: ESPN's return date maps to the Yahoo week containing it (co_gm.week_of); a date before the run's date returns
@@ -38,7 +39,9 @@ import co_gm as CG  # noqa: E402
 # owner 2026-11-11 (card: "Cancel the two late worlds"): the +2 week and +4 week worlds read the same as on time
 # within sampling error (25.81 and 25.86 beside 25.95 on 11-11), so the grid is on time only; never = the headline
 SLIPS = {"on_time": 0}
-ROOM_RULE = "lowest adj_value active player leaves from the return week"
+# owner 2026-12-28 (council 4-1): until then every return cost a player his place, even on a team with an active spot
+# open, which changed the windows on 30 of the 57 mornings from 11-02 to 12-28
+ROOM_RULE = "a return fills an open active spot first; with none open, the lowest adj_value active player leaves from the return week"
 ROOM_RULE_ON = True   # the rule's default; --no-room switches it off for a run (sweep 2026-10-31: off adds +13.4 title points)
 BLEND_WEIGHTS = {"on_time": 0.4, "late_2": 0.3, "late_4": 0.2, "never": 0.1}
 SEEDS = (2026, 2027)
@@ -94,10 +97,20 @@ def il_players(state, espn_rows, run_date, weeks, aliases=None, by=None):
     return out
 
 
-def windows_for(il, slip, ros_all, weeks, room=True, seats=None, value=None):
+def open_spots(state, limit=None):
+    """{seat: active roster spots nobody holds}: the league's active limit (co_gm.active_limit, 13 here) less every
+    player on the team outside IL, the unpooled ones the pool has no row for included (they hold a spot too)."""
+    limit = CG.active_limit() if limit is None else limit
+    return {t["seat"]: max(limit - sum(1 for p in list(t["players"]) + list(t.get("unpooled") or []) if p.get("slot") != "IL"), 0)
+            for t in state.get("teams") or []}
+
+
+def windows_for(il, slip, ros_all, weeks, room=True, seats=None, value=None, open_spots=None):
     """{seat: {player: (from, to)}} for one slip: each IL player from week+slip (never when that passes the season or
-    the base week is None); with room, the seat's lowest-value active player leaves from that week (to = week-1)."""
+    the base week is None); with room, a return takes one of the seat's open_spots ({seat: n}) while any is left, in
+    the order of the returns, and after that the seat's lowest-value active player leaves from that week (to = week-1)."""
     value = value or (lambda p: CG.hoops.adj_value(p, ()))
+    left = dict(open_spots or {})
     win = {}
     il_names = {(x["seat"], x["player"]) for x in il}
     removed = set()
@@ -111,7 +124,9 @@ def windows_for(il, slip, ros_all, weeks, room=True, seats=None, value=None):
             win.setdefault(s, {})[x["player"]] = (weeks + 1, weeks)
             continue
         win.setdefault(s, {})[x["player"]] = (w, weeks)
-        if room:
+        if room and left.get(s, 0) > 0:
+            left[s] -= 1
+        elif room:
             active = [p for p in ros_all.get(s, []) if (s, p["player"]) not in il_names and (s, p["player"]) not in removed]
             if active:
                 weak = min(active, key=value)
@@ -135,16 +150,17 @@ def err(m, n):
 def run_scenarios(state, by, il, weeks, seasons, work, room=True, checks=False, seats_only=None):
     ros_head = CG.rosters(state, by)                 # the headline's roster (D-IS-8)
     ros_all = CG.rosters(state, by, include_il=True)
+    spots = open_spots(state)
     out = {}
     out["never"] = odds({s: CG.run_league_sim(ros_head, s, seasons, work, tag="h") for s in SEEDS})
     for name, slip in SLIPS.items():
-        win = windows_for(il, slip, ros_all, weeks, room=room)
+        win = windows_for(il, slip, ros_all, weeks, room=room, open_spots=spots)
         out[name] = odds({s: CG.run_league_sim(ros_all, s, seasons, work, tag=name, windows=win) for s in SEEDS})
         out[name]["windows"] = {str(k): {p: list(v) for p, v in d.items()} for k, d in sorted(win.items())}
-    win = windows_for(il, 0, ros_all, weeks, room=room, seats=[CG.OWNER_SEAT])
+    win = windows_for(il, 0, ros_all, weeks, room=room, seats=[CG.OWNER_SEAT], open_spots=spots)
     out["seat10_only_on_time"] = odds({s: CG.run_league_sim(ros_all, s, seasons, work, tag="s10", windows=win) for s in SEEDS})
     # owner 2026-11-02 (runner finding 3): the room rule's band, measured on today's inputs so the section can quote it
-    win = windows_for(il, 0, ros_all, weeks, room=not room)
+    win = windows_for(il, 0, ros_all, weeks, room=not room, open_spots=spots)
     out["on_time_rule_flipped"] = odds({s: CG.run_league_sim(ros_all, s, seasons, work, tag="rf", windows=win) for s in SEEDS})
     if checks:
         # known answers: every IL player back in week 1 with the room rule off = include_il (within sampling error);
@@ -267,6 +283,7 @@ def main(argv=None):
                state=os.path.relpath(a.state, KIT), state_as_of=state.get("as_of"), espn=os.path.relpath(espn_path, KIT),
                espn_date=os.path.basename(espn_path)[14:24], pool=os.environ.get("SEASON_POOL"),
                room_rule=ROOM_RULE if not a.no_room else "off (returning players join a larger active roster)",
+               open_spots={str(s): n for s, n in sorted(open_spots(state).items()) if n},
                slips=SLIPS, n_il=len(il), il_players=il, scenarios=sc, error=err(sc["never"]["title"], a.seasons),
                blend=dict(weights=BLEND_WEIGHTS, title=blend(sc), status="UNCALIBRATED; not shown in the brief; not computed "
                           "since 2026-11-11 (its late worlds are no longer run)"),

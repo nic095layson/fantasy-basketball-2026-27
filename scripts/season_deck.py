@@ -942,13 +942,15 @@ function decisionCard(){
   const C=D.decision_card;
   if(!C || !C.pairs || !C.pairs.length) return null;
   const on=C.base && C.base.on_time!=null, R=C.robust;
-  const wk=(w)=> w&&w.d_p_5plus!=null ? swk(100*w.d_p_5plus,1)+" points ("+swk(w.d_exp,2)+" categories)" : "not shown";
+  // 2026-12-28 (council 4-1 on the owner's word): the week card prices a pair from the day it is made; say when that is today
+  const WT={"same day":", made today before tip","after waivers":", from the day the add clears waivers"};
+  const wk=(w)=> w&&w.d_p_5plus!=null ? swk(100*w.d_p_5plus,1)+" points ("+swk(w.d_exp,2)+" categories)"+(WT[w.timing]||"") : "not shown";
   return h("div",{class:"card"},h("h2",{},"Pickup check"),
     h("div",{class:"tablebox"},h("table",{},
       h("tr",{},h("th",{},"add"),h("th",{},"drop"),
         h("th",{class:"num",title:"Title share change with every injured-list player counted out for the season, as the brief scores it."},"season, IL players never return"),
-        h("th",{class:"num",title:"Title share change with every team's injured-list players back on ESPN's dates; the lowest-value active player leaves to make room."},"season, IL players return on time"),
-        h("th",{class:"num",title:"Change in this week's chance of winning 5 or more of 9 categories, the add counted from tomorrow."},"this week (5+ of 9)")),
+        h("th",{class:"num",title:"Title share change with every team's injured-list players back on ESPN's dates; a return fills an open roster spot first; with none open, the lowest-value active player leaves to make room."},"season, IL players return on time"),
+        h("th",{class:"num",title:"Change in this week's chance of winning 5 or more of 9 categories, priced from the day the swap is made: today before tip when that is better, tomorrow otherwise."},"this week (5+ of 9)")),
       C.pairs.map(p=>h("tr",{},h("td",{},p.add),h("td",{},p.drop),
         h("td",{class:"num"},p.never&&p.never.d_title!=null?swk(p.never.d_title,1):"—"),
         h("td",{class:"num"},p.on_time&&p.on_time.d_title!=null?swk(p.on_time.d_title,1)+(p.on_time.first_cut? " ("+p.add+" leaves when "+p.on_time.first_cut.when+" returns)":""):"not scored"),

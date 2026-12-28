@@ -2804,6 +2804,19 @@ class DecisionCardFirstCut(DecisionCardDeck):
         self.assertEqual(dom["errors"], [])
         self.assertIn("John Collins leaves when Tyrese Haliburton returns", dom["text"])
 
+    def test_the_week_column_says_when_a_swap_must_be_made_for_its_price_to_hold(self):
+        # owner 2026-12-28 (council 4-1): the week card prices a pair from the day it is made, not from tomorrow
+        import copy
+        card = copy.deepcopy(self.CARD)
+        card["pairs"][0]["week"]["timing"] = "same day"
+        p, rec = self.page(card)
+        dom = today_dom(p)
+        self.assertEqual(dom["errors"], [])
+        self.assertIn("categories), made today before tip", dom["text"])
+        html = open(p, encoding="utf-8").read()
+        self.assertNotIn("the add counted from tomorrow", html)
+        self.assertIn("priced from the day the swap is made", html)
+
 
 def draft_check_record():
     """A draft check as draft_check.py writes it (two picks, one disagreement, three teams)."""
