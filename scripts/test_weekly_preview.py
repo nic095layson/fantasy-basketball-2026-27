@@ -101,6 +101,12 @@ class InjuryTags(unittest.TestCase):
             dict(player="Z", yahoo_nba_team="PHX", slot="BN", status="O")]))
         self.assertEqual(WP.out_games(st, (10,), ("2026-12-21", "2026-12-27"), self.GAMES, {}), {})
 
+    def test_a_missing_espn_file_is_said_on_the_preview(self):
+        # owner 2026-12-28 (council 4-1, "warn when the return dates are missing"): the page has said so since 12-22; pinned
+        note = lambda f: WP._tag_note(dict(injuries=dict(file=f, out={"A": 0})))
+        self.assertIn("(no ESPN file: out all week)", note(None))
+        self.assertNotIn("no ESPN file", note("espn_injuries_2026-12-27.json"))
+
     def test_the_forecast_names_who_it_took_out_and_the_flat_shadow_is_unchanged(self):
         p = WP.preview(3, n=20)
         self.assertIn("injuries", p); self.assertIn("out", p["injuries"])
@@ -197,15 +203,17 @@ class StructuralBand(unittest.TestCase):
         self.assertEqual(a.TEAM_WEEK_SHOCK, shock); self.assertIs(a.weekly_availability, avail)
         labels = [v["label"] for v in b["variants"]]
         self.assertEqual(len(labels), 7)          # 3 shock variants (band of 2026-11-16) + 4 availability
-        self.assertIn("no shared games shock (0.0)", labels); self.assertIn("healthy at the old 0.88", labels)
+        self.assertIn("no shared games shock (0.0)", labels); self.assertIn("healthy at the old 0.80", labels)   # the band of 2026-12-15 (D-AV-1)
         v = {x["label"]: x for x in b["variants"]}
-        self.assertAlmostEqual(b["baseline"], 0.51)          # live shock 0.11 (Council 2026-11-16) + healthy at 0.80
-        self.assertAlmostEqual(v["no shared games shock (0.0)"]["p_win"], 0.40)
-        self.assertAlmostEqual(v["healthy at the old 0.88"]["p_win"], 0.59)
-        self.assertAlmostEqual(v["risk at the old 0.75"]["p_win"], 0.51)          # the fake reads only the healthy tier
-        self.assertAlmostEqual(v["shock at the old 0.06"]["p_win"], 0.46)
-        self.assertAlmostEqual(v["shock at the fit + 2 SE (0.13)"]["p_win"], 0.53)
-        self.assertAlmostEqual(b["lo"], 0.40); self.assertAlmostEqual(b["hi"], 0.59)   # shock 0.0 -> 0.40; healthy 0.88 -> 0.59
+        # live shock 0.11 (Council 2026-11-16) + healthy at 0.75 (owner pick 2026-12-15): 0.40 + 0.11 - 0.05
+        self.assertAlmostEqual(b["baseline"], 0.46)
+        self.assertAlmostEqual(v["no shared games shock (0.0)"]["p_win"], 0.35)
+        self.assertAlmostEqual(v["healthy at the old 0.80"]["p_win"], 0.51)
+        self.assertAlmostEqual(v["healthy at the mirror 0.70"]["p_win"], 0.41)
+        self.assertAlmostEqual(v["risk at the old 0.65"]["p_win"], 0.46)          # the fake reads only the healthy tier
+        self.assertAlmostEqual(v["shock at the old 0.06"]["p_win"], 0.41)
+        self.assertAlmostEqual(v["shock at the fit + 2 SE (0.13)"]["p_win"], 0.48)
+        self.assertAlmostEqual(b["lo"], 0.35); self.assertAlmostEqual(b["hi"], 0.51)   # shock 0.0 -> 0.35; healthy 0.80 -> 0.51
 
     def test_the_preview_prints_the_band_and_says_what_it_is(self):
         p = {"week": 4, "opponent_team": "THEM", "opponent_manager": "M", "p_win": 0.41, "exp_cats": 4.22, "n_per_seed": 10000,

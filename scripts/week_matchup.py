@@ -96,6 +96,9 @@ FA_NOTICE_D_EXP = 0.10  # expected categories this week the This Week table's be
 # choosing pickups). Display only: no ranking and no forecast reads it.
 # Record: report/after-reports/pickup-promise-2026-12-22/record.json
 PICKUP_DELIVERED = 0.5
+# Council 4-1 (2026-12-28): on a week's last day the best swap that costs the season nothing is named when its gain prints
+# as +0.01 or more
+NO_COST_MIN = 0.005
 
 
 def _d(s):
@@ -328,23 +331,23 @@ def _adds_block(date, ws, pull, paths, me):
 
 
 def pair_checks(pairs, mine, fas, sched, today, avail, lines, me_now, opp_now, opp_rem, base_p5):
-    """Owner 2026-11-10 (decision card, P3): the brief's own pairs on this week's matchup. As the pickup scan counts
-    every add: today's games on the roster as it stands, the swap from tomorrow. [{add, drop, d_exp, p_5plus,
-    d_p_5plus, games}] or {add, drop, skipped: why}. Display only."""
+    """Owner 2026-11-10 (decision card, P3): the brief's own pairs on this week's matchup, each priced as the pickup
+    scan prices the same swap (scan_this_week): from today when the add's team plays today and that is better, from
+    tomorrow otherwise, from the waiver date for a player on waivers. [{add, drop, timing, d_exp, p_5plus, d_p_5plus,
+    games}] or {add, drop, skipped: why}. Display only. Until 2026-12-28 (council 4-1 on the owner's word) every swap
+    was priced from tomorrow, so on a week's last day each pair read 0.00 whatever it was worth."""
     now_s, rest = _split(sched, today)
-    r_today = remaining(mine, now_s, avail, lines)
-    base = cat_chances(me_now, _both(r_today, remaining(mine, rest, avail, lines)), opp_now, opp_rem)
+    base = cat_chances(me_now, _both(remaining(mine, now_s, avail, lines), remaining(mine, rest, avail, lines)), opp_now, opp_rem)
     fa, names, out = {f["player"]: f for f in fas}, {r["player"] for r in mine}, []
     for p in pairs:
         why = ("add not in today's free-agent pool" if p["add"] not in fa else
                "drop not on my active roster" if p["drop"] not in names else None)
         if why:
             out.append(dict(add=p["add"], drop=p["drop"], skipped=why)); continue
-        rr = remaining([r for r in mine if r["player"] != p["drop"]] + [fa[p["add"]]], rest, avail, lines)
-        ch = cat_chances(me_now, _both(r_today, rr), opp_now, opp_rem)
-        p5 = win_week_chance([ch[c] for c in CATS])
-        out.append(dict(add=p["add"], drop=p["drop"], d_exp=sum(ch[c] - base[c] for c in CATS), p_5plus=p5,
-                        d_p_5plus=p5 - base_p5, games=rr["games"].get(p["add"], 0)))
+        r = scan_this_week(me_now, opp_now, opp_rem, mine, [p["drop"]], [fa[p["add"]]], sched, today, avail, lines)[0]
+        p5 = win_week_chance([base[c] + r["d_cat"][c] for c in CATS])
+        out.append(dict(add=p["add"], drop=p["drop"], timing=r["timing"], d_exp=r["d_exp"], p_5plus=p5,
+                        d_p_5plus=p5 - base_p5, games=r["games"]))
     return out
 
 
@@ -611,6 +614,12 @@ def fa_notice(mine, fas, this_week_rows):
     return dict(rows=rows[:FA_NOTICE_TOP], this_week=top, gap=FA_NOTICE_GAP, d_exp=FA_NOTICE_D_EXP)
 
 
+def _swap_words(r):
+    """add X (TEAM, Yahoo letter, last game sat out), drop Y."""
+    flags = [r.get("team"), r.get("status"), r.get("missed") and f"sat out {r['missed']}"]
+    return f"add {r['add']} ({', '.join(x for x in flags if x)}), drop {r['drop']}"
+
+
 def best_pickup(tw, adds):
     """Owner 2026-12-22 (card "Fix it now"): the This Week table's best swap in one sentence, for the printed line the
     morning report copies. From 11-02 to 12-22 the table held a swap worth FA_NOTICE_D_EXP or more on 46 of the 49
@@ -618,11 +627,15 @@ def best_pickup(tw, adds):
       label   "keep" when the swap also raises the season column (season_d_ecw, at the two decimals printed), else "stream"
       likely  the promised gain times PICKUP_DELIVERED
       clears  the promised gain is at or over FA_NOTICE_D_EXP, the bar of the Today tab's notice
-    tw: pickups.this_week; adds: adds_this_week. Reads the scan's own first row; nothing is ranked or re-scored here."""
+    On a week's last day (tw["last_day"]; 2026-12-28, council 4-1 on the owner's word) the pickups left expire that
+    night, so the sentence also names the best swap that costs the season nothing (tw["no_cost"]), under the bar or not.
+    tw: pickups.this_week; adds: adds_this_week. Reads the scan's own rows; nothing is ranked or re-scored here."""
     a, rows = adds or {}, (tw or {}).get("rows") or []
     left = "pickups left not on record" if a.get("left") is None else f"{a['left']} of {a['limit']} pickups left"
+    free = (tw or {}).get("no_cost") if (tw or {}).get("last_day") else None
     out = dict(add=None, team=None, drop=None, timing=None, waiver_date=None, d_exp=None, likely=None, season_d_ecw=None,
-               label=None, clears=False)
+               label=None, clears=False, last_day=bool((tw or {}).get("last_day")),
+               no_cost=free and {k: free.get(k) for k in ("add", "team", "drop", "timing", "d_exp", "season_d_ecw")})
     who = ""
     if rows:
         r = rows[0]
@@ -630,10 +643,19 @@ def best_pickup(tw, adds):
         out.update({k: r.get(k) for k in ("add", "team", "drop", "timing", "waiver_date", "d_exp", "season_d_ecw")},
                    likely=r["d_exp"] * PICKUP_DELIVERED, label=None if s is None else "keep" if s > 0 else "stream",
                    clears=r["d_exp"] >= FA_NOTICE_D_EXP)
-        flags = [r.get("team"), r.get("status"), r.get("missed") and f"sat out {r['missed']}"]
-        who = f"add {r['add']} ({', '.join(x for x in flags if x)}), drop {r['drop']}"
+        who = _swap_words(r)
     if a.get("left") == 0:
         return dict(out, text=f"no pickups left ({a['used']} of {a['limit']} used)")
+    if rows and out["last_day"]:
+        end = "last day of the week, pickups left expire tonight"
+        kept = lambda x: f"({round(x['season_d_ecw'], 2) + 0.0:+.2f} a week if kept)"
+        if not free:
+            left = f"{end}: no swap that helps this week costs the season nothing; {left}"
+        elif (free["add"], free["drop"]) == (rows[0]["add"], rows[0]["drop"]):
+            left = f"{end}, and this swap costs the season nothing {kept(free)}; {left}"
+        else:
+            left = (f"{end}: the best swap that costs the season nothing is {_swap_words(free)}, today before tip, "
+                    f"{free['d_exp']:+.2f} categories promised, about {free['d_exp'] * PICKUP_DELIVERED:+.2f} likely {kept(free)}; {left}")
     if not rows:
         why = (tw or {}).get("status") or "no scan today"
         return dict(out, text=("none, no free agent has a game left this week" if why == "ran" else f"not scored ({why})")
@@ -727,13 +749,17 @@ def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKU
     return out[:n]
 
 
-def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date, avail, lines, actuals_dir=None):
+def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date, avail, lines, actuals_dir=None,
+                    last_day=False):
     """M8 on the morning's roster and pool: every free agent scored, best first, each with the season cost of his drop
-    (co_gm.waiver_pairs' measure: expected weekly categories against the other eleven teams, season CV)."""
+    (co_gm.waiver_pairs' measure: expected weekly categories against the other eleven teams, season CV).
+    last_day (2026-12-28, council 4-1 on the owner's word): on a week's last day the pickups left expire that night, so
+    no_cost holds the best swap this week whose season cost prints as 0.00 or better, over every drop candidate (a row
+    keeps its add's best drop only, and that drop may cost the season); None when no such swap helps by a cent."""
     drops = swap_candidates(by_value) if by_value else []
     if not drops or not fas:
         return dict(status="no drop candidate" if not drops else "no free agent", drops=drops, rows=[], no_games=[],
-                    pool_size=len(fas), drop_alone={})
+                    pool_size=len(fas), drop_alone={}, last_day=last_day, no_cost=None)
     scored = scan_this_week(me_now, opp_now, opp_rem, by_value, drops, fas, sched, date, avail, lines)
     rows = [r for r in scored if r["games"] > 0]
     no_games = sorted(r["add"] for r in scored if r["games"] == 0)
@@ -742,12 +768,24 @@ def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, d
     opp = [CG.arena.team_week_model(r, cv) for s, r in ros.items() if s != CG.OWNER_SEAT]
     mine = ros[CG.OWNER_SEAT]
     base = CG.pwins(CG.arena.team_week_model(mine, cv), opp)
-    for r in rows:
+
+    def season(r):
         swapped = [x for x in mine if x["player"] != r["drop"]] + [by[r["add"]]]
-        r["season_d_ecw"] = round(CG.pwins(CG.arena.team_week_model(swapped, cv), opp) - base, 4)
+        return round(CG.pwins(CG.arena.team_week_model(swapped, cv), opp) - base, 4)
+    for r in rows:
+        r["season_d_ecw"] = season(r)
+    no_cost = None
+    if last_day:
+        every = [r for d in drops for r in scan_this_week(me_now, opp_now, opp_rem, by_value, [d], fas, sched, date, avail, lines)
+                 if r["games"] > 0 and r["d_exp"] >= NO_COST_MIN]
+        for r in sorted(every, key=lambda r: (-r["d_exp"], r["add"], r["drop"])):
+            s = season(r)
+            if round(s, 2) >= 0:
+                no_cost = dict(r, season_d_ecw=s)
+                break
     names = sorted({r["add"] for r in rows} | {r["drop"] for r in rows})
     form = {n: f for n, f in minutes_form(actuals_dir, date, names).items() if f} if actuals_dir else {}
-    return dict(status="ran", drops=drops, rows=rows, no_games=no_games, pool_size=len(fas), form=form,
+    return dict(status="ran", drops=drops, rows=rows, no_games=no_games, pool_size=len(fas), form=form, last_day=last_day, no_cost=no_cost,
                 drop_alone={d: round(x, 4) for d, x in
                             scan_drop_alone(me_now, opp_now, opp_rem, by_value, drops, sched, date, avail, lines).items()})
 
@@ -831,14 +869,24 @@ def _sha(p):
     return hashlib.sha256(open(p, "rb").read()).hexdigest() if p and os.path.exists(p) else None
 
 
+_WARNED = set()   # one stderr line a file, however often a run reads it (the preview reads it once per band variant)
+
+
 def _return_dates(status_file, P):
     """Owner 2026-11-16: ESPN's expected return dates from the injury feed pinned beside the day's status file
-    (espn_injuries_<date>[_pm].json), resolved to pool names. No file: {file: None, players: {}}."""
+    (espn_injuries_<date>[_pm].json), resolved to pool names. No file: {file: None, players: {}}, and with a status
+    file named a `warning`, also on stderr (2026-12-28, council 4-1 on the owner's word): on 12-26 a run without it put
+    the week-9 chance at 43.2% where the day's own records put it at 35.0%, and nothing said a file was missing."""
     if not status_file:
         return dict(file=None, players={})
     f = os.path.join(os.path.dirname(status_file), os.path.basename(status_file).replace("status_", "espn_injuries_", 1))
     if not os.path.exists(f):
-        return dict(file=None, players={})
+        w = (f"WARNING: no ESPN return dates, {os.path.basename(f)} is not beside {os.path.basename(status_file)}; an injured "
+             "player due back this week keeps today's tag all week, so these odds can be off")
+        if f not in _WARNED:
+            _WARNED.add(f)
+            print(w, file=sys.stderr)
+        return dict(file=None, players={}, warning=w)
     rows = [r for r in (json.load(open(f, encoding="utf-8")).get("rows") or []) if r.get("return_date")]
     import league_intake as LI
     res, _ = LI.resolve([r["player"] for r in rows], P, {})
@@ -1100,7 +1148,7 @@ def build(date, paths, capture=None):
         capture.update(mine=by_value, fas=fas, sched=sched, avail=dict(avail, **fa_avail), lines=lines, me_now=me_now,
                        opp_now=opp_now, opp_rem=opp_rem)
     pick["this_week"] = this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date,
-                                        dict(avail, **fa_avail), lines, paths.get("actuals"))
+                                        dict(avail, **fa_avail), lines, paths.get("actuals"), last_day=rem_days == [date])
 
     # today's lineup (owner 2026-10-22, the 3 PM check): Yahoo's slots against the best fill of today's games
     slot = {p["player"]: p["slot"] for p in me_t["players"]}
@@ -1139,7 +1187,8 @@ def build(date, paths, capture=None):
         to_date_days=read, missing_days=missing, to_date_source=src, remaining_days=[d for d in rem_days if sched[d]],
         status_file=os.path.basename(status_file) if status_file else None,
         return_dates=dict(file=return_dates["file"], players={n: d for n, d in return_dates["players"].items()
-                                                              if n in {r["player"] for r in mine + theirs}}), cats=cats,
+                                                              if n in {r["player"] for r in mine + theirs}},
+                          **({"warning": return_dates["warning"]} if return_dates.get("warning") else {})), cats=cats,
         projected=dict(wins=W, losses=L, ties=len(CATS) - W - L), exp_cats=sum(chance[c] for c in CATS),
         p_5plus=win_week_chance([chance[c] for c in CATS]), status_range=status_range, adds_this_week=adds, pair_checks=checks,
         lineup_gap=lineup_gap((y_left or {}).get("me"), sum(me_rem["games"].values())),
@@ -1248,6 +1297,7 @@ def main():
            if src["source"] == "yahoo" else f"to date rebuilt ({src['reason']})")
     print(f"WEEK MATCHUP: PASS — {a.date}: week {rec['week']} vs {rec['opponent']['name']}; {tds}; to date "
           f"{len(rec['to_date_days'])} day(s), {len(rec['missing_days'])} missing; projected {p['wins']}-{p['losses']}-{p['ties']}; "
+          f"{rec['return_dates']['warning'] + '; ' if rec['return_dates'].get('warning') else ''}"
           f"{pick}; pool {os.path.basename(str(rec['inputs']['pool']['path']))}; "
           f"wrote {os.path.relpath(out, KIT) if out.startswith(KIT) else out}")
     return 0

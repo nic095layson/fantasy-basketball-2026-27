@@ -31,7 +31,9 @@ DECK = os.path.abspath(os.environ.get("DECK_REPO") or os.path.join(KIT, "..", "y
 REGISTRY = os.path.join(HERE, "constants_registry.json")
 STATUSES = ("settings", "structural", "measured", "declared_band", "uncalibrated")
 # Module-level names that are paths, derived aliases or environment, not judgment constants.
-IGNORE = {"arena": {"ARENA_DIR", "REPO", "DATA", "CATS", "BASE_POS", "STRATEGIES", "DEFAULT"},
+# arena.WEEKLY_TIERS (2026-12-15) is the value table behind arena.weekly_availability, which is registered and read
+# tier by tier through TIER_NOTES below, so a drift in it fails there; registering it again would count one constant twice.
+IGNORE = {"arena": {"ARENA_DIR", "REPO", "DATA", "CATS", "BASE_POS", "STRATEGIES", "DEFAULT", "WEEKLY_TIERS"},
           "hoops": {"DATA_PATH", "FRESH_PATH", "STATE_PATH", "POSITIONAL_SLOTS", "COUNT_COLS", "MUST_HAVE",
                     "NUMERIC_COLS", "DECK_HTML", "NICKNAMES", "NAME_SUFFIXES"},
           # the kit's in-season blend (2026-10-19): paths and column maps are not judgment constants
