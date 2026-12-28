@@ -1,0 +1,149 @@
+# After-report 2026-12-28: the January fixes (two settings, three guards), for Monday 2027-01-04
+
+Pull window: 2026-12-28 -> 2026-12-28 (ESPN's injury feed and scoreboard, read in a scratch copy for the 3 PM rehearsal; no
+pull is committed). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c.
+
+Runner impact: code-only. Neither stored prompt changes. From 2027-01-05 the 5 AM page shows a lower title share on the new
+settings; a box-score day short of a game prints a SCHEDULE CHECK line and raises the run's alert; the 3 PM run writes
+`data/status/tips_<date>_pm.json`, which its commit step already covers.
+
+Pool rows touched: none
+
+**Request (owner, 2026-12-28, typed "1"):** option 1 of the Runner-and-main report: "Fix for Monday, January 4. One pull
+request covers both settings and the three gaps, and you merge it after Monday's grading. Week 10 stays on one set of rules."
+It takes two linked pull requests, because the settings live in the deck repository: deck #148 merges first, then this one.
+
+**Method, stated to the owner before the build (22:56Z):** availability is the share of his club's games played by a player in
+an active roster spot, weeks 1-9 (the Sunday snapshots with the box scores). Return rates use every morning file from
+2026-10-21 to 12-27: each later game of the same fantasy week on or after ESPN's date, by that morning's letter. Past mornings
+are replayed on their own committed inputs. A fix that makes past forecasts worse comes out.
+
+**Headline.** On the 12-28 rosters the owner's title share reads **16.7%** and the chance to reach the final **30.9%** on the
+new settings, against 20.9% and 36.3% on the live ones. Nothing about the team changed; the old settings counted rivals'
+injury-risk players as missing more games than they do. He is still first of 12. The week card's forecasts improve on past
+mornings (category miss score 0.145 -> 0.131), and the title settings alone do not improve or worsen past forecasts by more
+than noise.
+
+## 1. What changes
+
+| Piece | Before | After |
+|---|---|---|
+| Title odds: healthy player's share of games | 0.75, from every player in the preseason pool | **0.85**, from players in active roster spots |
+| Title odds: injury-risk player | 0.59, the same | **0.77** |
+| Title odds: minor knock (Irving, Lillard) | 0.64 | 0.64 (measured 0.636); the owner's choice, §8 |
+| A listed player from ESPN's return date on | counted in every game | counted at 40% (Out, Doubtful), 65% (Questionable), 87% (Probable) |
+| Sunday's next-week forecast, a player listed Out | every game from ESPN's date | 40% of them |
+| A saved box-score day short of a game | saved as complete, nothing said | named, and the run's alert goes up; none saved is a FAIL |
+| ESPN's file with blank return dates | read as normal | a warning when fewer than 80% of rows carry a date |
+| 3 PM page, a game already started | could name a pickup or lineup move in it | reads ESPN's tip times and leaves it out; says so if they can't be read |
+| Monday's grade of the settings | every preseason player | players in active roster spots, from week 11 (2027-01-11) |
+
+## 2. The measurements (EVIDENCE: `january-fixes-2026-12-28/`, made by `evidence.py` from the saved records)
+
+| Share of club games played | Share | 95%, by player | Games | Players |
+|---|---|---|---|---|
+| Healthy, active spot (`active_share.json`) | 0.846 | 0.81 to 0.88 | 4,330 | 190 |
+| Injury risk, active spot | 0.767 | 0.70 to 0.82 | 437 | 22 |
+| Minor knock, active spot | 0.636 | two players | 55 | 2 |
+| From ESPN's date on, listed Out or Doubtful (`return_rate.json`) | 0.400 | 0.34 to 0.48 | 1,324 | 135 |
+| From ESPN's date on, Questionable | 0.653 | 0.59 to 0.72 | 828 | 137 |
+| From ESPN's date on, Probable | 0.867 | 0.78 to 0.94 | 105 | 43 |
+
+- Before ESPN's date a player listed Out played 4.6% of his club's games, so counting him as absent until then stands.
+- Rostered players and free agents play at close rates (Out 38% and 43%), so one set of rates serves both.
+- Saved games match the schedule on all 64 days with games (477 of 477, `box_games.json`). ESPN filled in a return date on at
+  least 98.9% of rows in all 122 feeds since 2026-10-28 (`return_dates_filled.json`).
+
+## 3. Do past forecasts get better? (EVIDENCE)
+
+Miss score = the average squared miss of the category chances; lower is better.
+
+| Replay | Old | New | Change | Better in |
+|---|---|---|---|---|
+| Week card, 62 mornings, 2026-10-27 to 12-27 (`morning_replay.json`) | 0.1449 | 0.1310 | -0.0118 +/- 0.0100, week by week | 4 of 8 weeks |
+| The same, chance of 5+ categories | 0.120 | 0.084 | | |
+| Sunday forecast, weeks 3-9, 42 matchups (`sunday_backtest.json`) | 0.2089 | 0.2046 | -0.0043 +/- 0.0032 | 5 of 7 weeks |
+| The return rates alone, same Sundays | 0.2089 | 0.2031 | -0.0057 +/- 0.0032 | 6 of 7 weeks |
+| 3 PM card, 51 afternoons: a started game named in the top eight pickups or the lineup moves (`afternoon_replay.json`) | 13 | 0 | the forecast itself never moves | |
+
+- **The settings against the record:** the title settings alone make Sunday's miss score 0.0015 worse (the difference of the two
+  Sunday rows), about one standard error. Weekly results cannot tell the two sets apart, because both teams move together. What
+  does tell them apart is the level: on the old settings teams produced 1.21 times what the model gave them, on the new ones
+  1.06 (Monday's fit, `fit_constants.py`, in the Monday rehearsal of §5).
+- The best pickup named by the morning card differs on 11 of 62 mornings, the best 3 PM add on 5 of 51 afternoons.
+
+## 4. Title odds and what moves them (EVIDENCE: `redteam-2026-12-28-active-slots/`)
+
+| Healthy / injury risk / minor knock | Title | Reach the final |
+|---|---|---|
+| 0.75 / 0.59 / 0.64 (live) | 20.9% | 36.3% |
+| **0.85 / 0.77 / 0.64 (this change)** | **16.7%** | **30.9%** |
+| 0.85 / 0.77 / 0.80 (October's rule for minor knock) | 19.7% | 34.4% |
+
+10,000 seasons x 16 seeds each, sampling error 0.1. The structural band is wider:
+
+- **Minor knock is the FRAGILE one:** +3.0 points at 0.80 instead of 0.64, all of it Irving.
+- `weekly_availability` is SENSITIVE: +1.3 (risk at its 95% low 0.70) / -1.1 (risk at its 95% high 0.82) / -0.4 (healthy 0.81)
+  / +0.4 (healthy 0.88).
+- `TEAM_WEEK_SHOCK`, FRAGILE until now, is SENSITIVE on these settings: +1.1 (no shared shock) / +0.7 (the old 0.06) / -0.1
+  (0.13).
+
+Headline 16.7 +/- 0.1 (sampling), 15.6 to 19.7 over those bands. The 12 standing attacks were rerun on deck 56be768: 12 of 12
+CURRENT, the seven known-answer and consistency checks exact as before. The two standing advice checks do not flip: Jalen
+Johnson for Durant stays positive in every variant, and the drop order keeps its best two.
+
+**The return rates' band:** with all three at the low or the high end of their 95% intervals, week 10's expected categories on
+the 12-28 morning card read 6.31 and 6.26 against 6.29, and the best pickup is the same.
+
+## 5. Tests and rehearsals (EVIDENCE)
+
+| Check | Result |
+|---|---|
+| Each new test on the old code | fails (logs kept in the session, listed in the pull request) |
+| Full kit suite, deck suites, constants, attacks | the pull request's `gates.json` |
+| 5 AM run on 12-28's inputs, this branch merged into season/daily | @@AM@@ |
+| 3 PM run on 12-28's inputs with ESPN's live scoreboard (23:43Z) | PASS: 4 games read, none started; page built, 0 page errors |
+| Monday runs: week 10 graded by today's code, the merge, week 11 by the new code (stand-in results: weeks 8 and 9 moved on 14 days) | PASS: week 10's row carries no active-spot rows, week 11's carries all 11 weeks, and rows 1-10 are unchanged |
+| Sunday forecast on the new code (week 12) | PASS, method "real games, injury tags, measured returns" |
+
+**The rehearsal found one real fault, fixed here.** The Runner's branch rewrote the box pull's PASS line on 2026-12-02
+(92b6224) and that change never reached main. The first version of the schedule check edited the same line, so Tuesday's 5 AM
+merge would have stopped on a conflict. The check now prints a line of its own, and the merge is clean.
+
+## 6. Found on the way, not fixed (each is the owner's call)
+
+- **Code that lives only on the Runner's branch:** the box-score disagreement flag and `scripts/lineup_gaps.py` (owner picks of
+  2026-12-02, in the Runner's conversation). Main never got them, so a main change to the same lines conflicts. Bringing them to
+  main is a small pull request.
+- **Jusuf Nurkic (ROOKS FTW) is counted as never playing** in the title odds, because his preseason tag says "recovery". He has
+  been in an active spot since week 7 and played 10 of 12 games. The effect on the odds was not measured.
+- **Monday's fit understates its error for these shares:** it treats games as independent; counted by player the error is about
+  3.5 times wider.
+
+## 7. What this does not cover
+
+- Out of scope by design: rosters move, the simulator keeps 3.5 games a week until the January 11 build, and an injured player's
+  return is only in the separate "if injured players return" figure.
+- In scope and not settled: the minor-knock value rests on two players and 55 games. Whether Yahoo locks a player exactly at tip
+  was not checked; the 3 PM card assumes it does (D-TIP-1).
+- The attacker's copy of the settings (A-9) was edited by this session, so its independence is not fresh for that line.
+
+## 8. Decisions for the owner
+
+1. **Minor knock:** 0.64 as measured (built), or 0.80 by October's rule (title 19.7%, final 34.4%). The data are two players.
+2. **Whether to take the title settings at all.** They match how often active players really play; past weekly forecasts
+   cannot confirm or reject them.
+3. **The merge,** Monday 2027-01-04 after that morning's grading: deck #148 first, then this pull request.
+
+## 9. On merge day
+
+1. Grade week 10 with today's code (the 5 AM run does it), then merge deck #148 as a merge commit, then this one right after it.
+2. Re-run the season sweep on the new settings the same day (`RULES.md`, "Flag it and re-sweep"), so the page's bands are not
+   marked stale.
+3. Tuesday's page drops by about four points; the title watch names the settings, not the team.
+
+## 10. Provenance
+
+Main session, 2026-12-28, session model A. Evidence scripts and records: `january-fixes-2026-12-28/`,
+`redteam-2026-12-28-active-slots/`, `scripts/redteam/attacks.json`. Re-check a figure with `evidence.py STEP` on a checkout of
+season/daily.

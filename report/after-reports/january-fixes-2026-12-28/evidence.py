@@ -12,6 +12,7 @@
              morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week; 95% by resampling players
   boxes      saved box-score games against the schedule file, every saved regular-season day
   dated      share of ESPN's rows carrying a return date, every saved feed
+  level      what the 12 teams produced in weeks 1-9 over what the model gave their Sunday rosters, old settings against new
   sunday     the next-week forecast of all six matchups, weeks 3-9, old code against new: category Brier
   morning    the owner's week card on every saved morning, old code against new: category Brier, best pickup
   afternoon  the owner's 3 PM card on every saved afternoon with that day's tip times: moves named for a started game
@@ -176,6 +177,19 @@ def won(x, y, c):
     return .5 if x[c] == y[c] else float((x[c] < y[c]) if c == "TO" else (x[c] > y[c]))
 
 
+LEVEL = '''
+import sys, json, os; sys.path.insert(0, "scripts"); import fit_constants as FC
+r = FC.run(9, out_dir=os.path.join(sys.argv[1], "fits"))
+print("@@" + json.dumps(dict(actual_over_model=r["level"]["overall"], by_cat=r["level"]["by_cat"], team_weeks=r["level"]["n"], shock_level_relative=r["team_week_shock"]["level_relative"])))
+'''
+
+
+def level(a):
+    """The Monday fit's own level through week 9 (fit_constants.level), on each pair of kit and deck."""
+    r = {k: call(tree(a.records, v[0]), v[1], LEVEL, tempfile.mkdtemp(), pool=f"{os.path.abspath(a.records)}/data/season/pool_season.csv") for k, v in (("old", a.old), ("new", a.new))}
+    return dict(what="team totals over the model's expectation for the Sunday roster, mean of 7 counting categories, weeks 1-9; 1.00 means the model gives teams what they produce", **r)
+
+
 SUNDAY = '''
 import sys, json; sys.path.insert(0, "scripts"); import weekly_preview as WP
 wk, state = int(sys.argv[1]), sys.argv[2]; WP.CG.STATE = state
@@ -324,7 +338,7 @@ def afternoon(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "sunday", "morning", "afternoon"))
+    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "level", "sunday", "morning", "afternoon"))
     ap.add_argument("--records", required=True); ap.add_argument("--out", required=True); ap.add_argument("--repo")
     ap.add_argument("--old", nargs=2); ap.add_argument("--new", nargs=2); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=10000)
     a = ap.parse_args(); r = globals()[a.step](a)
