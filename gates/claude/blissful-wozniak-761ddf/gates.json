@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-22T22:04:06Z",
+ "ran_at_utc": "2026-12-28T19:46:32Z",
  "inputs": {},
  "gates": [
   {
@@ -8,11 +8,24 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 046a2ede merges into origin/season/daily (bb5ca2f2) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD e498dee1 merges into origin/season/daily (13e5c72d) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 046a2ede merges into origin/season/daily (bb5ca2f2) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD e498dee1 merges into origin/season/daily (13e5c72d) with no conflict"
+   ]
+  },
+  {
+   "name": "HANDOVER",
+   "cmd": "python3 report/main/check_handover.py",
+   "cwd": ".",
+   "pass_re": "^HANDOVER CHECK: PASS",
+   "exit": 0,
+   "pass_line": "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean"
    ]
   },
   {
@@ -31,5 +44,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "046a2ede278ec3dfa67923f8c575defecc599976"
+ "base_commit": "e498dee12e82c477103c6d3a30d2764291d62f4b"
 }
