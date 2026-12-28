@@ -1,0 +1,330 @@
+{
+ "seasons": 6000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "workers": 4,
+ "mc_se_points": 0.535,
+ "engine_commit": "f261e37",
+ "state": "/tmp/claude-0/s/173003010486/scratchpad/reh/report/after-reports/redteam-2026-12-28-season-real/state_season.json",
+ "pool": "/tmp/claude-0/s/173003010486/scratchpad/reh/report/after-reports/redteam-2026-12-28-season-real/pool_season.csv",
+ "owner_seat": 10,
+ "registry_sha256": "28497a9c1c71",
+ "reference_10k": {
+  "2026": 20.07,
+  "2027": 20.28
+ },
+ "baseline_within_3se": {
+  "2026": true,
+  "2027": true
+ },
+ "tier_rule": "mean shift over seeds: ROBUST < 1, SENSITIVE 1-2, FRAGILE >= 2 title points",
+ "variants": {
+  "baseline": {
+   "title": {
+    "2026": 20.08,
+    "2027": 20.32
+   },
+   "playoff": {
+    "2026": 99.85,
+    "2027": 99.9
+   }
+  },
+  "bench weight 0.50": {
+   "title": {
+    "2026": 20.08,
+    "2027": 20.32
+   },
+   "playoff": {
+    "2026": 99.85,
+    "2027": 99.9
+   }
+  },
+  "bench weight 1.00 (F07's flip)": {
+   "title": {
+    "2026": 20.08,
+    "2027": 20.32
+   },
+   "playoff": {
+    "2026": 99.85,
+    "2027": 99.9
+   }
+  },
+  "binomial floor only (1.0)": {
+   "title": {
+    "2026": 20.95,
+    "2027": 21.62
+   },
+   "playoff": {
+    "2026": 99.85,
+    "2027": 99.9
+   }
+  },
+  "inflation 1.30": {
+   "title": {
+    "2026": 19.47,
+    "2027": 19.53
+   },
+   "playoff": {
+    "2026": 99.82,
+    "2027": 99.83
+   }
+  },
+  "no shared games shock (0.0)": {
+   "title": {
+    "2026": 23.53,
+    "2027": 23.35
+   },
+   "playoff": {
+    "2026": 99.98,
+    "2027": 99.97
+   }
+  },
+  "shock at the old 0.06": {
+   "title": {
+    "2026": 21.2,
+    "2027": 22.57
+   },
+   "playoff": {
+    "2026": 99.98,
+    "2027": 99.95
+   }
+  },
+  "shock at the fit + 2 SE (0.13)": {
+   "title": {
+    "2026": 20.15,
+    "2027": 19.08
+   },
+   "playoff": {
+    "2026": 99.72,
+    "2027": 99.75
+   }
+  },
+  "healthy at the old 0.80": {
+   "title": {
+    "2026": 20.87,
+    "2027": 19.6
+   },
+   "playoff": {
+    "2026": 99.87,
+    "2027": 99.8
+   }
+  },
+  "healthy at the mirror 0.70": {
+   "title": {
+    "2026": 20.55,
+    "2027": 19.62
+   },
+   "playoff": {
+    "2026": 99.82,
+    "2027": 99.77
+   }
+  },
+  "risk at the old 0.65": {
+   "title": {
+    "2026": 18.25,
+    "2027": 18.87
+   },
+   "playoff": {
+    "2026": 99.75,
+    "2027": 99.77
+   }
+  },
+  "risk at the mirror 0.53": {
+   "title": {
+    "2026": 21.77,
+    "2027": 21.6
+   },
+   "playoff": {
+    "2026": 99.95,
+    "2027": 99.83
+   }
+  },
+  "3.0 games per healthy week": {
+   "title": {
+    "2026": 19.85,
+    "2027": 20.07
+   },
+   "playoff": {
+    "2026": 99.85,
+    "2027": 99.82
+   }
+  },
+  "4.0 games per healthy week": {
+   "title": {
+    "2026": 20.8,
+    "2027": 20.82
+   },
+   "playoff": {
+    "2026": 99.92,
+    "2027": 99.83
+   }
+  }
+ },
+ "state_sha256": "bf3a039f1ab9710104b3713901bf715bff625e971b05c458dee1700abd5ba0af",
+ "pool_sha256": "ce65d7c7dafb695e2725f4abcaa65120f8fe22610370ee7caf33afb3ff84dfe9",
+ "references": {
+  "2026": "/tmp/claude-0/s/173003010486/scratchpad/reh/report/after-reports/redteam-2026-12-28-season-real/reference_10k_s2026.json",
+  "2027": "/tmp/claude-0/s/173003010486/scratchpad/reh/report/after-reports/redteam-2026-12-28-season-real/reference_10k_s2027.json"
+ },
+ "schedule": "/tmp/claude-0/s/173003010486/scratchpad/reh/report/after-reports/redteam-2026-12-28-season-real/league_schedule.json",
+ "schedule_sha256": "35988ce7857ea01e3016d1c0d436d9027b26318d24a75469828b5191ae4746de",
+ "simulator": "league_sim (real pairings, weeks already final)",
+ "constants": {
+  "arena.BENCH_WEIGHT": {
+   "variants": [
+    {
+     "label": "bench weight 0.50",
+     "shift": {
+      "2026": 0.0,
+      "2027": 0.0
+     },
+     "shift_mean": 0.0,
+     "tier": "ROBUST"
+    },
+    {
+     "label": "bench weight 1.00 (F07's flip)",
+     "shift": {
+      "2026": 0.0,
+      "2027": 0.0
+     },
+     "shift_mean": 0.0,
+     "tier": "ROBUST"
+    }
+   ],
+   "tier": "ROBUST",
+   "max_abs_shift": 0.0
+  },
+  "arena.PCT_MIX_INFL": {
+   "variants": [
+    {
+     "label": "binomial floor only (1.0)",
+     "shift": {
+      "2026": 0.87,
+      "2027": 1.3
+     },
+     "shift_mean": 1.08,
+     "tier": "SENSITIVE"
+    },
+    {
+     "label": "inflation 1.30",
+     "shift": {
+      "2026": -0.61,
+      "2027": -0.79
+     },
+     "shift_mean": -0.7,
+     "tier": "ROBUST"
+    }
+   ],
+   "tier": "SENSITIVE",
+   "max_abs_shift": 1.08
+  },
+  "arena.TEAM_WEEK_SHOCK": {
+   "variants": [
+    {
+     "label": "no shared games shock (0.0)",
+     "shift": {
+      "2026": 3.45,
+      "2027": 3.03
+     },
+     "shift_mean": 3.24,
+     "tier": "FRAGILE"
+    },
+    {
+     "label": "shock at the old 0.06",
+     "shift": {
+      "2026": 1.12,
+      "2027": 2.25
+     },
+     "shift_mean": 1.69,
+     "tier": "SENSITIVE"
+    },
+    {
+     "label": "shock at the fit + 2 SE (0.13)",
+     "shift": {
+      "2026": 0.07,
+      "2027": -1.24
+     },
+     "shift_mean": -0.58,
+     "tier": "ROBUST"
+    }
+   ],
+   "tier": "FRAGILE",
+   "max_abs_shift": 3.24
+  },
+  "arena.weekly_availability": {
+   "variants": [
+    {
+     "label": "healthy at the old 0.80",
+     "shift": {
+      "2026": 0.79,
+      "2027": -0.72
+     },
+     "shift_mean": 0.04,
+     "tier": "ROBUST"
+    },
+    {
+     "label": "healthy at the mirror 0.70",
+     "shift": {
+      "2026": 0.47,
+      "2027": -0.7
+     },
+     "shift_mean": -0.11,
+     "tier": "ROBUST"
+    },
+    {
+     "label": "risk at the old 0.65",
+     "shift": {
+      "2026": -1.83,
+      "2027": -1.45
+     },
+     "shift_mean": -1.64,
+     "tier": "SENSITIVE"
+    },
+    {
+     "label": "risk at the mirror 0.53",
+     "shift": {
+      "2026": 1.69,
+      "2027": 1.28
+     },
+     "shift_mean": 1.48,
+     "tier": "SENSITIVE"
+    }
+   ],
+   "tier": "SENSITIVE",
+   "max_abs_shift": 1.64
+  },
+  "arena.GAMES_PER_WEEK": {
+   "variants": [
+    {
+     "label": "3.0 games per healthy week",
+     "shift": {
+      "2026": -0.23,
+      "2027": -0.25
+     },
+     "shift_mean": -0.24,
+     "tier": "ROBUST"
+    },
+    {
+     "label": "4.0 games per healthy week",
+     "shift": {
+      "2026": 0.72,
+      "2027": 0.5
+     },
+     "shift_mean": 0.61,
+     "tier": "ROBUST"
+    }
+   ],
+   "tier": "ROBUST",
+   "max_abs_shift": 0.61
+  }
+ },
+ "fragile": [
+  "arena.TEAM_WEEK_SHOCK"
+ ],
+ "sensitive": [
+  "arena.PCT_MIX_INFL",
+  "arena.weekly_availability"
+ ]
+}

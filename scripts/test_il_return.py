@@ -76,6 +76,27 @@ class Windows(unittest.TestCase):
         self.assertEqual(w[10], {"Hali": (4, WEEKS), "B": (1, 3), "Kawhi": (6, WEEKS), "C": (1, 5)})
         self.assertEqual(w[2], {"Nurk": (3, WEEKS), "X": (1, 2), "Naji": (WEEKS + 1, WEEKS)})
 
+    def test_a_return_takes_an_open_active_spot_before_anyone_leaves(self):
+        """Owner 2026-12-28 (council 4-1): the room rule dropped the lowest-value active player for every return, even
+        when the team had an active spot open; that changed the windows on 30 of 57 mornings since 11-02."""
+        w = IR.windows_for(self.il, 0, self.ros, WEEKS, room=True, value=self.value, open_spots={10: 1})
+        self.assertEqual(w[10], {"Hali": (4, WEEKS), "Kawhi": (6, WEEKS), "B": (1, 5)})   # week 4 fills the spot, week 6 costs B
+        self.assertEqual(w[2], {"Nurk": (3, WEEKS), "X": (1, 2), "Naji": (WEEKS + 1, WEEKS)})   # no open spot: as before
+        self.assertEqual(CG.over_active_limit(self.ros, w, WEEKS, 4), [])                   # never more than the spots it has
+        two = IR.windows_for(self.il, 0, self.ros, WEEKS, room=True, value=self.value, open_spots={10: 5})
+        self.assertEqual(two[10], {"Hali": (4, WEEKS), "Kawhi": (6, WEEKS)})
+        self.assertEqual(IR.windows_for(self.il, 0, self.ros, WEEKS, room=True, value=self.value, open_spots={}),
+                         IR.windows_for(self.il, 0, self.ros, WEEKS, room=True, value=self.value))
+        never = IR.windows_for(self.il, 12, self.ros, WEEKS, room=True, value=self.value, open_spots={10: 1})
+        self.assertEqual(never[10], {"Hali": (16, WEEKS), "Kawhi": (WEEKS + 1, WEEKS)})      # a player who never returns takes no spot
+
+    def test_open_spots_count_every_active_player_the_pool_has_or_not(self):
+        pl = lambda n, s: dict(player=n, slot=s)
+        state = {"teams": [dict(seat=1, players=[pl("a", "PG"), pl("b", "BN"), pl("c", "IL")], unpooled=[pl("u", "BN"), pl("v", "IL")]),
+                           dict(seat=2, players=[pl("d", "PG"), pl("e", "C")]), dict(seat=3, players=[pl(str(i), "BN") for i in range(5)])]}
+        self.assertEqual(IR.open_spots(state, limit=4), {1: 1, 2: 2, 3: 0})
+        self.assertEqual(IR.open_spots({"teams": [dict(seat=1, players=[pl(str(i), "BN") for i in range(12)])]}), {1: 1})   # 13, the league's own
+
     def test_a_slip_past_the_season_is_never_and_frees_no_room(self):
         w = IR.windows_for(self.il, 12, self.ros, WEEKS, room=True, value=self.value)
         self.assertEqual(w[10], {"Hali": (16, WEEKS), "B": (1, 15), "Kawhi": (WEEKS + 1, WEEKS)})
@@ -142,6 +163,20 @@ class TwoWorlds(unittest.TestCase):
             IR.CG.run_league_sim, IR.CG.rosters, IR.odds = real
         self.assertEqual(sorted(sc), ["never", "on_time", "on_time_rule_flipped", "seat10_only_on_time"])
         self.assertEqual(len(calls), 8)   # four worlds on two seeds; six worlds before
+
+    def test_every_world_of_the_run_counts_the_open_spots(self):
+        # owner 2026-12-28: seat 2 carries twelve active players, so its return costs nobody a place; seat 3 is full
+        mk = lambda n, s="BN": dict(player=n, slot=s)
+        state = {"teams": [dict(seat=2, players=[mk("p%d" % i) for i in range(12)] + [mk("Back", "IL")]),
+                           dict(seat=3, players=[mk("q%d" % i) for i in range(13)] + [mk("Late", "IL")])]}
+        rosters = lambda st, by, include_il=False: {t["seat"]: [dict(player=p["player"], v=i) for i, p in enumerate(t["players"])] for t in st["teams"]}
+        wins, patch = {}, __import__("unittest.mock").mock.patch.object
+        sim = lambda ros, seed, seasons, work, tag=None, windows=None: wins.update({tag: windows}) or {}
+        with patch(IR.CG, "rosters", rosters), patch(IR.CG, "run_league_sim", sim), patch(IR, "odds", lambda runs: dict(title=20.0, playoffs=90.0)), \
+             patch(IR.CG.hoops, "adj_value", lambda p, x: p["v"]):
+            IR.run_scenarios(state, {}, [dict(seat=2, team="T", player="Back", week=5), dict(seat=3, team="U", player="Late", week=6)], 17, 100, "/tmp")
+        self.assertEqual(wins["on_time"], {2: {"Back": (5, 17)}, 3: {"Late": (6, 17), "q0": (1, 5)}})
+        self.assertEqual(wins["rf"], {2: {"Back": (5, 17)}, 3: {"Late": (6, 17)}})       # the rule switched off: nobody leaves
 
     def test_the_section_line_states_one_figure_not_a_range(self):
         rec = dict(espn_date="2026-11-11", n_il=1, room_rule="r", error=0.7, seasons=10000,
