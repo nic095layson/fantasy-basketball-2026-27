@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-21T23:24:57Z",
+ "ran_at_utc": "2026-12-28T19:32:49Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "e4c1345b323c195f4fd4d4d5e12b4fe69a5c7b698e4a3b555cfb10cd0e73deac",
-  "report/after-reports/redteam-2026-12-15-mild/sweep.json": "b11b30e77333c77bda95d56d6e3e3754859f7e0bddb2044f97f86a947087d173"
+  "report/after-reports/after-report-2026-12-15-sim-tiers.md": "a104479b011150a9cab51c64db144680cf87bfbb5f56c41c826e3fe6780cf95a",
+  "report/after-reports/redteam-2026-12-28-mild64/sweep.json": "7014ac23fd93b51760727c2e2660f32339dc5c6688f8efce5e27d4dace1cae92"
  },
  "gates": [
   {
@@ -28,7 +28,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "  /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/after-report-2026-12-15-sim-tiers.md:203: 'changes nothing' \u2014 a draft-day decision and changes nothing now.",
+    "  /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/after-report-2026-12-15-sim-tiers.md:215: 'changes nothing' \u2014 a draft-day decision and changes nothing now.",
     "CLAIM RECEIPTS: ADVISORY \u2014 1 unreceipted claim(s) in 1 file(s); show a receipt or mark the status"
    ]
   },
@@ -38,11 +38,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD e34a42cf merges into origin/season/daily (bf2ebc90) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 7d357e38 merges into origin/season/daily (13e5c72d) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD e34a42cf merges into origin/season/daily (bf2ebc90) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 7d357e38 merges into origin/season/daily (13e5c72d) with no conflict"
    ]
   },
   {
@@ -51,24 +51,25 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD e34a42cf merges into origin/season/daily (bf2ebc90) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 7d357e38 merges into origin/season/daily (13e5c72d) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD e34a42cf merges into origin/season/daily (bf2ebc90) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 7d357e38 merges into origin/season/daily (13e5c72d) with no conflict"
    ]
   },
   {
    "name": "FULL-SUITE",
    "cmd": "python3 /tmp/claude-0/s/173003010486/scratchpad/ptest.py",
    "cwd": ".",
-   "pass_re": "^OK parallel suite",
+   "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK parallel suite: 1462 discovered, 1462 run, 356 classes, 0 failed",
+   "pass_line": "OK parallel suite: 1495 discovered, 1495 run, 363 classes, 0 failed",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "OK parallel suite: 1462 discovered, 1462 run, 356 classes, 0 failed"
+    "rerun alone: [('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.PuntVerdict', 'pass'), ('scripts.test_season_deck.SeasonCompare', 'pass')]",
+    "OK parallel suite: 1495 discovered, 1495 run, 363 classes, 0 failed"
    ]
   },
   {
@@ -77,24 +78,24 @@
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck bf1e140; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck f261e37; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 58 registered = 58 live on deck bf1e140; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 29"
+    "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck f261e37; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33"
    ]
   },
   {
    "name": "redteam bands",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kit2/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/after-report-2026-12-15-sim-tiers.md --sweep /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/redteam-2026-12-15-mild/sweep.json",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/kit2/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/after-report-2026-12-15-sim-tiers.md --sweep /tmp/claude-0/s/173003010486/scratchpad/kit2/report/after-reports/redteam-2026-12-28-mild64/sweep.json",
    "cwd": ".",
    "pass_re": "^BANDS CHECK: PASS",
    "exit": 0,
-   "pass_line": "BANDS CHECK: PASS \u2014 2 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK, arena.weekly_availability); engine bf1e140",
+   "pass_line": "BANDS CHECK: PASS \u2014 1 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK); engine f261e37",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "BANDS CHECK: PASS \u2014 2 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK, arena.weekly_availability); engine bf1e140"
+    "BANDS CHECK: PASS \u2014 1 FRAGILE band(s) quoted (arena.TEAM_WEEK_SHOCK); engine f261e37"
    ]
   },
   {
@@ -103,11 +104,11 @@
    "cwd": ".",
    "pass_re": "^ATTACKS CHECK: PASS",
    "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine bf1e140 (engine files last changed 9a924f2), simulator aa470f8; CURRENT 12",
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine f261e37 (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine bf1e140 (engine files last changed 9a924f2), simulator aa470f8; CURRENT 12"
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine f261e37 (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12"
    ]
   },
   {
@@ -126,5 +127,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "e34a42cf2c7e1281b81599d95dac55d1c27ad5d6"
+ "base_commit": "7d357e38d463abdb71f192e9a6c8081ee8e22185"
 }
