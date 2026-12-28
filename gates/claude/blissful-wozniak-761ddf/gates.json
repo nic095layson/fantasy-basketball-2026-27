@@ -1,18 +1,32 @@
 {
- "ran_at_utc": "2026-12-28T19:46:32Z",
+ "ran_at_utc": "2026-12-28T20:56:15Z",
  "inputs": {},
  "gates": [
+  {
+   "name": "FULL-SUITE",
+   "cmd": "python3 /tmp/claude-0/s/173003010486/scratchpad/ptest.py",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "rerun alone: [('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass')]",
+    "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
+   ]
+  },
   {
    "name": "RECORDS-MERGE",
    "cmd": "python3 scripts/records_merge_check.py",
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD e498dee1 merges into origin/season/daily (13e5c72d) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d507030c merges into origin/season/daily (42b31a27) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD e498dee1 merges into origin/season/daily (13e5c72d) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD d507030c merges into origin/season/daily (42b31a27) with no conflict"
    ]
   },
   {
@@ -26,6 +40,32 @@
    "why": "",
    "tail": [
     "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean"
+   ]
+  },
+  {
+   "name": "REDTEAM",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/decknew",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33"
    ]
   },
   {
@@ -44,5 +84,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "e498dee12e82c477103c6d3a30d2764291d62f4b"
+ "base_commit": "d507030c11830de5ac09cf838e122d9ae56105a7"
 }
