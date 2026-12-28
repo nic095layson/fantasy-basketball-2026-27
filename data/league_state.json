@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-28T12:41:02Z",
-   "pull_file": "data/source/flaim/pull_2026-12-28.json",
-   "pull_sha256": "1022f2cab6b162a266f0a11401992d3795dea6f189a257f1599130907889b1f7",
+   "since": "2026-12-28T23:03:43Z",
+   "pull_file": "data/source/flaim/pull_2026-12-28_pm.json",
+   "pull_sha256": "a05e17a3c4169ae1fc0c4fb67eb5156e73c3a3773e3e4f3c80eea289ac8756a6",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-28.transcribed.csv",
-   "sha256": "1f614863893e81702b39bc6d9f0b7d6aaf9c4c60eeef71bcbf8e8733f5ed25e7",
+   "file": "data/source/flaim/rosters_2026-12-28_pm.transcribed.csv",
+   "sha256": "c42b87009ddaa9f9f1092f3f5528c12f37edcafd58fa4850ba4aefcc19581b29",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -225,7 +225,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Jonathan Kuminga",
@@ -237,7 +237,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     }
    ],
    "empty_slots": [],
@@ -261,26 +261,26 @@
    "name": "Booker T Floppers",
    "players": [
     {
-     "player": "Shai Gilgeous-Alexander",
-     "yahoo_name": "Shai Gilgeous-Alexander",
+     "player": "Dejounte Murray",
+     "yahoo_name": "Dejounte Murray",
      "slot": "PG",
-     "yahoo_nba_team": "OKC",
-     "pool_team": "OKC",
+     "yahoo_nba_team": "PHX",
+     "pool_team": "PHX",
      "positions": [
-      "PG"
+      "PG",
+      "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
-     "player": "Tari Eason",
-     "yahoo_name": "Tari Eason",
+     "player": "Devin Booker",
+     "yahoo_name": "Devin Booker",
      "slot": "SG",
-     "yahoo_nba_team": "HOU",
-     "pool_team": "HOU",
+     "yahoo_nba_team": "PHX",
+     "pool_team": "PHX",
      "positions": [
-      "SG",
-      "SF",
-      "PF"
+      "PG",
+      "SG"
      ],
      "status": null
     },
@@ -380,6 +380,30 @@
      "status": null
     },
     {
+     "player": "Shai Gilgeous-Alexander",
+     "yahoo_name": "Shai Gilgeous-Alexander",
+     "slot": "BN",
+     "yahoo_nba_team": "OKC",
+     "pool_team": "OKC",
+     "positions": [
+      "PG"
+     ],
+     "status": "Q"
+    },
+    {
+     "player": "Tari Eason",
+     "yahoo_name": "Tari Eason",
+     "slot": "BN",
+     "yahoo_nba_team": "HOU",
+     "pool_team": "HOU",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": null
+    },
+    {
      "player": "Daniel Gafford",
      "yahoo_name": "Daniel Gafford",
      "slot": "BN",
@@ -387,30 +411,6 @@
      "pool_team": "DAL",
      "positions": [
       "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Dejounte Murray",
-     "yahoo_name": "Dejounte Murray",
-     "slot": "BN",
-     "yahoo_nba_team": "PHX",
-     "pool_team": "PHX",
-     "positions": [
-      "PG",
-      "SG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Devin Booker",
-     "yahoo_name": "Devin Booker",
-     "slot": "BN",
-     "yahoo_nba_team": "PHX",
-     "pool_team": "PHX",
-     "positions": [
-      "PG",
-      "SG"
      ],
      "status": null
     },
@@ -453,25 +453,26 @@
    "name": "Looking Cool Joker!",
    "players": [
     {
-     "player": "Ja Morant",
-     "yahoo_name": "Ja Morant",
+     "player": "Payton Pritchard",
+     "yahoo_name": "Payton Pritchard",
      "slot": "PG",
-     "yahoo_nba_team": "POR",
-     "pool_team": "POR",
+     "yahoo_nba_team": "BOS",
+     "pool_team": "BOS",
      "positions": [
       "PG"
      ],
      "status": null
     },
     {
-     "player": "Kevin Huerter",
-     "yahoo_name": "Kevin Huerter",
+     "player": "Michael Porter Jr.",
+     "yahoo_name": "Michael Porter Jr.",
      "slot": "SG",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "yahoo_nba_team": "NOP",
+     "pool_team": "NOP",
      "positions": [
       "SG",
-      "SF"
+      "SF",
+      "PF"
      ],
      "status": null
     },
@@ -496,7 +497,7 @@
       "SG",
       "SF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Precious Achiuwa",
@@ -520,7 +521,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "D"
     },
     {
      "player": "Nikola Jokic",
@@ -569,26 +570,25 @@
      "status": null
     },
     {
-     "player": "Payton Pritchard",
-     "yahoo_name": "Payton Pritchard",
+     "player": "Ja Morant",
+     "yahoo_name": "Ja Morant",
      "slot": "BN",
-     "yahoo_nba_team": "BOS",
-     "pool_team": "BOS",
+     "yahoo_nba_team": "POR",
+     "pool_team": "POR",
      "positions": [
       "PG"
      ],
      "status": null
     },
     {
-     "player": "Michael Porter Jr.",
-     "yahoo_name": "Michael Porter Jr.",
+     "player": "Kevin Huerter",
+     "yahoo_name": "Kevin Huerter",
      "slot": "BN",
-     "yahoo_nba_team": "NOP",
-     "pool_team": "NOP",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
      "positions": [
       "SG",
-      "SF",
-      "PF"
+      "SF"
      ],
      "status": null
     },
@@ -613,7 +613,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Chet Holmgren",
@@ -1094,7 +1094,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Pascal Siakam",
@@ -1106,7 +1106,7 @@
       "PF",
       "C"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Julian Champagnie",
@@ -1130,7 +1130,7 @@
       "PF",
       "C"
      ],
-     "status": "O"
+     "status": "P"
     },
     {
      "player": "Jalen Duren",
@@ -1305,7 +1305,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "De'Andre Hunter",
@@ -1704,7 +1704,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Victor Wembanyama",
@@ -1715,7 +1715,7 @@
      "positions": [
       "C"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "LaMelo Ball",
@@ -1969,7 +1969,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Franz Wagner",
@@ -2114,17 +2114,6 @@
      "status": null
     },
     {
-     "player": "Kel'el Ware",
-     "yahoo_name": "Kel'el Ware",
-     "slot": "UTIL",
-     "yahoo_nba_team": "MIL",
-     "pool_team": "MIL",
-     "positions": [
-      "C"
-     ],
-     "status": null
-    },
-    {
      "player": "Ty Jerome",
      "yahoo_name": "Ty Jerome",
      "slot": "UTIL",
@@ -2135,6 +2124,28 @@
       "SG"
      ],
      "status": "O"
+    },
+    {
+     "player": "Jakob Poeltl",
+     "yahoo_name": "Jakob Poeltl",
+     "slot": "UTIL",
+     "yahoo_nba_team": "TOR",
+     "pool_team": "TOR",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Kel'el Ware",
+     "yahoo_name": "Kel'el Ware",
+     "slot": "BN",
+     "yahoo_nba_team": "MIL",
+     "pool_team": "MIL",
+     "positions": [
+      "C"
+     ],
+     "status": null
     },
     {
      "player": "Kyrie Irving",
@@ -2158,17 +2169,6 @@
       "SG",
       "SF",
       "PF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Jakob Poeltl",
-     "yahoo_name": "Jakob Poeltl",
-     "slot": "BN",
-     "yahoo_nba_team": "TOR",
-     "pool_team": "TOR",
-     "positions": [
-      "C"
      ],
      "status": null
     },
@@ -2240,7 +2240,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Zach LaVine",
