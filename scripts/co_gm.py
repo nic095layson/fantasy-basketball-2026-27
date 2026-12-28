@@ -88,21 +88,34 @@ def team_roster(t, by, include_il=False, strict=True):
 
 
 # ---------------------------------------------------------------- daily lineup
-def daily_lineup(players):
+def open_slots(taken):
+    """SLOTS less the ones already held (owner 2026-12-28: a starter whose game has started is locked in his slot).
+    taken: Yahoo slot names. A name with no slot of its own left still takes one, the last."""
+    out = list(SLOTS)
+    for t in taken:
+        i = next((i for i, (name, _) in enumerate(out) if name.upper() == t.upper()), len(out) - 1)
+        if out:
+            out.pop(i)
+    return out
+
+
+def daily_lineup(players, slots=None):
     """Players: dicts with player, positions (Yahoo eligibility), value, availability.
     Starts as many as the ten slots allow, preferring higher value: players are added in value
     order and each may displace a lower-valued assignment only along an augmenting path
     (Kuhn's matching), so a flex star moves aside rather than strand a specialist. Out
-    (availability 0) never starts. Returns ([(slot, player)], [benched])."""
+    (availability 0) never starts. slots: the slots to fill (default the ten; open_slots gives fewer).
+    Returns ([(slot, player)], [benched])."""
+    slots = SLOTS if slots is None else slots
     cand = sorted((p for p in players if p["availability"] > 0), key=lambda p: -p["value"])
-    owner = [None] * len(SLOTS)
+    owner = [None] * len(slots)
 
     def fits(p, i):
-        el = SLOTS[i][1]
+        el = slots[i][1]
         return el is None or any(x in el for x in p["positions"])
 
     def place(k, seen):
-        for i in range(len(SLOTS)):
+        for i in range(len(slots)):
             if i in seen or not fits(cand[k], i):
                 continue
             seen.add(i)
@@ -115,7 +128,7 @@ def daily_lineup(players):
     for k in range(len(cand)):
         if place(k, set()):
             started.add(k)
-    lineup = [(SLOTS[i][0], cand[k]["player"]) for i, k in enumerate(owner) if k is not None]
+    lineup = [(slots[i][0], cand[k]["player"]) for i, k in enumerate(owner) if k is not None]
     bench = [cand[k]["player"] for k in range(len(cand)) if k not in started]
     return lineup, bench
 
@@ -187,6 +200,19 @@ ESPN_TIERS = {"Out": ("out", 0.00), "Day-To-Day": ("day-to-day", 0.50)}
 # five times): with the pinned feeds of the days before, the line measures the whole absence, from the first day of the
 # unbroken run of Out listings to the return date. Without those feeds it reads as before. The same 7, no new constant.
 SHORT_OUT_DAYS = 7
+# owner 2026-12-28 ("1", ESPN return dates at their real rate; for Monday 2027-01-04): from ESPN's expected return date on,
+# the share of his club's games a listed player played, by the letter he carried that morning. Measured on every morning file
+# 2026-10-21 to 2026-12-27, the later days of the running fantasy week, rostered players and Yahoo's free agents: Out or
+# Doubtful 0.400 (95% by player 0.336-0.477, 1,324 player-games, 135 players), Questionable 0.653 (0.588-0.720, 828), Probable
+# 0.867 (0.776-0.943, 105). Until then every one of them counted as certain (1.0, owner 2026-11-16). (today's availability
+# up to, share); a player with no letter stays at 1.0. Record: report/after-reports/january-fixes-2026-12-28/return_rate.json.
+RETURN_SHARE = ((0.25, 0.40), (0.50, 0.65), (0.75, 0.87))
+
+
+def return_share(a):
+    """The chance that a player at today's availability `a` (status_feed.TIERS) plays a club game on or after ESPN's
+    expected return date (RETURN_SHARE); 1.0 above the last tier, a player with no letter."""
+    return next((share for top, share in RETURN_SHARE if a <= top), 1.0)
 
 
 class StatusMissing(Exception):
@@ -356,8 +382,8 @@ def streaming(candidates, drop_games, n=5):
     """Free agents worth a stream: more expected games left this week than the player they would replace,
     ranked by per-game board value (negative values rank too: below the pool mean is not zero). Expected games are
     games left x the day's status tier (owner 2026-10-28; a candidate without one reads as healthy); a short Out's are
-    its games on or after ESPN's return date (item 5)."""
-    rows = [dict(r, exp_games=r["games_from_return"] if "games_from_return" in r
+    its games on or after ESPN's return date (item 5) x the measured share (return_share, owner 2026-12-28)."""
+    rows = [dict(r, exp_games=round(r["games_from_return"] * return_share(0.0), 2) if "games_from_return" in r
                  else round(r["games_left"] * r.get("availability", 1.0), 2)) for r in candidates]
     ok = [r for r in rows if r["exp_games"] > drop_games]
     return sorted(ok, key=lambda r: (-r["value_per_game"], -r["exp_games"]))[:n]

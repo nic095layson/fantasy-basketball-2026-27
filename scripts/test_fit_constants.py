@@ -156,7 +156,7 @@ class BoardComparison(unittest.TestCase):
     def test_the_instruments_are_read_from_the_engines(self):
         i = FC.board_instruments()
         self.assertEqual(i["risk"]["deck"], 0.78); self.assertEqual(i["mild"]["deck"], 0.85)
-        self.assertAlmostEqual(i["risk"]["simulator"], round(0.59 / 0.75, 4))   # live tiers, owner pick 2026-12-15 (0.65 / 0.80 before)
+        self.assertAlmostEqual(i["risk"]["simulator"], round(0.77 / 0.85, 4))   # live tiers, D-AV-2 2027-01-04 (0.59 / 0.75 before)
         self.assertIn("kit", i["risk"])
 
     def test_the_weekly_record_carries_the_comparison(self):
@@ -166,6 +166,46 @@ class BoardComparison(unittest.TestCase):
         self.assertIn("risk", r["board_comparison"])
         self.assertIn("board comparison", open(os.path.join(d, "fits.md")).read())
 
+
+
+class ActiveGroup(unittest.TestCase):
+    """D-AV-2 (owner 2026-12-28): the tiers are judged on the players the simulator plays, those on active fantasy slots.
+    D-AV-1's fit divided by the whole frozen pool (IL players and free agents too) and read healthy 0.745 where the active
+    slots read 0.846. The pool's share stays: the draft boards are compared with it."""
+    POOL = {"healthy": dict(tier="healthy", assumed=0.75, played=700, team_games=1000), "risk": dict(tier="risk", assumed=0.59, played=60, team_games=100)}
+    ACTIVE = {"healthy": dict(tier="healthy", assumed=0.75, played=425, team_games=500), "risk": dict(tier="risk", assumed=0.59, played=39, team_games=50)}
+
+    def fit(self, history):
+        d = tempfile.mkdtemp(); acc = os.path.join(d, "accuracy.json"); wk = {"availability": self.POOL}
+        if history:
+            wk["availability_active"] = {"9": self.ACTIVE, "10": self.ACTIVE}
+        json.dump({"weeks": {"10": wk}}, open(acc, "w"))
+        return FC.run(10, weeks_dir=d, snapshots=d, accuracy=acc, out_dir=os.path.join(d, "fits"), boots=10), open(os.path.join(d, "fits.md")).read()
+
+    def test_the_tiers_are_judged_on_active_slots_and_the_pool_stays_beside_them(self):
+        r, md = self.fit(True)
+        self.assertEqual((r["weekly_availability"]["healthy"]["played"], r["weekly_availability"]["healthy"]["n"]), (850, 1000))
+        self.assertAlmostEqual(r["weekly_availability"]["risk"]["measured"], 0.78)
+        self.assertEqual(r["weekly_availability_pool"]["healthy"]["n"], 1000); self.assertAlmostEqual(r["weekly_availability_pool"]["healthy"]["measured"], 0.70)
+        self.assertIn("| 10 | active slots | healthy", md); self.assertIn("active slots", FC.summary(r))
+
+    def test_rows_keyed_by_name_are_judged_by_the_live_value_not_the_first_weeks(self):
+        # the real history starts at week 1's 0.88: pooled by name, the first week's value was read as the live one
+        weeks = [{"healthy": dict(tier="healthy", assumed=0.88, played=85, team_games=100)}, {"healthy": dict(tier="healthy", assumed=0.85, played=85, team_games=100)}]
+        a = FC.availability_pool(weeks, live=dict(healthy=0.85))["healthy"]
+        self.assertEqual((a["live"], a["n"], a["live_within_2se"]), (0.85, 200, True))
+
+    def test_the_boards_ratio_is_the_pools_and_the_simulators_is_the_active_slots(self):
+        r, _ = self.fit(True)
+        c = r["board_comparison"]["risk"]
+        self.assertAlmostEqual(c["measured"], 0.60 / 0.70); self.assertAlmostEqual(c["measured_active"], 0.78 / 0.85)
+        # the simulator's ratio (0.77 / 0.85 = 0.906) sits on the active slots' 0.918, not on the pool's 0.857
+        self.assertTrue(c["within_2se"]["simulator"])
+
+    def test_a_record_without_the_active_rows_says_whole_pool(self):
+        r, md = self.fit(False)
+        self.assertEqual(r["weekly_availability"]["healthy"]["n"], 1000); self.assertIn("| 10 | whole pool | healthy", md)
+        self.assertIn("whole pool", FC.summary(r)); self.assertTrue(any("active slots" in n for n in r["notes"]), r["notes"])
 
 
 class LongWeeks(unittest.TestCase):

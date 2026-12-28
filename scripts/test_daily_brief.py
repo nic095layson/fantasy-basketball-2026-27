@@ -398,8 +398,8 @@ class EarliestReturnWording(unittest.TestCase):
         self.assertEqual(DB.aside_flag(dict(player="A", code="Out", source="espn", return_date="2026-12-01T00:00Z")),
                          "A (Out, espn, ESPN's earliest return 2026-12-01)")
         self.assertEqual(DB.aside_flag(dict(player="A", code="Out", source="yahoo")), "A (Out, yahoo)")
-        self.assertEqual(DB.stream_flag(dict(status="Out", return_date="2026-11-13", exp_games=2.0)),
-                         " (Out today, ESPN's earliest return 2026-11-13: 2 from then)")
+        self.assertEqual(DB.stream_flag(dict(status="Out", return_date="2026-11-13", games_from_return=2, exp_games=0.8)),
+                         " (Out today, ESPN's earliest return 2026-11-13: 2 from then, 0.8 expected)")
         self.assertEqual(DB.stream_flag(dict(status="Q", exp_games=1.5)), " (Q today: 1.5 expected)")
         self.assertEqual(DB.stream_flag(dict()), "")
 

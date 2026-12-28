@@ -49,7 +49,7 @@ IGNORE = {"arena": {"ARENA_DIR", "REPO", "DATA", "CATS", "BASE_POS", "STRATEGIES
           # the waiver gate's status tiers (2026-10-28, D-WS-1): paths, the owner's seat, the lines tag, the team-code
           # map and the category alias are identifiers, not judgment constants
           "co_gm": {"KIT", "DECK", "STATE", "SCHEDULE", "GAMES", "OWNER_SEAT", "LINES_TAG", "TEAM_CODE", "CATS"},
-          "status_feed": {"KIT", "STATE", "OVERRIDES", "OUTDIR", "ESPN_INJURIES", "OWNER_SEAT"},
+          "status_feed": {"KIT", "STATE", "OVERRIDES", "OUTDIR", "ESPN_INJURIES", "ESPN_SCOREBOARD", "OWNER_SEAT"},
           # the decision log's grader (2026-10-31): paths and the stat column list are not judgment constants
           "decision_grade": {"HERE", "KIT", "BOARDS", "ACTUALS", "OUTDIR", "GRADES", "SCORECARD", "STATS"},
           # the IL-return scenarios (2026-10-31): paths, the seeds and the rule's label are not judgment constants

@@ -6,7 +6,8 @@ category, on the league state's non-IL rosters and the v69 lines: each side's ex
 line from arena.team_week_model, and 10,000 simulated matchups per seed (2026, 2027) with the
 house simulator's weekly draw (the method of the 2026-10-15 owner assessment,
 h2h_assessment.py, lifted here). Since 2026-12-22 the real-games forecast takes a player ruled out (O, OFS, NA) out
-until ESPN's return date (out_games); Q, D and P are not applied, and the flat shadow ignores every tag.
+until ESPN's return date (out_games), and from 2027-01-04 counts his games from that date on at the share such players have
+played (out_shares, co_gm.return_share); Q, D and P are not applied, and the flat shadow ignores every tag.
 
 Ledger: report/calibration.json holds each week's prediction, recorded BEFORE the week starts
 and append-only (a recorded week cannot be rewritten — the only non-circular grade must not be
@@ -68,13 +69,16 @@ def simulate(models, sig, a, b, n, seed):
 # team's real games in the window. The flat 3.5 forecast is still made beside it (the row's "shadow"), and the league
 # ledgers keep recording both, so the comparison does not go dark. "flat" puts the owner's forecast back.
 FORECAST = "real_games"
-METHODS = {True: "real games, injury tags", False: "flat 3.5"}   # tags since 2026-12-22 (week 10); weeks 8-9 read "real games"
+# tags since 2026-12-22 (week 10), measured returns from 2027-01-04 (week 12); weeks 8-9 read "real games"
+METHODS = {True: "real games, injury tags, measured returns", False: "flat 3.5"}
 
 
 def out_games(state, seats, window, games, returns):
     """{player: games he can play in the window} for each active player of the seats whose Yahoo letter means out
-    (status_feed.TIERS at 0). His games count from ESPN's return date; no return date is out all week; a return on or
-    before the window's first day leaves him on his full schedule. Q, D and P are left alone: they clear within days."""
+    (status_feed.TIERS at 0). His games count from ESPN's return date; no return date is out all week. A date on or before
+    the window's first day counts his whole week (owner 2026-12-28: he is still listed out that morning, and such players
+    played 54% of that week, so he too goes at out_shares, not at his healthy rate). Q, D and P are left alone: they
+    clear within days."""
     import status_feed as SF
     ws, we = window
     out = {}
@@ -86,18 +90,24 @@ def out_games(state, seats, window, games, returns):
             if p.get("slot") == "IL" or not p.get("status") or SF.TIERS.get(p["status"], ("", 1.0))[1] > 0:
                 continue
             back = returns.get(name)
-            if back and back <= ws:
-                continue
-            out[name] = CG.games_left(games, back, we).get(team, 0) if back and back <= we else 0
+            out[name] = CG.games_left(games, max(back, ws), we).get(team, 0) if back and back <= we else 0
     return out
 
 
+def out_shares(outs):
+    """{player: chance to play each of those games} for out_games' players with a game to play: the share players listed
+    out have played from ESPN's return date on (co_gm.return_share, owner 2026-12-28), in place of the healthy tier."""
+    return {n: CG.return_share(0.0) for n, g in outs.items() if g}
+
+
 def week_outs(state, seats, week, P):
-    """(out_games for the week, the ESPN injury file read or None): the file pinned beside the rosters' own status file."""
+    """(out_games for the week, {file: the ESPN injury file read or None, warning when it is missing or its dates are}):
+    the file pinned beside the rosters' own status file."""
     import real_games as RG
     import week_matchup as WM
     rd = WM._return_dates(os.path.join(CG.KIT, "data", "status", f"status_{state.get('as_of')}.json"), P)
-    return out_games(state, seats, RG.week_window(week), CG.load_games(), rd["players"]), rd["file"]
+    return (out_games(state, seats, RG.week_window(week), CG.load_games(), rd["players"]),
+            dict(file=rd["file"], **({"warning": rd["warning"]} if rd.get("warning") else {})))
 
 
 def _week_models(ros, games, outs=None):
@@ -105,7 +115,8 @@ def _week_models(ros, games, outs=None):
     if games is None:
         return {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}  # D-ZS-3: the season CV
     import real_games as RG
-    return {s: RG.team_week_model_games(r, CG.arena.SEASON_CV, games, by_player=outs) for s, r in ros.items()}
+    return {s: RG.team_week_model_games(r, CG.arena.SEASON_CV, games, by_player=outs, shares=out_shares(outs or {}))
+            for s, r in ros.items()}
 
 
 def preview(week, n=10000, real_games=None, shadow=True):
@@ -138,7 +149,7 @@ def preview(week, n=10000, real_games=None, shadow=True):
         return models, runs, mean
 
     models, runs, mean = run(real)
-    extra = {"injuries": {"file": inj, "out": outs}} if real else {}
+    extra = {"injuries": dict(inj, out=outs, share=CG.return_share(0.0))} if real else {}
     if real and shadow:   # the flat forecast beside it, so the owner's own ledger keeps the comparison
         _, _, fm = run(False)
         extra["shadow"] = {"method": METHODS[False], "p_win": fm["p_win"], "exp_cats": fm["exp_cats"]}
@@ -215,7 +226,8 @@ def preview_league(week, n=10000, real_games=False):
             import real_games as RG
             models = {}
             for s_, r in ros.items():
-                mu, var, un = RG.team_week_model_games(r, CG.arena.SEASON_CV, games, report=True, by_player=outs)
+                mu, var, un = RG.team_week_model_games(r, CG.arena.SEASON_CV, games, report=True, by_player=outs,
+                                                       shares=out_shares(outs))
                 models[s_] = (mu, var); unscheduled.update(un)
         else:
             models = {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}
@@ -354,7 +366,9 @@ def _tag_note(p):
     if inj is None:
         return "injury tags not applied"
     who = ", ".join(f"{n} ({g} game{'' if g == 1 else 's'})" if g else n for n, g in sorted(inj["out"].items())) or "nobody"
-    return f"ruled out, counted from ESPN's return date: {who}; Q and D not applied" + ("" if inj["file"] else " (no ESPN file: out all week)")
+    at = f" at {inj['share']:.0%} of those games" if inj.get("share") else ""
+    gap = " (no ESPN file: out all week)" if not inj["file"] else " (ESPN's return dates are missing: out all week)" if inj.get("warning") else ""
+    return f"ruled out, counted from ESPN's return date{at}: {who}; Q and D not applied" + gap
 
 
 def render_preview(p, week_start, week_end):

@@ -36,13 +36,13 @@ with the first matching rule winning:
 2. the tag contains `mild`: **0.64** (0.79 before; amended to 0.75 on 2026-12-15 by the owner's pick "Set to 0.75,
    = healthy" and to 0.64 on 2026-12-28 by the council, 4-1, on the owner's word)
 3. the tag ends with `-recovery`: **0.0**
-4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.59**
+4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.77**
 5. the tag contains `recovery`: **0.0**
-6. the tag contains `risk`: **0.59**
-7. anything else: **0.75**
+6. the tag contains `risk`: **0.77**
+7. anything else: **0.85**
 
 (Rules 4, 6 and 7 were 0.75, 0.75 and 0.88 until the owner's pick of 2026-11-16, then 0.65, 0.65 and 0.80 until the
-owner's pick of 2026-12-15.)
+owner's pick of 2026-12-15, then 0.59, 0.59 and 0.75 until the owner's pick of 2026-12-28.)
 
 The order is deliberate: a risk tag followed by a parenthetical mentioning recovery is a
 risk, because the parenthetical is not part of the tag.

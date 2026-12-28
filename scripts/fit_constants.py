@@ -17,14 +17,18 @@
                        left out of the fit with a note, never fitted unscaled.
   weekly_availability  the share of his NBA team's games a player plays by the tier the simulator assumes, pooled
                        over the finished weeks from the accuracy card's availability rows (report/accuracy.json),
-                       with the binomial standard error and whether the live value sits within 2 SE.
+                       with the binomial standard error and whether the live value sits within 2 SE. Since D-AV-2 (owner
+                       2026-12-28) on the players on active fantasy slots (accuracy_week.active_history), the only ones the
+                       simulator plays; the whole frozen pool's share, which the fits through week 10 used, is kept beside it
+                       as weekly_availability_pool. The binomial SE treats games as independent; by player it is wider.
   board comparison     (owner 2026-10-27, "Fold into the week-4 fit"; replaces availability_calibration.py) the
                        realized risk/healthy and mild/healthy ratios from those pooled shares, with a delta-method
                        standard error, beside the same ratios on the three instruments that discount injury risk:
                        the deck board (hoops.availability), the simulator (arena.weekly_availability over its
                        healthy share) and the kit board (rank_engine.avail(gp) over the frozen pool's players in each
                        tier, divided by the healthy median; gp from data/season/projections_season.csv). Tiers are the
-                       frozen preseason tags, as on the accuracy card, so no tag is set with hindsight.
+                       frozen preseason tags, as on the accuracy card, so no tag is set with hindsight. The two boards are
+                       compared with the whole pool's ratio, the simulator with the active slots' (D-AV-2).
 
 Sample gate: with fewer than MIN_WEEKS finished weeks the fit runs and reports "too few weeks to propose". The
 registry and the engine are never written by this script; the owner decides any swap on the record it writes:
@@ -168,7 +172,7 @@ def availability_pool(weeks, live=None):
         for t, a in w.items():
             name = a.get("tier") or VALUE_TIER.get(t)
             k = name if live and name in live else t
-            r = acc.setdefault(k, dict(assumed=live[k] if k != t else a["assumed"], played=0, team_games=0, by={}))
+            r = acc.setdefault(k, dict(assumed=live[k] if live and k in live else a["assumed"], played=0, team_games=0, by={}))
             r["played"] += a["played"]; r["team_games"] += a["team_games"]
             r["by"][t] = r["by"].get(t, 0) + a["team_games"]
     out = {}
@@ -178,7 +182,7 @@ def availability_pool(weeks, live=None):
             continue
         p = r["played"] / n; se = math.sqrt(p * (1 - p) / n) if 0 < p < 1 else 0.0
         out[t] = dict(live=r["assumed"], measured=p, se=se, n=n, played=r["played"],
-                      live_within_2se=abs(r["assumed"] - p) <= 2 * se)
+                      live_within_2se=None if r["assumed"] is None else abs(r["assumed"] - p) <= 2 * se)
         if live and set(r["by"]) != {t}:
             out[t]["pooled_from"] = r["by"]
     return out
@@ -191,10 +195,21 @@ def tier_values():
     return {t: CG.arena.WEEKLY_TIERS[t] for t in ("healthy", "risk", "mild")}
 
 
-def board_comparison(avail, instruments, keys=None):
+def tier_ratio(avail, tier, healthy="healthy"):
+    """(tier's measured share over healthy's, its delta-method SE), or None while either share is missing."""
+    a, h = avail.get(tier), avail.get(healthy)
+    if not a or not h or not h["measured"] or not a["measured"]:
+        return None
+    r = a["measured"] / h["measured"]
+    return r, r * math.sqrt((a["se"] / a["measured"]) ** 2 + (h["se"] / h["measured"]) ** 2)
+
+
+def board_comparison(avail, instruments, keys=None, active=None):
     """avail: availability_pool's output; instruments: {tier: {deck, simulator, kit}} relative to healthy. Returns
     {tier: {measured, se, n, deck, simulator, kit, within_2se: {instrument: bool | None}}}; a tier or a healthy pool
-    with no team games carries measured None and a note, never a guess."""
+    with no team games carries measured None and a note, never a guess. active: the same pool over active roster slots
+    (D-AV-2), the simulator's own group: each row then carries measured_active / se_active, and the simulator is judged
+    on that ratio (no verdict while it is missing)."""
     keys = keys or {t: t for t in ("healthy", "risk", "mild")}
     h = avail.get(keys["healthy"]); out = {}
     for t in ("risk", "mild"):
@@ -204,10 +219,13 @@ def board_comparison(avail, instruments, keys=None):
             row["note"] = f"no {t} share yet" if not a else "no healthy share yet"
             row["within_2se"] = {i: None for i in ("deck", "simulator", "kit")}
             out[t] = row; continue
-        r = a["measured"] / h["measured"]
-        se = r * math.sqrt((a["se"] / a["measured"]) ** 2 + (h["se"] / h["measured"]) ** 2)
+        r, se = tier_ratio(avail, keys[t], keys["healthy"])
         row.update(measured=r, se=se)
         row["within_2se"] = {i: (None if row[i] is None else abs(row[i] - r) <= 2 * se) for i in ("deck", "simulator", "kit")}
+        if active is not None:
+            ra, sa = tier_ratio(active, t) or (None, None)
+            row.update(measured_active=ra, se_active=sa)
+            row["within_2se"]["simulator"] = None if ra is None or row["simulator"] is None else abs(row["simulator"] - ra) <= 2 * sa
         out[t] = row
     return out
 
@@ -390,8 +408,14 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
             in_week.setdefault(seat, []).append(fct)
     shock = shock_estimate([{c: r[c] for c in COUNTING} for r in rows], boots=boots, seed=week) if rows else dict(n=0, shock=None, se=None, note="no team-weeks")
     acc = json.load(open(accuracy, encoding="utf-8"))["weeks"] if os.path.exists(accuracy) else {}
-    avail = availability_pool([acc[k]["availability"] for k in sorted(acc, key=int) if int(k) <= week and acc[k].get("availability")],
-                              live=tier_values())
+    graded = [k for k in sorted(acc, key=int) if int(k) <= week]
+    pool = availability_pool([acc[k]["availability"] for k in graded if acc[k].get("availability")], live=tier_values())
+    history = next((acc[k]["availability_active"] for k in reversed(graded) if acc[k].get("availability_active")), None)   # D-AV-2
+    active = availability_pool([history[k] for k in sorted(history, key=int)], live=tier_values()) if history else None
+    if active is None:
+        notes.append("weekly_availability: no graded week carries active slots' rows; the whole frozen pool's share is shown, "
+                     "which is not the group the simulator plays (D-AV-2)")
+    avail = pool if active is None else active
     import co_gm as CG
     rec = dict(week=week, weeks_used=weeks_used, status=proposal_status(len(weeks_used)), notes=notes,
                team_week_shock=dict(live=CG.arena.TEAM_WEEK_SHOCK, **shock, level_relative=level_relative(shock, level(rows))),
@@ -399,15 +423,18 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
                long_weeks={str(w): v for w, v in long_weeks.items()},
                in_week=dict(by_team=in_week, **between_team_f(in_week),
                             reopen="Council 2026-11-16: re-open per-team streaming in the simulator when F clears its 95% line"),
-               weekly_availability=avail,
-               board_comparison=board_comparison(avail, board_instruments()),
+               weekly_availability=avail, weekly_availability_group="whole pool" if active is None else "active slots",
+               weekly_availability_pool=pool,
+               board_comparison=board_comparison(pool, board_instruments(), active=active),
                method=dict(shock="f = mean over 7 counting cats of actual/mu per team-week; Var(f) = shock^2 + mean(mean_c var/mu^2)/7 "
                                  "(cats independent under no shock, A2); shock = sqrt(excess); bootstrap SE over team-weeks",
                            long_weeks="a week longer than 7 days has mu and var scaled by its NBA team-games over the mean of the "
                                       "fit's 7-day weeks (box-score game lists); unmeasurable, it is left out (owner 2026-12-15, D-W7-1)",
                            availability="pooled share of team games played per tier, binomial SE, keyed by tier name and judged by the tier's live "
-                                        "value; weeks under an earlier value pool in (pooled_from, Council 2026-11-16); from report/accuracy.json",
-                           board_comparison="realized tier/healthy ratio, delta-method SE, beside deck, simulator and kit-board ratios; frozen preseason tags",
+                                        "value; weeks under an earlier value pool in (pooled_from, Council 2026-11-16); from report/accuracy.json, on "
+                                        "weekly_availability_group (active slots since D-AV-2, 2026-12-28; weekly_availability_pool is the frozen pool's)",
+                           board_comparison="realized tier/healthy ratio, delta-method SE, beside deck, simulator and kit-board ratios; frozen preseason tags; "
+                                            "the simulator is judged on the active slots' ratio (measured_active)",
                            inputs="data/weeks/week_N.json actuals; report/accuracy/lines_weekN.csv + state_weekN.json for the model",
                            rosters="co_gm.team_roster since 2026-11-10: active players plus the team's unpooled players the week's "
                                    "lines carry (auto season lines). Weeks 1-3 have no such player, so their rows are as first fitted"),
@@ -432,18 +459,23 @@ def render(out_dir):
         L.append(f"| {r['week']} | {','.join(map(str, r['weeks_used'])) or '–'} | {s.get('n', 0)} | {s['live']} | "
                  + (f(s["shock"]) if s.get("shock") is not None else s.get("note", "–")) + f" | {f(s.get('se'))} | {r['status']} |")
     L += ["", "## weekly_availability (share of team games played, by assumed tier)", "",
-          "| through week | tier (live) | measured | SE | n | live within 2 SE |", "|---|---|---|---|---|---|"]
+          "Active slots: the players the simulator plays, the group a tier is judged on (D-AV-2, 2026-12-28). Whole pool: every "
+          "player of the frozen pool, IL players and free agents included, the only group measured through week 10.", "",
+          "| through week | players | tier (live) | measured | SE | n | live within 2 SE |", "|---|---|---|---|---|---|---|"]
     for r in recs:
+        g = r.get("weekly_availability_group", "whole pool")
         for t, a in sorted(r["weekly_availability"].items()):
-            L.append(f"| {r['week']} | {VALUE_TIER.get(t, t)} {a['live']:.2f} | {a['measured']:.3f} | {a['se']:.3f} | {a['n']} | {'yes' if a['live_within_2se'] else 'no'} |")
+            ok = {None: "–", True: "yes", False: "no"}[a["live_within_2se"]]
+            L.append(f"| {r['week']} | {g} | {VALUE_TIER.get(t, t)} {f(a['live'], 2)} | {a['measured']:.3f} | {a['se']:.3f} | {a['n']} | {ok} |")
     L += ["", "## board comparison (realized ratio to healthy, beside each instrument's discount)", "",
-          "| through week | tier | measured | SE | n | deck board | simulator | kit board | within 2 SE (deck / sim / kit) |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          "Measured on the whole pool, the boards' group; from week 11 the simulator is judged on the active slots' ratio.", "",
+          "| through week | tier | measured | SE | n | on active slots | deck board | simulator | kit board | within 2 SE (deck / sim / kit) |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
     yn = lambda v: "–" if v is None else ("yes" if v else "no")
     for r in recs:
         for t, c in sorted((r.get("board_comparison") or {}).items()):
             w = c["within_2se"]
-            L.append(f"| {r['week']} | {t} | {f(c['measured'], 3)} | {f(c['se'], 3)} | {c['n']} | {f(c['deck'], 2)} | "
+            L.append(f"| {r['week']} | {t} | {f(c['measured'], 3)} | {f(c['se'], 3)} | {c['n']} | {f(c.get('measured_active'), 3)} | {f(c['deck'], 2)} | "
                      f"{f(c['simulator'], 3)} | {f(c['kit'], 3)} | {yn(w['deck'])} / {yn(w['simulator'])} / {yn(w['kit'])} |")
     return "\n".join(L) + "\n"
 
@@ -473,7 +505,7 @@ def summary(r):
     lv, iw = r.get("level") or {}, r.get("in_week") or {}
     lvl = f"level (actual/model) {lv['overall']:.3f}" if lv.get("overall") is not None else "level: none"
     iwk = f"in-week factor F {iw['F']:.2f} (df {iw['df_between']}, {iw['df_within']})" if iw.get("F") is not None else "in-week factor: none"
-    return (f"through week {r['week']}, weeks {r['weeks_used']}, {s.get('n', 0)} team-weeks; {sh}; {lvl}; {iwk}; availability {tiers or 'none'}; "
+    return (f"through week {r['week']}, weeks {r['weeks_used']}, {s.get('n', 0)} team-weeks; {sh}; {lvl}; {iwk}; availability ({r.get('weekly_availability_group', 'whole pool')}) {tiers or 'none'}; "
             f"board comparison {cmp or 'none'}; {r['status']}; proposes only")
 
 

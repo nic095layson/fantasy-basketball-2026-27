@@ -9,7 +9,10 @@ graded and appended to report/accuracy.json (one row per week, never rewritten),
                    pooled as total makes over total attempts. Players with 2+ games in the week (method of the
                    2026-10-27 audit).
   2 availability   the share of his NBA team's games each player played, grouped by the availability the simulator
-                   assumes for him (arena.weekly_availability on the frozen line's tag).
+                   assumes for him (arena.weekly_availability on the frozen line's tag). Two groups: every player in the
+                   frozen pool ("availability"), and since D-AV-2 (owner 2026-12-28) the players on ACTIVE fantasy slots in
+                   the Sunday snapshot ("availability_active"), the only ones the simulator plays and so the group its
+                   tiers are judged on.
   3 your forecasts the owner's pre-week ledger score (report/calibration.json) and the daily card's week
                    (report/calibration_daily.json), carried as they are.
   4 all matchups   every matchup's pre-week forecast (report/calibration_league.json, weekly_preview --league)
@@ -76,8 +79,8 @@ def grade_lines(lines, games, min_games=MIN_GAMES):
 # D-AV-1 (owner 2026-12-15, "Re-fit to measured, Monday"): healthy moves to 0.75, the value risk carried before
 # 2026-11-16, so a row keyed by value alone no longer says its tier. Each row names its tier as its week's engine
 # assigns it. The same day's "Set to 0.75, = healthy" put healthy and mild both at 0.75 (mild is 0.64 since 2026-12-28,
-# council 4-1), so from week 10 each row is keyed by the tier NAME the engine gives the player (arena.weekly_tier), never
-# by the value.
+# council 4-1; healthy 0.85 and risk 0.77 since 2027-01-04, D-AV-2), so from week 10 each row is keyed by the tier NAME the
+# engine gives the player (arena.weekly_tier), never by the value.
 
 
 def tier_names(arena, lines):
@@ -100,6 +103,45 @@ def grade_availability(tier, team, played, team_games, names=None):
         r["played"] += played.get(n, 0); r["team_games"] += tg
     for r in out.values():
         r["share"] = r["played"] / r["team_games"]
+    return out
+
+
+def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, frozen=None):
+    """D-AV-2 (owner 2026-12-28): grade_availability over the players the simulator plays: those on an active fantasy
+    slot (not IL) of any of the 12 teams in the Sunday snapshot before the week (state_week<N>.json), each by the tier the
+    live engine gives his line that Sunday (lines_week<N>.csv; frozen {player: line} for a name it lacks), on his club in
+    the snapshot. None when the week has no snapshot. The settings of D-AV-1 (0.75 / 0.59) and D-AV-2 differ by this group
+    alone: the frozen pool also holds IL players and free agents, who play less. Unpooled players are left out: a box line is
+    joined by its pool name, which they may lack (13 players, 86 club games, weeks 1-9)."""
+    state, lines = (os.path.join(snapshots, n) for n in (f"state_week{week}.json", f"lines_week{week}.csv"))
+    if not (os.path.exists(state) and os.path.exists(lines)):
+        return None
+    with open(lines, encoding="utf-8") as f:
+        by = dict(frozen or {}, **{r["player"]: r for r in csv.DictReader(f)})
+    with open(state, encoding="utf-8") as f:
+        rows = [p for t in json.load(f)["teams"] for p in t["players"] if not str(p.get("slot")).startswith("IL") and p["player"] in by]
+    club = {p["player"]: p.get("pool_team") or by[p["player"]]["team"] for p in rows}
+    return grade_availability({n: arena.weekly_availability(by[n]) for n in club}, club, {n: len(games.get(n, [])) for n in club},
+                              team_games, names=tier_names(arena, {n: by[n] for n in club}))
+
+
+def active_history(week, rec, load, arena, snapshots=SNAPSHOTS, frozen=None):
+    """{week: active_availability} for every week up to `week`, each tier at the value its own week assumed (rec, the
+    accuracy record: a row names its tier since week 10, and before that is keyed by the value alone). load(w) returns the
+    week's (games, team_games). The rows of weeks 1-10 hold the frozen pool only and are never rewritten, so the newest row
+    carries the whole history on the one group."""
+    import fit_constants as FC
+    out = {}
+    for w in range(1, week + 1):
+        a = active_availability(w, *load(w), arena, snapshots, frozen)
+        if a is None:
+            continue
+        if w != week:
+            then = {t: r["assumed"] for k, r in (rec["weeks"].get(str(w), {}).get("availability") or {}).items()
+                    for t in ([r["tier"]] if r.get("tier") else [FC.VALUE_TIER[k]] if k in FC.VALUE_TIER else ["out", "recovery"])}   # "0.00" was both
+            for t, r in a.items():
+                r["assumed"] = then.get(t)
+        out[str(w)] = a
     return out
 
 
@@ -204,6 +246,9 @@ def run(week, actuals=ACTUALS, out=OUT, frozen=FROZEN, weeks_dir=WEEKS, ledger=L
     tier = {n: arena.weekly_availability(p) for n, p in flines.items()}
     row["availability"] = grade_availability(tier, {n: p["team"] for n, p in flines.items()},
                                              {n: len(g) for n, g in games.items()}, team_games, names=tier_names(arena, flines))
+    past = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"weeks": {}}
+    row["availability_active"] = active_history(week, past, lambda w: (games, team_games) if w == week else week_games(w, actuals)[:2],
+                                                arena, snapshots, flines)
     led = json.load(open(ledger, encoding="utf-8")) if os.path.exists(ledger) else {"weeks": {}}
     dl = json.load(open(daily, encoding="utf-8")) if os.path.exists(daily) else {"weeks": {}}
     w = led["weeks"].get(str(week)) or {}
@@ -263,8 +308,20 @@ def render(rec):
         L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("pts", {})) for x in ("in_season", "candidate_usage")) + " |")
     L += ["", "Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replaces nothing until its MAE on points "
           "beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word."]
-    L += ["", "## Availability: share of team games played, by the tier the simulator assumes", "",
-          "| week | tier | assumed | played / team games | share |", "|---|---|---|---|---|"]
+    act = next((rec["weeks"][k]["availability_active"] for k in sorted(rec["weeks"], key=int, reverse=True)
+                if rec["weeks"][k].get("availability_active")), None)
+    if act:
+        L += ["", "## Availability on active roster slots: share of team games played, by the tier the simulator assumes", "",
+              "The players on active slots in the Sunday snapshot before each week: the only ones the simulator plays, so the "
+              "group its tiers are judged on (D-AV-2, 2026-12-28). Every week is measured the same way, at what that week assumed.", "",
+              "| week | tier | assumed | played / team games | share |", "|---|---|---|---|---|"]
+        for k in sorted(act, key=int):
+            for t, a in sorted(act[k].items()):
+                L.append(f"| {k} | {t} | {f(a['assumed'])} | {a['played']} / {a['team_games']} | {a['share']:.2f} |")
+    L += ["", "## Availability: share of team games played, by the tier the simulator assumes", ""]
+    if act:
+        L += ["Every player in the frozen preseason pool, IL players and free agents included: the draft boards' group.", ""]
+    L += ["| week | tier | assumed | played / team games | share |", "|---|---|---|---|---|"]
     for k in sorted(rec["weeks"], key=int):
         for t, a in sorted(rec["weeks"][k]["availability"].items()):
             L.append(f"| {k} | {t} | {a['assumed']:.2f} | {a['played']} / {a['team_games']} | {a['share']:.2f} |")
@@ -310,8 +367,11 @@ def summary(r):
     p = r["lines"]["preseason"]
     pts = p["cats"].get("pts")
     m = r["matchups"]
+    act = (r.get("availability_active") or {}).get(str(r["week"])) or {}
     return (f"week {r['week']}: {p['players']} players" + (f", points {pts['proj']:.2f} projected / {pts['actual']:.2f} actual" if pts else "")
-            + f"; {m.get('n', 0)} league matchup(s) scored" + (f" (Brier {m['brier']:.3f})" if m.get("n") else ""))
+            + f"; {m.get('n', 0)} league matchup(s) scored" + (f" (Brier {m['brier']:.3f})" if m.get("n") else "")
+            + ("; active slots played " + ", ".join(f"{t} {a['share']:.2f} (assumed {a['assumed']:.2f}, n {a['team_games']})" for t, a in sorted(act.items()))
+               if act else "; active slots: no Sunday snapshot for this week"))
 
 
 if __name__ == "__main__":

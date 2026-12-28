@@ -42,7 +42,9 @@ POOL = "arena/results/players_v69.csv"
 # _t7559 = the same on the tiers 0.75 / 0.59 (owner pick 2026-12-15, D-AV-1); the engine with 0.80 / 0.65 patched back
 # reproduces the four _t8065_s11 files seat for seat (title, playoff, seed shares).
 # _m64 = the same with -mild at 0.64 (2026-12-28, council 4-1); patched back to 0.75 it reproduces the four _m75 files.
-REFERENCE = "arena/results/m100_league_sim_10k_s{seed}_w17r_av0_scv_t7559_m64_s11.json"
+# _t8577 = the same on the tiers 0.85 / 0.77 (owner pick 2026-12-28, D-AV-2, live 2027-01-04): the shares of players on active
+# slots; the engine with 0.75 / 0.59 / 0.64 patched back reproduces the four _t7559_m64_s11 files seat for seat.
+REFERENCE = "arena/results/m100_league_sim_10k_s{seed}_w17r_av0_scv_t8577_m64_s11.json"
 OWNER_SEAT = 10
 TIERS = ((1.0, "ROBUST"), (2.0, "SENSITIVE"))
 

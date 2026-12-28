@@ -186,9 +186,9 @@ def minutes_form(actuals_dir, before, names):
     return {n: form_label(mins.get(n, [])) for n in names}
 
 
-def _fill(players):
+def _fill(players, slots=None):
     """co_gm.daily_lineup over dicts with player, positions, value, availability: (counted names, benched names)."""
-    lineup, bench = CG.daily_lineup(players)
+    lineup, bench = CG.daily_lineup(players, slots)
     return [p for _, p in lineup], bench
 
 
@@ -330,7 +330,7 @@ def _adds_block(date, ws, pull, paths, me):
     return adds_this_week(ws, date, my_key, tx, moves, limit)
 
 
-def pair_checks(pairs, mine, fas, sched, today, avail, lines, me_now, opp_now, opp_rem, base_p5):
+def pair_checks(pairs, mine, fas, sched, today, avail, lines, me_now, opp_now, opp_rem, base_p5, started=()):
     """Owner 2026-11-10 (decision card, P3): the brief's own pairs on this week's matchup, each priced as the pickup
     scan prices the same swap (scan_this_week): from today when the add's team plays today and that is better, from
     tomorrow otherwise, from the waiver date for a player on waivers. [{add, drop, timing, d_exp, p_5plus, d_p_5plus,
@@ -344,7 +344,7 @@ def pair_checks(pairs, mine, fas, sched, today, avail, lines, me_now, opp_now, o
                "drop not on my active roster" if p["drop"] not in names else None)
         if why:
             out.append(dict(add=p["add"], drop=p["drop"], skipped=why)); continue
-        r = scan_this_week(me_now, opp_now, opp_rem, mine, [p["drop"]], [fa[p["add"]]], sched, today, avail, lines)[0]
+        r = scan_this_week(me_now, opp_now, opp_rem, mine, [p["drop"]], [fa[p["add"]]], sched, today, avail, lines, started)[0]
         p5 = win_week_chance([base[c] + r["d_cat"][c] for c in CATS])
         out.append(dict(add=p["add"], drop=p["drop"], timing=r["timing"], d_exp=r["d_exp"], p_5plus=p5,
                         d_p_5plus=p5 - base_p5, games=r["games"]))
@@ -370,12 +370,13 @@ RETURNS = "__espn_returns__"   # owner 2026-11-16: avail's reserved key, {"today
 
 def day_avail(avail, d):
     """Owner 2026-11-16 (card: "Build both fixes"): the availability map for day d. Today keeps today's tags; on a
-    later day a player whose ESPN return date falls on or before d plays (1.0); no return date keeps today's tag (the
-    card's rule before 2026-11-16). avail without the reserved key is returned as given."""
+    later day a player whose ESPN return date falls on or before d plays at the share such players have played, by today's
+    tag (co_gm.return_share, owner 2026-12-28; 1.0 for all of them before); no return date keeps today's tag (the card's
+    rule before 2026-11-16). avail without the reserved key is returned as given."""
     r = avail.get(RETURNS)
     if not r or d <= r["today"]:
         return avail
-    back = {n: 1.0 for n, rd in r["players"].items() if rd and rd[:10] <= d}
+    back = {n: CG.return_share(avail.get(n, 1.0)) for n, rd in r["players"].items() if rd and rd[:10] <= d}
     return dict(avail, **back) if back else avail
 
 
@@ -465,7 +466,7 @@ def scan_drop_alone(me_now, opp_now, opp_rem, roster, drops, sched, today, avail
     return out
 
 
-def scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, today, avail, lines):
+def scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, today, avail, lines, started=()):
     """Each free agent in place of the drop candidate that helps most (M8): the change in P(win) per category and their
     sum, the change in expected categories won, split into the drop alone (nobody added) and the add's share; best
     first. Timing (owner 2026-11-16, "Price both timings"; the league counts a same-day add made before the player's
@@ -477,12 +478,15 @@ def scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, today, a
     was on waivers until 11-19): a free agent with a waiver_date (Yahoo's, from the morning pull) is never priced
     before it. No "same day" unless the date is today or earlier; when it falls after tomorrow, the timing is
     "after waivers": the drop keeps playing until that day and the add counts from it. Assumed: a claim processes the
-    morning of the waiver date, in time for that day's games (the league's waiver period is one day)."""
+    morning of the waiver date, in time for that day's games (the league's waiver period is one day).
+    started (owner 2026-12-28, "1"): the teams whose game today has tipped, on the afternoon card. No "same day" when the
+    add's or the drop's is one of them. Assumed: Yahoo locks a player at his tip, so such a swap counts from tomorrow."""
     now_s, rest = _split(sched, today)
     r_today = remaining(roster, now_s, avail, lines)
     base = cat_chances(me_now, _both(r_today, remaining(roster, rest, avail, lines)), opp_now, opp_rem)
     alone = scan_drop_alone(me_now, opp_now, opp_rem, roster, drops, sched, today, avail, lines)
     playing_today = set().union(*now_s.values()) if now_s else set()
+    locked = {r["player"] for r in roster if r["team"] in started and r["team"] in playing_today}
     alone_sd = {}
 
     def same_day_alone(d):
@@ -510,7 +514,7 @@ def scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, today, a
                 d_alone = alone[d]
             priced = [("after waivers" if hold else "after tonight", p, rr["games"].get(fa["player"], 0), d_alone,
                        sum(1 for x in swap_days if fa["team"] in swap_days[x]))]
-            if fa["team"] in playing_today and not (wd and wd > today):
+            if fa["team"] in playing_today and fa["team"] not in started and d not in locked and not (wd and wd > today):
                 rs = remaining(keep, sched, avail, lines)
                 priced.append(("same day", cat_chances(me_now, rs, opp_now, opp_rem), rs["games"].get(fa["player"], 0),
                                same_day_alone(d), sum(1 for x in sched if fa["team"] in sched[x])))
@@ -533,16 +537,21 @@ def scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, today, a
     return out
 
 
-def lineup_moves(me, playing, avail, value):
+def lineup_moves(me, playing, avail, value, started=()):
     """Today's lineup moves (owner 2026-10-22). me: my non-IL players [{player, slot, positions, team}]; playing: the
     teams with a game today; avail: {player: probability} (missing = 1.0); value: {player: season value per game}. The
     best lineup is the ten-slot daily fill over the players who play today and are not Out; a bench player it starts
     is paired with a starter it does not (a starter with no game or Out first, then the lowest value). kind "empty"
-    when that starter cannot play today (or a slot is open), "better" when both play; gap = the value difference."""
+    when that starter cannot play today (or a slot is open), "better" when both play; gap = the value difference.
+    started (owner 2026-12-28, "1"): the teams whose game today has tipped. Their starters keep their slots and their
+    bench players stay on the bench; the fill runs over the slots and the players that can still move."""
     plays = lambda p: p["team"] in playing and avail.get(p["player"], 1.0) > 0
+    locked = lambda p: p["team"] in playing and p["team"] in started
+    held = [p["slot"] for p in me if p["slot"] not in BENCH_SLOTS and locked(p)]
     best, _ = _fill([dict(player=p["player"], positions=p["positions"], value=value[p["player"]],
-                          availability=avail.get(p["player"], 1.0)) for p in me if plays(p)])
-    starters = [p for p in me if p["slot"] not in BENCH_SLOTS]
+                          availability=avail.get(p["player"], 1.0)) for p in me if plays(p) and not locked(p)],
+                    CG.open_slots(held) if held else None)
+    starters = [p for p in me if p["slot"] not in BENCH_SLOTS and not locked(p)]
     start = sorted((p for p in me if p["slot"] in BENCH_SLOTS and p["player"] in best), key=lambda p: -value[p["player"]])
     sit = sorted((p for p in starters if p["player"] not in best), key=lambda p: (plays(p), value[p["player"]]))
     moves = []
@@ -574,11 +583,13 @@ def today_swap_value(me_now, opp_now, opp_rem, roster, today_names, swap, sched,
     return sum(today_swap_cats(me_now, opp_now, opp_rem, roster, today_names, swap, sched, today, avail, lines).values())
 
 
-def replacement_table(me, playing, avail, score):
+def replacement_table(me, playing, avail, score, started=()):
     """Owner 2026-11-03 (the Out-today card, "dynamic based on categorical needs for the matchup"): for each starter
     with a game today, every bench player with a game today who is not Out and fits the starter's Yahoo slot, ranked
     by the change in expected categories this week from starting him in that slot (score(bench, starter) ->
-    {category: change}); never by season value. The deck reads it for whichever starter the live status calls Out."""
+    {category: change}); never by season value. The deck reads it for whichever starter the live status calls Out.
+    started (owner 2026-12-28, "1"): the teams whose game today has tipped; their players are on neither side."""
+    me = [p for p in me if p["team"] not in started]
     elig = {k.upper(): v for k, v in CG.SLOTS}
     fits = lambda slot, p: elig.get(slot.upper()) is None or any(x in elig[slot.upper()] for x in p["positions"])
     bench = [p for p in me if p["slot"] == "BN" and p["team"] in playing and avail.get(p["player"], 1.0) > 0]
@@ -719,19 +730,23 @@ def next_finish(roster, sched):
     return sorted(out, key=lambda x: (x["last_game"], x["value"]))
 
 
-def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKUPS_SHOWN):
+def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKUPS_SHOWN, today=None, started=()):
     """Each free agent in place of `drop` from today on (M7): projected category wins gained (ties half), the
-    categories it flips each way, and the share of each losing category's gap it closes."""
+    categories it flips each way, and the share of each losing category's gap it closes. started (owner 2026-12-28,
+    "1"): the teams whose game `today` has tipped; a free agent on one of them counts from tomorrow."""
     opp_v = cat_values(opp_fin)
     base = add(me_td, remaining(roster, sched, avail, lines)["totals"])
     base_v = cat_values(base)
     base_cmp = compare(base_v, opp_v)
     lost = [c for c in CATS if base_cmp[c] == "opp"]
     keep = [r for r in roster if r["player"] != drop]
+    now_s, rest = _split(sched, today)
     out = []
     for fa in fas:
-        rem = remaining(keep + [fa], sched, avail, lines)
-        fin_v = cat_values(add(me_td, rem["totals"]))
+        days = rest if fa["team"] in started else sched
+        rem = remaining(keep + [fa], days, avail, lines)
+        tot = rem["totals"] if days is sched else add(rem["totals"], remaining(keep, now_s, avail, lines)["totals"])
+        fin_v = cat_values(add(me_td, tot))
         cmp2 = compare(fin_v, opp_v)
         closed = 0.0
         for c in lost:
@@ -739,7 +754,7 @@ def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKU
             if m0 and m1 is not None:
                 closed += max(0.0, min(1.0, (m1 - m0) / -m0))
         out.append(dict(add=fa["player"], team=fa["team"], value=round(fa.get("adj", fa["value"]), 2),
-                        games_left=sum(1 for d in sched if fa["team"] in sched[d]),
+                        games_left=sum(1 for d in days if fa["team"] in days[d]),
                         starts=rem["games"].get(fa["player"], 0),
                         net=round(_points(cmp2) - _points(base_cmp), 1),
                         flips_to_win=[c for c in CATS if base_cmp[c] != "me" and cmp2[c] == "me"],
@@ -750,7 +765,7 @@ def rank_pickups(me_td, opp_fin, roster, drop, fas, sched, avail, lines, n=PICKU
 
 
 def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date, avail, lines, actuals_dir=None,
-                    last_day=False):
+                    last_day=False, started=()):
     """M8 on the morning's roster and pool: every free agent scored, best first, each with the season cost of his drop
     (co_gm.waiver_pairs' measure: expected weekly categories against the other eleven teams, season CV).
     last_day (2026-12-28, council 4-1 on the owner's word): on a week's last day the pickups left expire that night, so
@@ -760,7 +775,7 @@ def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, d
     if not drops or not fas:
         return dict(status="no drop candidate" if not drops else "no free agent", drops=drops, rows=[], no_games=[],
                     pool_size=len(fas), drop_alone={}, last_day=last_day, no_cost=None)
-    scored = scan_this_week(me_now, opp_now, opp_rem, by_value, drops, fas, sched, date, avail, lines)
+    scored = scan_this_week(me_now, opp_now, opp_rem, by_value, drops, fas, sched, date, avail, lines, started)
     rows = [r for r in scored if r["games"] > 0]
     no_games = sorted(r["add"] for r in scored if r["games"] == 0)
     cv = CG.arena.SEASON_CV
@@ -776,7 +791,7 @@ def this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, d
         r["season_d_ecw"] = season(r)
     no_cost = None
     if last_day:
-        every = [r for d in drops for r in scan_this_week(me_now, opp_now, opp_rem, by_value, [d], fas, sched, date, avail, lines)
+        every = [r for d in drops for r in scan_this_week(me_now, opp_now, opp_rem, by_value, [d], fas, sched, date, avail, lines, started)
                  if r["games"] > 0 and r["d_exp"] >= NO_COST_MIN]
         for r in sorted(every, key=lambda r: (-r["d_exp"], r["add"], r["drop"])):
             s = season(r)
@@ -876,21 +891,55 @@ def _return_dates(status_file, P):
     """Owner 2026-11-16: ESPN's expected return dates from the injury feed pinned beside the day's status file
     (espn_injuries_<date>[_pm].json), resolved to pool names. No file: {file: None, players: {}}, and with a status
     file named a `warning`, also on stderr (2026-12-28, council 4-1 on the owner's word): on 12-26 a run without it put
-    the week-9 chance at 43.2% where the day's own records put it at 35.0%, and nothing said a file was missing."""
+    the week-9 chance at 43.2% where the day's own records put it at 35.0%, and nothing said a file was missing. A feed
+    whose rows arrive without their dates (under status_feed.RETURN_DATED_MIN, or no rows at all) warns the same way, and
+    the dates it does carry are used (owner 2026-12-28, "1")."""
+    tail = "an injured player due back this week keeps today's tag all week, so these odds can be off"
+
+    def warn(w):
+        if f not in _WARNED:
+            _WARNED.add(f)
+            print(w, file=sys.stderr)
+        return w
     if not status_file:
         return dict(file=None, players={})
     f = os.path.join(os.path.dirname(status_file), os.path.basename(status_file).replace("status_", "espn_injuries_", 1))
     if not os.path.exists(f):
-        w = (f"WARNING: no ESPN return dates, {os.path.basename(f)} is not beside {os.path.basename(status_file)}; an injured "
-             "player due back this week keeps today's tag all week, so these odds can be off")
-        if f not in _WARNED:
-            _WARNED.add(f)
-            print(w, file=sys.stderr)
-        return dict(file=None, players={}, warning=w)
-    rows = [r for r in (json.load(open(f, encoding="utf-8")).get("rows") or []) if r.get("return_date")]
+        return dict(file=None, players={}, warning=warn(
+            f"WARNING: no ESPN return dates, {os.path.basename(f)} is not beside {os.path.basename(status_file)}; {tail}"))
+    listed = json.load(open(f, encoding="utf-8")).get("rows") or []
+    rows = [r for r in listed if r.get("return_date")]
     import league_intake as LI
     res, _ = LI.resolve([r["player"] for r in rows], P, {})
-    return dict(file=os.path.basename(f), players={res[r["player"]]: r["return_date"][:10] for r in rows if r["player"] in res})
+    out = dict(file=os.path.basename(f), players={res[r["player"]]: r["return_date"][:10] for r in rows if r["player"] in res})
+    if not listed or len(rows) < status_feed.RETURN_DATED_MIN * len(listed):
+        out["warning"] = warn(f"WARNING: ESPN's return dates are missing: {len(rows)} of {len(listed)} rows in {out['file']} carry one; {tail}")
+    return out
+
+
+TIP_OFF = ("STATUS_POSTPONED", "STATUS_CANCELED")   # ESPN's words for a listed game that will not be played today
+
+
+def read_tips(path, now=None):
+    """Owner 2026-12-28 ("1", started games on the 3 PM page): today's games that can no longer be acted on, from the
+    afternoon's tip pin (status_feed.pin_tips). A game has started when ESPN's state is no longer "pre" or its tip time
+    has passed by `now` (UTC, to the minute; the clock by default), so a pin a few minutes old still counts. A postponed or
+    canceled game is `off`: no game today, not a started one. A pin that is missing or cannot be read gives file None and a
+    warning; nothing is guessed."""
+    now = (now or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"))[:16]
+    out = dict(file=None, as_of=None, checked=now + "Z", games=0, started=[], teams=[], off=[], off_teams=[])
+    try:
+        with open(path, encoding="utf-8") as f:
+            doc = json.load(f)
+        games = [(g["away"], g["home"], g["tip_utc"][:16], g["state"], g["status"]) for g in doc["games"]]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        return dict(out, warning=f"tip times could not be read ({type(e).__name__}): a move for today can name a game that has started")
+    off = [g for g in games if g[4] in TIP_OFF]
+    started = [g for g in games if g[4] not in TIP_OFF and (g[3] != "pre" or g[2] <= now)]
+    words = lambda gs: sorted(f"{a} at {h}" for a, h, *_ in gs)
+    codes = lambda gs: sorted({t for a, h, *_ in gs for t in (a, h) if t})
+    return dict(out, file=os.path.basename(path), as_of=doc.get("fetched"), games=len(games), started=words(started),
+                teams=codes(started), off=words(off), off_teams=codes(off))
 
 
 def _status(status_dir, date):
@@ -994,7 +1043,8 @@ def default_paths(date, yahoo_pull=None, out_dir=None):
                 pairs=brief_pairs(date, out_dir or OUTDIR))
 
 
-def build(date, paths, capture=None):
+def build(date, paths, capture=None, now=None):
+    """now (UTC, "YYYY-MM-DDTHH:MMZ"): the moment paths["tips"] is read at, the clock by default (read_tips)."""
     state = json.load(open(paths["state"], encoding="utf-8"))
     sched_rec = json.load(open(paths["schedule"], encoding="utf-8"))
     games = CG.load_games(paths["games"])
@@ -1071,6 +1121,13 @@ def build(date, paths, capture=None):
     # remaining: today through the week's last day, status availability, the ten-slot fill
     rem_days = days_remaining(date, we)
     sched = add_cup_undated(_sched(games, rem_days), games, rem_days)
+    # owner 2026-12-28 ("1"): the afternoon card reads today's tip times; the 5 AM card names no pin and nothing changes
+    tips = read_tips(paths["tips"], now) if paths.get("tips") else None
+    if tips and tips["off_teams"] and date in sched:
+        sched[date] = sched[date] - set(tips["off_teams"])
+    gone = set(tips["teams"]) if tips else set()
+    if tips:
+        tips["mine"] = sorted(r["player"] for r in mine if r["team"] in gone)
     if paths.get("status_file"):  # owner 2026-11-06: the afternoon lineup refresh reads the 3 PM status file by name
         status_file = paths["status_file"]
         with open(status_file, encoding="utf-8") as f:
@@ -1142,13 +1199,14 @@ def build(date, paths, capture=None):
                             value=zsum(p["player"]), adj=CG.hoops.adj_value(p, ()), missed=missed))
     if cands:
         drop = cands[0]["player"]
-        top = rank_pickups(me_now, opp_fin, mine, drop, fas, sched, dict(avail, **fa_avail), lines)
+        top = rank_pickups(me_now, opp_fin, mine, drop, fas, sched, dict(avail, **fa_avail), lines, today=date, started=gone)
         pick.update(status="ran", drop=cands[0], top=top, pool_size=len(fas))
     if capture is not None:   # owner 2026-11-11 (audit pick C): the model's own inputs, for package_scan.py; read only
         capture.update(mine=by_value, fas=fas, sched=sched, avail=dict(avail, **fa_avail), lines=lines, me_now=me_now,
                        opp_now=opp_now, opp_rem=opp_rem)
     pick["this_week"] = this_week_block(state, by, me_now, opp_now, opp_rem, by_value, fas, sched, date,
-                                        dict(avail, **fa_avail), lines, paths.get("actuals"), last_day=rem_days == [date])
+                                        dict(avail, **fa_avail), lines, paths.get("actuals"), last_day=rem_days == [date],
+                                        started=gone)
 
     # today's lineup (owner 2026-10-22, the 3 PM check): Yahoo's slots against the best fill of today's games
     slot = {p["player"]: p["slot"] for p in me_t["players"]}
@@ -1156,7 +1214,7 @@ def build(date, paths, capture=None):
     me_slots = [dict(player=r["player"], slot=slot[r["player"]], positions=r["positions"], team=r["team"]) for r in mine]
     playing = sched.get(date, set())
     value = {r["player"]: r["value"] for r in mine}
-    moves = lineup_moves(me_slots, playing, avail, value)
+    moves = lineup_moves(me_slots, playing, avail, value, gone)
     on_today = [r["player"] for r in me_slots if r["slot"] not in BENCH_SLOTS and r["team"] in playing
                 and avail.get(r["player"], 1.0) > 0]
     for m in moves:
@@ -1167,7 +1225,7 @@ def build(date, paths, capture=None):
     score = (lambda b, s: today_swap_cats(me_now, opp_now, opp_rem, mine, on_today, (b["player"], s["player"]), sched,
                                           date, avail, lines)) if date in sched else (lambda b, s: {c: 0.0 for c in CATS})
     lineup_today = dict(date=date, games_today=bool(playing), moves=moves, alerts=lineup_alerts(moves),
-                        d_exp=LINEUP_D_EXP, replacements=replacement_table(me_slots, playing, avail, score),
+                        d_exp=LINEUP_D_EXP, replacements=replacement_table(me_slots, playing, avail, score, gone),
                         slots={r["player"]: r["slot"] for r in me_slots})
     notice = fa_notice(mine, fas, (pick["this_week"] or {}).get("rows") or [])
 
@@ -1180,7 +1238,7 @@ def build(date, paths, capture=None):
     paths_used = dict(paths, status_file=status_file, pool=os.environ.get("SEASON_POOL") or "v69 preseason pool")
     paths_used.pop("pairs", None)
     checks = (pair_checks(paths["pairs"], mine, fas, sched, date, dict(avail, **fa_avail), lines, me_now, opp_now, opp_rem,
-                          win_week_chance([chance[c] for c in CATS])) if paths.get("pairs") else None)
+                          win_week_chance([chance[c] for c in CATS]), gone) if paths.get("pairs") else None)
     return dict(
         date=date, week=wk, window=[ws, we], me=dict(name=me_t["name"], seat=me_t["seat"]),
         opponent=dict(name=opp_t["name"], seat=opp_t["seat"]), league_state_as_of=state.get("as_of"),
@@ -1189,6 +1247,7 @@ def build(date, paths, capture=None):
         return_dates=dict(file=return_dates["file"], players={n: d for n, d in return_dates["players"].items()
                                                               if n in {r["player"] for r in mine + theirs}},
                           **({"warning": return_dates["warning"]} if return_dates.get("warning") else {})), cats=cats,
+        **({"tips": tips} if tips else {}),
         projected=dict(wins=W, losses=L, ties=len(CATS) - W - L), exp_cats=sum(chance[c] for c in CATS),
         p_5plus=win_week_chance([chance[c] for c in CATS]), status_range=status_range, adds_this_week=adds, pair_checks=checks,
         lineup_gap=lineup_gap((y_left or {}).get("me"), sum(me_rem["games"].values())),
@@ -1207,8 +1266,10 @@ def build(date, paths, capture=None):
             rebuild=("a day with Yahoo's pinned lineup counts its active slots (not BN, IL or IL+); any other day "
                      "counts every non-IL player on today's roster who played, ten per day by the daily-fill rule "
                      "when more played; each day's source is in rebuild_rosters"),
-            projection="season-pool per-game line x each remaining game x today's status availability (a later day: 1.0 "
-                       "from the ESPN return date on); ten-slot daily fill; IL counts 0; unpooled rows through their pool line",
+            projection="season-pool per-game line x each remaining game x today's status availability (a later day, from "
+                       "ESPN's return date on: the share such players have played, " + ", ".join(
+                           f"{share:.2f} at {top:.2f} today" for top, share in CG.RETURN_SHARE) + "); ten-slot daily fill; "
+                       "IL counts 0; unpooled rows through their pool line",
             percentages="total makes / total attempts, actual plus projected",
             drop="no game left this week and board value below the active roster's median",
             chances=("P(win) per category: the normal approximation on the final totals; to date fixed, the remaining "

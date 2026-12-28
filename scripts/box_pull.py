@@ -16,11 +16,17 @@ record with the receipts (URLs, fetch times, HTTP codes).
     python3 scripts/box_pull.py --date 2026-10-16 [--out data/actuals/2026-10-16.json] [--cache DIR] [--no-bref]
 Prints 'BOX PULL: PASS — ...' (exit 0) when every FINAL ESPN event yielded a box score and the record was written;
 'BOX PULL: FAIL' (exit 1) when a fetch failed or an event has no box score, in which case nothing is written.
+Since the owner's 2026-12-28 pick the regular-season games saved are counted against report/schedule/games-2026-27.csv:
+a scheduled game that is not in the record is named in the PASS line as a WARNING and kept in the record's schedule_check
+(run_watch turns it into the morning's ALERT), a postponed or canceled one is named without a warning, and a day the
+schedule lists games for with none saved is a FAIL. The schedule file is this season's, so no other season's date is checked.
 """
 import argparse
 import ast
+import csv
 import datetime
 import glob
+import io
 import json
 import os
 import re
@@ -46,6 +52,8 @@ STATS = ("min", "pts", "fgm", "fga", "tpm", "tpa", "ftm", "fta", "reb", "ast", "
 ALIAS_FILE = os.path.join(KIT, "report", "market", "build_market.py")
 POOL_CSV = os.path.join(KIT, "report", "projections-2026-27.csv")
 SEASON_POOL_CSV = os.path.join(KIT, "data", "season", "pool_season.csv")   # the deck pool + in-season additions (season_lines.py)
+SCHEDULE = os.path.join(KIT, "report", "schedule", "games-2026-27.csv")    # what the saved games are counted against (owner 2026-12-28)
+NOT_PLAYED = ("STATUS_POSTPONED", "STATUS_CANCELED")   # ESPN's words for a listed game that will not be played that day
 
 
 # ---------------------------------------------------------------- fetching
@@ -90,12 +98,42 @@ def _season_type(e):
     return t
 
 
+def _sides(e):
+    """(away, home) in the pool's team codes from the scoreboard's competitors; None where it names none."""
+    t = {c.get("homeAway"): (c.get("team") or {}).get("abbreviation") for x in e.get("competitions") or [] for c in x.get("competitors") or []}
+    return tuple(t.get(k) and ESPN_CODE.get(t[k], t[k]) for k in ("away", "home"))
+
+
 def espn_events(scoreboard):
     out = []
     for e in scoreboard.get("events", []):
-        st = e.get("status", {}).get("type", {})
+        st = e.get("status", {}).get("type", {}); away, home = _sides(e)
         out.append(dict(id=e["id"], name=e.get("name"), date=e.get("date"), final=st.get("name") == "STATUS_FINAL",
-                        status=st.get("name"), season_type=_season_type(e)))
+                        status=st.get("name"), season_type=_season_type(e), away=away, home=home))
+    return out
+
+
+def schedule_check(date, events, saved, text):
+    """Owner 2026-12-28 ("1", saved games counted against the schedule): the regular-season games the schedule file lists
+    for `date` against the ones saved. events: espn_events' rows; saved: the ids whose box scores are in the record; text:
+    the schedule file's text, or None (then nothing is checked and `scheduled` is None). Returns {scheduled, saved,
+    missing: [{game, why}], off: [{game, why}] (ESPN says postponed or canceled: no hole), unlisted: [game] (saved, not on
+    the schedule file)}. A pair is matched whichever side is home."""
+    out = dict(scheduled=None, saved=None, missing=[], off=[], unlisted=[])
+    if text is None:
+        return out
+    want = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r.get("date") == date:
+            a, h = pool_team(r["visitor"]), pool_team(r["home"]); want[frozenset((a, h))] = f"{a} at {h}"
+    ev = {frozenset((e.get("away"), e.get("home"))): e for e in events if e["season_type"] == 2}
+    have = {k for k, e in ev.items() if e["id"] in saved}
+    for k, game in sorted(want.items(), key=lambda x: x[1]):
+        if k not in have:
+            why = (ev[k]["status"] or "no status") if k in ev else "not on ESPN's scoreboard"
+            (out["off"] if why in NOT_PLAYED else out["missing"]).append(dict(game=game, why=why))
+    out.update(scheduled=len(want), saved=len(have & set(want)),
+               unlisted=sorted(f"{ev[k]['away']} at {ev[k]['home']}" for k in have - set(want)))
     return out
 
 
@@ -347,7 +385,7 @@ def build_record(date, players, games, single_source, sources, reconciliation=No
 
 
 # ---------------------------------------------------------------- main
-def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None):
+def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None, schedule=None):
     ymd = date.replace("-", "")
     receipts = {"espn": {"scoreboard": ESPN_SB.format(ymd=ymd), "summaries": [], "fetched_at_utc": None},
                 "bref": {"index": None, "pages": [], "fetched_at_utc": None}}
@@ -371,6 +409,12 @@ def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None):
         espn_rows += rows; games.append(dict(espn_id=e["id"], name=e["name"], date=e["date"], season_type=e["season_type"],
                                              context=game_context(summary)))
         time.sleep(0.3)
+    sched = schedule or SCHEDULE
+    check = schedule_check(date, events, {g["espn_id"] for g in games},
+                           open(sched, encoding="utf-8").read() if os.path.exists(sched) else None)
+    if check["missing"] and not check["saved"] and not problems:   # a whole day gone is a failed read, not a quiet night
+        problems.append(f"the schedule lists {check['scheduled']} games for {date} and none was saved: "
+                        + ", ".join(f"{m['game']} ({m['why']})" for m in check["missing"]))
     bref_rows, bref_games = [], []
     if use_bref:
         y, m, d = date.split("-"); idx_url = BREF_IDX.format(m=int(m), d=int(d), y=y)
@@ -398,7 +442,17 @@ def pull(date, cache=None, use_bref=True, log=print, actuals_dir=None):
         r["rest_days"] = rest_days(r["team"], date, prior)
     sources = dict(espn=dict(events=len(events), final=len(finals), **receipts["espn"]),
                    bref=dict(games=len(bref_games), **receipts["bref"]))
-    return build_record(date, players, games, single, sources, rec), []
+    return dict(build_record(date, players, games, single, sources, rec), schedule_check=check), []
+
+
+def check_words(c):
+    """schedule_check in the printed line's words; empty for a full day."""
+    if c["scheduled"] is None:
+        return "; schedule check not run: no schedule file"
+    names = lambda rows: ", ".join(f"{m['game']} ({m['why']})" for m in rows)
+    return ((f"; WARNING: {c['saved']} of {c['scheduled']} scheduled games saved; missing {names(c['missing'])}" if c["missing"] else "")
+            + (f"; not played: {names(c['off'])}" if c["off"] else "")
+            + (f"; not on the schedule file: {', '.join(c['unlisted'])}" if c["unlisted"] else ""))
 
 
 def main():
@@ -407,8 +461,9 @@ def main():
     ap.add_argument("--out")
     ap.add_argument("--cache")
     ap.add_argument("--no-bref", action="store_true")
+    ap.add_argument("--schedule", default=SCHEDULE, help="the season schedule the saved games are counted against")
     a = ap.parse_args()
-    rec, problems = pull(a.date, a.cache, not a.no_bref)
+    rec, problems = pull(a.date, a.cache, not a.no_bref, schedule=a.schedule)
     if problems:
         print("BOX PULL: FAIL")
         for p in problems:
@@ -422,7 +477,7 @@ def main():
     print(f"BOX PULL: PASS — {a.date}: {len(rec['games'])} games, {rec['n_players']} player lines, {rec['n_pooled']} in the pool, "
           f"{len(rec['unpooled'])} unpooled; " + ("single-source (ESPN only)" if rec["single_source"] else
           f"two outlets: {r['matched']} matched, {len(r['mismatched'])} cells differ, {len(r['espn_only'])} ESPN-only, {len(r['bref_only'])} bref-only")
-          + f"; written {os.path.relpath(out, KIT)}")
+          + check_words(rec["schedule_check"]) + f"; written {os.path.relpath(out, KIT)}")
     return 0
 
 

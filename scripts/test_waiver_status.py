@@ -304,7 +304,7 @@ class ShortOut(unittest.TestCase):
 
 
 class StreamRows(unittest.TestCase):
-    """Streaming counts a short Out's games on or after ESPN's return date, at full availability."""
+    """Streaming counts a short Out's games on or after ESPN's return date, at the measured share (owner 2026-12-28)."""
     GAMES = [("2026-10-28", "AAA", "BBB"), ("2026-10-30", "AAA", "CCC"), ("2026-11-01", "DDD", "AAA"),
              ("2026-11-02", "AAA", "BBB")]
 
@@ -316,7 +316,7 @@ class StreamRows(unittest.TestCase):
         self.assertEqual((rows["Fine"]["games_left"], rows["Short"]["games_left"]), (3, 3))
         self.assertEqual(rows["Short"]["games_from_return"], 2)
         out = {r["player"]: r for r in CG.streaming(list(rows.values()), drop_games=0)}
-        self.assertEqual((out["Short"]["exp_games"], out["Fine"]["exp_games"]), (2, 3.0))
+        self.assertEqual((out["Short"]["exp_games"], out["Fine"]["exp_games"]), (0.8, 3.0))     # 2 games x 0.40
 
     def test_a_flagged_player_keeps_scaling_by_the_tier(self):
         st = {"by": {"Q": {"code": "Q", "source": "yahoo", "availability": 0.5, "return_date": None, "short_out": False}}}

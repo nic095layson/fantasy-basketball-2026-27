@@ -6,6 +6,7 @@ the build (Durant and Bridges sat Q on draft night with nothing reading it).
 
     python3 scripts/test_status_feed.py
 """
+import json
 import os
 import sys
 import unittest
@@ -168,6 +169,30 @@ class AfternoonNames(unittest.TestCase):
         pm = SF.outputs("/d", "2026-10-29", "pm")
         self.assertEqual(am, (os.path.join("/d", "status_2026-10-29.json"), os.path.join("/d", "espn_injuries_2026-10-29.json")))
         self.assertEqual(pm, (os.path.join("/d", "status_2026-10-29_pm.json"), os.path.join("/d", "espn_injuries_2026-10-29_pm.json")))
+
+    def test_the_afternoon_pins_todays_tip_times_in_the_pools_team_codes(self):
+        # owner 2026-12-28 ("1", started games on the 3 PM page): on 9 of the 51 afternoons since November 1 the page
+        # offered a same-day pickup whose own game had already tipped; nothing the 3 PM run read held a tip time
+        import tempfile
+        d = tempfile.mkdtemp()
+        comp = lambda a, h: [{"competitors": [{"homeAway": "home", "team": {"abbreviation": h}}, {"homeAway": "away", "team": {"abbreviation": a}}]}]
+        sb = {"events": [{"id": "1", "date": "2026-12-27T20:00Z", "status": {"type": {"state": "in", "name": "STATUS_IN_PROGRESS"}}, "competitions": comp("NO", "GS")},
+                         {"id": "2", "date": "2026-12-28T00:30Z", "status": {"type": {"state": "pre", "name": "STATUS_SCHEDULED"}}, "competitions": comp("UTAH", "WSH")}]}
+        line = SF.pin_tips(d, "2026-12-27", fetch=lambda url: sb)
+        self.assertIn("2 games", line)
+        rec = json.load(open(os.path.join(d, "tips_2026-12-27_pm.json")))
+        self.assertEqual(rec["games"], [dict(away="NOP", home="GSW", tip_utc="2026-12-27T20:00Z", state="in", status="STATUS_IN_PROGRESS"),
+                                        dict(away="UTA", home="WAS", tip_utc="2026-12-28T00:30Z", state="pre", status="STATUS_SCHEDULED")])
+        self.assertIn("dates=20261227", rec["url"]); self.assertRegex(rec["fetched"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
+
+    def test_a_scoreboard_that_cannot_be_read_writes_no_file_and_says_so(self):
+        import tempfile
+        def down(url):
+            raise OSError("proxy refused")
+        d = tempfile.mkdtemp()
+        line = SF.pin_tips(d, "2026-12-27", fetch=down)
+        self.assertIn("NOT READ", line); self.assertIn("proxy refused", line)
+        self.assertEqual(os.listdir(d), [])
 
     def test_the_help_lists_the_phase(self):
         import subprocess

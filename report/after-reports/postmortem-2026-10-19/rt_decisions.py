@@ -25,7 +25,7 @@ def run(args):
     patch=VARIANTS[var]
     for k,v in patch.get("const",{}).items(): setattr(arena,k,v)
     if patch.get("avail"):
-        orig=arena.weekly_availability; arena.weekly_availability=lambda p,orig=orig:(0.75 if orig(p)==0.59 else orig(p))  # risk like healthy; live tiers since the owner's 2026-12-15 pick (0.80/0.65 from 2026-11-16)
+        orig=arena.weekly_availability; arena.weekly_availability=lambda p,orig=orig:(0.85 if orig(p)==0.77 else orig(p))  # risk like healthy; live tiers since D-AV-2 (0.75/0.59 on 2026-12-28, 0.80/0.65 from 2026-11-16)
     champ,po=arena.simulate_seasons(ros,SEASONS,random.Random(sd))
     return swap,var,sd,100*champ[10]/SEASONS
 if __name__=="__main__":
