@@ -161,7 +161,7 @@ VALUE_TIER = {"0.88": "healthy", "0.80": "healthy", "0.75": "risk", "0.65": "ris
 def availability_pool(weeks, live=None):
     """weeks: the accuracy card's availability dicts, {tier: {assumed, played, team_games}}. live: {tier name: live
     value} (tier_values()); with it, a tier's rows under an earlier value pool with its live rows, keyed by the tier
-    name (owner 2026-12-15: healthy and mild share 0.75) and judged by the live value, with the team games per recorded value under pooled_from (Council 2026-11-16, owner "proceed
+    name (two tiers may share a value, as healthy and mild did at 0.75) and judged by the live value, with the team games per recorded value under pooled_from (Council 2026-11-16, owner "proceed
     with their vote": the share played is the players', not the assumption's). Without it, pooled by value only."""
     acc = {}
     for w in weeks:
@@ -186,7 +186,7 @@ def availability_pool(weeks, live=None):
 
 def tier_values():
     """{healthy, risk, mild: the simulator's live assumed share}, from the engine's named tiers (arena.WEEKLY_TIERS;
-    owner 2026-12-15 "Set to 0.75, = healthy": two tiers share a value, so the pool is keyed by name)."""
+    two tiers may share a value, as healthy and mild did under the owner's 2026-12-15 pick, so the pool is keyed by name)."""
     import co_gm as CG
     return {t: CG.arena.WEEKLY_TIERS[t] for t in ("healthy", "risk", "mild")}
 

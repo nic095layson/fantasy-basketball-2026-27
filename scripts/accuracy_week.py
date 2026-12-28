@@ -75,8 +75,9 @@ def grade_lines(lines, games, min_games=MIN_GAMES):
 
 # D-AV-1 (owner 2026-12-15, "Re-fit to measured, Monday"): healthy moves to 0.75, the value risk carried before
 # 2026-11-16, so a row keyed by value alone no longer says its tier. Each row names its tier as its week's engine
-# assigns it. The same day's "Set to 0.75, = healthy" puts healthy and mild both at 0.75, so from week 10 each row is
-# keyed by the tier NAME the engine gives the player (arena.weekly_tier), never by the value.
+# assigns it. The same day's "Set to 0.75, = healthy" put healthy and mild both at 0.75 (mild is 0.64 since 2026-12-28,
+# council 4-1), so from week 10 each row is keyed by the tier NAME the engine gives the player (arena.weekly_tier), never
+# by the value.
 
 
 def tier_names(arena, lines):
