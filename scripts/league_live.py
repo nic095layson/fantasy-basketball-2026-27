@@ -39,6 +39,7 @@ sys.path.insert(0, HERE)
 import run_ledger  # noqa: E402
 import league_intake  # noqa: E402
 import league_moves  # noqa: E402
+import status_feed  # noqa: E402
 import team_updates  # noqa: E402
 
 LEAGUE = "ANTI MARTIN MARTIN CLUB"
@@ -143,6 +144,12 @@ def check_pull(pull):
     rivals = [t for t in teams if t != MY_TEAM]
     if len(rivals) + 1 != N_TEAMS:
         raise PullError(f"{len(rivals)} rival team(s) + mine != {N_TEAMS}: {sorted(rivals)}")
+    by_team = {t: [] for t in rivals + [MY_TEAM]}
+    for r in to_rows(pull):
+        by_team[r["fantasy_team"]].append(r["player"])
+    faults = status_feed.roster_faults(by_team)
+    if faults:
+        raise PullError("roster check: " + "; ".join(faults))
 
 
 def _status(injury, who):

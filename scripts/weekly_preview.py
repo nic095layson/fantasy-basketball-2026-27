@@ -5,7 +5,8 @@ Preview: the owner against the week's real opponent (data/league_schedule.json),
 category, on the league state's non-IL rosters and the v69 lines: each side's expected weekly
 line from arena.team_week_model, and 10,000 simulated matchups per seed (2026, 2027) with the
 house simulator's weekly draw (the method of the 2026-10-15 owner assessment,
-h2h_assessment.py, lifted here). Status tiers are not applied to the weekly model yet.
+h2h_assessment.py, lifted here). Since 2026-12-22 the real-games forecast takes a player ruled out (O, OFS, NA) out
+until ESPN's return date (out_games); Q, D and P are not applied, and the flat shadow ignores every tag.
 
 Ledger: report/calibration.json holds each week's prediction, recorded BEFORE the week starts
 and append-only (a recorded week cannot be rewritten — the only non-circular grade must not be
@@ -67,15 +68,44 @@ def simulate(models, sig, a, b, n, seed):
 # team's real games in the window. The flat 3.5 forecast is still made beside it (the row's "shadow"), and the league
 # ledgers keep recording both, so the comparison does not go dark. "flat" puts the owner's forecast back.
 FORECAST = "real_games"
-METHODS = {True: "real games", False: "flat 3.5"}
+METHODS = {True: "real games, injury tags", False: "flat 3.5"}   # tags since 2026-12-22 (week 10); weeks 8-9 read "real games"
 
 
-def _week_models(ros, games):
+def out_games(state, seats, window, games, returns):
+    """{player: games he can play in the window} for each active player of the seats whose Yahoo letter means out
+    (status_feed.TIERS at 0). His games count from ESPN's return date; no return date is out all week; a return on or
+    before the window's first day leaves him on his full schedule. Q, D and P are left alone: they clear within days."""
+    import status_feed as SF
+    ws, we = window
+    out = {}
+    for t in state["teams"]:
+        if t["seat"] not in seats:
+            continue
+        rows = [(p["player"], p.get("yahoo_nba_team"), p) for p in t["players"]] + [(p["player"], p.get("nba_team"), p) for p in t.get("unpooled") or []]
+        for name, team, p in rows:
+            if p.get("slot") == "IL" or not p.get("status") or SF.TIERS.get(p["status"], ("", 1.0))[1] > 0:
+                continue
+            back = returns.get(name)
+            if back and back <= ws:
+                continue
+            out[name] = CG.games_left(games, back, we).get(team, 0) if back and back <= we else 0
+    return out
+
+
+def week_outs(state, seats, week, P):
+    """(out_games for the week, the ESPN injury file read or None): the file pinned beside the rosters' own status file."""
+    import real_games as RG
+    import week_matchup as WM
+    rd = WM._return_dates(os.path.join(CG.KIT, "data", "status", f"status_{state.get('as_of')}.json"), P)
+    return out_games(state, seats, RG.week_window(week), CG.load_games(), rd["players"]), rd["file"]
+
+
+def _week_models(ros, games, outs=None):
     """Each seat's (mu, var) for the week: on real games when `games` ({NBA code: games}) is given, else flat 3.5."""
     if games is None:
         return {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}  # D-ZS-3: the season CV
     import real_games as RG
-    return {s: RG.team_week_model_games(r, CG.arena.SEASON_CV, games) for s, r in ros.items()}
+    return {s: RG.team_week_model_games(r, CG.arena.SEASON_CV, games, by_player=outs) for s, r in ros.items()}
 
 
 def preview(week, n=10000, real_games=None, shadow=True):
@@ -92,13 +122,14 @@ def preview(week, n=10000, real_games=None, shadow=True):
         raise LedgerError(f"week {week}: no {CG.lines_label()} line for {', '.join(unlined)} in the matchup")
     ros = CG.rosters(dict(state, teams=[t for t in state["teams"] if t["seat"] in seats]), by)
     real = (FORECAST == "real_games") if real_games is None else bool(real_games)
+    outs, inj = week_outs(state, seats, week, P) if real else ({}, None)
 
     def run(on_real):
         games = None
         if on_real:
             import real_games as RG
             games = RG.week_games(week)
-        models = _week_models(ros, games)
+        models = _week_models(ros, games, outs if on_real else None)
         sig = {s: {c: math.sqrt(models[s][1][c]) or 1e-6 for c in CG.CATS} for s in ros}
         runs = {s: simulate(models, sig, CG.OWNER_SEAT, o["seat"], n, s * 100 + week) for s in SEEDS}
         mean = {"p_win": sum(r["p_win"] for r in runs.values()) / 2,
@@ -107,7 +138,7 @@ def preview(week, n=10000, real_games=None, shadow=True):
         return models, runs, mean
 
     models, runs, mean = run(real)
-    extra = {}
+    extra = {"injuries": {"file": inj, "out": outs}} if real else {}
     if real and shadow:   # the flat forecast beside it, so the owner's own ledger keeps the comparison
         _, _, fm = run(False)
         extra["shadow"] = {"method": METHODS[False], "p_win": fm["p_win"], "exp_cats": fm["exp_cats"]}
@@ -168,10 +199,11 @@ def preview_league(week, n=10000, real_games=False):
     if not pairs:
         raise LedgerError(f"week {week}: no pairings in {CG.SCHEDULE}")
     P, by = CG.load_pool()
-    games = None
+    games, outs = None, {}
     if real_games:
         import real_games as RG
         games = RG.week_games(week)
+        outs, _ = week_outs(state, {s for ab in pairs for s in ab}, week, P)
     out, skipped, unscheduled = [], [], set()
     for a, b in pairs:
         unlined = sorted(p["player"] for t in state["teams"] if t["seat"] in (a, b) for p in t["players"]
@@ -183,7 +215,7 @@ def preview_league(week, n=10000, real_games=False):
             import real_games as RG
             models = {}
             for s_, r in ros.items():
-                mu, var, un = RG.team_week_model_games(r, CG.arena.SEASON_CV, games, report=True)
+                mu, var, un = RG.team_week_model_games(r, CG.arena.SEASON_CV, games, report=True, by_player=outs)
                 models[s_] = (mu, var); unscheduled.update(un)
         else:
             models = {s: CG.arena.team_week_model(r, CG.arena.SEASON_CV) for s, r in ros.items()}
@@ -317,6 +349,14 @@ def stale_note(md_path, as_of, until, seats, news_dir):
     return mv
 
 
+def _tag_note(p):
+    inj = p.get("injuries")
+    if inj is None:
+        return "injury tags not applied"
+    who = ", ".join(f"{n} ({g} game{'' if g == 1 else 's'})" if g else n for n, g in sorted(inj["out"].items())) or "nobody"
+    return f"ruled out, counted from ESPN's return date: {who}; Q and D not applied" + ("" if inj["file"] else " (no ESPN file: out all week)")
+
+
 def render_preview(p, week_start, week_end):
     L = [f"# Week {p['week']} preview — vs {p['opponent_team']} ({p['opponent_manager']}), {week_start} to {week_end}", "",
          f"P(win the week): **{p['p_win']:.1%}** (seeds {SEEDS[0]} / {SEEDS[1]}: "
@@ -332,7 +372,7 @@ def render_preview(p, week_start, week_end):
     for c in CG.CATS:
         f = (lambda v: f"{v:.3f}") if "%" in c else (lambda v: f"{v:.1f}")
         L.append(f"| {c} | {f(p['means']['owner'][c])} | {f(p['means']['opponent'][c])} | {p['cat_p'][c]:.0%} |")
-    L += ["", f"_Rosters as of {p['rosters_as_of']}; lines {p['lines']}; Q/O statuses not applied to the weekly model; "
+    L += ["", f"_Rosters as of {p['rosters_as_of']}; lines {p['lines']}; " + _tag_note(p) + "; "
           "a two-week matchup (weeks 7, 17) is modelled as one week._"]
     return "\n".join(L) + "\n"
 
@@ -409,7 +449,7 @@ def main():
             # build 5, first slice: the same forecast on each NBA team's real games, its own ledger, candidate only
             pairs_r, skipped_r, _ = preview_league(a.week, a.n, real_games=True)
             new_r = record_league(LEAGUE_REAL, a.week, pairs_r, now, ws,
-                                  method="weekly_preview.simulate on real_games.team_week_model_games (each NBA team's games in the window x availability; season CV), seeds 2026/2027; p_win is seat a's")
+                                  method="weekly_preview.simulate on real_games.team_week_model_games (each NBA team's games in the window x availability; season CV; players ruled out counted from ESPN's return date since 2026-12-22), seeds 2026/2027; p_win is seat a's")
             print(f"league (real games): {len(pairs_r)} matchup(s) " + ("recorded" if new_r else "already recorded; not rewritten")
                   + (f"; skipped {skipped_r}" if skipped_r else ""))
     if a.snapshot:

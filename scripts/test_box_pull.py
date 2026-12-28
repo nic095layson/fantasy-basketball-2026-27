@@ -29,12 +29,25 @@ class Espn(unittest.TestCase):
         self.assertEqual(ev[0]["id"], "401898406")
         self.assertTrue(all(e["final"] for e in ev))
 
+    def test_the_cup_final_is_not_a_regular_season_game(self):
+        # owner 2026-12-22 ("Build both fixes", system check finding 2): ESPN types the Cup final 2 (regular season) and
+        # names it only in the notes; its box score counts in no season stat, on Yahoo or Basketball-Reference
+        def ev(note, t=2):
+            return dict(id="1", name="x", date="d", season=dict(type=t), status=dict(type=dict(name="STATUS_FINAL")),
+                        competitions=[dict(notes=[dict(type="event", headline=note)] if note else [])])
+        got = lambda *a: B.espn_events(dict(events=[ev(*a)]))[0]["season_type"]
+        self.assertEqual(got("NBA Cup Championship"), "cup_final")
+        self.assertEqual(got("NBA In-Season Tournament Championship"), "cup_final")
+        self.assertEqual(got("NBA Cup - Semifinals"), 2); self.assertEqual(got("NBA Cup Quarterfinal"), 2)
+        self.assertEqual(got(None), 2); self.assertEqual(got("NBA Finals Championship", 3), 3)
+
     def test_summary_parses_a_known_line(self):
         rows = B.parse_espn_summary(self.sm)
         w = next(r for r in rows if r["name"] == "Andrew Wiggins")
         self.assertEqual((w["team"], w["min"], w["pts"], w["fgm"], w["fga"], w["tpm"], w["tpa"], w["ftm"], w["fta"],
                           w["reb"], w["ast"], w["tov"], w["stl"], w["blk"]), ("MIA", 15, 13, 4, 7, 1, 3, 4, 5, 2, 1, 0, 2, 0))
         self.assertTrue(w["starter"]); self.assertFalse(w["dnp"]); self.assertEqual(w["espn_id"], "3059319")
+        self.assertIn(w["espn_pos"], ("G", "F"))     # owner 2026-12-22: the position an automatic pool row needs
 
     def test_dashes_in_a_live_line_parse_as_zero_and_dnp(self):
         # seen live 2026-10-16: a listed athlete with stats ['--', '--', ...] (did not play, no DNP flag)

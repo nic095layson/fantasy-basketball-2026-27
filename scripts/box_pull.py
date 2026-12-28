@@ -79,12 +79,23 @@ def fetch(url, cache=None, binary=False, timeout=30):
 
 
 # ---------------------------------------------------------------- ESPN
+def _season_type(e):
+    """ESPN's season type, except the NBA Cup final (owner 2026-12-22, "Build both fixes"): ESPN types it 2, regular
+    season, and names it only in the notes, but it counts in no season stat (Yahoo and Basketball-Reference leave it
+    out). Every reader takes type 2 only, so "cup_final" keeps its box score on file and out of the averages."""
+    notes = " ".join(str(n.get("headline") or "") for c in e.get("competitions") or [] for n in c.get("notes") or []).lower()
+    t = (e.get("season") or {}).get("type")
+    if t == 2 and "championship" in notes and ("nba cup" in notes or "in-season tournament" in notes):
+        return "cup_final"
+    return t
+
+
 def espn_events(scoreboard):
     out = []
     for e in scoreboard.get("events", []):
         st = e.get("status", {}).get("type", {})
         out.append(dict(id=e["id"], name=e.get("name"), date=e.get("date"), final=st.get("name") == "STATUS_FINAL",
-                        status=st.get("name"), season_type=(e.get("season") or {}).get("type")))
+                        status=st.get("name"), season_type=_season_type(e)))
     return out
 
 
@@ -118,6 +129,7 @@ def parse_espn_summary(summary):
                 ftm, fta = _split(st.get("freeThrowsMade-freeThrowsAttempted", "0-0")) if not dnp else (0, 0)
                 g = lambda k: 0 if dnp else _int(st.get(k))
                 rows.append(dict(name=a["athlete"]["displayName"], espn_id=str(a["athlete"].get("id")), team=team,
+                                 espn_pos=(a["athlete"].get("position") or {}).get("abbreviation"),
                                  starter=bool(a.get("starter")), dnp=dnp, min=mn, pts=g("points"), fgm=fgm, fga=fga,
                                  tpm=tpm, tpa=tpa, ftm=ftm, fta=fta, reb=g("rebounds"), ast=g("assists"),
                                  tov=g("turnovers"), stl=g("steals"), blk=g("blocks")))

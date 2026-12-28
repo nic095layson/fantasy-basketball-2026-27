@@ -65,7 +65,7 @@ class ForecastSwitch(unittest.TestCase):
     NBA team's real games; the flat 3.5 forecast is still made beside it as a shadow, and each row names its method."""
     def test_the_owner_preview_runs_on_real_games_and_keeps_a_flat_shadow(self):
         p = WP.preview(3, n=20)
-        self.assertEqual(p["method"], "real games")
+        self.assertEqual(p["method"], "real games, injury tags")   # owner 2026-12-22
         self.assertEqual(p["shadow"]["method"], "flat 3.5")
         self.assertTrue(0.0 <= p["shadow"]["p_win"] <= 1.0)
         self.assertEqual(WP.FORECAST, "real_games")
@@ -78,6 +78,33 @@ class ForecastSwitch(unittest.TestCase):
         # the switch must change the model, not only the label: on real games the means follow each team's game count
         r, f = WP.preview(3, n=20), WP.preview(3, n=20, real_games=False)
         self.assertNotEqual(r["means"], f["means"])
+
+
+class InjuryTags(unittest.TestCase):
+    """Owner 2026-12-22 (council on the forecasting steps, card "Build the tag fix"): the pre-week forecast ignored Yahoo's
+    tags. Week 9 counted Irving, Jerome, Gillespie and Harris as available and said 28%; the daily card said 8%."""
+    GAMES = [("2026-12-21", "PHX", "MIN"), ("2026-12-23", "PHX", "LAL"), ("2026-12-26", "DAL", "PHX")]
+
+    def state(self, **letters):
+        return dict(teams=[dict(seat=10, players=[dict(player=n, yahoo_nba_team="PHX", slot="BN", status=v) for n, v in letters.items()])])
+
+    def test_out_counts_only_games_from_the_return_date(self):
+        got = WP.out_games(self.state(A="O", B="O", C="OFS", D="NA"), (10,), ("2026-12-21", "2026-12-27"), self.GAMES,
+                           {"A": "2026-12-26", "B": "2026-12-20"})
+        self.assertEqual(got, {"A": 1, "C": 0, "D": 0})     # B is back before the week starts: his full schedule stands
+
+    def test_questionable_doubtful_probable_and_healthy_are_left_alone(self):
+        self.assertEqual(WP.out_games(self.state(A="Q", B="D", C="P", E=None), (10,), ("2026-12-21", "2026-12-27"), self.GAMES, {}), {})
+
+    def test_another_seat_and_an_il_slot_are_not_read(self):
+        st = self.state(A="O"); st["teams"][0]["players"][0]["slot"] = "IL"; st["teams"].append(dict(seat=3, players=[
+            dict(player="Z", yahoo_nba_team="PHX", slot="BN", status="O")]))
+        self.assertEqual(WP.out_games(st, (10,), ("2026-12-21", "2026-12-27"), self.GAMES, {}), {})
+
+    def test_the_forecast_names_who_it_took_out_and_the_flat_shadow_is_unchanged(self):
+        p = WP.preview(3, n=20)
+        self.assertIn("injuries", p); self.assertIn("out", p["injuries"])
+        self.assertEqual(p["shadow"]["method"], "flat 3.5")
 
 
 class Snapshot(unittest.TestCase):

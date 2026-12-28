@@ -222,5 +222,18 @@ class PoolAdditions(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(LI.KIT, "data", "source", "flaim", "players_mo-bamba_2026-10-28.json")))
         self.assertIn("Mo Bamba", [p["player"] for p in LI.load_pool()])
 
+    def test_bennett_stirtz_is_pooled_on_his_own_rates_at_26_minutes(self):
+        # owner 2026-12-22 (card: "His own stats, 26 min"): FantasyBot's line was six games stale and predated Ajay
+        # Mitchell's season-ending injury; the line is his 28-game box totals per minute x 26 (his last-three average)
+        src = json.load(open(os.path.join(LI.KIT, "data", "source", "box", "season_line_bennett-stirtz_2026-12-22.json"), encoding="utf-8"))
+        t, row = src["totals"], next(r for r in csv.DictReader(open(LI.ADDITIONS, encoding="utf-8")) if r["player"] == "Bennett Stirtz")
+        self.assertEqual((row["team"], row["pos"], src["minutes"], t["games"]), ("OKC", "PG", 26, 28))
+        for c in ("fga", "fta", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"):
+            self.assertEqual(row[c], f"{t[c] / t['min'] * 26:.1f}", c)
+        self.assertEqual((row["fg_pct"], row["ft_pct"]), (f"{t['fgm'] / t['fga']:.3f}", f"{t['ftm'] / t['fta']:.3f}"))
+        self.assertTrue(os.path.exists(os.path.join(LI.KIT, "data", "source", "flaim", "players_bennett-stirtz_2026-12-22.json")))
+        self.assertIn("Bennett Stirtz", [p["player"] for p in LI.load_pool()])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

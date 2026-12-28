@@ -193,6 +193,21 @@ class PullChecks(unittest.TestCase):
         with self.assertRaises(league_live.PullError):
             league_live.check_pull({"mine": None, "teams": {"T": bad}})
 
+    def full(self, size=14):
+        names = lambda k: [(f"P{k}-{j}", "BOS", "PG", False, None, None) for j in range(size)]
+        me = mine([], [(n, t, pos, inj) for n, t, pos, _, _, inj in names("me")], [])
+        return {"mine": me, "teams": {f"T{i}": team(f"T{i}", names(i)) for i in range(11)}}
+
+    def test_a_short_or_shared_roster_halts_on_the_fallback_source_too(self):
+        # owner 2026-12-22 ("Build both fixes"): the same floor on FantasyBot, or a bad Flaim pull falls through to it
+        league_live.check_pull(self.full())
+        p = self.full(); p["teams"]["T4"]["positions"][0]["players"] = p["teams"]["T4"]["positions"][0]["players"][:9]
+        with self.assertRaisesRegex(league_live.PullError, "T4 has 9 player"):
+            league_live.check_pull(p)
+        p = self.full(); p["teams"]["T4"]["positions"][0]["players"].append(dict(p["teams"]["T7"]["positions"][0]["players"][0]))
+        with self.assertRaisesRegex(league_live.PullError, "P7-0 is on T4 and T7"):
+            league_live.check_pull(p)
+
     def test_fewer_than_twelve_teams_halts(self):
         pull = {"mine": mine([], [], []), "teams": {f"T{i}": team(f"T{i}", []) for i in range(5)}}
         with self.assertRaises(league_live.PullError):

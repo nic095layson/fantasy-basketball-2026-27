@@ -118,6 +118,22 @@ def build(state, espn=None, espn_attempt=None, overrides=None):
 # Basis: the 104 files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42).
 MIN_ROWS = 10
 
+# D-RF-1 (owner 2026-12-22, "Build both fixes"): a roster thinner than this is a partly read pull. The missing players
+# would be offered as free agents. Basis: 111 Yahoo pulls, 10-22 to 12-21, hold 13 to 15 players a team; 12 leaves room
+# for one open spot. A team that lost one to three players can still pass.
+MIN_ROSTER = 12
+
+
+def roster_faults(teams):
+    """What is wrong with {team: [player name, ...]}: a team under the floor, or one player on two teams."""
+    out = [f"{t} has {len(ps)} player(s), under the floor of {MIN_ROSTER}: a partly read roster" for t, ps in teams.items()
+           if len(ps) < MIN_ROSTER]
+    on = {}
+    for t, ps in teams.items():
+        for p in ps:
+            on.setdefault(p, []).append(t)
+    return out + [f"{p} is on {' and '.join(ts)}" for p, ts in on.items() if len(ts) > 1]
+
 
 def gate(rows):
     """The status gate: the row floor, then the receipt check."""

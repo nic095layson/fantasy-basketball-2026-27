@@ -23,9 +23,13 @@ import co_gm as CG  # noqa: E402
 FLAT = 3.5
 
 
-def team_week_model_games(roster, cv, games, report=False):
+def team_week_model_games(roster, cv, games, report=False, by_player=None):
     """Per-category weekly (mu, var) as arena.team_week_model, with g = games[team] * a. games: {NBA code: games in
-    the window}. With report=True also returns the sorted list of NBA codes that fell back to the flat count."""
+    the window}. With report=True also returns the sorted list of NBA codes that fell back to the flat count.
+    by_player (owner 2026-12-22, injury tags): {player: games he can play} in place of his team's count; a player with 0
+    is out of the model, so he holds no lineup slot. Empty or None changes nothing."""
+    by_player = by_player or {}
+    roster = [p for p in roster if by_player.get(p["player"]) != 0]
     arena, hoops = CG.arena, CG.hoops
     cv = arena.CV if cv is None else cv
     mu = {c: 0.0 for c in arena.CATS}
@@ -36,7 +40,7 @@ def team_week_model_games(roster, cv, games, report=False):
     for p in roster:
         w = lw.get(id(p), 1.0)
         a = arena.weekly_availability(p)
-        n = games.get(p["team"])
+        n = by_player.get(p["player"], games.get(p["team"]))
         if n is None:
             unscheduled.add(p["team"]); n = FLAT
         g = n * a

@@ -63,6 +63,13 @@ struck through, so the history reads.
   can choose to bench all players that have games if you wish" (2026-12-13). *(session reading)* The BN count caps
   bench slots, not who may sit: an active slot can be left without a player who has a game (corrections-log row
   2026-12-13).
+- Last-day pickups count even in a losing week (the session's lesson, added at his word: "Add that lesson to the
+  playbook", 2026-12-21). *(session reading)* The league scores every category, so 3-6 beats 2-7. On 2026-12-20 the
+  session advised Goodwin for Harris and Sheppard for Gillespie, both drops being out; neither pickup was made and
+  week 8 ended 2-7. With both started it ends 3-6: assists, lost by one (145 to 146), go to 150, and either player
+  alone flips them. On the last day, look for categories within one player's reach, not only at the chance to win the
+  week, and weigh the gain against what the dropped player is worth for the rest of the season (decision log
+  S-2026-12-20-02).
 
 ## 4. Core players
 

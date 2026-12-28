@@ -17,7 +17,8 @@ failed step stops the run and later steps are SKIPPED):
   4c matchup live (non-fatal)     scripts/matchup_live.py --date <today>       (FantasyBot matchup pin; owner 2026-10-20 item 2)
   5 daily brief on the season pool  SEASON_POOL=data/season/pool_season.csv scripts/daily_brief.py --date <today>
   5b week matchup (non-fatal)     scripts/week_matchup.py --date <today>       (Yahoo's totals to date + projected, Yahoo's
-                                   available-player list for the pickup scan; owner 2026-10-21)
+                                   available-player list for the pickup scan; owner 2026-10-21. Its line names the week's
+                                   best pickup, stream or keep, and the pickups left; owner 2026-12-22)
   5c league table, 5d form board (non-fatal)     scripts/league_table.py --date <today>       (all 12 teams' totals, ranks, all-play power ranking)
   6 season deck                   scripts/season_deck.py --date <today>        (render-checked before it is written)
 
@@ -58,6 +59,16 @@ def _week_of(date):
     bs = importlib.util.module_from_spec(spec); spec.loader.exec_module(bs)
     d = datetime.date.fromisoformat(date)
     return next(n for n, s, e in bs.weeks() if s <= d <= e)
+
+
+def _last_day_of_week(date):
+    """True on the last day of date's fantasy week. A two-week matchup (weeks 7 and 17) holds a Sunday in its middle, so
+    "is it Sunday" is not the question (owner 2026-12-22, council step 4)."""
+    nxt = (datetime.date.fromisoformat(date) + datetime.timedelta(days=1)).isoformat()
+    try:
+        return _week_of(nxt) != _week_of(date)
+    except StopIteration:   # outside the calendar: no week starts next
+        return False
 
 
 def steps(date, fetch=True, seasons=10000, since=None):
@@ -133,7 +144,7 @@ def steps(date, fetch=True, seasons=10000, since=None):
            dict(name="next week forecasts", cmd=[PY, os.path.join(HERE, "weekly_preview.py"), "--week", str(_week_of(date) + 1),
                                                  "--record", "--league", "--snapshot"],
                 cwd=KIT, pass_re=r"^WEEKLY PREVIEW: PASS", env={"SEASON_POOL": season_pool}, fatal=False)]
-           if datetime.date.fromisoformat(date).weekday() == 6 else []) + [
+           if _last_day_of_week(date) else []) + [
            # owner 2026-10-31 ("take espn injury return as a variable title odds in a separate section"; "Proceed with
            # recommendations", 4a): the IL-return scenario range before the brief, so the brief and the deck draw it
            # from the record; non-fatal (no record, no section; the headline never reads it)

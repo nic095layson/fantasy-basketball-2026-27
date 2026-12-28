@@ -25,6 +25,16 @@ def line(pts, fg=0.5, fga=10.0, ft=0.8, fta=2.0, **k):
     d.update(k); return d
 
 
+class AutoAvailable(unittest.TestCase):
+    def test_an_unrostered_auto_row_is_left_out_and_a_rostered_one_is_kept(self):   # owner 2026-12-22
+        import season_lines
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "l.csv")
+            with open(p, "w") as f:
+                f.write(f"player,note\nA,\nB,{season_lines.AVAILABLE_NOTE} no pool row\nC,auto: rostered no pool row\n")
+            self.assertEqual(sorted(AW._lines(p)), ["A", "C"])
+
+
 class Lines(unittest.TestCase):
     def test_bias_error_and_ranking_per_category(self):
         lines = {"A": line(20), "B": line(10), "C": line(5)}

@@ -550,6 +550,67 @@ class FreeAgentNotice(unittest.TestCase):
         self.assertEqual(WM.fa_notice(mine, [], [dict(add="A", drop="W", d_exp=0.12)])["this_week"]["add"], "A")
 
 
+class BestPickup(unittest.TestCase):
+    """Owner 2026-12-22 (card "Fix it now"): on 46 of 49 mornings since 11-02 the This Week table held a swap worth 0.10+
+    expected categories, and the line the morning report copies said "pickups: no finished low-value player" or named
+    another scan's drop. best_pickup puts the best swap in one sentence: who, when, stream or keep, the promised gain
+    beside the share that came true, and the pickups left."""
+    ADDS = dict(used=0, limit=4, left=4)
+
+    def tw(self, **kw):
+        row = dict(add="Kevin Huerter", team="DET", drop="Neemias Queta", timing="same day", waiver_date=None, d_exp=0.2754,
+                   season_d_ecw=-0.0407, status=None, missed=None, games=3)
+        return dict(status="ran", pool_size=75, rows=[dict(row, **kw), dict(row, add="Second", d_exp=0.05)])
+
+    def test_the_best_swap_is_named_with_its_label_both_gains_and_the_pickups_left(self):
+        b = WM.best_pickup(self.tw(), self.ADDS)
+        self.assertEqual((b["add"], b["drop"], b["label"], b["clears"]), ("Kevin Huerter", "Neemias Queta", "stream", True))
+        self.assertAlmostEqual(b["likely"], 0.2754 * WM.PICKUP_DELIVERED, places=6)
+        self.assertEqual(b["text"], "add Kevin Huerter (DET), drop Neemias Queta, today before tip; stream, this week only "
+                                    "(-0.04 categories a week if kept); promises +0.28 categories this week, about +0.14 likely; "
+                                    "4 of 4 pickups left")
+
+    def test_a_swap_that_also_helps_the_season_is_a_keep(self):
+        b = WM.best_pickup(self.tw(season_d_ecw=0.0653), self.ADDS)
+        self.assertEqual(b["label"], "keep")
+        self.assertIn("keep, helps all season (+0.07 categories a week)", b["text"])
+
+    def test_a_season_gain_that_prints_as_zero_is_not_called_a_keep(self):
+        b = WM.best_pickup(self.tw(season_d_ecw=0.0005), self.ADDS)          # Goodwin for Washington, 11-23
+        self.assertEqual(b["label"], "stream"); self.assertIn("(+0.00 categories a week if kept)", b["text"])
+
+    def test_no_season_figure_is_said_not_guessed(self):
+        b = WM.best_pickup(self.tw(season_d_ecw=None), self.ADDS)
+        self.assertIsNone(b["label"]); self.assertIn("season effect not scored", b["text"])
+
+    def test_the_timing_the_waiver_date_and_a_doubtful_add_are_said(self):
+        self.assertIn("drop Neemias Queta, after tonight's games;", WM.best_pickup(self.tw(timing="after tonight"), self.ADDS)["text"])
+        w = WM.best_pickup(self.tw(timing="after waivers", waiver_date="2026-12-24", status="Q", missed="2026-12-20"), self.ADDS)["text"]
+        self.assertIn("add Kevin Huerter (DET, Q, sat out 2026-12-20), drop Neemias Queta, on waivers until 2026-12-24;", w)
+
+    def test_under_the_bar_it_says_so_and_names_the_closest(self):
+        b = WM.best_pickup(self.tw(d_exp=0.06), self.ADDS)
+        self.assertFalse(b["clears"])
+        self.assertEqual(b["text"], "nothing at +0.10 categories or more this week (closest: add Kevin Huerter (DET), drop Neemias "
+                                    "Queta, +0.06); 4 of 4 pickups left")
+        self.assertTrue(WM.best_pickup(self.tw(d_exp=WM.FA_NOTICE_D_EXP), self.ADDS)["clears"])   # the page's bar, same edge
+        self.assertIn("Queta, +0.09)", WM.best_pickup(self.tw(d_exp=0.0996), self.ADDS)["text"])   # never prints as on the bar
+
+    def test_no_pickups_left_offers_none(self):
+        b = WM.best_pickup(self.tw(), dict(used=4, limit=4, left=0))
+        self.assertEqual(b["text"], "no pickups left (4 of 4 used)")
+        self.assertEqual((b["add"], b["label"]), ("Kevin Huerter", "stream"))         # the record still carries the scan's row
+
+    def test_an_unknown_limit_an_empty_table_and_a_scan_that_did_not_run_are_said(self):
+        self.assertTrue(WM.best_pickup(self.tw(), dict(used=1, limit=None, left=None))["text"].endswith("; pickups left not on record"))
+        self.assertTrue(WM.best_pickup(self.tw(), None)["text"].endswith("; pickups left not on record"))
+        self.assertEqual(WM.best_pickup(dict(status="ran", rows=[]), self.ADDS)["text"],
+                         "none, no free agent has a game left this week; 4 of 4 pickups left")
+        self.assertEqual(WM.best_pickup(dict(status="no drop candidate", rows=[]), self.ADDS)["text"],
+                         "not scored (no drop candidate); 4 of 4 pickups left")
+        self.assertEqual(WM.best_pickup(None, self.ADDS)["text"], "not scored (no scan today); 4 of 4 pickups left")
+
+
 class WinWeek(unittest.TestCase):
     """Owner 2026-10-22 ("Live + pre-week"): the chance of 5+ of 9 categories from the card's per-category chances,
     categories treated as independent (stated on the tile). Hand figures use math.comb, not the code under test."""
@@ -723,6 +784,12 @@ class Record(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
         self.assertRegex(p.stdout, r"(?m)^WEEK MATCHUP: PASS")
         self.assertTrue(os.path.exists(os.path.join(out, "week_matchup_2026-10-21.json")))
+        # owner 2026-12-22: the line the morning report copies names the best pickup, in the record's own words
+        rec = json.load(open(os.path.join(out, "week_matchup_2026-10-21.json"), encoding="utf-8"))
+        self.assertIn("best pickup: " + rec["best_pickup"]["text"], p.stdout)
+        self.assertEqual(rec["best_pickup"]["add"], rec["pickups"]["this_week"]["rows"][0]["add"])
+        self.assertIn(f"({rec['pickups']['this_week']['pool_size']} free agents scored from the kit pool)", p.stdout)
+        self.assertNotIn("no finished low-value player", p.stdout)
 
     # ---- A: Yahoo's own week totals for the to-date column, the rebuild kept as the cross-check (owner 2026-10-21)
     def pull(self, me_pts=13, names=("MINE", "THEIRS"), fas=None):
