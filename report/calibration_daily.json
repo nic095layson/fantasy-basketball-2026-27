@@ -5356,6 +5356,648 @@
     }
    },
    "scored_at": "2026-12-21T12:45:19Z"
+  },
+  "9": {
+   "week": 9,
+   "window": [
+    "2026-12-21",
+    "2026-12-27"
+   ],
+   "team": "KEL'EL YAXEL HALQUETA",
+   "opponent": "Cade n em",
+   "result": {
+    "won": [
+     "BLK",
+     "FG%",
+     "FT%",
+     "TO"
+    ],
+    "lost": [
+     "3PTM",
+     "AST",
+     "PTS",
+     "REB",
+     "ST"
+    ],
+    "tied": []
+   },
+   "days": {
+    "2026-12-21": {
+     "FG%": {
+      "p": 0.5423,
+      "outcome": 1.0,
+      "brier": 0.20948929,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "FT%": {
+      "p": 0.833,
+      "outcome": 1.0,
+      "brier": 0.02788900000000001,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "3PTM": {
+      "p": 0.0936,
+      "outcome": 0.0,
+      "brier": 0.00876096,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "PTS": {
+      "p": 0.0005,
+      "outcome": 0.0,
+      "brier": 2.5e-07,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "REB": {
+      "p": 0.0005,
+      "outcome": 0.0,
+      "brier": 2.5e-07,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "AST": {
+      "p": 0.0171,
+      "outcome": 0.0,
+      "brier": 0.00029241,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "ST": {
+      "p": 0.0513,
+      "outcome": 0.0,
+      "brier": 0.00263169,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "BLK": {
+      "p": 0.2684,
+      "outcome": 1.0,
+      "brier": 0.53523856,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "TO": {
+      "p": 0.9866,
+      "outcome": 1.0,
+      "brier": 0.00017955999999999913,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     }
+    },
+    "2026-12-22": {
+     "FG%": {
+      "p": 0.7972,
+      "outcome": 1.0,
+      "brier": 0.04112783999999999,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "FT%": {
+      "p": 0.7347,
+      "outcome": 1.0,
+      "brier": 0.07038409,
+      "lead": "opp",
+      "baseline_brier": 1.0
+     },
+     "3PTM": {
+      "p": 0.1889,
+      "outcome": 0.0,
+      "brier": 0.03568321000000001,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "PTS": {
+      "p": 0.0108,
+      "outcome": 0.0,
+      "brier": 0.00011664000000000001,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.0005,
+      "outcome": 0.0,
+      "brier": 2.5e-07,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "AST": {
+      "p": 0.0047,
+      "outcome": 0.0,
+      "brier": 2.209e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.3579,
+      "outcome": 0.0,
+      "brier": 0.12809241,
+      "lead": "me",
+      "baseline_brier": 1.0
+     },
+     "BLK": {
+      "p": 0.3686,
+      "outcome": 1.0,
+      "brier": 0.39866595999999993,
+      "lead": "opp",
+      "baseline_brier": 1.0
+     },
+     "TO": {
+      "p": 0.9783,
+      "outcome": 1.0,
+      "brier": 0.0004708900000000023,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    },
+    "2026-12-23": {
+     "FG%": {
+      "p": 0.8109,
+      "outcome": 1.0,
+      "brier": 0.035758810000000016,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "FT%": {
+      "p": 0.7058,
+      "outcome": 1.0,
+      "brier": 0.08655364000000002,
+      "lead": "opp",
+      "baseline_brier": 1.0
+     },
+     "3PTM": {
+      "p": 0.1352,
+      "outcome": 0.0,
+      "brier": 0.018279039999999996,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "PTS": {
+      "p": 0.0222,
+      "outcome": 0.0,
+      "brier": 0.00049284,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.0032,
+      "outcome": 0.0,
+      "brier": 1.024e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "AST": {
+      "p": 0.0095,
+      "outcome": 0.0,
+      "brier": 9.025e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.3037,
+      "outcome": 0.0,
+      "brier": 0.09223369000000002,
+      "lead": "me",
+      "baseline_brier": 1.0
+     },
+     "BLK": {
+      "p": 0.635,
+      "outcome": 1.0,
+      "brier": 0.13322499999999998,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "TO": {
+      "p": 0.9789,
+      "outcome": 1.0,
+      "brier": 0.0004452100000000003,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    },
+    "2026-12-24": {
+     "FG%": {
+      "p": 0.4103,
+      "outcome": 1.0,
+      "brier": 0.34774609,
+      "lead": "opp",
+      "baseline_brier": 1.0
+     },
+     "FT%": {
+      "p": 0.9378,
+      "outcome": 1.0,
+      "brier": 0.003868840000000004,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "3PTM": {
+      "p": 0.0082,
+      "outcome": 0.0,
+      "brier": 6.724000000000001e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "PTS": {
+      "p": 0.0001,
+      "outcome": 0.0,
+      "brier": 1e-08,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.0449,
+      "outcome": 0.0,
+      "brier": 0.0020160100000000004,
+      "lead": "me",
+      "baseline_brier": 1.0
+     },
+     "AST": {
+      "p": 0.004,
+      "outcome": 0.0,
+      "brier": 1.6e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.0869,
+      "outcome": 0.0,
+      "brier": 0.007551610000000001,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "BLK": {
+      "p": 0.7832,
+      "outcome": 1.0,
+      "brier": 0.047002239999999994,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "TO": {
+      "p": 0.9999,
+      "outcome": 1.0,
+      "brier": 9.999999999997797e-09,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    },
+    "2026-12-25": {
+     "FG%": {
+      "p": 0.4103,
+      "outcome": 1.0,
+      "brier": 0.34774609,
+      "lead": "opp",
+      "baseline_brier": 1.0
+     },
+     "FT%": {
+      "p": 0.9378,
+      "outcome": 1.0,
+      "brier": 0.003868840000000004,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "3PTM": {
+      "p": 0.0082,
+      "outcome": 0.0,
+      "brier": 6.724000000000001e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "PTS": {
+      "p": 0.0001,
+      "outcome": 0.0,
+      "brier": 1e-08,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.0449,
+      "outcome": 0.0,
+      "brier": 0.0020160100000000004,
+      "lead": "me",
+      "baseline_brier": 1.0
+     },
+     "AST": {
+      "p": 0.004,
+      "outcome": 0.0,
+      "brier": 1.6e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.0869,
+      "outcome": 0.0,
+      "brier": 0.007551610000000001,
+      "lead": "tie",
+      "baseline_brier": 0.25
+     },
+     "BLK": {
+      "p": 0.7832,
+      "outcome": 1.0,
+      "brier": 0.047002239999999994,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "TO": {
+      "p": 0.9999,
+      "outcome": 1.0,
+      "brier": 9.999999999997797e-09,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    },
+    "2026-12-26": {
+     "FG%": {
+      "p": 0.8555,
+      "outcome": 1.0,
+      "brier": 0.02088024999999999,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "FT%": {
+      "p": 0.9378,
+      "outcome": 1.0,
+      "brier": 0.003868840000000004,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "3PTM": {
+      "p": 0.0004,
+      "outcome": 0.0,
+      "brier": 1.6e-07,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "PTS": {
+      "p": 0.0,
+      "outcome": 0.0,
+      "brier": 0.0,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.2196,
+      "outcome": 0.0,
+      "brier": 0.048224159999999995,
+      "lead": "me",
+      "baseline_brier": 1.0
+     },
+     "AST": {
+      "p": 0.0008,
+      "outcome": 0.0,
+      "brier": 6.4e-07,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.0249,
+      "outcome": 0.0,
+      "brier": 0.0006200099999999999,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "BLK": {
+      "p": 0.9605,
+      "outcome": 1.0,
+      "brier": 0.0015602499999999985,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "TO": {
+      "p": 1.0,
+      "outcome": 1.0,
+      "brier": 0.0,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    },
+    "2026-12-27": {
+     "FG%": {
+      "p": 0.9188,
+      "outcome": 1.0,
+      "brier": 0.006593440000000008,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "FT%": {
+      "p": 0.9876,
+      "outcome": 1.0,
+      "brier": 0.00015375999999999918,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "3PTM": {
+      "p": 0.0,
+      "outcome": 0.0,
+      "brier": 0.0,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "PTS": {
+      "p": 0.0,
+      "outcome": 0.0,
+      "brier": 0.0,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "REB": {
+      "p": 0.0084,
+      "outcome": 0.0,
+      "brier": 7.055999999999999e-05,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "AST": {
+      "p": 0.0002,
+      "outcome": 0.0,
+      "brier": 4e-08,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "ST": {
+      "p": 0.0353,
+      "outcome": 0.0,
+      "brier": 0.0012460899999999998,
+      "lead": "opp",
+      "baseline_brier": 0.0
+     },
+     "BLK": {
+      "p": 0.9719,
+      "outcome": 1.0,
+      "brier": 0.0007896100000000008,
+      "lead": "me",
+      "baseline_brier": 0.0
+     },
+     "TO": {
+      "p": 1.0,
+      "outcome": 1.0,
+      "brier": 0.0,
+      "lead": "me",
+      "baseline_brier": 0.0
+     }
+    }
+   },
+   "by_day": {
+    "2026-12-21": {
+     "n": 9,
+     "brier": 0.08716466333333334,
+     "baseline_brier": 0.25
+    },
+    "2026-12-22": {
+     "n": 9,
+     "brier": 0.07495148666666666,
+     "baseline_brier": 0.3333333333333333
+    },
+    "2026-12-23": {
+     "n": 9,
+     "brier": 0.04078763555555556,
+     "baseline_brier": 0.25
+    },
+    "2026-12-24": {
+     "n": 9,
+     "brier": 0.04536311666666667,
+     "baseline_brier": 0.25
+    },
+    "2026-12-25": {
+     "n": 9,
+     "brier": 0.04536311666666667,
+     "baseline_brier": 0.25
+    },
+    "2026-12-26": {
+     "n": 9,
+     "brier": 0.008350478888888888,
+     "baseline_brier": 0.1111111111111111
+    },
+    "2026-12-27": {
+     "n": 9,
+     "brier": 0.000983722222222223,
+     "baseline_brier": 0.0
+    }
+   },
+   "by_cat": {
+    "FG%": {
+     "n": 7,
+     "brier": 0.14419168714285716,
+     "baseline_brier": 0.32142857142857145,
+     "outcome": 1.0
+    },
+    "FT%": {
+     "n": 7,
+     "brier": 0.02808385857142858,
+     "baseline_brier": 0.32142857142857145,
+     "outcome": 1.0
+    },
+    "3PTM": {
+     "n": 7,
+     "brier": 0.008979692857142856,
+     "baseline_brier": 0.07142857142857142,
+     "outcome": 0.0
+    },
+    "PTS": {
+     "n": 7,
+     "brier": 8.710714285714288e-05,
+     "baseline_brier": 0.03571428571428571,
+     "outcome": 0.0
+    },
+    "REB": {
+     "n": 7,
+     "brier": 0.007476782857142856,
+     "baseline_brier": 0.4642857142857143,
+     "outcome": 0.0
+    },
+    "AST": {
+     "n": 7,
+     "brier": 6.248999999999999e-05,
+     "baseline_brier": 0.03571428571428571,
+     "outcome": 0.0
+    },
+    "ST": {
+     "n": 7,
+     "brier": 0.03427530142857143,
+     "baseline_brier": 0.39285714285714285,
+     "outcome": 0.0
+    },
+    "BLK": {
+     "n": 7,
+     "brier": 0.16621198,
+     "baseline_brier": 0.17857142857142858,
+     "outcome": 1.0
+    },
+    "TO": {
+     "n": 7,
+     "brier": 0.00015652571428571453,
+     "baseline_brier": 0.03571428571428571,
+     "outcome": 1.0
+    }
+   },
+   "reliability": [
+    {
+     "bin": "0.0-0.2",
+     "n": 32,
+     "mean_p": 0.028006249999999993,
+     "hit_rate": 0.0
+    },
+    {
+     "bin": "0.2-0.4",
+     "n": 5,
+     "mean_p": 0.30364,
+     "hit_rate": 0.4
+    },
+    {
+     "bin": "0.4-0.6",
+     "n": 3,
+     "mean_p": 0.4543,
+     "hit_rate": 1.0
+    },
+    {
+     "bin": "0.6-0.8",
+     "n": 6,
+     "mean_p": 0.73985,
+     "hit_rate": 1.0
+    },
+    {
+     "bin": "0.8-1.0",
+     "n": 17,
+     "mean_p": 0.9467764705882352,
+     "hit_rate": 1.0
+    }
+   ],
+   "n_forecasts": 63,
+   "brier": 0.04328060285714285,
+   "baseline_brier": 0.20634920634920634,
+   "days_scored": [
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "days_missing": [],
+   "method": {
+    "outcome": "won 1, tied 0.5, lost 0",
+    "brier": "(p - outcome)^2; 0 perfect, 0.25 a coin flip",
+    "baseline": "the lead to date as a forecast: 1 led, 0 behind, 0.5 level",
+    "skill": "baseline Brier - card Brier",
+    "bins": "five bins of width 0.2 over every morning x category forecast",
+    "note": "the weekly ledger (weekly_preview.py) scores the pre-week prediction and counts a tie as a loss, its 2026-10-15 rule; this record scores the daily card"
+   },
+   "skill": 0.16306860349206348,
+   "inputs": {
+    "week_file": "3e2ed35946bf",
+    "cards": {
+     "week_matchup_2026-12-21.json": "9ac3357e466d",
+     "week_matchup_2026-12-22.json": "fa350d99dfde",
+     "week_matchup_2026-12-23.json": "b691512d38df",
+     "week_matchup_2026-12-24.json": "e8983cec2977",
+     "week_matchup_2026-12-25.json": "6b1c2a02cc15",
+     "week_matchup_2026-12-26.json": "3dd56f832eaf",
+     "week_matchup_2026-12-27.json": "4c1a2ea4ad46"
+    }
+   },
+   "scored_at": "2026-12-28T12:46:16Z"
   }
  }
 }

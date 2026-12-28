@@ -14,6 +14,7 @@ Each finished week graded against the box scores and the final scores (`scripts/
 | 6 | 238 | 12.87 / 12.01 | 7.1% | 3.69 | 0.70 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 |
 | 7 | 255 | 12.94 / 12.01 | 7.8% | 3.34 | 0.75 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 |
 | 8 | 246 | 12.83 / 12.30 | 4.3% | 3.61 | 0.76 | 12.27 / 12.19 | 0.6% | 3.05 | 0.85 | 12.27 / 12.19 | 0.6% | 3.05 | 0.85 |
+| 9 | 236 | 12.88 / 12.31 | 4.7% | 3.60 | 0.75 | 12.18 / 12.25 | -0.6% | 2.91 | 0.85 | 12.18 / 12.25 | -0.6% | 2.91 | 0.85 |
 
 Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2, 3 and 4; switched on PTS, REB and AST on 2026-11-16 (owner: "Switch now"). From week 6 the in-season line carries it.
 
@@ -29,6 +30,7 @@ Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces n
 | 6 | 238 | 1.37 / 1.32 | 4.4% | 0.61 | 0.69 | 1.39 / 1.32 | 5.7% | 0.62 | 0.69 |
 | 7 | 255 | 1.36 / 1.34 | 1.0% | 0.54 | 0.80 | 1.37 / 1.34 | 2.1% | 0.54 | 0.80 |
 | 8 | 246 | 1.37 / 1.40 | -2.6% | 0.56 | 0.81 | 1.38 / 1.40 | -1.9% | 0.56 | 0.81 |
+| 9 | 236 | 1.37 / 1.41 | -2.8% | 0.54 | 0.76 | 1.37 / 1.41 | -2.4% | 0.54 | 0.77 |
 
 Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate replaces nothing until its MAE on threes made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word.
 
@@ -44,6 +46,7 @@ Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate repla
 | 6 | 238 | 12.23 / 11.90 | 2.7% | 3.13 | 0.81 | no snapshot | | |  |
 | 7 | 255 | 12.38 / 11.90 | 4.0% | 2.73 | 0.85 | no snapshot | | |  |
 | 8 | 246 | 12.27 / 12.19 | 0.6% | 3.05 | 0.85 | no snapshot | | |  |
+| 9 | 236 | 12.18 / 12.25 | -0.6% | 2.91 | 0.85 | no snapshot | | |  |
 
 Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replaces nothing until its MAE on points beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word.
 
@@ -83,6 +86,10 @@ Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replac
 | 8 | 0.65 | 0.65 | 79 / 119 | 0.66 |
 | 8 | 0.79 | 0.79 | 1 / 7 | 0.14 |
 | 8 | 0.80 | 0.80 | 740 / 1035 | 0.71 |
+| 9 | 0.00 | 0.00 | 6 / 29 | 0.21 |
+| 9 | 0.65 | 0.65 | 66 / 109 | 0.61 |
+| 9 | 0.79 | 0.79 | 0 / 7 | 0.00 |
+| 9 | 0.80 | 0.80 | 708 / 1001 | 0.71 |
 
 ## Forecasts
 
@@ -96,5 +103,6 @@ Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replac
 | 6 | 0.583 | 6 cats | 0.202 vs 0.329 | 6 | 0.281 | 0.297 |
 | 7 | 0.619 | 8 cats | 0.161 vs 0.264 | 6 | 0.280 | 0.279 |
 | 8 | 0.594 | 2 cats | 0.277 vs 0.452 | 6 | 0.420 | 0.322 |
+| 9 | 0.280 | 4 cats | 0.043 vs 0.206 | 6 | 0.187 | 0.237 |
 
 Switch rule (D-RG-1, pre-committed 2026-10-27): the real-games forecast replaces the flat one only after a lower Brier over at least 4 consecutive graded weeks, on the owner's word. D-RG-1 met over weeks 3-6 (validation report 2026-12-10); switched on the owner's word 2026-12-10 ("Switch now"). Your P(win) is on real games from the first week whose ledger row says method "real games"; the flat forecast is kept beside it as a shadow.

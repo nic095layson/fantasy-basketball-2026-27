@@ -15,13 +15,14 @@ lead to date as a forecast; skill = baseline − card, positive when the card be
 | 6 | Booker T Floppers | 6-3-0 | 7 | 63 | 0.202 | 0.329 | +0.128 |
 | 7 | ROOKS FTW | 8-1-0 | 14 | 126 | 0.161 | 0.264 | +0.102 |
 | 8 | John's Cool Team | 2-7-0 | 7 | 63 | 0.277 | 0.452 | +0.176 |
+| 9 | Cade n em | 4-5-0 | 7 | 63 | 0.043 | 0.206 | +0.163 |
 
 Reliability, all weeks (a calibrated card has hit rate ≈ mean P in every bin):
 
 | stated P | forecasts | mean P | hit rate |
 |---|---|---|---|
-| 0.0-0.2 | 86 | 0.07 | 0.13 |
-| 0.2-0.4 | 46 | 0.30 | 0.48 |
-| 0.4-0.6 | 91 | 0.50 | 0.64 |
-| 0.6-0.8 | 119 | 0.70 | 0.69 |
-| 0.8-1.0 | 189 | 0.94 | 0.90 |
+| 0.0-0.2 | 118 | 0.06 | 0.09 |
+| 0.2-0.4 | 51 | 0.30 | 0.47 |
+| 0.4-0.6 | 94 | 0.50 | 0.65 |
+| 0.6-0.8 | 125 | 0.70 | 0.70 |
+| 0.8-1.0 | 206 | 0.94 | 0.91 |

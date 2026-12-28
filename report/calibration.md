@@ -12,5 +12,5 @@ Each week's prediction is recorded before the week starts and cannot be rewritte
 | 6 | Booker T Floppers (Robby) | 2026-11-22T12:43:27Z | 0.583 | 4.87 | W | 6 | 0.220 | 0.174 |
 | 7 | ROOKS FTW (Noah) | 2026-11-29T12:44:48Z | 0.619 | 5.11 | W | 8 | 0.204 | 0.145 |
 | 8 | John's Cool Team (John) | 2026-12-06T12:42:35Z | 0.594 | 4.96 | L | 2 | 0.256 | 0.353 |
-| 9 | Cade n em (Martin) | 2026-12-20T12:41:56Z | 0.280 | 3.77 | pending | — | — | — |
+| 9 | Cade n em (Martin) | 2026-12-20T12:41:56Z | 0.280 | 3.77 | L | 4 | 0.092 | 0.078 |
 | 10 | Scottie’s Thotties (JCo) | 2026-12-27T12:44:26Z | 0.781 | 5.67 | pending | — | — | — |
