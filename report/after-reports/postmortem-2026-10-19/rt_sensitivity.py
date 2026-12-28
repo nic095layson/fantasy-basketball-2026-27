@@ -73,7 +73,7 @@ VARIANTS={
  # the 2026-12-15 band was 0.80 / 0.70 healthy, 0.65 / 0.53 risk, the 2026-11-16 band 0.88 / 0.78 and 0.75 / 0.56
  "healthy at its 95% low 0.81":{"avail":(0.81,0.77)},
  "healthy at its 95% high 0.88":{"avail":(0.88,0.77)},
- "risk at its 95% low 0.71":{"avail":(0.85,0.71)},
+ "risk at its 95% low 0.70":{"avail":(0.85,0.70)},
  "risk at its 95% high 0.82":{"avail":(0.85,0.82)},
  # the shock variants are the registry's band since the Council of 2026-11-16 (live 0.11): none, the old 0.06, the fit + 2 SE
  "no shared games shock":{"const":{"TEAM_WEEK_SHOCK":0.0}},

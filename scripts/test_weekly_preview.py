@@ -233,7 +233,7 @@ class StructuralBand(unittest.TestCase):
         self.assertAlmostEqual(v["no shared games shock (0.0)"]["p_win"], 0.45)
         self.assertAlmostEqual(v["healthy at its 95% low 0.81"]["p_win"], 0.52)
         self.assertAlmostEqual(v["healthy at its 95% high 0.88"]["p_win"], 0.59)
-        self.assertAlmostEqual(v["risk at its 95% low 0.71"]["p_win"], 0.56)       # the fake reads only the healthy tier
+        self.assertAlmostEqual(v["risk at its 95% low 0.70"]["p_win"], 0.56)       # the fake reads only the healthy tier
         self.assertAlmostEqual(v["shock at the old 0.06"]["p_win"], 0.51)
         self.assertAlmostEqual(v["shock at the fit + 2 SE (0.13)"]["p_win"], 0.58)
         self.assertAlmostEqual(b["lo"], 0.45); self.assertAlmostEqual(b["hi"], 0.59)   # shock 0.0 -> 0.45; healthy 0.88 -> 0.59
