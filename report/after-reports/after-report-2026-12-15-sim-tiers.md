@@ -1,8 +1,9 @@
 # After-report 2026-12-15: simulator availability tiers to the measured 0.75 / 0.59 (D-AV-1, Fix 2)
 
-Updated 2026-12-28 (§3c): the minor-knock tier (mild) merges at 0.64, not the 0.75 of 12-15.
+Updated 2026-12-28 (§3c): the minor-knock tier (mild) merges at 0.64, not the 0.75 of 12-15. No pull that day either:
+kit main a2bea2d5 and season/daily 13e5c72d, records read only.
 
-Pull window: 2026-12-15 → 2026-12-28 (no pull: kit main ae0642f5 then a2bea2d5; season/daily 69de01fe then 13e5c72d, records read only).
+Pull window: 2026-12-15 → 2026-12-15 (no pull: kit main ae0642f5; season/daily 69de01fe records read only).
 
 Runner impact: code-only. The tiers change when the deck PR merges (not before Monday 2026-12-28). Neither prompt changes.
 
