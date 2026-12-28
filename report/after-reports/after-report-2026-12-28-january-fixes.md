@@ -66,10 +66,12 @@ Miss score = the average squared miss of the category chances; lower is better.
 | The return rates alone, same Sundays | 0.2089 | 0.2031 | -0.0057 +/- 0.0032 | 6 of 7 weeks |
 | 3 PM card, 51 afternoons: a started game named in the top eight pickups or the lineup moves (`afternoon_replay.json`) | 13 | 0 | the forecast itself never moves | |
 
-- **The settings against the record:** the title settings alone make Sunday's miss score 0.0015 worse (the difference of the two
-  Sunday rows), about one standard error. Weekly results cannot tell the two sets apart, because both teams move together. The
-  level can: in weeks 1-9 teams produced 1.20 times what the model gave their Sunday rosters on the old settings, and 1.05 times
-  on the new ones (`level.json`, the Monday fit's own measure; 1.00 is a match).
+- **The settings against the record:** the title settings alone make Sunday's miss score 0.0015 worse (+/- 0.0013, the
+  difference of the two Sunday rows; worse in 5 of 7 weeks). The plan said a fix that makes past forecasts worse comes out.
+  This one is inside the noise, so it stays in and the choice is the owner's (§8). Weekly results can hardly tell the two sets
+  apart, because both teams move together. The level can: in weeks 1-9 teams produced 1.20 times what the model gave their
+  Sunday rosters on the old settings, and 1.05 times on the new ones (`level.json`, the Monday fit's own measure; 1.00 is a
+  match).
 - The best pickup named by the morning card differs on 11 of 62 mornings, the best 3 PM add on 5 of 51 afternoons.
 
 ## 4. Title odds and what moves them (EVIDENCE: `redteam-2026-12-28-active-slots/`)
@@ -113,6 +115,7 @@ run-to-run band of 0.8).
 | Full kit suite, deck suites, constants, attacks | the pull request's `gates.json` |
 | 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps; title 16.6% on its two seeds, and the title watch names the settings as the cause |
 | 3 PM run on 12-28's inputs with ESPN's live scoreboard (23:43Z) | PASS: 4 games read, none started; page built, 0 page errors |
+| 3 PM run on merge day itself: the new kit with the deck code still from that morning | PASS: page built, 7 tabs, 0 page errors |
 | Monday runs: week 10 graded by today's code, the merge, week 11 by the new code (stand-in results: weeks 8 and 9 moved on 14 days) | PASS: week 10's row carries no active-spot rows, week 11's carries all 11 weeks, and rows 1-10 are unchanged |
 | Sunday forecast on the new code (week 12) | PASS, method "real games, injury tags, measured returns" |
 
@@ -142,8 +145,8 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 ## 8. Decisions for the owner
 
 1. **Minor knock:** 0.64 as measured (built), or 0.80 by October's rule (title 19.7%, final 34.4%). The data are two players.
-2. **Whether to take the title settings at all.** They match how often active players really play; past weekly forecasts
-   cannot confirm or reject them.
+2. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
+   totals then match what teams produce. Against: on their own they score a hair worse on past Sundays, inside the noise.
 3. **The merge,** Monday 2027-01-04 after that morning's grading: deck #148 first, then this pull request.
 
 ## 9. On merge day

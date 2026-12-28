@@ -22,6 +22,9 @@ owner's odds, and how far each hand-set number can move them.
 The owner stays first of 12 on all three; Cade n em is next at 15.1% on the new settings. The gap between the last two rows
 is Kyrie Irving, the owner's only player in the minor-knock group.
 
+Where the four points come from (`title_ab.json`, `walk`: 8 seeds, sampling error 0.2; title / final): everyone up by the same
+ratio 20.7 / 36.2; then injury risk at its measured share 18.2 / 32.7; then minor knock kept at 0.64, 16.7 / 30.9.
+
 **What else moves the owner's title share** (`sweep.json`, points; each band is one setting moved, the rest held):
 
 | Constant | Size | Shifts |
