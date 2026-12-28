@@ -596,6 +596,44 @@ class BestPickup(unittest.TestCase):
         self.assertTrue(WM.best_pickup(self.tw(d_exp=WM.FA_NOTICE_D_EXP), self.ADDS)["clears"])   # the page's bar, same edge
         self.assertIn("Queta, +0.09)", WM.best_pickup(self.tw(d_exp=0.0996), self.ADDS)["text"])   # never prints as on the bar
 
+    # Owner 2026-12-28 (council 4-1): on a week's last day the pickups left expire that night, so the line also names the
+    # best swap that costs the season nothing, under the bar or not. On 12-27 the line said nothing cleared +0.10 and a
+    # no-cost swap worth +0.049 (Harris for Queen) would have won rebounds 199-198.
+    FREE = dict(add="Free Guy", team="MEM", drop="Bench Man", timing="same day", waiver_date=None, d_exp=0.0493,
+                season_d_ecw=0.0012, status=None, missed=None, games=1)
+
+    def test_on_the_last_day_the_best_swap_that_costs_the_season_nothing_is_named_too(self):
+        tw = dict(self.tw(), last_day=True, no_cost=self.FREE)
+        b = WM.best_pickup(tw, self.ADDS)
+        self.assertTrue(b["last_day"]); self.assertEqual((b["no_cost"]["add"], b["no_cost"]["drop"]), ("Free Guy", "Bench Man"))
+        self.assertEqual(b["text"], "add Kevin Huerter (DET), drop Neemias Queta, today before tip; stream, this week only "
+                                    "(-0.04 categories a week if kept); promises +0.28 categories this week, about +0.14 likely; "
+                                    "last day of the week, pickups left expire tonight: the best swap that costs the season nothing is "
+                                    "add Free Guy (MEM), drop Bench Man, today before tip, +0.05 categories promised, about +0.02 likely "
+                                    "(+0.00 a week if kept); 4 of 4 pickups left")
+        under = WM.best_pickup(dict(self.tw(d_exp=0.09), last_day=True, no_cost=self.FREE), self.ADDS)
+        self.assertFalse(under["clears"])
+        self.assertTrue(under["text"].startswith("nothing at +0.10 categories or more this week (closest: add Kevin Huerter (DET), "
+                                                 "drop Neemias Queta, +0.09); last day of the week, pickups left expire tonight: "
+                                                 "the best swap that costs the season nothing is add Free Guy (MEM), drop Bench Man"))
+
+    def test_on_the_last_day_a_top_swap_that_costs_nothing_is_not_named_twice(self):
+        tw = dict(self.tw(d_exp=0.0493, season_d_ecw=0.0012), last_day=True)
+        tw["no_cost"] = dict(tw["rows"][0])
+        self.assertEqual(WM.best_pickup(tw, self.ADDS)["text"],
+                         "nothing at +0.10 categories or more this week (closest: add Kevin Huerter (DET), drop Neemias Queta, "
+                         "+0.04); last day of the week, pickups left expire tonight, and this swap costs the season nothing "
+                         "(+0.00 a week if kept); 4 of 4 pickups left")
+
+    def test_on_the_last_day_no_free_swap_is_said_and_every_other_day_reads_as_before(self):
+        b = WM.best_pickup(dict(self.tw(), last_day=True, no_cost=None), self.ADDS)
+        self.assertTrue(b["text"].endswith("; last day of the week, pickups left expire tonight: no swap that helps this week "
+                                           "costs the season nothing; 4 of 4 pickups left"))
+        self.assertEqual(WM.best_pickup(dict(self.tw(), last_day=False, no_cost=None), self.ADDS)["text"],
+                         WM.best_pickup(self.tw(), self.ADDS)["text"])
+        spent = WM.best_pickup(dict(self.tw(), last_day=True, no_cost=self.FREE), dict(used=4, limit=4, left=0))
+        self.assertEqual(spent["text"], "no pickups left (4 of 4 used)")
+
     def test_no_pickups_left_offers_none(self):
         b = WM.best_pickup(self.tw(), dict(used=4, limit=4, left=0))
         self.assertEqual(b["text"], "no pickups left (4 of 4 used)")
@@ -729,9 +767,25 @@ class Record(unittest.TestCase):
         self.assertEqual(rec["games"]["me"]["remaining_by_player"], {"Nikola Jokic": 1})   # 10-23 only
         self.assertEqual(rec["return_dates"], dict(file="espn_injuries_2026-10-21.json", players={"Nikola Jokic": "2026-10-23"}))
 
-    def test_no_feed_file_means_no_return_dates_and_the_record_says_so(self):
+    def test_no_feed_file_means_no_return_dates_and_the_record_and_the_printed_line_say_so(self):
+        """Owner 2026-12-28 (council 4-1): on 12-26 a scratch run without the injury feed beside the status file quoted
+        week-9 odds of 43.2% that the same day's records put at 35.0%, and nothing on the page said a file was missing."""
         rec = WM.build("2026-10-21", self.paths)
-        self.assertEqual(rec["return_dates"], dict(file=None, players={}))
+        self.assertEqual((rec["return_dates"]["file"], rec["return_dates"]["players"]), (None, {}))
+        w = rec["return_dates"]["warning"]
+        self.assertIn("espn_injuries_2026-10-21.json is not beside status_2026-10-21.json", w)
+        self.assertIn("keeps today's tag all week", w)
+        self.assertIn(w, self.cli().stdout)
+        dump(dict(date="2026-10-21", rows=[]), os.path.join(self.paths["status"], "espn_injuries_2026-10-21.json"))
+        self.assertNotIn("warning", WM.build("2026-10-21", self.paths)["return_dates"])
+        out = self.cli().stdout
+        self.assertRegex(out, r"(?m)^WEEK MATCHUP: PASS"); self.assertNotIn("WARNING", out)
+
+    def cli(self):
+        return subprocess.run([sys.executable, os.path.join(HERE, "week_matchup.py"), "--date", "2026-10-21", "--out-dir", os.path.join(self.d, "out"),
+                               "--state", self.state, "--schedule", self.sched, "--games", self.paths["games"],
+                               "--actuals", self.paths["actuals"], "--status-dir", self.paths["status"],
+                               "--yahoo-pull", os.path.join(self.d, "no_pull.json")], capture_output=True, text=True, env=dict(os.environ))
 
     def test_a_line_the_kits_file_spells_differently_still_counts_for_its_roster(self):
         # owner 2026-10-22 (the name-mismatch fix): Darius Acuff Jr.'s 10/21 game was missing from the rebuild because
@@ -768,6 +822,19 @@ class Record(unittest.TestCase):
         self.assertEqual(rec["to_date_days"], [])
         self.assertEqual(rec["pickups"]["status"], "no finished low-value player")
         self.assertIn("Derrick White", [x["player"] for x in rec["pickups"]["next_finish"]])
+
+    def test_a_weeks_last_day_scans_every_drop_for_a_swap_that_costs_the_season_nothing(self):
+        # owner 2026-12-28 (council 4-1): the table keeps each add's best drop only, and that drop may cost the season
+        with open(self.paths["games"], "a") as f:
+            f.write("2026-10-25,1,LAL,DEN,\n")
+        tw = WM.build("2026-10-25", self.paths)["pickups"]["this_week"]
+        self.assertTrue(tw["last_day"])
+        r = tw["no_cost"]
+        self.assertGreaterEqual(round(r["season_d_ecw"], 2), 0.0); self.assertGreater(r["d_exp"], 0.005); self.assertEqual(r["games"], 1)
+        better = [x for x in tw["rows"] if x["d_exp"] > r["d_exp"] + 1e-9 and round(x["season_d_ecw"], 2) >= 0]
+        self.assertEqual(better, [])                                          # no table row beats it at no season cost
+        other = WM.build("2026-10-21", self.paths)["pickups"]["this_week"]
+        self.assertFalse(other["last_day"]); self.assertIsNone(other["no_cost"])
 
     def test_a_week_day_with_games_and_no_box_score_file_is_named_missing(self):
         rec = WM.build("2026-10-22", self.paths)
@@ -1179,6 +1246,33 @@ class PairChecks(Record):
         self.assertGreater(c["d_exp"], 0)        # White has no game left this week; Reaves (LAL) plays 10-23
         self.assertEqual(c["games"], 1)
         self.assertEqual(rec["p_5plus"], plain["p_5plus"]); self.assertEqual(rec["cats"], plain["cats"])
+
+    def test_on_a_weeks_last_day_a_pair_is_priced_the_day_it_is_made(self):
+        """Owner 2026-12-28 (council 4-1, "price a pickup from the day it is made"): every swap was priced from
+        tomorrow, so on a week's last day each pair read 0.00 (11-22, 11-29, 12-13 and 12-27), whatever it was worth."""
+        with open(self.paths["games"], "a") as f:
+            f.write("2026-10-25,1,LAL,DEN,\n")
+        rec = WM.build("2026-10-25", dict(self.paths, pairs=[dict(add="Austin Reaves", drop="Derrick White")]))
+        c = rec["pair_checks"][0]
+        self.assertEqual((c["timing"], c["games"]), ("same day", 1))
+        self.assertNotAlmostEqual(c["d_exp"], 0.0, places=4)
+        row = next(r for r in rec["pickups"]["this_week"]["rows"] if r["add"] == "Austin Reaves")
+        self.assertAlmostEqual(c["d_exp"], row["d_exp"], places=9)          # the scan's own price for the same swap
+
+    def test_a_pair_is_priced_by_the_scan_the_same_day_or_from_its_waiver_day(self):
+        me_now, opp_now, roster, lines, sched, fas = ThisWeek._fixture(None)
+        opp_rem = dict(totals=box(), var={k: 0.0 for k in ("3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO", "fg_mk", "ft_mk")})
+        base = WM.win_week_chance(list(WM.cat_chances(me_now, WM.remaining(roster, sched, {}, lines), opp_now, opp_rem).values()))
+        check = lambda fa: WM.pair_checks([dict(add="Rim", drop="Done")], roster, [fa], sched, "t0", {}, lines, me_now, opp_now, opp_rem, base)[0]
+        scan = lambda fa: WM.scan_this_week(me_now, opp_now, opp_rem, roster, ["Done"], [fa], sched, "t0", {}, lines)[0]
+        free = check(dict(fas[0]))                                   # Rim (LAL) plays t0, t1 and t2
+        self.assertEqual((free["timing"], free["games"]), ("same day", 3))
+        self.assertAlmostEqual(free["d_exp"], scan(dict(fas[0]))["d_exp"], places=12)
+        self.assertAlmostEqual(free["d_p_5plus"], free["p_5plus"] - base, places=12)
+        self.assertNotAlmostEqual(free["d_p_5plus"], 0.0, places=6)
+        held = check(dict(fas[0], waiver_date="t2"))                  # on waivers until t2: never priced before it
+        self.assertEqual((held["timing"], held["games"]), ("after waivers", 1))
+        self.assertAlmostEqual(held["d_exp"], scan(dict(fas[0], waiver_date="t2"))["d_exp"], places=12)
 
     def test_a_pair_the_card_cannot_score_says_why(self):
         rec = WM.build("2026-10-21", dict(self.paths, pairs=[dict(add="No Such Player", drop="Derrick White"),

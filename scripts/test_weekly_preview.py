@@ -101,6 +101,12 @@ class InjuryTags(unittest.TestCase):
             dict(player="Z", yahoo_nba_team="PHX", slot="BN", status="O")]))
         self.assertEqual(WP.out_games(st, (10,), ("2026-12-21", "2026-12-27"), self.GAMES, {}), {})
 
+    def test_a_missing_espn_file_is_said_on_the_preview(self):
+        # owner 2026-12-28 (council 4-1, "warn when the return dates are missing"): the page has said so since 12-22; pinned
+        note = lambda f: WP._tag_note(dict(injuries=dict(file=f, out={"A": 0})))
+        self.assertIn("(no ESPN file: out all week)", note(None))
+        self.assertNotIn("no ESPN file", note("espn_injuries_2026-12-27.json"))
+
     def test_the_forecast_names_who_it_took_out_and_the_flat_shadow_is_unchanged(self):
         p = WP.preview(3, n=20)
         self.assertIn("injuries", p); self.assertIn("out", p["injuries"])

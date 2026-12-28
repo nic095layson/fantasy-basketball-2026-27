@@ -722,9 +722,9 @@
    "module": "il_return",
    "name": "ROOM_RULE_ON",
    "value": true,
-   "role": "the IL-return scenarios' roster-room rule: on a return the team's lowest-value active player leaves for the rest of the season (active roster stays its size); off, the returning player joins a larger roster",
+   "role": "the IL-return scenarios' roster-room rule: a return fills an open active spot first and, with none open, the team's lowest-value active player leaves for the rest of the season (no team over the league's active limit); off, the returning player joins a larger roster",
    "status": "uncalibrated",
-   "record": "report/after-reports/il-return-2026-10-31/room_rule_and_blend.json: +13.4 title points with the rule off (on time 29.9 to 43.3); since 2026-11-02 il_return.py measures the band every run (room_band in its record) and the brief quotes it; not an engine constant, so the engine sweep cannot move it",
+   "record": "report/after-reports/il-return-2026-10-31/room_rule_and_blend.json: +13.4 title points with the rule off (on time 29.9 to 43.3); since 2026-11-02 il_return.py measures the band every run (room_band in its record) and the brief quotes it; not an engine constant, so the engine sweep cannot move it. Since 2026-12-28 (council 4-1 on the owner's word) a return takes an open active spot before anyone leaves: on 30 of the 57 mornings from 11-02 to 12-28 the old rule dropped a player from a team that had a spot open",
    "decision": "D-ILR-2: the owner picked the rule on 2026-10-31 (proceed with recommendations, 2a); re-decided when the first long-term IL return is observed"
   },
   {
