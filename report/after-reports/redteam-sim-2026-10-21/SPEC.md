@@ -33,7 +33,8 @@ with the first matching rule winning:
 
 1. the tag starts with `out-` (season-ending, unsigned, retired or overseas): **0.0**, the
    player is excluded. This tier order mirrors the ranking engine's availability rule.
-2. the tag contains `mild`: **0.75** (0.79 until the owner's 2026-12-15 pick "Set to 0.75, = healthy")
+2. the tag contains `mild`: **0.64** (0.79 before; amended to 0.75 on 2026-12-15 by the owner's pick "Set to 0.75,
+   = healthy" and to 0.64 on 2026-12-28 by the council, 4-1, on the owner's word)
 3. the tag ends with `-recovery`: **0.0**
 4. the tag ends with `-risk`, or equals `risk` or `inj-risk`: **0.59**
 5. the tag contains `recovery`: **0.0**

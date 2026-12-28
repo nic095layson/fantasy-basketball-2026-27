@@ -1,13 +1,13 @@
 {
  "verdict": "PASS",
- "engine_commit": "bf1e140",
- "registered": 54,
- "live": 54,
+ "engine_commit": "f261e37",
+ "registered": 62,
+ "live": 62,
  "by_status": {
   "settings": 8,
   "structural": 6,
   "declared_band": 5,
-  "uncalibrated": 25,
+  "uncalibrated": 33,
   "measured": 10
  },
  "uncalibrated": [
@@ -34,8 +34,16 @@
   "season_lines.AUTO_MIN_GAMES",
   "season_lines.AUTO_PRIOR_LO",
   "season_lines.AUTO_PRIOR_HI",
+  "season_lines.AVAIL_GAMES",
+  "season_lines.AVAIL_MIN",
+  "season_lines.AVAIL_DAYS",
   "season_lines.KIT_ROW_GP_QUANTILE",
-  "threes_line.MIN_PRIOR_ATT"
+  "threes_line.MIN_PRIOR_ATT",
+  "status_feed.MIN_ROWS",
+  "status_feed.MIN_ROSTER",
+  "usage_line.HALF_LIFE",
+  "usage_line.PRIOR_GAMES",
+  "usage_line.MIN_PRIOR_MP"
  ],
  "declared_band": [
   "arena.BENCH_WEIGHT",

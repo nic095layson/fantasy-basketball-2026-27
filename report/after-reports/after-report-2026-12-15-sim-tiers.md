@@ -1,6 +1,8 @@
 # After-report 2026-12-15: simulator availability tiers to the measured 0.75 / 0.59 (D-AV-1, Fix 2)
 
-Pull window: 2026-12-15 → 2026-12-15 (no pull: kit main ae0642f5; season/daily 69de01fe records read only).
+Updated 2026-12-28 (§3c): the minor-knock tier (mild) merges at 0.64, not the 0.75 of 12-15.
+
+Pull window: 2026-12-15 → 2026-12-28 (no pull: kit main ae0642f5 then a2bea2d5; season/daily 69de01fe then 13e5c72d, records read only).
 
 Runner impact: code-only. The tiers change when the deck PR merges (not before Monday 2026-12-28). Neither prompt changes.
 
@@ -23,8 +25,17 @@ b10f07f (the tiers) and f664f5b (the references). Kit main ae0642f5. The 12-15 m
 - **Sweep:** 6,000 seasons × 2 seeds on the 12-15 inputs, on the committed engine, plus a control sweep on the old
   tiers with the same inputs.
 
-**Headline (updated 2026-12-16, after the mild pick, §3b):** on the 12-15 inputs the owner's title share is 27.3% on
-the tiers that merge 12-28 (healthy 0.75, mild 0.75, risk 0.59): 27.1 → 28.5 for healthy and risk, then → 27.3 for
+**Headline (updated 2026-12-28, §3c): the owner's title share is 21.4% on the 12-28 inputs, and the chance to reach the
+final is 36.7%, on the tiers that now merge: healthy 0.75, risk 0.59, mild 0.64.** On the live settings (0.80 / 0.65 /
+0.79) the same rosters read 23.3% and 38.8%. Mild at 0.64 replaces the owner's 12-15 pick of 0.75, by the council the
+owner convened on 12-28 (4-1). `TEAM_WEEK_SHOCK` is FRAGILE: +3.1 (no shock) / +1.5 (shock at the old 0.06) / -1.2
+(shock at the fit + 2 SE, 0.13). `weekly_availability` is SENSITIVE: -0.5 (healthy 0.80) / -0.3 (healthy 0.70) / -1.8
+(risk 0.65) / +0.8 (risk 0.53). Mild, outside that sweep, moves the figure by +2.7 (0.75) / -2.5 (0.53), all of it
+through Kyrie Irving. The headline 21.4 ± 0.2 (MC, four seeds at 10,000 seasons) lies within those bands. The headlines
+below are kept as first reported and are superseded.
+
+**Headline of 2026-12-16 (after the mild pick, §3b):** on the 12-15 inputs the owner's title share is 27.3% on
+the tiers as they stood then (healthy 0.75, mild 0.75, risk 0.59): 27.1 → 28.5 for healthy and risk, then → 27.3 for
 mild, which only Kyrie Irving carries. The figures below are the healthy-and-risk step alone, as first reported.
 
 **First headline (healthy and risk only):** on the 12-15 inputs the owner's title share moves from 27.1% to 28.5% on the new tiers (+1.4).
@@ -202,25 +213,87 @@ Mild is not swept: it covers one player, and the band moves healthy and risk onl
 A-6 now flips sign under one variant, so the Durant swap reads as conditional (red-team rule: never a verdict). It is
 a draft-day decision and changes nothing now. A difference of 0.23 sits within a single seed's MC noise.
 
+## 3c. Mild 0.75 → 0.64 (council 4-1, 2026-12-28, on the owner's word)
+
+**Why it changed again.** The 12-15 pick ("Set to 0.75, = healthy") rested on fit_week7: mild 0.771 (SE 0.061, n 48).
+Two weeks later fit_week9 (season/daily, weeks 1-9) measures mild at **0.613 (SE 0.062, n 62)**: Kyrie Irving played 20
+of 30 of his team's games and Damian Lillard 18 of 32, and they are the tier's only two players. fit_week9 leaves the
+other two tiers where they are (healthy 0.745, SE 0.005, n 8,968; risk 0.598, SE 0.015, n 1,050). The 12-28 upkeep report
+gave the owner three choices; the owner answered "Invoke council to deliberate. Proceed with their decisions". The
+council voted 4-1 for 0.64. The dissent (hold 0.75: 62 games of two players are few) flips if the two are still under
+0.68 after 30 more games.
+
+**Method, as stated to the owner before the runs:**
+- 0.64 = October's rule (owner 2026-10-13) on the re-fitted tiers: mild takes 0.15 / 0.22 of the healthy-to-risk gap,
+  0.75 - 0.16 × (0.15 / 0.22). The measured 0.613 is 0.4 SE below it; the old 0.75 is 2.2 SE above the measurement.
+- References are 10k seasons × seeds 2026 / 2027 × draft and season CV, tag `_t7559_m64_s11` (deck f261e37).
+- Known answers: patched to 0.80 / 0.65 / 0.79 the engine must reproduce `_t8065_s11`, and patched to 0.75 / 0.59 / 0.75
+  it must reproduce `_t7559_m75_s11`, seat for seat.
+- Headline: the 12-28 morning's rosters, lines and schedule (season/daily 13e5c72d), 10,000 seasons × seeds 2026-2029.
+  Sweep: the same inputs, 6,000 × 2 (`redteam-2026-12-28-mild64/`). Then all 12 attacks are rerun.
+
+**Results (EVIDENCE: the records named, this session):**
+
+| Check (evidence: the record or run named, this session) | Result |
+|---|---|
+| Known answers, eight reference files | **exact**: teams identical, seat for seat |
+| Deck tests | red first (test_patches 2, test_card 2 of 103), then all pass; test_season_cv re-pinned, and patching mild back to 0.75 reproduces the pin before it |
+| Kit tests | red first (constants registry against the engine; the page's legend), then all pass (counts in gates.json) |
+| Owner title share, 12-28 inputs | **24.1 → 21.4** (0.75 → 0.64), MC SE 0.2; reach the final 39.6 → 36.7 |
+| Same rosters on the live settings (0.80 / 0.65 / 0.79) | 23.3 title, 38.8 final |
+| Mild at 0.53, the mirror of 0.75 around 0.64 | 18.9 title, 33.8 final |
+| Draft-day reference, seat 10 (draft CV, then season CV) | 22.66 / 24.11 → 20.34 / 21.11; 22.54 / 22.85 → 20.20 / 21.44 |
+
+Mild moves the title share by +2.7 / -2.5 points across 0.75 / 0.53. That is a FRAGILE size by the kit's own line (2
+points), carried by one rostered player: Irving. Lillard sits on another team's IL and the headline leaves him out.
+
+**Bands on the 12-28 inputs (`redteam-2026-12-28-mild64/sweep.json`, deck f261e37; MC SE 0.54):**
+
+- `TEAM_WEEK_SHOCK` is FRAGILE: +3.1 (no shock) / +1.5 (shock at the old 0.06) / -1.2 (0.13).
+- `weekly_availability` is SENSITIVE: -0.5 (healthy at the old 0.80) / -0.3 (healthy at the mirror 0.70) / -1.8 (risk
+  at the old 0.65) / +0.8 (risk at the mirror 0.53). Mild is not one of its variants; its band is the table above.
+- The rest are ROBUST. Headline 21.4 ± 0.2 (MC); it sits inside these bands.
+
+**The 12 attacks, rerun on deck f261e37** (old records `*_pre-2026-12-28-mild64.json`; a history row each in
+`scripts/redteam/attacks.json`): `run_attacks --check` gives PASS, 12 CURRENT.
+
+| Attack (evidence: each record, this session) | Before (mild 0.75) | Now (mild 0.64) |
+|---|---|---|
+| A-1 known answers | exact | exact (spec mild 0.64) |
+| A-2 board join | 0 differences | 0 |
+| A-3 card vs simulator | max gap 0.0031 / 0.0035 | 0.0028 / 0.0035, rank 1.0 |
+| A-4 ties per matchup | 0.167 / 0.167 | 0.166 / 0.167 |
+| A-5 harness baseline | within 3 SE | within 3 SE (20.62 / 20.93 vs 20.34 / 21.11) |
+| A-6 Jalen Johnson for Durant | conditional (-0.23 / +0.63 at shock 0.13) | positive in every variant (smallest +0.25) |
+| A-6 Draymond Green for Braun | conditional (no shock) | conditional (shock 0.13: -0.55 / +0.72) |
+| A-7 constants | 62 = 62 | 62 = 62 |
+| A-8 draft sweep | shock FRAGILE, tiers SENSITIVE | shock FRAGILE (+3.1 / +1.8 / -0.8), tiers SENSITIVE, PCT_MIX_INFL SENSITIVE |
+| A-9 spec-built attacker | PASS | PASS, pwins 12 of 12 (spec rule 2 amended; edited by this session, independence not fresh for that line) |
+| A-10 IL-return checks | 4 of 4 PASS | 4 of 4 PASS (headline 17.71 / 16.62) |
+| A-11 drop order | the two pairs that drop Queta best; the rule's pick last | the same two best in every variant; the rule's pick third in 6 of 11 |
+| A-12 page consistency | 0 contradictions | 0 contradictions |
+
+A-6 and A-11 rest on decisions already taken (draft day, 11-12), so their changes alter nothing now.
+
 ## 4. Bounds
 
 - **Out of scope by design:**
-  - a separate mild fit: mild now equals healthy (§3b, the owner's pick) and has no value of its own until its sample
-    grows (n 48 through week 7).
+  - a separate mild fit: mild keeps October's rule (§3c). Its sample is two players (n 62 through week 9), and the
+    council's dissent asks for another look after 30 more of their games.
   - the shock constant itself.
   - the draft-day tools (`hoops.availability`, the board's 1.0 / 0.78), which the simulator does not read.
 - **In scope and unverified:**
-  - the values rest on weeks 1-7. fit_week8 (Monday 12-21) adds a week before the merge on 12-28; this PR does not
-    re-fit to it (NOT-ATTEMPTED: it does not exist yet). If week 8 moves either tier by more than 2 SE, the values
-    here are a week stale. Decision 1 covers it.
+  - healthy and risk rest on weeks 1-7. CHECKED 2026-12-28: fit_week9 leaves both within 1.2 standard errors of the
+    values here (healthy 0.745 ± 0.005 against 0.75; risk 0.598 ± 0.015 against 0.59), so they stand.
   - the deck's `test_gates.py` was cut short twice by my own branch switching; its result on the branch is given in
     the PR body.
 
 ## 5. Decisions for the owner
 
-1. **Merge on 12-28 at 0.75 / 0.59 (Recommended)**, or re-fit to fit_week8 first if it moves a tier by more than 2 SE.
-   The merge goes by your word, the deck PR first and then the kit PR.
-2. **Mild: DECIDED 2026-12-15 ("Set to 0.75, = healthy"), done (§3b).** It merges with the tiers, on 12-28.
+1. **Merge on 12-28 at 0.75 / 0.59 / mild 0.64 (Recommended)**, or hold to Monday 2027-01-04. The merge goes by your
+   word, the deck PR first and then the kit PR.
+2. **Mild: DECIDED 2026-12-28 (council 4-1, "Proceed with their decisions"): 0.64, done (§3c).** It replaces your
+   12-15 pick ("Set to 0.75, = healthy", §3b), which never reached main.
 
 3. **A-9's spec: DECIDED 2026-12-15 ("Amend A-9 spec"), done (§3a).** Still open: the attack runner could also read
    each record's verdict, so a FAIL cannot sit under a PASS line. That is a checker change, not built.
@@ -236,3 +309,9 @@ Records in `report/after-reports/redteam-2026-12-15-mild/` (§3b):
 - `sweep.json` and `sweep.log`: the sweep on deck bf1e140, with its pinned inputs (the same files as §3);
 - `title_mild_075.json`, from `title_ab.py` on the 12-15 records.
 The mild known answer was compared in scratch against the four `_t8065_s11` files (teams identical).
+Records in `report/after-reports/redteam-2026-12-28-mild64/` (§3c), the main session of 2026-12-28, session model A:
+- `sweep.json` and `sweep.log`: the sweep on deck f261e37, with its pinned inputs (season/daily 13e5c72d);
+- `title_mild_ab.json`, from `title_ab.py`: title and reach-the-final share on four seeds for 0.64, 0.75, 0.53 and the
+  live settings.
+The §3c known answers were compared in scratch against the eight reference files (teams identical). fit_week9 is
+`report/fits/fit_week9.json` on season/daily.
