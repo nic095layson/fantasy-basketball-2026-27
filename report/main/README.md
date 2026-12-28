@@ -133,7 +133,7 @@ In flight with David (check each against the records first):
 |---|---|---|
 | The 12-14 decision card: add Alex Caruso, drop Neemias Queta | David gave no answer in the old chat. Each morning makes a new card: read the newest before advising | `report/briefs/decision_card_<date>.md` on `season/daily` |
 | Tobias Harris | The session's 12-13 advice (Harris for Collin Gillespie) was logged on David's pick of 12-14, "Write Harris row only": row `S-2026-12-13-01`, commit `a02fa676`. The 12-14 title-watch record lists Harris as added by another team | `data/decisions/session.jsonl` on `season/daily` |
-| Haliburton and Kawhi Leonard | the 12-23 task checks whether both are off IL and have played | `tasks/gate-recheck-2026-12-23.txt` |
+| Haliburton and Kawhi Leonard | the 12-23 task checks whether both are off IL and have played. CLOSED 2026-12-23 by David ("Close this check"): both were on IL; not to be reopened | `tasks/gate-recheck-2026-12-23.txt`; OPEN.md, picks table |
 | Benching | David may bench any player who has a game; only the roster size is fixed (David, 12-13) | `report/corrections-log.md`, row 2026-12-13 |
 
 ## 6. Records the old session made that you may need

@@ -31,6 +31,8 @@ struck through, so the history reads.
 - *(session reading)* $500 / 6 = about $83 a month.
 - OPEN: whether an unspent month's remainder carries into the next. Asked 2026-11-11, not yet answered. Do not assume
   either way.
+- A bid on a player he wants: told that $30 was fair for Derik Queen, with $35 as the ceiling, "Raising to $30"
+  (2026-12-23). He got Queen for $30.
 
 ## 3. Weekly adds
 
@@ -47,6 +49,9 @@ struck through, so the history reads.
   stat totals and averages over the last week, 2 weeks, to see if they are trending up. Andrew Wiggins, for example, I
   see is slowly trending up and I am keeping an eye on him." (2026-11-17) *(session reading)* He reads Yahoo's Last
   Week / Last Two Weeks splits; the kit's minutes line is the same idea in one number.
+- Upside pickups: on Derik Queen, Kingston Flemings and Tre Jones, "while their season stats may not look good thus
+  far, they are high potential players. Any that fit my build if they start to trend up or opportunity presents
+  itself?" (2026-12-23) *(session reading)* He wants the trigger to watch for, not only today's value.
 
 - Lesson, in his words: "I really messed up with dropping Braun. Cautious tale for moving forward. I personally
   think Queta is a solid center, but the Kit and even Yahoo say otherwise (ranked ~180 player)" (2026-11-23).
@@ -59,6 +64,8 @@ struck through, so the history reads.
   drop, read the player's category line and the team-level scan, not the rank alone.
 - Daily lineups, his goal: "I want to secure as many category wins today- who should I start or intentionally bench
   to statistically secure wins" (2026-12-13).
+- A start/sit answer runs on this week's categories: "Why did you not model using the categories I need this week?
+  That should be the default analysis" (2026-12-23, to the Runner session, which had answered from season values).
 - Benching rule: "you can bench as many players as you want. Roster limits stand (total number of players), but you
   can choose to bench all players that have games if you wish" (2026-12-13). *(session reading)* The BN count caps
   bench slots, not who may sit: an active slot can be left without a player who has a game (corrections-log row
@@ -78,6 +85,9 @@ struck through, so the history reads.
 - Derrick White: "I am not opposed to trading White, as I already have Kyrie and Jerome." (2026-11-12)
 - Keldon Johnson, a long-term target: "Also I want Johnson for long term season... so I'm thinking about dropping
   Champagnie." (2026-11-14)
+- Kawhi Leonard: "Would you advise dropping Kawhi? From my experience, he just stays hurt and really is a liability
+  rather than a benefit." (2026-12-27, to the Runner session) *(session reading)* He made no move that day; Kawhi stays
+  on IL.
 
 ## 5. How this league prices players (owner's read)
 
@@ -103,6 +113,9 @@ Other managers, as told to the owner:
 - "Was that the right call to make? You're not just agreeing with me?" (2026-12-18, after taking Harris for PJ on the
   session's card; owner card 2026-12-21 "Add the quote"). *(session reading)* When he proposes a move, it is priced
   against every standing option, the session's own earlier pick included, before the session agrees.
+- "I hope you are not an echo chamber- want this to be validated and data computation based. Queta has been on fire as
+  of late." (2026-12-23) *(session reading)* He wants his own read tested, not agreed with. On Queta the two still
+  differ: he rates Queta a solid center, the kit ranks him low.
 
 ## 7. Upkeep (owner's card, 2026-11-12: "Weekly review + playbook")
 
@@ -131,6 +144,15 @@ the week are proposed as additions to this file in that report and enter it thro
 - *(session framing, adopted by the owner 2026-11-18)* This season is the measuring season: its graded weeks turn
   hand-set constants into measured ones, which feed the season-end calibration (scheduled 2027-03-22) and the 2027-28
   Draft Deck; every feature held back keeps that record clean.
+- "Freeze new features" (2026-12-21). *(session reading)* For the rest of the season only fixes for wrong advice, the
+  scheduled runs and decisions already pending go ahead. When he or a session raises a new feature, the session reminds
+  him of the freeze first and parks the idea for the offseason; only he can lift it. His one exception so far: a playoff
+  pickup planner and title odds on the real NBA schedule, built from Monday 2027-01-11 (card picks of 2026-12-22).
+- Habits the council adopted on his word (2026-12-21, "Have council convene on the fine tuning and habits you proposed -
+  if any are worth implementing now, proceed"): lead with expected categories of 9, not the chance to win the week,
+  until the playoffs; label each pickup "stream" (this week) or "keep" (the season); batch records-only changes into one
+  pull request a week unless he asks sooner; do not cite the start/sit card as advice; never report the 28-day
+  scorecard as categories won.
 
 ## 10. The whole picture, not only the arithmetic
 
