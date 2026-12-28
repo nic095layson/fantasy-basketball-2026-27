@@ -1,5 +1,5 @@
 {
- "ran_at_utc": "2026-12-28T20:56:15Z",
+ "ran_at_utc": "2026-12-28T21:02:03Z",
  "inputs": {},
  "gates": [
   {
@@ -12,7 +12,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass')]",
+    "rerun alone: [('scripts.test_season_deck.MatchupBoard', 'pass')]",
     "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
    ]
   },
@@ -22,11 +22,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d507030c merges into origin/season/daily (42b31a27) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 430b66e4 merges into origin/season/daily (42b31a27) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d507030c merges into origin/season/daily (42b31a27) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 430b66e4 merges into origin/season/daily (42b31a27) with no conflict"
    ]
   },
   {
@@ -84,5 +84,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "d507030c11830de5ac09cf838e122d9ae56105a7"
+ "base_commit": "430b66e43f51994457057c4cd2e481c065c1dc61"
 }
