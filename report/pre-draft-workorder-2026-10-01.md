@@ -109,7 +109,7 @@ Two repositories, two planes, one set of news:
    `judgment_open_items.py --check-report <report>` all passing, the deck
    rebuilt and republished to the standing url (or the report says exactly
    why not). Commit as `git -c user.name="nic095layson" -c
-   user.email="davidnlayson@gmail.com"` with the attribution lines the
+   user.email="<the owner's GitHub email>"` with the attribution lines the
    harness gives you; open PRs as drafts, then mark ready and merge with
    method `merge` and the full head SHA; fast-forward the working branch to
    `main` afterward.
