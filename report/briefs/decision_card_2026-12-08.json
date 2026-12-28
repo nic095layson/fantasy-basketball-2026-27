@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-08",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 18.53,
+  "on_time": 19.76
+ },
+ "pairs": [
+  {
+   "add": "Julian Champagnie",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 19.77,
+    "d_title": 1.24
+   },
+   "on_time": {
+    "title": 20.465,
+    "d_title": 0.7049999999999983
+   },
+   "week": {
+    "d_exp": 0.11348109957060387,
+    "p_5plus": 0.8406032688222669,
+    "d_p_5plus": 0.02603474713855458
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Julian Champagnie",
+    "Neemias Queta"
+   ]
+  ],
+  "on_time": [
+   [
+    "Julian Champagnie",
+    "Neemias Queta"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Julian Champagnie",
+  "drop": "Neemias Queta",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 1.1900000000000013
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 1.4299999999999997
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 0.8000000000000043
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.9749999999999979
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.8000000000000043,
+  "high": 1.4299999999999997
+ },
+ "notes": [],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-08.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-08"
+ }
+}

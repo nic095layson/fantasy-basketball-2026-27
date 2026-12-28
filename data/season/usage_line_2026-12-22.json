@@ -1,0 +1,3312 @@
+{
+ "date": "2026-12-22",
+ "through": null,
+ "players": 340,
+ "scaled": 312,
+ "unscaled": [
+  "AJ Dybantsa",
+  "Aday Mara",
+  "Allen Graves",
+  "Ben Simmons",
+  "Bradley Beal",
+  "Brayden Burries",
+  "Caleb Wilson",
+  "Cameron Boozer",
+  "Charles Bassey",
+  "Damian Lillard",
+  "Darius Acuff Jr.",
+  "Darryn Peterson",
+  "Dereck Lively II",
+  "Fred VanVleet",
+  "Hannes Steinbach",
+  "Johni Broome",
+  "Keaton Wagler",
+  "Kingston Flemings",
+  "Kyrie Irving",
+  "Malcolm Brogdon",
+  "Mikel Brown Jr.",
+  "Mo Bamba",
+  "Scotty Pippen Jr.",
+  "Trevon Brazile",
+  "Tyrese Haliburton",
+  "Walker Kessler",
+  "Yaxel Lendeborg",
+  "Zach Collins"
+ ],
+ "method": {
+  "half_life": 5.0,
+  "prior_games": 3.0,
+  "stats_prior": 11.7,
+  "min_prior_mp": 250,
+  "rule": "pts = live pts x forecast usage / implicit usage; every other column is the live line's"
+ },
+ "detail": {
+  "Nikola Jokic": {
+   "live": 24.3,
+   "candidate": 23.96,
+   "ratio": 0.986,
+   "prior_usg": 30.4,
+   "recent_usg": 27.3,
+   "n_eff": 7.54,
+   "season_usg": 27.8,
+   "games": 27
+  },
+  "Victor Wembanyama": {
+   "live": 31.0,
+   "candidate": 31.02,
+   "ratio": 1.0007,
+   "prior_usg": 32.4,
+   "recent_usg": 37.1,
+   "n_eff": 7.59,
+   "season_usg": 37.1,
+   "games": 29
+  },
+  "Shai Gilgeous-Alexander": {
+   "live": 31.5,
+   "candidate": 30.9,
+   "ratio": 0.9808,
+   "prior_usg": 33.4,
+   "recent_usg": 35.3,
+   "n_eff": 7.54,
+   "season_usg": 36.4,
+   "games": 27
+  },
+  "Luka Doncic": {
+   "live": 35.3,
+   "candidate": 35.91,
+   "ratio": 1.0172,
+   "prior_usg": 38.1,
+   "recent_usg": 41.8,
+   "n_eff": 7.45,
+   "season_usg": 41.0,
+   "games": 24
+  },
+  "Giannis Antetokounmpo": {
+   "live": 28.2,
+   "candidate": 27.73,
+   "ratio": 0.9834,
+   "prior_usg": 37.0,
+   "recent_usg": 31.7,
+   "n_eff": 7.54,
+   "season_usg": 32.4,
+   "games": 27
+  },
+  "Anthony Davis": {
+   "live": 24.1,
+   "candidate": 23.48,
+   "ratio": 0.9743,
+   "prior_usg": 27.5,
+   "recent_usg": 27.7,
+   "n_eff": 7.48,
+   "season_usg": 28.7,
+   "games": 25
+  },
+  "Cade Cunningham": {
+   "live": 24.7,
+   "candidate": 24.51,
+   "ratio": 0.9922,
+   "prior_usg": 30.5,
+   "recent_usg": 30.1,
+   "n_eff": 6.76,
+   "season_usg": 30.4,
+   "games": 15
+  },
+  "Anthony Edwards": {
+   "live": 29.8,
+   "candidate": 31.41,
+   "ratio": 1.0542,
+   "prior_usg": 31.5,
+   "recent_usg": 38.1,
+   "n_eff": 3.29,
+   "season_usg": 37.9,
+   "games": 4
+  },
+  "Kevin Durant": {
+   "live": 22.4,
+   "candidate": 22.52,
+   "ratio": 1.0055,
+   "prior_usg": 27.1,
+   "recent_usg": 24.8,
+   "n_eff": 7.59,
+   "season_usg": 24.6,
+   "games": 29
+  },
+  "Jalen Williams": {
+   "live": 18.8,
+   "candidate": 17.61,
+   "ratio": 0.9369,
+   "prior_usg": 26.2,
+   "recent_usg": 20.5,
+   "n_eff": 2.63,
+   "season_usg": 20.9,
+   "games": 3
+  },
+  "Chet Holmgren": {
+   "live": 15.9,
+   "candidate": 14.96,
+   "ratio": 0.9411,
+   "prior_usg": 21.9,
+   "recent_usg": 17.3,
+   "n_eff": 2.63,
+   "season_usg": 17.3,
+   "games": 3
+  },
+  "Evan Mobley": {
+   "live": 17.5,
+   "candidate": 17.5,
+   "ratio": 1.0,
+   "prior_usg": 22.6,
+   "recent_usg": 20.2,
+   "n_eff": 7.17,
+   "season_usg": 19.8,
+   "games": 19
+  },
+  "Donovan Mitchell": {
+   "live": 26.1,
+   "candidate": 26.04,
+   "ratio": 0.9975,
+   "prior_usg": 32.2,
+   "recent_usg": 30.1,
+   "n_eff": 7.59,
+   "season_usg": 30.2,
+   "games": 29
+  },
+  "Devin Booker": {
+   "live": 26.8,
+   "candidate": 29.15,
+   "ratio": 1.0876,
+   "prior_usg": 32.2,
+   "recent_usg": 34.9,
+   "n_eff": 7.59,
+   "season_usg": 31.0,
+   "games": 29
+  },
+  "Tyrese Maxey": {
+   "live": 24.1,
+   "candidate": 24.04,
+   "ratio": 0.9973,
+   "prior_usg": 29.4,
+   "recent_usg": 27.5,
+   "n_eff": 7.57,
+   "season_usg": 27.6,
+   "games": 28
+  },
+  "Karl-Anthony Towns": {
+   "live": 21.5,
+   "candidate": 20.51,
+   "ratio": 0.9541,
+   "prior_usg": 25.9,
+   "recent_usg": 23.9,
+   "n_eff": 7.54,
+   "season_usg": 25.6,
+   "games": 27
+  },
+  "Domantas Sabonis": {
+   "live": 14.5,
+   "candidate": 15.23,
+   "ratio": 1.0504,
+   "prior_usg": 23.0,
+   "recent_usg": 20.6,
+   "n_eff": 7.54,
+   "season_usg": 19.0,
+   "games": 27
+  },
+  "Alperen Sengun": {
+   "live": 21.6,
+   "candidate": 21.35,
+   "ratio": 0.9884,
+   "prior_usg": 26.6,
+   "recent_usg": 26.2,
+   "n_eff": 7.51,
+   "season_usg": 26.6,
+   "games": 26
+  },
+  "Jalen Brunson": {
+   "live": 26.2,
+   "candidate": 25.82,
+   "ratio": 0.9856,
+   "prior_usg": 30.4,
+   "recent_usg": 31.8,
+   "n_eff": 7.57,
+   "season_usg": 32.4,
+   "games": 28
+  },
+  "Trae Young": {
+   "live": 18.6,
+   "candidate": 18.71,
+   "ratio": 1.0062,
+   "prior_usg": 28.1,
+   "recent_usg": 23.2,
+   "n_eff": 7.59,
+   "season_usg": 23.0,
+   "games": 29
+  },
+  "Ja Morant": {
+   "live": 19.6,
+   "candidate": 19.17,
+   "ratio": 0.9782,
+   "prior_usg": 32.5,
+   "recent_usg": 26.6,
+   "n_eff": 6.62,
+   "season_usg": 26.2,
+   "games": 14
+  },
+  "Jaren Jackson Jr.": {
+   "live": 16.1,
+   "candidate": 16.64,
+   "ratio": 1.0334,
+   "prior_usg": 26.2,
+   "recent_usg": 29.2,
+   "n_eff": 5.18,
+   "season_usg": 28.6,
+   "games": 8
+  },
+  "Stephen Curry": {
+   "live": 27.8,
+   "candidate": 27.15,
+   "ratio": 0.9766,
+   "prior_usg": 32.5,
+   "recent_usg": 31.5,
+   "n_eff": 6.88,
+   "season_usg": 32.6,
+   "games": 16
+  },
+  "Bam Adebayo": {
+   "live": 20.3,
+   "candidate": 21.16,
+   "ratio": 1.0423,
+   "prior_usg": 25.0,
+   "recent_usg": 23.7,
+   "n_eff": 7.59,
+   "season_usg": 22.3,
+   "games": 29
+  },
+  "Cooper Flagg": {
+   "live": 26.3,
+   "candidate": 27.62,
+   "ratio": 1.0502,
+   "prior_usg": 26.9,
+   "recent_usg": 33.1,
+   "n_eff": 7.51,
+   "season_usg": 31.1,
+   "games": 26
+  },
+  "Scottie Barnes": {
+   "live": 24.8,
+   "candidate": 25.74,
+   "ratio": 1.0378,
+   "prior_usg": 23.4,
+   "recent_usg": 34.2,
+   "n_eff": 7.24,
+   "season_usg": 33.7,
+   "games": 20
+  },
+  "Franz Wagner": {
+   "live": 23.3,
+   "candidate": 24.15,
+   "ratio": 1.0363,
+   "prior_usg": 27.0,
+   "recent_usg": 33.0,
+   "n_eff": 7.41,
+   "season_usg": 31.8,
+   "games": 23
+  },
+  "Paolo Banchero": {
+   "live": 23.3,
+   "candidate": 22.65,
+   "ratio": 0.972,
+   "prior_usg": 27.6,
+   "recent_usg": 24.4,
+   "n_eff": 1.87,
+   "season_usg": 24.3,
+   "games": 2
+  },
+  "Jalen Johnson": {
+   "live": 19.6,
+   "candidate": 19.77,
+   "ratio": 1.0085,
+   "prior_usg": 27.0,
+   "recent_usg": 26.7,
+   "n_eff": 7.3,
+   "season_usg": 26.3,
+   "games": 21
+  },
+  "Amen Thompson": {
+   "live": 16.7,
+   "candidate": 16.37,
+   "ratio": 0.9801,
+   "prior_usg": 20.0,
+   "recent_usg": 19.1,
+   "n_eff": 7.57,
+   "season_usg": 19.7,
+   "games": 28
+  },
+  "LeBron James": {
+   "live": 18.8,
+   "candidate": 18.64,
+   "ratio": 0.9914,
+   "prior_usg": 27.2,
+   "recent_usg": 23.2,
+   "n_eff": 7.41,
+   "season_usg": 23.2,
+   "games": 23
+  },
+  "Jaylen Brown": {
+   "live": 20.7,
+   "candidate": 20.84,
+   "ratio": 1.007,
+   "prior_usg": 36.2,
+   "recent_usg": 28.7,
+   "n_eff": 7.09,
+   "season_usg": 27.1,
+   "games": 18
+  },
+  "Ivica Zubac": {
+   "live": 13.3,
+   "candidate": 13.29,
+   "ratio": 0.9996,
+   "prior_usg": 19.2,
+   "recent_usg": 18.8,
+   "n_eff": 7.45,
+   "season_usg": 18.8,
+   "games": 24
+  },
+  "De'Aaron Fox": {
+   "live": 14.5,
+   "candidate": 14.57,
+   "ratio": 1.0046,
+   "prior_usg": 24.9,
+   "recent_usg": 19.8,
+   "n_eff": 7.41,
+   "season_usg": 19.2,
+   "games": 23
+  },
+  "Jamal Murray": {
+   "live": 24.3,
+   "candidate": 24.87,
+   "ratio": 1.0235,
+   "prior_usg": 27.9,
+   "recent_usg": 28.2,
+   "n_eff": 7.51,
+   "season_usg": 27.2,
+   "games": 26
+  },
+  "James Harden": {
+   "live": 19.6,
+   "candidate": 19.5,
+   "ratio": 0.9948,
+   "prior_usg": 28.6,
+   "recent_usg": 23.5,
+   "n_eff": 7.57,
+   "season_usg": 23.6,
+   "games": 28
+  },
+  "Zion Williamson": {
+   "live": 22.9,
+   "candidate": 22.88,
+   "ratio": 0.9992,
+   "prior_usg": 25.7,
+   "recent_usg": 24.7,
+   "n_eff": 7.57,
+   "season_usg": 24.7,
+   "games": 28
+  },
+  "Kawhi Leonard": {
+   "live": 22.8,
+   "candidate": 22.78,
+   "ratio": 0.999,
+   "prior_usg": 33.5,
+   "recent_usg": 33.4,
+   "n_eff": 1.87,
+   "season_usg": 33.4,
+   "games": 2
+  },
+  "Tyler Herro": {
+   "live": 21.3,
+   "candidate": 21.49,
+   "ratio": 1.0091,
+   "prior_usg": 24.7,
+   "recent_usg": 28.1,
+   "n_eff": 7.51,
+   "season_usg": 27.8,
+   "games": 26
+  },
+  "Desmond Bane": {
+   "live": 19.0,
+   "candidate": 18.9,
+   "ratio": 0.995,
+   "prior_usg": 23.3,
+   "recent_usg": 22.3,
+   "n_eff": 7.54,
+   "season_usg": 22.5,
+   "games": 27
+  },
+  "Derrick White": {
+   "live": 15.1,
+   "candidate": 15.33,
+   "ratio": 1.0154,
+   "prior_usg": 22.0,
+   "recent_usg": 20.6,
+   "n_eff": 7.57,
+   "season_usg": 20.1,
+   "games": 28
+  },
+  "Jimmy Butler": {
+   "live": 17.6,
+   "candidate": 17.6,
+   "ratio": 1.0,
+   "prior_usg": 23.3,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "LaMelo Ball": {
+   "live": 21.3,
+   "candidate": 21.93,
+   "ratio": 1.0295,
+   "prior_usg": 32.0,
+   "recent_usg": 31.2,
+   "n_eff": 7.41,
+   "season_usg": 29.7,
+   "games": 23
+  },
+  "Darius Garland": {
+   "live": 19.5,
+   "candidate": 19.27,
+   "ratio": 0.9881,
+   "prior_usg": 27.4,
+   "recent_usg": 27.3,
+   "n_eff": 7.54,
+   "season_usg": 27.8,
+   "games": 27
+  },
+  "Josh Giddey": {
+   "live": 12.7,
+   "candidate": 12.67,
+   "ratio": 0.9979,
+   "prior_usg": 24.4,
+   "recent_usg": 20.2,
+   "n_eff": 7.54,
+   "season_usg": 20.1,
+   "games": 27
+  },
+  "Dyson Daniels": {
+   "live": 10.2,
+   "candidate": 9.88,
+   "ratio": 0.9685,
+   "prior_usg": 16.0,
+   "recent_usg": 12.8,
+   "n_eff": 7.57,
+   "season_usg": 13.4,
+   "games": 28
+  },
+  "Devin Vassell": {
+   "live": 13.0,
+   "candidate": 13.19,
+   "ratio": 1.0143,
+   "prior_usg": 18.0,
+   "recent_usg": 16.5,
+   "n_eff": 7.59,
+   "season_usg": 16.1,
+   "games": 29
+  },
+  "Jalen Duren": {
+   "live": 15.3,
+   "candidate": 15.68,
+   "ratio": 1.0248,
+   "prior_usg": 23.6,
+   "recent_usg": 25.7,
+   "n_eff": 2.63,
+   "season_usg": 25.5,
+   "games": 3
+  },
+  "Rudy Gobert": {
+   "live": 9.9,
+   "candidate": 10.14,
+   "ratio": 1.0243,
+   "prior_usg": 12.9,
+   "recent_usg": 14.1,
+   "n_eff": 7.57,
+   "season_usg": 13.7,
+   "games": 28
+  },
+  "Jarrett Allen": {
+   "live": 13.6,
+   "candidate": 13.07,
+   "ratio": 0.9611,
+   "prior_usg": 19.9,
+   "recent_usg": 15.4,
+   "n_eff": 7.54,
+   "season_usg": 16.3,
+   "games": 27
+  },
+  "Myles Turner": {
+   "live": 9.4,
+   "candidate": 9.3,
+   "ratio": 0.9895,
+   "prior_usg": 18.6,
+   "recent_usg": 15.7,
+   "n_eff": 7.17,
+   "season_usg": 15.6,
+   "games": 19
+  },
+  "Deandre Ayton": {
+   "live": 5.7,
+   "candidate": 5.65,
+   "ratio": 0.9909,
+   "prior_usg": 16.7,
+   "recent_usg": 11.9,
+   "n_eff": 7.41,
+   "season_usg": 11.8,
+   "games": 23
+  },
+  "Mark Williams": {
+   "live": 11.2,
+   "candidate": 11.2,
+   "ratio": 1.0,
+   "prior_usg": 17.4,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Kristaps Porzingis": {
+   "live": 17.2,
+   "candidate": 17.2,
+   "ratio": 1.0,
+   "prior_usg": 27.3,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Joel Embiid": {
+   "live": 21.7,
+   "candidate": 22.02,
+   "ratio": 1.0147,
+   "prior_usg": 33.5,
+   "recent_usg": 30.6,
+   "n_eff": 7.3,
+   "season_usg": 29.6,
+   "games": 21
+  },
+  "Nikola Vucevic": {
+   "live": 8.1,
+   "candidate": 8.08,
+   "ratio": 0.9971,
+   "prior_usg": 21.4,
+   "recent_usg": 16.5,
+   "n_eff": 7.48,
+   "season_usg": 16.4,
+   "games": 25
+  },
+  "Jakob Poeltl": {
+   "live": 11.2,
+   "candidate": 12.46,
+   "ratio": 1.1121,
+   "prior_usg": 15.3,
+   "recent_usg": 19.2,
+   "n_eff": 7.48,
+   "season_usg": 16.7,
+   "games": 25
+  },
+  "Onyeka Okongwu": {
+   "live": 14.8,
+   "candidate": 15.88,
+   "ratio": 1.0731,
+   "prior_usg": 19.5,
+   "recent_usg": 20.6,
+   "n_eff": 7.57,
+   "season_usg": 18.6,
+   "games": 28
+  },
+  "Kel'el Ware": {
+   "live": 13.3,
+   "candidate": 13.23,
+   "ratio": 0.9947,
+   "prior_usg": 18.0,
+   "recent_usg": 20.9,
+   "n_eff": 7.62,
+   "season_usg": 21.1,
+   "games": 31
+  },
+  "Zach Edey": {
+   "live": 10.1,
+   "candidate": 10.0,
+   "ratio": 0.9904,
+   "prior_usg": 20.2,
+   "recent_usg": 16.4,
+   "n_eff": 7.48,
+   "season_usg": 16.4,
+   "games": 25
+  },
+  "Donovan Clingan": {
+   "live": 11.4,
+   "candidate": 10.86,
+   "ratio": 0.9529,
+   "prior_usg": 16.9,
+   "recent_usg": 14.5,
+   "n_eff": 7.59,
+   "season_usg": 15.6,
+   "games": 29
+  },
+  "Jusuf Nurkic": {
+   "live": 8.5,
+   "candidate": 8.21,
+   "ratio": 0.9663,
+   "prior_usg": 19.3,
+   "recent_usg": 17.3,
+   "n_eff": 6.04,
+   "season_usg": 17.8,
+   "games": 11
+  },
+  "Isaiah Hartenstein": {
+   "live": 9.0,
+   "candidate": 8.51,
+   "ratio": 0.9458,
+   "prior_usg": 16.1,
+   "recent_usg": 13.1,
+   "n_eff": 7.51,
+   "season_usg": 14.2,
+   "games": 26
+  },
+  "Daniel Gafford": {
+   "live": 10.7,
+   "candidate": 11.21,
+   "ratio": 1.048,
+   "prior_usg": 15.8,
+   "recent_usg": 16.5,
+   "n_eff": 7.54,
+   "season_usg": 15.4,
+   "games": 27
+  },
+  "Neemias Queta": {
+   "live": 10.3,
+   "candidate": 10.59,
+   "ratio": 1.0284,
+   "prior_usg": 14.7,
+   "recent_usg": 19.2,
+   "n_eff": 7.54,
+   "season_usg": 18.6,
+   "games": 27
+  },
+  "Mitchell Robinson": {
+   "live": 6.2,
+   "candidate": 5.99,
+   "ratio": 0.9656,
+   "prior_usg": 10.7,
+   "recent_usg": 10.8,
+   "n_eff": 7.41,
+   "season_usg": 11.4,
+   "games": 23
+  },
+  "Nic Claxton": {
+   "live": 9.9,
+   "candidate": 9.57,
+   "ratio": 0.9664,
+   "prior_usg": 17.7,
+   "recent_usg": 14.2,
+   "n_eff": 7.17,
+   "season_usg": 14.5,
+   "games": 19
+  },
+  "Alex Sarr": {
+   "live": 12.0,
+   "candidate": 12.25,
+   "ratio": 1.0212,
+   "prior_usg": 25.7,
+   "recent_usg": 17.3,
+   "n_eff": 7.57,
+   "season_usg": 16.6,
+   "games": 28
+  },
+  "Khaman Maluach": {
+   "live": 8.4,
+   "candidate": 7.89,
+   "ratio": 0.939,
+   "prior_usg": 14.8,
+   "recent_usg": 14.0,
+   "n_eff": 7.59,
+   "season_usg": 15.2,
+   "games": 29
+  },
+  "Yves Missi": {
+   "live": 6.1,
+   "candidate": 6.47,
+   "ratio": 1.0601,
+   "prior_usg": 12.6,
+   "recent_usg": 14.6,
+   "n_eff": 7.17,
+   "season_usg": 13.6,
+   "games": 19
+  },
+  "Steven Adams": {
+   "live": 5.0,
+   "candidate": 4.99,
+   "ratio": 0.998,
+   "prior_usg": 12.1,
+   "recent_usg": 12.8,
+   "n_eff": 6.04,
+   "season_usg": 13.2,
+   "games": 11
+  },
+  "Clint Capela": {
+   "live": 3.1,
+   "candidate": 3.08,
+   "ratio": 0.995,
+   "prior_usg": 13.7,
+   "recent_usg": 10.9,
+   "n_eff": 6.45,
+   "season_usg": 10.2,
+   "games": 13
+  },
+  "Wendell Carter Jr.": {
+   "live": 11.3,
+   "candidate": 11.46,
+   "ratio": 1.0142,
+   "prior_usg": 15.6,
+   "recent_usg": 15.4,
+   "n_eff": 7.54,
+   "season_usg": 15.1,
+   "games": 27
+  },
+  "Goga Bitadze": {
+   "live": 7.1,
+   "candidate": 6.9,
+   "ratio": 0.9713,
+   "prior_usg": 13.5,
+   "recent_usg": 11.7,
+   "n_eff": 7.48,
+   "season_usg": 12.2,
+   "games": 25
+  },
+  "Day'Ron Sharpe": {
+   "live": 10.1,
+   "candidate": 9.43,
+   "ratio": 0.9336,
+   "prior_usg": 19.9,
+   "recent_usg": 13.7,
+   "n_eff": 7.57,
+   "season_usg": 15.2,
+   "games": 28
+  },
+  "Jayson Tatum": {
+   "live": 27.7,
+   "candidate": 28.39,
+   "ratio": 1.025,
+   "prior_usg": 30.0,
+   "recent_usg": 34.8,
+   "n_eff": 7.54,
+   "season_usg": 33.8,
+   "games": 27
+  },
+  "Dejounte Murray": {
+   "live": 14.0,
+   "candidate": 14.1,
+   "ratio": 1.0071,
+   "prior_usg": 26.6,
+   "recent_usg": 23.0,
+   "n_eff": 6.88,
+   "season_usg": 22.0,
+   "games": 16
+  },
+  "Paul George": {
+   "live": 18.4,
+   "candidate": 18.2,
+   "ratio": 0.9894,
+   "prior_usg": 23.3,
+   "recent_usg": 26.4,
+   "n_eff": 7.45,
+   "season_usg": 27.0,
+   "games": 24
+  },
+  "Brandon Ingram": {
+   "live": 17.9,
+   "candidate": 17.15,
+   "ratio": 0.958,
+   "prior_usg": 26.9,
+   "recent_usg": 25.8,
+   "n_eff": 6.26,
+   "season_usg": 27.7,
+   "games": 12
+  },
+  "Zach LaVine": {
+   "live": 18.8,
+   "candidate": 17.76,
+   "ratio": 0.9445,
+   "prior_usg": 23.7,
+   "recent_usg": 21.5,
+   "n_eff": 7.3,
+   "season_usg": 23.2,
+   "games": 21
+  },
+  "DeMar DeRozan": {
+   "live": 11.4,
+   "candidate": 11.58,
+   "ratio": 1.0155,
+   "prior_usg": 22.8,
+   "recent_usg": 22.2,
+   "n_eff": 7.48,
+   "season_usg": 21.6,
+   "games": 25
+  },
+  "Jalen Green": {
+   "live": 16.5,
+   "candidate": 16.65,
+   "ratio": 1.0089,
+   "prior_usg": 31.9,
+   "recent_usg": 24.7,
+   "n_eff": 7.57,
+   "season_usg": 24.3,
+   "games": 28
+  },
+  "Norman Powell": {
+   "live": 22.0,
+   "candidate": 23.25,
+   "ratio": 1.0569,
+   "prior_usg": 27.2,
+   "recent_usg": 30.7,
+   "n_eff": 7.17,
+   "season_usg": 28.7,
+   "games": 19
+  },
+  "Cam Thomas": {
+   "live": 10.9,
+   "candidate": 10.35,
+   "ratio": 0.9498,
+   "prior_usg": 30.3,
+   "recent_usg": 23.2,
+   "n_eff": 5.51,
+   "season_usg": 22.8,
+   "games": 9
+  },
+  "Coby White": {
+   "live": 20.5,
+   "candidate": 20.19,
+   "ratio": 0.9848,
+   "prior_usg": 28.8,
+   "recent_usg": 31.2,
+   "n_eff": 7.24,
+   "season_usg": 32.2,
+   "games": 20
+  },
+  "Austin Reaves": {
+   "live": 25.3,
+   "candidate": 26.53,
+   "ratio": 1.0486,
+   "prior_usg": 26.7,
+   "recent_usg": 29.9,
+   "n_eff": 7.41,
+   "season_usg": 28.1,
+   "games": 23
+  },
+  "Jordan Poole": {
+   "live": 10.8,
+   "candidate": 11.57,
+   "ratio": 1.0711,
+   "prior_usg": 25.1,
+   "recent_usg": 24.2,
+   "n_eff": 7.48,
+   "season_usg": 21.8,
+   "games": 25
+  },
+  "CJ McCollum": {
+   "live": 16.4,
+   "candidate": 16.31,
+   "ratio": 0.9947,
+   "prior_usg": 25.7,
+   "recent_usg": 23.4,
+   "n_eff": 6.62,
+   "season_usg": 23.0,
+   "games": 14
+  },
+  "Anfernee Simons": {
+   "live": 10.2,
+   "candidate": 10.39,
+   "ratio": 1.0188,
+   "prior_usg": 23.6,
+   "recent_usg": 19.0,
+   "n_eff": 7.59,
+   "season_usg": 18.4,
+   "games": 29
+  },
+  "Malik Monk": {
+   "live": 9.2,
+   "candidate": 9.02,
+   "ratio": 0.9808,
+   "prior_usg": 24.0,
+   "recent_usg": 23.4,
+   "n_eff": 7.45,
+   "season_usg": 24.0,
+   "games": 24
+  },
+  "Immanuel Quickley": {
+   "live": 17.1,
+   "candidate": 17.3,
+   "ratio": 1.0119,
+   "prior_usg": 21.1,
+   "recent_usg": 23.1,
+   "n_eff": 7.48,
+   "season_usg": 22.8,
+   "games": 25
+  },
+  "Jalen Suggs": {
+   "live": 13.6,
+   "candidate": 15.62,
+   "ratio": 1.1484,
+   "prior_usg": 22.9,
+   "recent_usg": 29.0,
+   "n_eff": 7.24,
+   "season_usg": 24.2,
+   "games": 20
+  },
+  "Stephon Castle": {
+   "live": 18.3,
+   "candidate": 19.05,
+   "ratio": 1.0409,
+   "prior_usg": 24.9,
+   "recent_usg": 27.0,
+   "n_eff": 7.62,
+   "season_usg": 25.6,
+   "games": 31
+  },
+  "Scoot Henderson": {
+   "live": 12.9,
+   "candidate": 12.79,
+   "ratio": 0.9912,
+   "prior_usg": 25.0,
+   "recent_usg": 22.1,
+   "n_eff": 7.59,
+   "season_usg": 22.4,
+   "games": 29
+  },
+  "Reed Sheppard": {
+   "live": 9.8,
+   "candidate": 9.41,
+   "ratio": 0.9604,
+   "prior_usg": 21.7,
+   "recent_usg": 18.9,
+   "n_eff": 7.51,
+   "season_usg": 20.0,
+   "games": 26
+  },
+  "Andrew Nembhard": {
+   "live": 13.6,
+   "candidate": 13.04,
+   "ratio": 0.959,
+   "prior_usg": 23.6,
+   "recent_usg": 19.1,
+   "n_eff": 7.48,
+   "season_usg": 20.2,
+   "games": 25
+  },
+  "Kevin Porter Jr.": {
+   "live": 11.7,
+   "candidate": 12.29,
+   "ratio": 1.05,
+   "prior_usg": 24.3,
+   "recent_usg": 28.0,
+   "n_eff": 5.51,
+   "season_usg": 26.9,
+   "games": 9
+  },
+  "Ryan Rollins": {
+   "live": 14.1,
+   "candidate": 14.65,
+   "ratio": 1.0387,
+   "prior_usg": 24.2,
+   "recent_usg": 25.0,
+   "n_eff": 7.59,
+   "season_usg": 23.7,
+   "games": 29
+  },
+  "Dylan Harper": {
+   "live": 17.7,
+   "candidate": 19.32,
+   "ratio": 1.0916,
+   "prior_usg": 21.8,
+   "recent_usg": 28.3,
+   "n_eff": 7.48,
+   "season_usg": 25.3,
+   "games": 25
+  },
+  "VJ Edgecombe": {
+   "live": 14.1,
+   "candidate": 14.22,
+   "ratio": 1.0087,
+   "prior_usg": 20.1,
+   "recent_usg": 17.9,
+   "n_eff": 7.57,
+   "season_usg": 17.7,
+   "games": 28
+  },
+  "Keyonte George": {
+   "live": 20.5,
+   "candidate": 19.83,
+   "ratio": 0.9675,
+   "prior_usg": 27.9,
+   "recent_usg": 25.3,
+   "n_eff": 7.59,
+   "season_usg": 26.5,
+   "games": 29
+  },
+  "Isaiah Collier": {
+   "live": 7.3,
+   "candidate": 6.4,
+   "ratio": 0.8768,
+   "prior_usg": 20.4,
+   "recent_usg": 16.5,
+   "n_eff": 7.24,
+   "season_usg": 20.0,
+   "games": 20
+  },
+  "Jaden Ivey": {
+   "live": 8.4,
+   "candidate": 8.4,
+   "ratio": 1.0,
+   "prior_usg": 19.7,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Cason Wallace": {
+   "live": 7.3,
+   "candidate": 8.04,
+   "ratio": 1.1019,
+   "prior_usg": 14.5,
+   "recent_usg": 20.2,
+   "n_eff": 2.63,
+   "season_usg": 19.8,
+   "games": 3
+  },
+  "Bub Carrington": {
+   "live": 5.3,
+   "candidate": 5.49,
+   "ratio": 1.0363,
+   "prior_usg": 18.0,
+   "recent_usg": 13.8,
+   "n_eff": 7.41,
+   "season_usg": 12.7,
+   "games": 23
+  },
+  "Jeremiah Fears": {
+   "live": 15.1,
+   "candidate": 14.25,
+   "ratio": 0.9439,
+   "prior_usg": 25.5,
+   "recent_usg": 22.5,
+   "n_eff": 7.62,
+   "season_usg": 24.5,
+   "games": 31
+  },
+  "Egor Demin": {
+   "live": 11.8,
+   "candidate": 12.74,
+   "ratio": 1.0801,
+   "prior_usg": 18.8,
+   "recent_usg": 27.2,
+   "n_eff": 7.36,
+   "season_usg": 25.1,
+   "games": 22
+  },
+  "Tre Johnson": {
+   "live": 8.6,
+   "candidate": 8.71,
+   "ratio": 1.0126,
+   "prior_usg": 22.5,
+   "recent_usg": 21.4,
+   "n_eff": 7.51,
+   "season_usg": 21.0,
+   "games": 26
+  },
+  "Kon Knueppel": {
+   "live": 15.3,
+   "candidate": 16.34,
+   "ratio": 1.0682,
+   "prior_usg": 22.3,
+   "recent_usg": 31.5,
+   "n_eff": 1.0,
+   "season_usg": 31.5,
+   "games": 1
+  },
+  "Brandin Podziemski": {
+   "live": 16.1,
+   "candidate": 16.1,
+   "ratio": 1.0002,
+   "prior_usg": 20.1,
+   "recent_usg": 19.9,
+   "n_eff": 7.51,
+   "season_usg": 19.9,
+   "games": 26
+  },
+  "Moses Moody": {
+   "live": 9.9,
+   "candidate": 9.9,
+   "ratio": 1.0,
+   "prior_usg": 18.3,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "De'Anthony Melton": {
+   "live": 10.9,
+   "candidate": 11.01,
+   "ratio": 1.0102,
+   "prior_usg": 25.4,
+   "recent_usg": 20.5,
+   "n_eff": 7.45,
+   "season_usg": 19.9,
+   "games": 24
+  },
+  "Keon Ellis": {
+   "live": 4.9,
+   "candidate": 5.47,
+   "ratio": 1.1169,
+   "prior_usg": 13.0,
+   "recent_usg": 14.2,
+   "n_eff": 7.57,
+   "season_usg": 12.1,
+   "games": 28
+  },
+  "Gradey Dick": {
+   "live": 6.2,
+   "candidate": 6.09,
+   "ratio": 0.982,
+   "prior_usg": 18.7,
+   "recent_usg": 17.2,
+   "n_eff": 7.3,
+   "season_usg": 17.5,
+   "games": 21
+  },
+  "Buddy Hield": {
+   "live": 9.4,
+   "candidate": 9.38,
+   "ratio": 0.9983,
+   "prior_usg": 20.3,
+   "recent_usg": 19.5,
+   "n_eff": 7.54,
+   "season_usg": 19.5,
+   "games": 27
+  },
+  "Gary Trent Jr.": {
+   "live": 8.2,
+   "candidate": 8.9,
+   "ratio": 1.085,
+   "prior_usg": 17.2,
+   "recent_usg": 22.9,
+   "n_eff": 6.62,
+   "season_usg": 21.4,
+   "games": 14
+  },
+  "Jordan Hawkins": {
+   "live": 6.0,
+   "candidate": 6.02,
+   "ratio": 1.0026,
+   "prior_usg": 18.2,
+   "recent_usg": 19.8,
+   "n_eff": 6.99,
+   "season_usg": 20.0,
+   "games": 17
+  },
+  "Collin Sexton": {
+   "live": 11.3,
+   "candidate": 11.37,
+   "ratio": 1.006,
+   "prior_usg": 25.9,
+   "recent_usg": 26.5,
+   "n_eff": 7.57,
+   "season_usg": 26.3,
+   "games": 28
+  },
+  "Dennis Schroder": {
+   "live": 7.8,
+   "candidate": 7.43,
+   "ratio": 0.9523,
+   "prior_usg": 21.0,
+   "recent_usg": 18.0,
+   "n_eff": 6.99,
+   "season_usg": 19.1,
+   "games": 17
+  },
+  "Russell Westbrook": {
+   "live": 15.3,
+   "candidate": 15.3,
+   "ratio": 1.0,
+   "prior_usg": 25.9,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Lonzo Ball": {
+   "live": 4.9,
+   "candidate": 4.9,
+   "ratio": 1.0,
+   "prior_usg": 13.7,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Jose Alvarado": {
+   "live": 5.3,
+   "candidate": 4.94,
+   "ratio": 0.9325,
+   "prior_usg": 16.8,
+   "recent_usg": 14.9,
+   "n_eff": 7.3,
+   "season_usg": 16.4,
+   "games": 21
+  },
+  "Payton Pritchard": {
+   "live": 14.9,
+   "candidate": 15.27,
+   "ratio": 1.0247,
+   "prior_usg": 21.4,
+   "recent_usg": 22.2,
+   "n_eff": 7.54,
+   "season_usg": 21.5,
+   "games": 27
+  },
+  "Anthony Black": {
+   "live": 12.8,
+   "candidate": 11.66,
+   "ratio": 0.9111,
+   "prior_usg": 22.2,
+   "recent_usg": 17.9,
+   "n_eff": 7.45,
+   "season_usg": 20.4,
+   "games": 24
+  },
+  "Nickeil Alexander-Walker": {
+   "live": 20.6,
+   "candidate": 21.4,
+   "ratio": 1.0386,
+   "prior_usg": 23.9,
+   "recent_usg": 28.4,
+   "n_eff": 7.57,
+   "season_usg": 27.1,
+   "games": 28
+  },
+  "Mikal Bridges": {
+   "live": 13.4,
+   "candidate": 14.53,
+   "ratio": 1.0842,
+   "prior_usg": 17.3,
+   "recent_usg": 19.6,
+   "n_eff": 7.59,
+   "season_usg": 17.6,
+   "games": 29
+  },
+  "OG Anunoby": {
+   "live": 16.3,
+   "candidate": 16.37,
+   "ratio": 1.0044,
+   "prior_usg": 19.7,
+   "recent_usg": 21.1,
+   "n_eff": 7.41,
+   "season_usg": 21.0,
+   "games": 23
+  },
+  "Trey Murphy III": {
+   "live": 18.4,
+   "candidate": 18.5,
+   "ratio": 1.0054,
+   "prior_usg": 22.7,
+   "recent_usg": 20.1,
+   "n_eff": 7.24,
+   "season_usg": 19.7,
+   "games": 20
+  },
+  "Herbert Jones": {
+   "live": 6.1,
+   "candidate": 5.99,
+   "ratio": 0.9823,
+   "prior_usg": 15.2,
+   "recent_usg": 13.9,
+   "n_eff": 7.59,
+   "season_usg": 14.3,
+   "games": 29
+  },
+  "Michael Porter Jr.": {
+   "live": 20.1,
+   "candidate": 19.97,
+   "ratio": 0.9935,
+   "prior_usg": 30.5,
+   "recent_usg": 23.8,
+   "n_eff": 7.57,
+   "season_usg": 24.0,
+   "games": 28
+  },
+  "Cameron Johnson": {
+   "live": 12.1,
+   "candidate": 11.93,
+   "ratio": 0.9858,
+   "prior_usg": 15.1,
+   "recent_usg": 17.9,
+   "n_eff": 7.45,
+   "season_usg": 18.5,
+   "games": 24
+  },
+  "Andrew Wiggins": {
+   "live": 9.7,
+   "candidate": 9.84,
+   "ratio": 1.0148,
+   "prior_usg": 19.7,
+   "recent_usg": 15.4,
+   "n_eff": 7.54,
+   "season_usg": 14.9,
+   "games": 27
+  },
+  "Jaden McDaniels": {
+   "live": 16.9,
+   "candidate": 16.52,
+   "ratio": 0.9773,
+   "prior_usg": 18.5,
+   "recent_usg": 19.7,
+   "n_eff": 7.59,
+   "season_usg": 20.3,
+   "games": 29
+  },
+  "Bilal Coulibaly": {
+   "live": 7.0,
+   "candidate": 6.73,
+   "ratio": 0.9608,
+   "prior_usg": 19.9,
+   "recent_usg": 11.5,
+   "n_eff": 7.57,
+   "season_usg": 12.2,
+   "games": 28
+  },
+  "Matas Buzelis": {
+   "live": 16.1,
+   "candidate": 16.06,
+   "ratio": 0.9977,
+   "prior_usg": 22.8,
+   "recent_usg": 22.4,
+   "n_eff": 7.59,
+   "season_usg": 22.5,
+   "games": 29
+  },
+  "Jaylen Wells": {
+   "live": 9.5,
+   "candidate": 9.85,
+   "ratio": 1.0372,
+   "prior_usg": 19.3,
+   "recent_usg": 16.0,
+   "n_eff": 7.62,
+   "season_usg": 15.2,
+   "games": 31
+  },
+  "Zaccharie Risacher": {
+   "live": 9.6,
+   "candidate": 9.31,
+   "ratio": 0.9696,
+   "prior_usg": 17.6,
+   "recent_usg": 15.5,
+   "n_eff": 7.54,
+   "season_usg": 16.2,
+   "games": 27
+  },
+  "Ace Bailey": {
+   "live": 14.5,
+   "candidate": 14.1,
+   "ratio": 0.9722,
+   "prior_usg": 21.4,
+   "recent_usg": 19.2,
+   "n_eff": 7.6,
+   "season_usg": 20.0,
+   "games": 30
+  },
+  "Cedric Coward": {
+   "live": 17.5,
+   "candidate": 20.07,
+   "ratio": 1.1469,
+   "prior_usg": 21.5,
+   "recent_usg": 29.8,
+   "n_eff": 7.6,
+   "season_usg": 24.9,
+   "games": 30
+  },
+  "Nique Clifford": {
+   "live": 5.4,
+   "candidate": 4.99,
+   "ratio": 0.9243,
+   "prior_usg": 17.0,
+   "recent_usg": 12.2,
+   "n_eff": 7.48,
+   "season_usg": 13.6,
+   "games": 25
+  },
+  "Kyshawn George": {
+   "live": 16.2,
+   "candidate": 15.9,
+   "ratio": 0.9816,
+   "prior_usg": 22.8,
+   "recent_usg": 22.2,
+   "n_eff": 7.59,
+   "season_usg": 22.8,
+   "games": 29
+  },
+  "Brandon Miller": {
+   "live": 19.7,
+   "candidate": 18.62,
+   "ratio": 0.9449,
+   "prior_usg": 28.1,
+   "recent_usg": 28.2,
+   "n_eff": 7.51,
+   "season_usg": 30.5,
+   "games": 26
+  },
+  "Miles Bridges": {
+   "live": 16.6,
+   "candidate": 16.91,
+   "ratio": 1.0189,
+   "prior_usg": 22.3,
+   "recent_usg": 20.6,
+   "n_eff": 7.59,
+   "season_usg": 20.1,
+   "games": 29
+  },
+  "RJ Barrett": {
+   "live": 20.0,
+   "candidate": 19.99,
+   "ratio": 0.9993,
+   "prior_usg": 25.8,
+   "recent_usg": 26.2,
+   "n_eff": 7.17,
+   "season_usg": 26.3,
+   "games": 19
+  },
+  "Deni Avdija": {
+   "live": 23.1,
+   "candidate": 23.18,
+   "ratio": 1.0037,
+   "prior_usg": 29.3,
+   "recent_usg": 30.0,
+   "n_eff": 7.54,
+   "season_usg": 29.8,
+   "games": 27
+  },
+  "Shaedon Sharpe": {
+   "live": 20.8,
+   "candidate": 20.8,
+   "ratio": 1.0,
+   "prior_usg": 30.5,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Toumani Camara": {
+   "live": 13.7,
+   "candidate": 14.18,
+   "ratio": 1.0354,
+   "prior_usg": 16.3,
+   "recent_usg": 17.5,
+   "n_eff": 7.59,
+   "season_usg": 16.7,
+   "games": 29
+  },
+  "Dorian Finney-Smith": {
+   "live": 2.4,
+   "candidate": 2.54,
+   "ratio": 1.0596,
+   "prior_usg": 10.7,
+   "recent_usg": 13.3,
+   "n_eff": 5.18,
+   "season_usg": 13.1,
+   "games": 8
+  },
+  "Kelly Oubre Jr.": {
+   "live": 13.4,
+   "candidate": 13.43,
+   "ratio": 1.0026,
+   "prior_usg": 18.2,
+   "recent_usg": 19.2,
+   "n_eff": 7.54,
+   "season_usg": 19.1,
+   "games": 27
+  },
+  "Aaron Nesmith": {
+   "live": 13.7,
+   "candidate": 13.93,
+   "ratio": 1.0169,
+   "prior_usg": 19.8,
+   "recent_usg": 20.1,
+   "n_eff": 7.51,
+   "season_usg": 19.6,
+   "games": 26
+  },
+  "Bennedict Mathurin": {
+   "live": 8.1,
+   "candidate": 7.46,
+   "ratio": 0.9212,
+   "prior_usg": 25.2,
+   "recent_usg": 17.6,
+   "n_eff": 6.45,
+   "season_usg": 18.6,
+   "games": 13
+  },
+  "Pascal Siakam": {
+   "live": 22.1,
+   "candidate": 21.36,
+   "ratio": 0.9664,
+   "prior_usg": 30.1,
+   "recent_usg": 26.2,
+   "n_eff": 7.57,
+   "season_usg": 27.5,
+   "games": 28
+  },
+  "Obi Toppin": {
+   "live": 11.0,
+   "candidate": 10.78,
+   "ratio": 0.9802,
+   "prior_usg": 24.8,
+   "recent_usg": 20.7,
+   "n_eff": 7.51,
+   "season_usg": 21.2,
+   "games": 26
+  },
+  "Julius Randle": {
+   "live": 21.7,
+   "candidate": 21.69,
+   "ratio": 0.9994,
+   "prior_usg": 26.5,
+   "recent_usg": 28.5,
+   "n_eff": 7.59,
+   "season_usg": 28.5,
+   "games": 29
+  },
+  "Jonathan Kuminga": {
+   "live": 14.5,
+   "candidate": 14.93,
+   "ratio": 1.0296,
+   "prior_usg": 23.4,
+   "recent_usg": 20.5,
+   "n_eff": 7.59,
+   "season_usg": 19.6,
+   "games": 29
+  },
+  "Draymond Green": {
+   "live": 5.7,
+   "candidate": 5.91,
+   "ratio": 1.0362,
+   "prior_usg": 16.1,
+   "recent_usg": 12.6,
+   "n_eff": 7.3,
+   "season_usg": 11.5,
+   "games": 21
+  },
+  "Jabari Smith Jr.": {
+   "live": 14.0,
+   "candidate": 14.34,
+   "ratio": 1.0243,
+   "prior_usg": 18.2,
+   "recent_usg": 18.8,
+   "n_eff": 7.59,
+   "season_usg": 18.2,
+   "games": 29
+  },
+  "Tari Eason": {
+   "live": 10.7,
+   "candidate": 10.42,
+   "ratio": 0.9737,
+   "prior_usg": 18.7,
+   "recent_usg": 17.9,
+   "n_eff": 7.59,
+   "season_usg": 18.6,
+   "games": 29
+  },
+  "Dillon Brooks": {
+   "live": 17.0,
+   "candidate": 18.18,
+   "ratio": 1.0693,
+   "prior_usg": 28.6,
+   "recent_usg": 27.1,
+   "n_eff": 7.54,
+   "season_usg": 24.5,
+   "games": 27
+  },
+  "Quentin Grimes": {
+   "live": 13.4,
+   "candidate": 13.65,
+   "ratio": 1.0184,
+   "prior_usg": 19.0,
+   "recent_usg": 17.8,
+   "n_eff": 7.54,
+   "season_usg": 17.3,
+   "games": 27
+  },
+  "Kyle Kuzma": {
+   "live": 12.7,
+   "candidate": 13.03,
+   "ratio": 1.0258,
+   "prior_usg": 21.8,
+   "recent_usg": 21.3,
+   "n_eff": 7.48,
+   "season_usg": 20.4,
+   "games": 25
+  },
+  "Bobby Portis": {
+   "live": 8.6,
+   "candidate": 8.57,
+   "ratio": 0.9962,
+   "prior_usg": 23.1,
+   "recent_usg": 18.7,
+   "n_eff": 7.59,
+   "season_usg": 18.8,
+   "games": 29
+  },
+  "Aaron Gordon": {
+   "live": 11.4,
+   "candidate": 10.96,
+   "ratio": 0.9617,
+   "prior_usg": 21.9,
+   "recent_usg": 16.0,
+   "n_eff": 7.45,
+   "season_usg": 16.7,
+   "games": 24
+  },
+  "Peyton Watson": {
+   "live": 11.6,
+   "candidate": 11.72,
+   "ratio": 1.0101,
+   "prior_usg": 20.6,
+   "recent_usg": 20.5,
+   "n_eff": 7.48,
+   "season_usg": 20.2,
+   "games": 25
+  },
+  "Christian Braun": {
+   "live": 12.0,
+   "candidate": 11.44,
+   "ratio": 0.9533,
+   "prior_usg": 14.8,
+   "recent_usg": 14.5,
+   "n_eff": 7.51,
+   "season_usg": 15.5,
+   "games": 26
+  },
+  "Julian Strawther": {
+   "live": 8.5,
+   "candidate": 8.89,
+   "ratio": 1.0456,
+   "prior_usg": 19.4,
+   "recent_usg": 24.4,
+   "n_eff": 6.04,
+   "season_usg": 24.2,
+   "games": 11
+  },
+  "Keegan Murray": {
+   "live": 11.7,
+   "candidate": 11.47,
+   "ratio": 0.98,
+   "prior_usg": 18.7,
+   "recent_usg": 17.0,
+   "n_eff": 6.99,
+   "season_usg": 17.3,
+   "games": 17
+  },
+  "PJ Washington": {
+   "live": 13.6,
+   "candidate": 13.31,
+   "ratio": 0.9785,
+   "prior_usg": 20.1,
+   "recent_usg": 18.5,
+   "n_eff": 7.36,
+   "season_usg": 19.0,
+   "games": 22
+  },
+  "Naji Marshall": {
+   "live": 10.8,
+   "candidate": 10.75,
+   "ratio": 0.9953,
+   "prior_usg": 20.5,
+   "recent_usg": 20.6,
+   "n_eff": 7.45,
+   "season_usg": 20.7,
+   "games": 24
+  },
+  "Klay Thompson": {
+   "live": 13.8,
+   "candidate": 12.97,
+   "ratio": 0.9401,
+   "prior_usg": 22.7,
+   "recent_usg": 19.6,
+   "n_eff": 7.57,
+   "season_usg": 21.4,
+   "games": 28
+  },
+  "Tim Hardaway Jr.": {
+   "live": 7.1,
+   "candidate": 7.42,
+   "ratio": 1.0451,
+   "prior_usg": 18.5,
+   "recent_usg": 20.0,
+   "n_eff": 6.76,
+   "season_usg": 18.8,
+   "games": 15
+  },
+  "Jaden Hardy": {
+   "live": 6.0,
+   "candidate": 5.89,
+   "ratio": 0.9825,
+   "prior_usg": 24.4,
+   "recent_usg": 25.3,
+   "n_eff": 5.18,
+   "season_usg": 26.9,
+   "games": 8
+  },
+  "Rui Hachimura": {
+   "live": 13.7,
+   "candidate": 13.37,
+   "ratio": 0.9757,
+   "prior_usg": 15.2,
+   "recent_usg": 19.5,
+   "n_eff": 7.45,
+   "season_usg": 20.4,
+   "games": 24
+  },
+  "Jarred Vanderbilt": {
+   "live": 2.6,
+   "candidate": 2.26,
+   "ratio": 0.8679,
+   "prior_usg": 12.4,
+   "recent_usg": 5.5,
+   "n_eff": 7.3,
+   "season_usg": 6.5,
+   "games": 21
+  },
+  "Santi Aldama": {
+   "live": 9.5,
+   "candidate": 8.94,
+   "ratio": 0.9409,
+   "prior_usg": 20.2,
+   "recent_usg": 16.7,
+   "n_eff": 7.09,
+   "season_usg": 17.9,
+   "games": 18
+  },
+  "GG Jackson": {
+   "live": 8.0,
+   "candidate": 7.69,
+   "ratio": 0.9607,
+   "prior_usg": 23.5,
+   "recent_usg": 20.7,
+   "n_eff": 6.26,
+   "season_usg": 21.5,
+   "games": 12
+  },
+  "Isaiah Stewart": {
+   "live": 10.4,
+   "candidate": 10.49,
+   "ratio": 1.0087,
+   "prior_usg": 16.6,
+   "recent_usg": 21.4,
+   "n_eff": 7.48,
+   "season_usg": 21.4,
+   "games": 25
+  },
+  "Ausar Thompson": {
+   "live": 11.4,
+   "candidate": 11.74,
+   "ratio": 1.0302,
+   "prior_usg": 16.9,
+   "recent_usg": 18.8,
+   "n_eff": 7.54,
+   "season_usg": 18.1,
+   "games": 27
+  },
+  "Ron Holland": {
+   "live": 7.1,
+   "candidate": 7.15,
+   "ratio": 1.0073,
+   "prior_usg": 18.9,
+   "recent_usg": 18.9,
+   "n_eff": 7.48,
+   "season_usg": 18.7,
+   "games": 25
+  },
+  "Tobias Harris": {
+   "live": 11.9,
+   "candidate": 12.37,
+   "ratio": 1.0399,
+   "prior_usg": 18.8,
+   "recent_usg": 21.8,
+   "n_eff": 3.29,
+   "season_usg": 22.0,
+   "games": 4
+  },
+  "Duncan Robinson": {
+   "live": 14.3,
+   "candidate": 13.73,
+   "ratio": 0.9599,
+   "prior_usg": 15.8,
+   "recent_usg": 18.3,
+   "n_eff": 7.3,
+   "season_usg": 19.7,
+   "games": 21
+  },
+  "Caris LeVert": {
+   "live": 5.0,
+   "candidate": 4.53,
+   "ratio": 0.9059,
+   "prior_usg": 18.4,
+   "recent_usg": 11.5,
+   "n_eff": 6.04,
+   "season_usg": 11.8,
+   "games": 11
+  },
+  "De'Andre Hunter": {
+   "live": 14.9,
+   "candidate": 14.64,
+   "ratio": 0.9825,
+   "prior_usg": 22.9,
+   "recent_usg": 17.5,
+   "n_eff": 7.51,
+   "season_usg": 17.8,
+   "games": 26
+  },
+  "Max Strus": {
+   "live": 8.7,
+   "candidate": 8.47,
+   "ratio": 0.9732,
+   "prior_usg": 17.4,
+   "recent_usg": 15.4,
+   "n_eff": 7.36,
+   "season_usg": 15.9,
+   "games": 22
+  },
+  "Sam Merrill": {
+   "live": 9.9,
+   "candidate": 9.77,
+   "ratio": 0.987,
+   "prior_usg": 17.0,
+   "recent_usg": 13.1,
+   "n_eff": 7.45,
+   "season_usg": 13.1,
+   "games": 24
+  },
+  "Ochai Agbaji": {
+   "live": 5.1,
+   "candidate": 5.1,
+   "ratio": 1.0,
+   "prior_usg": 14.6,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Jaime Jaquez Jr.": {
+   "live": 14.8,
+   "candidate": 14.61,
+   "ratio": 0.9871,
+   "prior_usg": 22.3,
+   "recent_usg": 21.7,
+   "n_eff": 7.45,
+   "season_usg": 22.1,
+   "games": 24
+  },
+  "Nikola Jovic": {
+   "live": 7.1,
+   "candidate": 7.05,
+   "ratio": 0.9928,
+   "prior_usg": 21.4,
+   "recent_usg": 15.8,
+   "n_eff": 7.24,
+   "season_usg": 15.3,
+   "games": 20
+  },
+  "Bogdan Bogdanovic": {
+   "live": 6.0,
+   "candidate": 5.75,
+   "ratio": 0.959,
+   "prior_usg": 18.6,
+   "recent_usg": 15.0,
+   "n_eff": 7.48,
+   "season_usg": 15.8,
+   "games": 25
+  },
+  "Grayson Allen": {
+   "live": 15.1,
+   "candidate": 14.5,
+   "ratio": 0.9604,
+   "prior_usg": 23.8,
+   "recent_usg": 18.8,
+   "n_eff": 7.45,
+   "season_usg": 19.8,
+   "games": 24
+  },
+  "Royce O'Neale": {
+   "live": 6.1,
+   "candidate": 5.78,
+   "ratio": 0.9468,
+   "prior_usg": 14.3,
+   "recent_usg": 11.1,
+   "n_eff": 7.09,
+   "season_usg": 11.7,
+   "games": 18
+  },
+  "Trayce Jackson-Davis": {
+   "live": 2.7,
+   "candidate": 2.69,
+   "ratio": 0.9945,
+   "prior_usg": 15.3,
+   "recent_usg": 13.6,
+   "n_eff": 6.76,
+   "season_usg": 13.3,
+   "games": 15
+  },
+  "Quinten Post": {
+   "live": 4.2,
+   "candidate": 4.27,
+   "ratio": 1.0162,
+   "prior_usg": 18.8,
+   "recent_usg": 17.7,
+   "n_eff": 6.99,
+   "season_usg": 17.1,
+   "games": 17
+  },
+  "Jeremy Sochan": {
+   "live": 3.5,
+   "candidate": 3.5,
+   "ratio": 1.0,
+   "prior_usg": 14.6,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Corey Kispert": {
+   "live": 9.4,
+   "candidate": 9.46,
+   "ratio": 1.0065,
+   "prior_usg": 18.6,
+   "recent_usg": 21.4,
+   "n_eff": 7.3,
+   "season_usg": 21.5,
+   "games": 21
+  },
+  "Gabe Vincent": {
+   "live": 4.6,
+   "candidate": 5.06,
+   "ratio": 1.1007,
+   "prior_usg": 12.3,
+   "recent_usg": 21.6,
+   "n_eff": 6.04,
+   "season_usg": 21.6,
+   "games": 11
+  },
+  "Dalton Knecht": {
+   "live": 3.8,
+   "candidate": 3.83,
+   "ratio": 1.0085,
+   "prior_usg": 17.7,
+   "recent_usg": 16.4,
+   "n_eff": 5.51,
+   "season_usg": 15.5,
+   "games": 9
+  },
+  "Tristan da Silva": {
+   "live": 12.7,
+   "candidate": 12.66,
+   "ratio": 0.9969,
+   "prior_usg": 16.2,
+   "recent_usg": 17.9,
+   "n_eff": 7.51,
+   "season_usg": 18.0,
+   "games": 26
+  },
+  "Tre Mann": {
+   "live": 3.3,
+   "candidate": 2.88,
+   "ratio": 0.8713,
+   "prior_usg": 23.3,
+   "recent_usg": 12.5,
+   "n_eff": 6.45,
+   "season_usg": 13.7,
+   "games": 13
+  },
+  "Josh Hart": {
+   "live": 9.6,
+   "candidate": 9.59,
+   "ratio": 0.9991,
+   "prior_usg": 16.7,
+   "recent_usg": 13.8,
+   "n_eff": 7.45,
+   "season_usg": 13.7,
+   "games": 24
+  },
+  "Landry Shamet": {
+   "live": 10.9,
+   "candidate": 11.24,
+   "ratio": 1.0308,
+   "prior_usg": 15.7,
+   "recent_usg": 15.6,
+   "n_eff": 7.54,
+   "season_usg": 15.0,
+   "games": 27
+  },
+  "Ziaire Williams": {
+   "live": 8.9,
+   "candidate": 8.48,
+   "ratio": 0.9533,
+   "prior_usg": 18.9,
+   "recent_usg": 12.4,
+   "n_eff": 7.51,
+   "season_usg": 13.2,
+   "games": 26
+  },
+  "Lauri Markkanen": {
+   "live": 19.4,
+   "candidate": 18.86,
+   "ratio": 0.9722,
+   "prior_usg": 28.1,
+   "recent_usg": 23.4,
+   "n_eff": 6.62,
+   "season_usg": 23.5,
+   "games": 14
+  },
+  "Jrue Holiday": {
+   "live": 13.7,
+   "candidate": 14.1,
+   "ratio": 1.0289,
+   "prior_usg": 23.5,
+   "recent_usg": 21.6,
+   "n_eff": 7.45,
+   "season_usg": 20.6,
+   "games": 24
+  },
+  "D'Angelo Russell": {
+   "live": 10.3,
+   "candidate": 10.3,
+   "ratio": 1.0,
+   "prior_usg": 26.0,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Naz Reid": {
+   "live": 17.5,
+   "candidate": 16.86,
+   "ratio": 0.9634,
+   "prior_usg": 22.1,
+   "recent_usg": 25.4,
+   "n_eff": 7.57,
+   "season_usg": 26.8,
+   "games": 28
+  },
+  "Brook Lopez": {
+   "live": 11.8,
+   "candidate": 10.97,
+   "ratio": 0.9296,
+   "prior_usg": 17.2,
+   "recent_usg": 19.1,
+   "n_eff": 7.57,
+   "season_usg": 21.1,
+   "games": 28
+  },
+  "Donte DiVincenzo": {
+   "live": 12.3,
+   "candidate": 12.3,
+   "ratio": 1.0,
+   "prior_usg": 16.9,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Jordan Clarkson": {
+   "live": 6.7,
+   "candidate": 6.78,
+   "ratio": 1.0122,
+   "prior_usg": 21.1,
+   "recent_usg": 21.4,
+   "n_eff": 6.45,
+   "season_usg": 21.0,
+   "games": 13
+  },
+  "Marcus Smart": {
+   "live": 7.9,
+   "candidate": 8.48,
+   "ratio": 1.0732,
+   "prior_usg": 15.4,
+   "recent_usg": 19.6,
+   "n_eff": 7.41,
+   "season_usg": 18.1,
+   "games": 23
+  },
+  "Al Horford": {
+   "live": 5.2,
+   "candidate": 5.13,
+   "ratio": 0.9868,
+   "prior_usg": 16.5,
+   "recent_usg": 13.4,
+   "n_eff": 7.48,
+   "season_usg": 13.6,
+   "games": 25
+  },
+  "John Collins": {
+   "live": 13.8,
+   "candidate": 15.0,
+   "ratio": 1.087,
+   "prior_usg": 19.5,
+   "recent_usg": 22.2,
+   "n_eff": 7.57,
+   "season_usg": 19.8,
+   "games": 28
+  },
+  "Jerami Grant": {
+   "live": 12.1,
+   "candidate": 11.93,
+   "ratio": 0.9862,
+   "prior_usg": 23.8,
+   "recent_usg": 19.2,
+   "n_eff": 7.3,
+   "season_usg": 19.2,
+   "games": 21
+  },
+  "Alex Caruso": {
+   "live": 8.6,
+   "candidate": 9.01,
+   "ratio": 1.0473,
+   "prior_usg": 15.7,
+   "recent_usg": 17.4,
+   "n_eff": 7.24,
+   "season_usg": 16.3,
+   "games": 20
+  },
+  "Kyle Filipowski": {
+   "live": 6.3,
+   "candidate": 6.26,
+   "ratio": 0.9933,
+   "prior_usg": 20.0,
+   "recent_usg": 21.6,
+   "n_eff": 7.24,
+   "season_usg": 22.0,
+   "games": 20
+  },
+  "Jared McCain": {
+   "live": 15.0,
+   "candidate": 14.74,
+   "ratio": 0.9829,
+   "prior_usg": 20.7,
+   "recent_usg": 21.6,
+   "n_eff": 7.57,
+   "season_usg": 22.1,
+   "games": 28
+  },
+  "Ayo Dosunmu": {
+   "live": 17.5,
+   "candidate": 16.94,
+   "ratio": 0.9681,
+   "prior_usg": 20.2,
+   "recent_usg": 20.8,
+   "n_eff": 7.6,
+   "season_usg": 21.8,
+   "games": 30
+  },
+  "Luguentz Dort": {
+   "live": 9.9,
+   "candidate": 9.94,
+   "ratio": 1.0041,
+   "prior_usg": 14.1,
+   "recent_usg": 16.7,
+   "n_eff": 7.51,
+   "season_usg": 16.7,
+   "games": 26
+  },
+  "Derik Queen": {
+   "live": 11.3,
+   "candidate": 10.71,
+   "ratio": 0.9481,
+   "prior_usg": 21.8,
+   "recent_usg": 21.8,
+   "n_eff": 7.62,
+   "season_usg": 23.5,
+   "games": 31
+  },
+  "Moussa Diabate": {
+   "live": 8.8,
+   "candidate": 8.78,
+   "ratio": 0.9982,
+   "prior_usg": 11.4,
+   "recent_usg": 13.3,
+   "n_eff": 7.48,
+   "season_usg": 13.4,
+   "games": 25
+  },
+  "Derrick Jones Jr": {
+   "live": 10.0,
+   "candidate": 10.44,
+   "ratio": 1.044,
+   "prior_usg": 15.1,
+   "recent_usg": 16.1,
+   "n_eff": 7.51,
+   "season_usg": 15.2,
+   "games": 26
+  },
+  "Khris Middleton": {
+   "live": 5.6,
+   "candidate": 5.6,
+   "ratio": 0.9998,
+   "prior_usg": 20.6,
+   "recent_usg": 13.7,
+   "n_eff": 7.3,
+   "season_usg": 13.0,
+   "games": 21
+  },
+  "Taylor Hendricks": {
+   "live": 8.4,
+   "candidate": 8.26,
+   "ratio": 0.983,
+   "prior_usg": 16.2,
+   "recent_usg": 17.7,
+   "n_eff": 7.51,
+   "season_usg": 18.2,
+   "games": 26
+  },
+  "Rob Dillingham": {
+   "live": 6.3,
+   "candidate": 6.3,
+   "ratio": 1.0,
+   "prior_usg": 23.1,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Terrence Shannon Jr": {
+   "live": 12.0,
+   "candidate": 12.15,
+   "ratio": 1.0128,
+   "prior_usg": 17.7,
+   "recent_usg": 22.1,
+   "n_eff": 7.41,
+   "season_usg": 22.0,
+   "games": 23
+  },
+  "Kasparas Jakucionis": {
+   "live": 6.6,
+   "candidate": 7.41,
+   "ratio": 1.1221,
+   "prior_usg": 13.7,
+   "recent_usg": 23.1,
+   "n_eff": 7.3,
+   "season_usg": 20.6,
+   "games": 21
+  },
+  "Jalen Wilson": {
+   "live": 4.6,
+   "candidate": 4.4,
+   "ratio": 0.9556,
+   "prior_usg": 18.2,
+   "recent_usg": 14.9,
+   "n_eff": 1.87,
+   "season_usg": 14.9,
+   "games": 2
+  },
+  "Davion Mitchell": {
+   "live": 13.4,
+   "candidate": 13.28,
+   "ratio": 0.9911,
+   "prior_usg": 13.6,
+   "recent_usg": 18.3,
+   "n_eff": 7.57,
+   "season_usg": 18.6,
+   "games": 28
+  },
+  "Keldon Johnson": {
+   "live": 9.2,
+   "candidate": 9.17,
+   "ratio": 0.9969,
+   "prior_usg": 21.0,
+   "recent_usg": 16.5,
+   "n_eff": 7.48,
+   "season_usg": 16.4,
+   "games": 25
+  },
+  "Sam Hauser": {
+   "live": 8.6,
+   "candidate": 8.96,
+   "ratio": 1.0415,
+   "prior_usg": 14.5,
+   "recent_usg": 14.7,
+   "n_eff": 7.6,
+   "season_usg": 13.9,
+   "games": 30
+  },
+  "Ty Jerome": {
+   "live": 19.8,
+   "candidate": 19.42,
+   "ratio": 0.9808,
+   "prior_usg": 32.7,
+   "recent_usg": 31.4,
+   "n_eff": 7.17,
+   "season_usg": 32.2,
+   "games": 19
+  },
+  "Sandro Mamukelashvili": {
+   "live": 8.2,
+   "candidate": 8.29,
+   "ratio": 1.0104,
+   "prior_usg": 18.8,
+   "recent_usg": 17.7,
+   "n_eff": 7.59,
+   "season_usg": 17.4,
+   "games": 29
+  },
+  "Collin Murray-Boyles": {
+   "live": 10.8,
+   "candidate": 11.46,
+   "ratio": 1.0615,
+   "prior_usg": 15.5,
+   "recent_usg": 21.1,
+   "n_eff": 7.36,
+   "season_usg": 19.9,
+   "games": 22
+  },
+  "Ajay Mitchell": {
+   "live": 15.9,
+   "candidate": 15.61,
+   "ratio": 0.9815,
+   "prior_usg": 21.8,
+   "recent_usg": 24.1,
+   "n_eff": 7.48,
+   "season_usg": 24.9,
+   "games": 25
+  },
+  "Saddiq Bey": {
+   "live": 13.6,
+   "candidate": 13.12,
+   "ratio": 0.965,
+   "prior_usg": 21.6,
+   "recent_usg": 19.1,
+   "n_eff": 7.62,
+   "season_usg": 20.1,
+   "games": 31
+  },
+  "Maxime Raynaud": {
+   "live": 9.8,
+   "candidate": 9.83,
+   "ratio": 1.0029,
+   "prior_usg": 18.2,
+   "recent_usg": 18.8,
+   "n_eff": 5.18,
+   "season_usg": 18.9,
+   "games": 8
+  },
+  "Collin Gillespie": {
+   "live": 11.1,
+   "candidate": 10.88,
+   "ratio": 0.9799,
+   "prior_usg": 18.7,
+   "recent_usg": 17.7,
+   "n_eff": 7.48,
+   "season_usg": 18.2,
+   "games": 25
+  },
+  "Paul Reed": {
+   "live": 9.6,
+   "candidate": 9.47,
+   "ratio": 0.9865,
+   "prior_usg": 20.6,
+   "recent_usg": 18.5,
+   "n_eff": 7.36,
+   "season_usg": 18.8,
+   "games": 22
+  },
+  "Adem Bona": {
+   "live": 3.6,
+   "candidate": 3.34,
+   "ratio": 0.9274,
+   "prior_usg": 11.1,
+   "recent_usg": 9.2,
+   "n_eff": 7.3,
+   "season_usg": 10.2,
+   "games": 21
+  },
+  "Julian Champagnie": {
+   "live": 11.0,
+   "candidate": 11.17,
+   "ratio": 1.0152,
+   "prior_usg": 15.2,
+   "recent_usg": 15.0,
+   "n_eff": 7.63,
+   "season_usg": 14.7,
+   "games": 32
+  },
+  "Tre Jones": {
+   "live": 12.3,
+   "candidate": 13.27,
+   "ratio": 1.0788,
+   "prior_usg": 19.2,
+   "recent_usg": 27.5,
+   "n_eff": 7.59,
+   "season_usg": 24.9,
+   "games": 29
+  },
+  "Robert Williams III": {
+   "live": 5.9,
+   "candidate": 5.99,
+   "ratio": 1.016,
+   "prior_usg": 13.1,
+   "recent_usg": 13.7,
+   "n_eff": 7.41,
+   "season_usg": 13.5,
+   "games": 23
+  },
+  "AJ Green": {
+   "live": 8.3,
+   "candidate": 8.93,
+   "ratio": 1.0762,
+   "prior_usg": 14.0,
+   "recent_usg": 16.4,
+   "n_eff": 7.59,
+   "season_usg": 14.8,
+   "games": 29
+  },
+  "Joan Beringer": {
+   "live": 6.1,
+   "candidate": 5.86,
+   "ratio": 0.9614,
+   "prior_usg": 16.8,
+   "recent_usg": 10.7,
+   "n_eff": 7.48,
+   "season_usg": 11.1,
+   "games": 25
+  },
+  "Isaiah Joe": {
+   "live": 14.0,
+   "candidate": 13.48,
+   "ratio": 0.9626,
+   "prior_usg": 18.4,
+   "recent_usg": 20.1,
+   "n_eff": 6.99,
+   "season_usg": 21.7,
+   "games": 17
+  },
+  "Jay Huff": {
+   "live": 5.7,
+   "candidate": 5.84,
+   "ratio": 1.0248,
+   "prior_usg": 18.0,
+   "recent_usg": 18.4,
+   "n_eff": 7.41,
+   "season_usg": 17.8,
+   "games": 23
+  },
+  "Bronny James": {
+   "live": 1.7,
+   "candidate": 1.72,
+   "ratio": 1.0111,
+   "prior_usg": 16.7,
+   "recent_usg": 17.8,
+   "n_eff": 4.8,
+   "season_usg": 18.0,
+   "games": 7
+  },
+  "Luke Kennard": {
+   "live": 7.3,
+   "candidate": 7.21,
+   "ratio": 0.9874,
+   "prior_usg": 13.5,
+   "recent_usg": 15.6,
+   "n_eff": 7.41,
+   "season_usg": 16.1,
+   "games": 23
+  },
+  "Aaron Wiggins": {
+   "live": 12.2,
+   "candidate": 12.79,
+   "ratio": 1.0486,
+   "prior_usg": 19.9,
+   "recent_usg": 23.5,
+   "n_eff": 7.51,
+   "season_usg": 22.1,
+   "games": 26
+  },
+  "Daniss Jenkins": {
+   "live": 14.2,
+   "candidate": 14.84,
+   "ratio": 1.0449,
+   "prior_usg": 21.5,
+   "recent_usg": 22.5,
+   "n_eff": 7.57,
+   "season_usg": 21.2,
+   "games": 28
+  },
+  "Oso Ighodaro": {
+   "live": 5.8,
+   "candidate": 5.26,
+   "ratio": 0.9062,
+   "prior_usg": 12.2,
+   "recent_usg": 10.5,
+   "n_eff": 7.54,
+   "season_usg": 12.1,
+   "games": 27
+  },
+  "Miles McBride": {
+   "live": 8.5,
+   "candidate": 8.49,
+   "ratio": 0.9991,
+   "prior_usg": 18.2,
+   "recent_usg": 15.8,
+   "n_eff": 7.3,
+   "season_usg": 15.6,
+   "games": 21
+  },
+  "T.J. McConnell": {
+   "live": 8.3,
+   "candidate": 8.23,
+   "ratio": 0.9912,
+   "prior_usg": 23.2,
+   "recent_usg": 24.5,
+   "n_eff": 6.76,
+   "season_usg": 25.2,
+   "games": 15
+  },
+  "Jalen Smith": {
+   "live": 12.2,
+   "candidate": 12.26,
+   "ratio": 1.0052,
+   "prior_usg": 19.0,
+   "recent_usg": 19.5,
+   "n_eff": 7.45,
+   "season_usg": 19.4,
+   "games": 24
+  },
+  "Kris Dunn": {
+   "live": 5.5,
+   "candidate": 5.54,
+   "ratio": 1.0078,
+   "prior_usg": 12.4,
+   "recent_usg": 13.3,
+   "n_eff": 7.54,
+   "season_usg": 13.1,
+   "games": 27
+  },
+  "Max Christie": {
+   "live": 6.8,
+   "candidate": 6.53,
+   "ratio": 0.9606,
+   "prior_usg": 16.5,
+   "recent_usg": 15.3,
+   "n_eff": 7.45,
+   "season_usg": 16.1,
+   "games": 24
+  },
+  "Ryan Kalkbrenner": {
+   "live": 5.7,
+   "candidate": 6.2,
+   "ratio": 1.0877,
+   "prior_usg": 11.6,
+   "recent_usg": 11.9,
+   "n_eff": 7.54,
+   "season_usg": 10.5,
+   "games": 27
+  },
+  "Noah Clowney": {
+   "live": 8.8,
+   "candidate": 8.65,
+   "ratio": 0.9828,
+   "prior_usg": 20.4,
+   "recent_usg": 14.5,
+   "n_eff": 7.59,
+   "season_usg": 14.8,
+   "games": 29
+  },
+  "Luke Kornet": {
+   "live": 4.5,
+   "candidate": 4.14,
+   "ratio": 0.9199,
+   "prior_usg": 10.3,
+   "recent_usg": 8.0,
+   "n_eff": 7.57,
+   "season_usg": 9.1,
+   "games": 28
+  },
+  "Jake LaRavia": {
+   "live": 7.9,
+   "candidate": 8.11,
+   "ratio": 1.026,
+   "prior_usg": 14.4,
+   "recent_usg": 11.8,
+   "n_eff": 7.57,
+   "season_usg": 11.3,
+   "games": 28
+  },
+  "Dylan Cardwell": {
+   "live": 3.5,
+   "candidate": 3.64,
+   "ratio": 1.041,
+   "prior_usg": 11.3,
+   "recent_usg": 13.8,
+   "n_eff": 7.17,
+   "season_usg": 13.3,
+   "games": 19
+  },
+  "Jaxson Hayes": {
+   "live": 8.4,
+   "candidate": 8.76,
+   "ratio": 1.0425,
+   "prior_usg": 13.0,
+   "recent_usg": 16.0,
+   "n_eff": 7.51,
+   "season_usg": 15.2,
+   "games": 26
+  },
+  "Kevin Huerter": {
+   "live": 10.3,
+   "candidate": 10.42,
+   "ratio": 1.0121,
+   "prior_usg": 18.8,
+   "recent_usg": 18.3,
+   "n_eff": 7.54,
+   "season_usg": 17.9,
+   "games": 27
+  },
+  "Tony Bradley": {
+   "live": 3.4,
+   "candidate": 3.07,
+   "ratio": 0.9044,
+   "prior_usg": 14.5,
+   "recent_usg": 10.3,
+   "n_eff": 5.51,
+   "season_usg": 11.1,
+   "games": 9
+  },
+  "Isaiah Jackson": {
+   "live": 6.4,
+   "candidate": 6.16,
+   "ratio": 0.9628,
+   "prior_usg": 16.2,
+   "recent_usg": 17.4,
+   "n_eff": 7.51,
+   "season_usg": 18.4,
+   "games": 26
+  },
+  "Jaylon Tyson": {
+   "live": 8.1,
+   "candidate": 7.81,
+   "ratio": 0.964,
+   "prior_usg": 19.3,
+   "recent_usg": 16.2,
+   "n_eff": 6.99,
+   "season_usg": 16.7,
+   "games": 17
+  },
+  "Jarace Walker": {
+   "live": 5.9,
+   "candidate": 6.08,
+   "ratio": 1.0301,
+   "prior_usg": 20.7,
+   "recent_usg": 19.3,
+   "n_eff": 7.36,
+   "season_usg": 18.3,
+   "games": 22
+  },
+  "Ja'Kobe Walter": {
+   "live": 10.5,
+   "candidate": 10.35,
+   "ratio": 0.9854,
+   "prior_usg": 14.0,
+   "recent_usg": 15.3,
+   "n_eff": 7.57,
+   "season_usg": 15.6,
+   "games": 28
+  },
+  "Jordan Goodwin": {
+   "live": 8.3,
+   "candidate": 7.63,
+   "ratio": 0.9191,
+   "prior_usg": 17.5,
+   "recent_usg": 14.2,
+   "n_eff": 7.48,
+   "season_usg": 15.9,
+   "games": 25
+  },
+  "Jaylin Williams": {
+   "live": 4.8,
+   "candidate": 4.69,
+   "ratio": 0.9769,
+   "prior_usg": 15.6,
+   "recent_usg": 13.0,
+   "n_eff": 6.26,
+   "season_usg": 12.8,
+   "games": 12
+  },
+  "Moritz Wagner": {
+   "live": 7.7,
+   "candidate": 8.04,
+   "ratio": 1.0445,
+   "prior_usg": 24.3,
+   "recent_usg": 22.4,
+   "n_eff": 7.24,
+   "season_usg": 20.6,
+   "games": 20
+  },
+  "Kobe Sanders": {
+   "live": 6.6,
+   "candidate": 6.14,
+   "ratio": 0.9296,
+   "prior_usg": 16.3,
+   "recent_usg": 14.1,
+   "n_eff": 7.54,
+   "season_usg": 15.7,
+   "games": 27
+  },
+  "Cam Spencer": {
+   "live": 14.3,
+   "candidate": 15.63,
+   "ratio": 1.0927,
+   "prior_usg": 17.2,
+   "recent_usg": 23.0,
+   "n_eff": 7.62,
+   "season_usg": 20.5,
+   "games": 31
+  },
+  "Karlo Matkovic": {
+   "live": 5.0,
+   "candidate": 4.74,
+   "ratio": 0.9481,
+   "prior_usg": 13.1,
+   "recent_usg": 13.9,
+   "n_eff": 7.24,
+   "season_usg": 15.2,
+   "games": 20
+  },
+  "Baylor Scheierman": {
+   "live": 7.3,
+   "candidate": 7.89,
+   "ratio": 1.0803,
+   "prior_usg": 11.9,
+   "recent_usg": 16.9,
+   "n_eff": 7.59,
+   "season_usg": 15.3,
+   "games": 29
+  },
+  "Gui Santos": {
+   "live": 9.2,
+   "candidate": 9.17,
+   "ratio": 0.9963,
+   "prior_usg": 18.7,
+   "recent_usg": 17.4,
+   "n_eff": 7.48,
+   "season_usg": 17.4,
+   "games": 25
+  },
+  "Justin Champagnie": {
+   "live": 7.9,
+   "candidate": 7.3,
+   "ratio": 0.9246,
+   "prior_usg": 16.7,
+   "recent_usg": 12.2,
+   "n_eff": 3.29,
+   "season_usg": 12.0,
+   "games": 4
+  },
+  "Javonte Green": {
+   "live": 6.3,
+   "candidate": 7.02,
+   "ratio": 1.1136,
+   "prior_usg": 14.8,
+   "recent_usg": 17.7,
+   "n_eff": 7.41,
+   "season_usg": 15.3,
+   "games": 23
+  },
+  "Harrison Barnes": {
+   "live": 5.8,
+   "candidate": 5.36,
+   "ratio": 0.9233,
+   "prior_usg": 14.6,
+   "recent_usg": 12.0,
+   "n_eff": 7.57,
+   "season_usg": 13.4,
+   "games": 28
+  },
+  "Precious Achiuwa": {
+   "live": 9.8,
+   "candidate": 9.82,
+   "ratio": 1.0021,
+   "prior_usg": 17.6,
+   "recent_usg": 17.8,
+   "n_eff": 7.48,
+   "season_usg": 17.7,
+   "games": 25
+  },
+  "Gary Payton II": {
+   "live": 6.4,
+   "candidate": 6.67,
+   "ratio": 1.0418,
+   "prior_usg": 18.4,
+   "recent_usg": 17.3,
+   "n_eff": 7.48,
+   "season_usg": 16.2,
+   "games": 25
+  },
+  "Bruce Brown": {
+   "live": 7.9,
+   "candidate": 7.9,
+   "ratio": 1.0,
+   "prior_usg": 14.5,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Dominick Barlow": {
+   "live": 7.5,
+   "candidate": 7.54,
+   "ratio": 1.0051,
+   "prior_usg": 12.8,
+   "recent_usg": 16.5,
+   "n_eff": 6.04,
+   "season_usg": 17.8,
+   "games": 11
+  },
+  "Jamal Shead": {
+   "live": 7.7,
+   "candidate": 7.51,
+   "ratio": 0.9756,
+   "prior_usg": 15.5,
+   "recent_usg": 16.8,
+   "n_eff": 7.57,
+   "season_usg": 17.4,
+   "games": 28
+  },
+  "John Konchar": {
+   "live": 4.4,
+   "candidate": 4.4,
+   "ratio": 1.0,
+   "prior_usg": 9.4,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Jonas Valanciunas": {
+   "live": 8.7,
+   "candidate": 8.7,
+   "ratio": 1.0,
+   "prior_usg": 26.1,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Dru Smith": {
+   "live": 3.9,
+   "candidate": 3.65,
+   "ratio": 0.9354,
+   "prior_usg": 15.2,
+   "recent_usg": 11.8,
+   "n_eff": 6.45,
+   "season_usg": 12.4,
+   "games": 13
+  },
+  "Pelle Larsson": {
+   "live": 11.2,
+   "candidate": 11.5,
+   "ratio": 1.0266,
+   "prior_usg": 16.8,
+   "recent_usg": 16.4,
+   "n_eff": 7.48,
+   "season_usg": 15.8,
+   "games": 25
+  },
+  "Vit Krejci": {
+   "live": 5.0,
+   "candidate": 4.98,
+   "ratio": 0.9965,
+   "prior_usg": 14.6,
+   "recent_usg": 14.4,
+   "n_eff": 4.8,
+   "season_usg": 14.4,
+   "games": 7
+  },
+  "Jock Landale": {
+   "live": 7.6,
+   "candidate": 7.26,
+   "ratio": 0.9549,
+   "prior_usg": 18.3,
+   "recent_usg": 17.2,
+   "n_eff": 6.76,
+   "season_usg": 18.4,
+   "games": 15
+  },
+  "Dean Wade": {
+   "live": 5.2,
+   "candidate": 5.34,
+   "ratio": 1.0278,
+   "prior_usg": 9.9,
+   "recent_usg": 8.1,
+   "n_eff": 6.99,
+   "season_usg": 7.4,
+   "games": 17
+  },
+  "Isaac Okoro": {
+   "live": 8.7,
+   "candidate": 8.56,
+   "ratio": 0.9845,
+   "prior_usg": 13.6,
+   "recent_usg": 12.5,
+   "n_eff": 7.59,
+   "season_usg": 12.8,
+   "games": 29
+  },
+  "Brandon Williams": {
+   "live": 11.5,
+   "candidate": 11.38,
+   "ratio": 0.9892,
+   "prior_usg": 25.1,
+   "recent_usg": 29.0,
+   "n_eff": 7.3,
+   "season_usg": 29.9,
+   "games": 21
+  },
+  "Ryan Dunn": {
+   "live": 4.9,
+   "candidate": 4.21,
+   "ratio": 0.8585,
+   "prior_usg": 13.7,
+   "recent_usg": 8.1,
+   "n_eff": 7.59,
+   "season_usg": 10.4,
+   "games": 29
+  },
+  "Nicolas Batum": {
+   "live": 4.0,
+   "candidate": 4.0,
+   "ratio": 1.0,
+   "prior_usg": 9.6,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Mouhamed Gueye": {
+   "live": 4.4,
+   "candidate": 4.4,
+   "ratio": 1.0,
+   "prior_usg": 12.4,
+   "recent_usg": null,
+   "n_eff": 0.0,
+   "season_usg": null,
+   "games": 0
+  },
+  "Simone Fontecchio": {
+   "live": 5.7,
+   "candidate": 5.61,
+   "ratio": 0.985,
+   "prior_usg": 19.6,
+   "recent_usg": 18.2,
+   "n_eff": 6.62,
+   "season_usg": 18.3,
+   "games": 14
+  },
+  "Kentavious Caldwell-Pope": {
+   "live": 6.6,
+   "candidate": 6.9,
+   "ratio": 1.0458,
+   "prior_usg": 17.7,
+   "recent_usg": 11.1,
+   "n_eff": 7.59,
+   "season_usg": 10.3,
+   "games": 29
+  },
+  "Marvin Bagley III": {
+   "live": 7.4,
+   "candidate": 7.08,
+   "ratio": 0.9563,
+   "prior_usg": 18.6,
+   "recent_usg": 17.5,
+   "n_eff": 7.54,
+   "season_usg": 18.6,
+   "games": 27
+  },
+  "Terance Mann": {
+   "live": 3.2,
+   "candidate": 2.81,
+   "ratio": 0.8772,
+   "prior_usg": 13.5,
+   "recent_usg": 6.6,
+   "n_eff": 6.62,
+   "season_usg": 7.0,
+   "games": 14
+  },
+  "Will Richard": {
+   "live": 5.7,
+   "candidate": 5.39,
+   "ratio": 0.9451,
+   "prior_usg": 13.0,
+   "recent_usg": 12.1,
+   "n_eff": 7.48,
+   "season_usg": 13.1,
+   "games": 25
+  },
+  "Luka Garza": {
+   "live": 6.8,
+   "candidate": 6.33,
+   "ratio": 0.9315,
+   "prior_usg": 17.7,
+   "recent_usg": 15.7,
+   "n_eff": 7.54,
+   "season_usg": 17.3,
+   "games": 27
+  },
+  "Jordan Walsh": {
+   "live": 5.6,
+   "candidate": 5.44,
+   "ratio": 0.9721,
+   "prior_usg": 11.7,
+   "recent_usg": 13.6,
+   "n_eff": 7.57,
+   "season_usg": 14.1,
+   "games": 28
+  },
+  "Bones Hyland": {
+   "live": 13.6,
+   "candidate": 13.97,
+   "ratio": 1.0275,
+   "prior_usg": 20.6,
+   "recent_usg": 28.5,
+   "n_eff": 7.57,
+   "season_usg": 27.6,
+   "games": 28
+  },
+  "Craig Porter Jr.": {
+   "live": 3.4,
+   "candidate": 3.56,
+   "ratio": 1.0481,
+   "prior_usg": 12.3,
+   "recent_usg": 11.9,
+   "n_eff": 7.24,
+   "season_usg": 11.0,
+   "games": 20
+  },
+  "Sion James": {
+   "live": 3.8,
+   "candidate": 3.89,
+   "ratio": 1.023,
+   "prior_usg": 11.0,
+   "recent_usg": 12.4,
+   "n_eff": 7.51,
+   "season_usg": 12.1,
+   "games": 26
+  },
+  "Mike Conley": {
+   "live": 5.3,
+   "candidate": 5.71,
+   "ratio": 1.0771,
+   "prior_usg": 11.5,
+   "recent_usg": 16.0,
+   "n_eff": 6.26,
+   "season_usg": 15.5,
+   "games": 12
+  },
+  "Ben Sheppard": {
+   "live": 6.2,
+   "candidate": 5.94,
+   "ratio": 0.9577,
+   "prior_usg": 13.8,
+   "recent_usg": 10.5,
+   "n_eff": 1.0,
+   "season_usg": 10.5,
+   "games": 1
+  },
+  "Will Riley": {
+   "live": 7.9,
+   "candidate": 7.37,
+   "ratio": 0.9331,
+   "prior_usg": 20.2,
+   "recent_usg": 13.3,
+   "n_eff": 7.51,
+   "season_usg": 14.7,
+   "games": 26
+  },
+  "Yang Hansen": {
+   "live": 2.5,
+   "candidate": 2.43,
+   "ratio": 0.972,
+   "prior_usg": 19.9,
+   "recent_usg": 17.1,
+   "n_eff": 6.26,
+   "season_usg": 17.2,
+   "games": 12
+  },
+  "Andre Drummond": {
+   "live": 4.2,
+   "candidate": 3.87,
+   "ratio": 0.9222,
+   "prior_usg": 14.9,
+   "recent_usg": 14.0,
+   "n_eff": 7.3,
+   "season_usg": 15.7,
+   "games": 21
+  },
+  "Matisse Thybulle": {
+   "live": 8.4,
+   "candidate": 7.83,
+   "ratio": 0.9316,
+   "prior_usg": 14.7,
+   "recent_usg": 10.8,
+   "n_eff": 7.57,
+   "season_usg": 12.0,
+   "games": 28
+  }
+ },
+ "biggest_moves": [
+  {
+   "player": "Cedric Coward",
+   "live": 17.5,
+   "candidate": 20.07,
+   "recent_usg": 29.8,
+   "prior_usg": 21.5
+  },
+  {
+   "player": "Devin Booker",
+   "live": 26.8,
+   "candidate": 29.15,
+   "recent_usg": 34.9,
+   "prior_usg": 32.2
+  },
+  {
+   "player": "Jalen Suggs",
+   "live": 13.6,
+   "candidate": 15.62,
+   "recent_usg": 29.0,
+   "prior_usg": 22.9
+  },
+  {
+   "player": "Dylan Harper",
+   "live": 17.7,
+   "candidate": 19.32,
+   "recent_usg": 28.3,
+   "prior_usg": 21.8
+  },
+  {
+   "player": "Anthony Edwards",
+   "live": 29.8,
+   "candidate": 31.41,
+   "recent_usg": 38.1,
+   "prior_usg": 31.5
+  },
+  {
+   "player": "Cam Spencer",
+   "live": 14.3,
+   "candidate": 15.63,
+   "recent_usg": 23.0,
+   "prior_usg": 17.2
+  },
+  {
+   "player": "Cooper Flagg",
+   "live": 26.3,
+   "candidate": 27.62,
+   "recent_usg": 33.1,
+   "prior_usg": 26.9
+  },
+  {
+   "player": "Jakob Poeltl",
+   "live": 11.2,
+   "candidate": 12.46,
+   "recent_usg": 19.2,
+   "prior_usg": 15.3
+  },
+  {
+   "player": "Norman Powell",
+   "live": 22.0,
+   "candidate": 23.25,
+   "recent_usg": 30.7,
+   "prior_usg": 27.2
+  },
+  {
+   "player": "Austin Reaves",
+   "live": 25.3,
+   "candidate": 26.53,
+   "recent_usg": 29.9,
+   "prior_usg": 26.7
+  },
+  {
+   "player": "John Collins",
+   "live": 13.8,
+   "candidate": 15.0,
+   "recent_usg": 22.2,
+   "prior_usg": 19.5
+  },
+  {
+   "player": "Jalen Williams",
+   "live": 18.8,
+   "candidate": 17.61,
+   "recent_usg": 20.5,
+   "prior_usg": 26.2
+  },
+  {
+   "player": "Dillon Brooks",
+   "live": 17.0,
+   "candidate": 18.18,
+   "recent_usg": 27.1,
+   "prior_usg": 28.6
+  },
+  {
+   "player": "Anthony Black",
+   "live": 12.8,
+   "candidate": 11.66,
+   "recent_usg": 17.9,
+   "prior_usg": 22.2
+  },
+  {
+   "player": "Mikal Bridges",
+   "live": 13.4,
+   "candidate": 14.53,
+   "recent_usg": 19.6,
+   "prior_usg": 17.3
+  },
+  {
+   "player": "Onyeka Okongwu",
+   "live": 14.8,
+   "candidate": 15.88,
+   "recent_usg": 20.6,
+   "prior_usg": 19.5
+  },
+  {
+   "player": "Brandon Miller",
+   "live": 19.7,
+   "candidate": 18.62,
+   "recent_usg": 28.2,
+   "prior_usg": 28.1
+  },
+  {
+   "player": "Zach LaVine",
+   "live": 18.8,
+   "candidate": 17.76,
+   "recent_usg": 21.5,
+   "prior_usg": 23.7
+  },
+  {
+   "player": "Kon Knueppel",
+   "live": 15.3,
+   "candidate": 16.34,
+   "recent_usg": 31.5,
+   "prior_usg": 22.3
+  },
+  {
+   "player": "Karl-Anthony Towns",
+   "live": 21.5,
+   "candidate": 20.51,
+   "recent_usg": 23.9,
+   "prior_usg": 25.9
+  }
+ ],
+ "inputs": {
+  "pool": "data/season/pool_season.csv",
+  "kit": "data/season/projections_season.csv",
+  "prior": "data/reference/usage_prior_2025-26.csv"
+ }
+}

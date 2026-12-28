@@ -1,0 +1,23 @@
+# Morning run — 2026-12-13 (Sunday)
+
+- MORNING: PASS — 2026-12-13: 24 steps; brief report/briefs/brief_2026-12-13.md; record report/briefs/morning_2026-12-13.json
+- T0 2026-12-13T12:40:49Z; step 4 ran `morning.py --since <T0>`. Repos already attached (kit origin github.com/nic095layson/fantasy-basketball-2026-27; deck clone pulled, already up to date). Branch reset to origin/season/daily, merge of origin/main already up to date; no stash.
+- Flaim: tools present; 12 of 12 rosters returned (each its own call, one at a time, no retries); matchups, free agents (100), league info and standings returned; dated team-11 roster for 2026-12-12 returned. FantasyBot: tools present; outlook only (1 call), returned.
+- LEAGUE LIVE: PASS — rosters from Flaim (Yahoo), pinned data/source/flaim/pull_2026-12-13.json; 5 not in the deck pool (simulated once the season lines give an auto row, 3+ games): Kris Murray (SNOWTIME WHITE WALKERS, BN), Charles Bassey (Podz save the league, C), Danny Wolf (MAXEYDRIVERBMYSHRINK4THEHR, PF), Ousmane Dieng (MAXEYDRIVERBMYSHRINK4THEHR, BN), Matisse Thybulle (John's Cool Team, BN)
+- WEEK MATCHUP: PASS — 2026-12-13: week 7 vs ROOKS FTW; to date from Yahoo (rebuild differs on 20 stat(s)); to date 13 day(s), 0 missing; projected 7-2-0; pickups ran (drop Collin Gillespie, 77 free agents scored from the Yahoo list); pool pool_season.csv; wrote report/briefs/week_matchup_2026-12-13.json
+- League moves (data/news/league_moves_2026-12-13.json): SNOWTIME WHITE WALKERS Holiday to IL, Harper off IL; ANONG NANGIANNIS?! Fox and Shannon Jr to IL, Anunoby off IL; Thompson Telepathy added Kevin Porter Jr., dropped Egor Demin; Podz save the league dropped Caleb Martin.
+- MATCHUP LIVE: PASS — week 7, games left 4 mine / 2 ROOKS FTW
+- TAG OUTCOMES: PASS — 2026-12-12: 25 flagged player(s) 9 no game, 2 played, 13 sat, 1 unresolved; data/status/tag_outcomes.jsonl
+- MINUTES LINE: PASS — 2026-12-13: 343 players, 307 with games; ratio >= 1.10 for 12, <= 0.90 for 22; 37 unscaled (no preseason mpg); full candidate from the blend (PTS/REB/AST switched in season lines), wrote pool_season_mt.csv, projections_season_mt.csv
+- Sunday, next week forecasts: WEEKLY PREVIEW: PASS — week 8
+- Manager log: frozen (owner 2026-12-07).
+- Lineup (daily-fill rule): PG Derrick White · SG Tyrese Haliburton (Q, check before lock) · G Kevin Durant · PF John Collins · C Neemias Queta (Q, check before lock). No game today: Spencer, Gillespie, Bridges, Lendeborg, Irving, Ware, McDaniels, Washington.
+- Top waiver pair: add Alex Caruso, drop Neemias Queta: +0.047 cats/week; title 24.8% (+1.3). The three adds (Caruso, Tobias Harris, Julian Champagnie) all drop Queta and sit within sampling error (±0.8) of each other; the scan cannot rank them.
+- Waiver scan status: Status from Yahoo and ESPN. Set aside as Out: Jalen Williams, Cason Wallace, Justin Champagnie, Bradley Beal, Dean Wade, Luguentz Dort.
+- Title 23.5% ± 0.6 (TITLE WATCH: +0.4 against a band of ±0.8: within the band). Structural band: no FRAGILE constant in the season sweep; weekly_availability SENSITIVE (−1.9 / +1.2 at its risk ends). IL-return scenario ≈22.9%; ROOM_RULE_ON is FRAGILE: +2.4 (rule off).
+- Movers: data/season/season_lines_2026-12-13.json lists 310 players with moved lines (full list in the file); unpooled with games: 168 names (list in the same file).
+- SEASON DECK: PASS — 2026-12-13: report/season/deck_2026-12-13.html (7 panes, 317 board rows, 34 status rows; record deck_record_2026-12-13.json pins 21 inputs; render: 7 tabs, 0 page errors)
+- Publish: v142 at https://claude.ai/artifact/Az6vPGzG6TLWrPjdAWL2pe; built bytes found in the live page.
+- WROTE: 44 path(s).
+- Trade offer (Lendeborg + Bridges + White for Mobley + Bane): not on the rosters; all five remain on their original teams.
+- Failures: none. Stash: none.

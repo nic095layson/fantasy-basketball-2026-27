@@ -1,0 +1,3728 @@
+{
+ "date": "2026-12-25",
+ "week": 9,
+ "window": [
+  "2026-12-21",
+  "2026-12-27"
+ ],
+ "me": {
+  "name": "KEL'EL YAXEL HALQUETA",
+  "seat": 10
+ },
+ "opponent": {
+  "name": "Cade n em",
+  "seat": 6
+ },
+ "league_state_as_of": "2026-12-25",
+ "to_date_days": [
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24"
+ ],
+ "missing_days": [],
+ "to_date_source": {
+  "source": "yahoo",
+  "reason": null,
+  "rebuild_agrees": false,
+  "differences": [
+   {
+    "side": "opp",
+    "stat": "fgm",
+    "yahoo": 103,
+    "rebuild": 104
+   },
+   {
+    "side": "opp",
+    "stat": "fga",
+    "yahoo": 225,
+    "rebuild": 227
+   },
+   {
+    "side": "opp",
+    "stat": "ftm",
+    "yahoo": 45,
+    "rebuild": 46
+   },
+   {
+    "side": "opp",
+    "stat": "fta",
+    "yahoo": 60,
+    "rebuild": 62
+   },
+   {
+    "side": "opp",
+    "stat": "pts",
+    "yahoo": 290,
+    "rebuild": 293
+   },
+   {
+    "side": "opp",
+    "stat": "reb",
+    "yahoo": 100,
+    "rebuild": 104
+   },
+   {
+    "side": "opp",
+    "stat": "tov",
+    "yahoo": 51,
+    "rebuild": 52
+   }
+  ],
+  "yahoo_games_remaining": {
+   "me": 14,
+   "opp": 19
+  },
+  "yahoo_names": {
+   "me": "KEL'EL YAXEL HALQUETA",
+   "opp": "Cade n em"
+  }
+ },
+ "remaining_days": [
+  "2026-12-25",
+  "2026-12-26",
+  "2026-12-27"
+ ],
+ "status_file": "status_2026-12-25.json",
+ "return_dates": {
+  "file": "espn_injuries_2026-12-25.json",
+  "players": {
+   "Moussa Diabate": "2026-12-26",
+   "Kyrie Irving": "2026-12-26",
+   "Jalen Duren": "2026-12-26",
+   "Ty Jerome": "2027-01-03",
+   "Collin Gillespie": "2026-12-26"
+  }
+ },
+ "cats": [
+  {
+   "cat": "FG%",
+   "me_to_date": 0.443,
+   "opp_to_date": 0.458,
+   "me_final": 0.464,
+   "opp_final": 0.47,
+   "leader_to_date": "opp",
+   "leader": "opp",
+   "p_win": 0.4103,
+   "margin": -0.006
+  },
+  {
+   "cat": "FT%",
+   "me_to_date": 0.833,
+   "opp_to_date": 0.75,
+   "me_final": 0.827,
+   "opp_final": 0.76,
+   "leader_to_date": "me",
+   "leader": "me",
+   "p_win": 0.9378,
+   "margin": 0.067
+  },
+  {
+   "cat": "3PTM",
+   "me_to_date": 30,
+   "opp_to_date": 39,
+   "me_final": 56.2,
+   "opp_final": 76.0,
+   "leader_to_date": "opp",
+   "leader": "opp",
+   "p_win": 0.0082,
+   "margin": -19.8
+  },
+  {
+   "cat": "PTS",
+   "me_to_date": 248,
+   "opp_to_date": 290,
+   "me_final": 491.6,
+   "opp_final": 642.0,
+   "leader_to_date": "opp",
+   "leader": "opp",
+   "p_win": 0.0001,
+   "margin": -150.4
+  },
+  {
+   "cat": "REB",
+   "me_to_date": 114,
+   "opp_to_date": 100,
+   "me_final": 206.3,
+   "opp_final": 235.8,
+   "leader_to_date": "me",
+   "leader": "opp",
+   "p_win": 0.0449,
+   "margin": -29.5
+  },
+  {
+   "cat": "AST",
+   "me_to_date": 58,
+   "opp_to_date": 68,
+   "me_final": 114.7,
+   "opp_final": 146.2,
+   "leader_to_date": "opp",
+   "leader": "opp",
+   "p_win": 0.004,
+   "margin": -31.5
+  },
+  {
+   "cat": "ST",
+   "me_to_date": 21,
+   "opp_to_date": 21,
+   "me_final": 36.1,
+   "opp_final": 44.9,
+   "leader_to_date": "tie",
+   "leader": "opp",
+   "p_win": 0.0869,
+   "margin": -8.8
+  },
+  {
+   "cat": "BLK",
+   "me_to_date": 13,
+   "opp_to_date": 8,
+   "me_final": 24.5,
+   "opp_final": 20.8,
+   "leader_to_date": "me",
+   "leader": "me",
+   "p_win": 0.7832,
+   "margin": 3.7
+  },
+  {
+   "cat": "TO",
+   "me_to_date": 34,
+   "opp_to_date": 51,
+   "me_final": 63.3,
+   "opp_final": 93.4,
+   "leader_to_date": "me",
+   "leader": "me",
+   "p_win": 0.9999,
+   "margin": 30.1
+  }
+ ],
+ "projected": {
+  "wins": 3,
+  "losses": 6,
+  "ties": 0
+ },
+ "exp_cats": 3.2752510042666496,
+ "p_5plus": 0.044697778296129136,
+ "status_range": null,
+ "adds_this_week": {
+  "used": 1,
+  "limit": 4,
+  "left": 3,
+  "players": [
+   "Derik Queen"
+  ],
+  "week_start": "2026-12-21",
+  "note": null
+ },
+ "pair_checks": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Derik Queen",
+   "d_exp": -0.026610730158505347,
+   "p_5plus": 0.04239176488396417,
+   "d_p_5plus": -0.0023060134121649645,
+   "games": 1
+  },
+  {
+   "add": "Tobias Harris",
+   "drop": "Derik Queen",
+   "d_exp": -0.036861163188451285,
+   "p_5plus": 0.04059886337029059,
+   "d_p_5plus": -0.004098914925838547,
+   "games": 1
+  },
+  {
+   "add": "Matisse Thybulle",
+   "drop": "Derik Queen",
+   "d_exp": -0.01605346149448217,
+   "p_5plus": 0.044630309811684594,
+   "d_p_5plus": -6.746848444454112e-05,
+   "games": 1
+  }
+ ],
+ "lineup_gap": null,
+ "totals": {
+  "me": {
+   "to_date": {
+    "fgm": 89,
+    "fga": 201,
+    "ftm": 40,
+    "fta": 48,
+    "tpm": 30,
+    "pts": 248,
+    "reb": 114,
+    "ast": 58,
+    "stl": 21,
+    "blk": 13,
+    "tov": 34
+   },
+   "rebuild_to_date": {
+    "fgm": 89,
+    "fga": 201,
+    "ftm": 40,
+    "fta": 48,
+    "tpm": 30,
+    "pts": 248,
+    "reb": 114,
+    "ast": 58,
+    "stl": 21,
+    "blk": 13,
+    "tov": 34
+   },
+   "remaining": {
+    "fgm": 86.58,
+    "fga": 177.6,
+    "ftm": 36.21,
+    "fta": 44.1,
+    "tpm": 26.2,
+    "pts": 243.6,
+    "reb": 92.3,
+    "ast": 56.7,
+    "stl": 15.1,
+    "blk": 11.5,
+    "tov": 29.3
+   }
+  },
+  "opp": {
+   "to_date": {
+    "fgm": 103,
+    "fga": 225,
+    "ftm": 45,
+    "fta": 60,
+    "tpm": 39,
+    "pts": 290,
+    "reb": 100,
+    "ast": 68,
+    "stl": 21,
+    "blk": 8,
+    "tov": 51
+   },
+   "rebuild_to_date": {
+    "fgm": 104,
+    "fga": 227,
+    "ftm": 46,
+    "fta": 62,
+    "tpm": 39,
+    "pts": 293,
+    "reb": 104,
+    "ast": 68,
+    "stl": 21,
+    "blk": 8,
+    "tov": 52
+   },
+   "remaining": {
+    "fgm": 128.21,
+    "fga": 266.9,
+    "ftm": 57.08,
+    "fta": 74.3,
+    "tpm": 37.0,
+    "pts": 352.0,
+    "reb": 135.8,
+    "ast": 78.2,
+    "stl": 23.9,
+    "blk": 12.8,
+    "tov": 42.4
+   }
+  }
+ },
+ "games": {
+  "me": {
+   "to_date_counted": 17,
+   "to_date_benched": [],
+   "remaining_uncapped": 18,
+   "remaining_started": 16,
+   "remaining_by_player": {
+    "Derrick White": 1,
+    "Yaxel Lendeborg": 2,
+    "Jaden McDaniels": 2,
+    "Neemias Queta": 1,
+    "Collin Gillespie": 1,
+    "Cam Spencer": 2,
+    "Kyrie Irving": 1,
+    "Derik Queen": 1,
+    "John Collins": 2,
+    "Miles Bridges": 1,
+    "Kevin Durant": 1,
+    "Kel'el Ware": 1
+   }
+  },
+  "opp": {
+   "to_date_counted": 19,
+   "to_date_benched": [
+    [
+     "2026-12-23",
+     "Quentin Grimes"
+    ]
+   ],
+   "remaining_uncapped": 25,
+   "remaining_started": 22,
+   "remaining_by_player": {
+    "Jalen Brunson": 2,
+    "Quentin Grimes": 1,
+    "Jake LaRavia": 1,
+    "Julian Champagnie": 2,
+    "Mikel Brown Jr.": 1,
+    "Kyshawn George": 2,
+    "Cedric Coward": 2,
+    "Dyson Daniels": 2,
+    "Moussa Diabate": 2,
+    "Naz Reid": 2,
+    "Pascal Siakam": 2,
+    "Jalen Duren": 2,
+    "Donovan Mitchell": 1
+   }
+  }
+ },
+ "rebuild_rosters": {
+  "me": {
+   "2026-12-21": "yahoo",
+   "2026-12-22": "yahoo",
+   "2026-12-23": "yahoo",
+   "2026-12-24": "yahoo"
+  },
+  "opp": {
+   "2026-12-21": "today",
+   "2026-12-22": "today",
+   "2026-12-23": "today",
+   "2026-12-24": "today"
+  }
+ },
+ "pickups": {
+  "status": "no finished low-value player",
+  "drop_candidates": [],
+  "next_finish": [
+   {
+    "player": "Neemias Queta",
+    "team": "BOS",
+    "last_game": "2026-12-25",
+    "value": -2.47
+   },
+   {
+    "player": "Derik Queen",
+    "team": "NOP",
+    "last_game": "2026-12-26",
+    "value": -2.62
+   },
+   {
+    "player": "Collin Gillespie",
+    "team": "PHX",
+    "last_game": "2026-12-26",
+    "value": -1.61
+   },
+   {
+    "player": "Miles Bridges",
+    "team": "PHX",
+    "last_game": "2026-12-26",
+    "value": 0.23
+   },
+   {
+    "player": "John Collins",
+    "team": "DET",
+    "last_game": "2026-12-27",
+    "value": -1.56
+   },
+   {
+    "player": "Yaxel Lendeborg",
+    "team": "GSW",
+    "last_game": "2026-12-27",
+    "value": -1.41
+   }
+  ],
+  "top": [],
+  "pool_size": 0,
+  "drop": null,
+  "pool": {
+   "source": "yahoo",
+   "reason": null,
+   "listed": 100,
+   "ordering": "platform_rostered_rate_desc",
+   "out": [
+    {
+     "name": "Dillon Brooks",
+     "team": "PHX",
+     "status": "O"
+    },
+    {
+     "name": "DeMar DeRozan",
+     "team": "DEN",
+     "status": "O"
+    },
+    {
+     "name": "Aaron Wiggins",
+     "team": "ATL",
+     "status": "O"
+    },
+    {
+     "name": "Ajay Mitchell",
+     "team": "OKC",
+     "status": "OFS"
+    },
+    {
+     "name": "Draymond Green",
+     "team": "GSW",
+     "status": "O"
+    },
+    {
+     "name": "Cason Wallace",
+     "team": "OKC",
+     "status": "O"
+    },
+    {
+     "name": "Donte DiVincenzo",
+     "team": "MIN",
+     "status": "O"
+    },
+    {
+     "name": "De'Anthony Melton",
+     "team": "GSW",
+     "status": "O"
+    },
+    {
+     "name": "Naji Marshall",
+     "team": "DAL",
+     "status": "O"
+    },
+    {
+     "name": "Joan Beringer",
+     "team": "MIN",
+     "status": "O"
+    },
+    {
+     "name": "Isaiah Jackson",
+     "team": "LAC",
+     "status": "O"
+    },
+    {
+     "name": "Keldon Johnson",
+     "team": "SAS",
+     "status": "O"
+    },
+    {
+     "name": "Mark Williams",
+     "team": "PHX",
+     "status": "O"
+    },
+    {
+     "name": "Bennedict Mathurin",
+     "team": "NOP",
+     "status": "O"
+    },
+    {
+     "name": "Goga Bitadze",
+     "team": "ORL",
+     "status": "OFS"
+    },
+    {
+     "name": "Jaylin Williams",
+     "team": "OKC",
+     "status": "O"
+    },
+    {
+     "name": "Jaylon Tyson",
+     "team": "CLE",
+     "status": "O"
+    },
+    {
+     "name": "Miles McBride",
+     "team": "NYK",
+     "status": "O"
+    },
+    {
+     "name": "Trevon Brazile",
+     "team": "DEN",
+     "status": "O"
+    },
+    {
+     "name": "GG Jackson",
+     "team": "MEM",
+     "status": "O"
+    },
+    {
+     "name": "Jase Richardson",
+     "team": "ORL",
+     "status": "O"
+    }
+   ],
+   "unknown_status": [],
+   "not_projected": [],
+   "skipped": [
+    {
+     "name": "Max Strus",
+     "team": "LAC",
+     "status": null,
+     "reason": "out in the kit pool"
+    }
+   ],
+   "kit_pool_not_listed": 108
+  },
+  "this_week": {
+   "status": "ran",
+   "drops": [
+    "Derik Queen",
+    "Neemias Queta",
+    "Collin Gillespie",
+    "John Collins",
+    "Yaxel Lendeborg",
+    "Miles Bridges"
+   ],
+   "rows": [
+    {
+     "add": "Robert Williams III",
+     "team": "POR",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.32188960416839774,
+     "d_cat": {
+      "FG%": 0.059330634766091406,
+      "FT%": -0.010340293010590917,
+      "3PTM": 0.0,
+      "PTS": 0.00017967362690335387,
+      "REB": 0.13295290460257403,
+      "AST": 0.0022678436530645385,
+      "ST": 0.03496652075827189,
+      "BLK": 0.10265274549641812,
+      "TO": -0.0001204257243346829
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.32188960416839774,
+     "games": 2,
+     "games_left": 2,
+     "value": -2.98,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1181
+    },
+    {
+     "add": "Ryan Kalkbrenner",
+     "team": "CHA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.2940930095872414,
+     "d_cat": {
+      "FG%": 0.06368823231515286,
+      "FT%": -0.007081153434493559,
+      "3PTM": 0.0,
+      "PTS": 0.0001849578679273267,
+      "REB": 0.10912422509135095,
+      "AST": 0.003640767042347115,
+      "ST": 0.022028059077941864,
+      "BLK": 0.10265274549641812,
+      "TO": -0.00014482386940328773
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.2940930095872414,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.56,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0615
+    },
+    {
+     "add": "Jaxson Hayes",
+     "team": "UTA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.2695098753083632,
+     "d_cat": {
+      "FG%": 0.0733717318266322,
+      "FT%": -0.02381142329936492,
+      "3PTM": 0.0,
+      "PTS": 0.0003569884018453928,
+      "REB": 0.09531756493851795,
+      "AST": 0.004430975822989014,
+      "ST": 0.03496652075827189,
+      "BLK": 0.08508041266033906,
+      "TO": -0.00020289580086740866
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.2695098753083632,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.92,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0924
+    },
+    {
+     "add": "Isaiah Stewart",
+     "team": "MEM",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.23610465015974674,
+     "d_cat": {
+      "FG%": 0.03864831176954836,
+      "FT%": -0.006097350156379688,
+      "3PTM": 0.0058586886469632615,
+      "PTS": 0.0005313022078329843,
+      "REB": 0.08236274567873575,
+      "AST": 0.001963802966498507,
+      "ST": 0.010387299350996748,
+      "BLK": 0.10265274549641823,
+      "TO": -0.00020289580086740866
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.23610465015974674,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.03,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1427
+    },
+    {
+     "add": "Deandre Ayton",
+     "team": "WAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.21365468452558495,
+     "d_cat": {
+      "FG%": 0.06457381537706897,
+      "FT%": -0.018493723055774902,
+      "3PTM": 0.0,
+      "PTS": 0.00017967362690335387,
+      "REB": 0.0900330319253696,
+      "AST": 0.0016741381246246356,
+      "ST": 0.022028059077941864,
+      "BLK": 0.053780115173786114,
+      "TO": -0.0001204257243346829
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.21365468452558495,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.05,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.195
+    },
+    {
+     "add": "Brice Sensabaugh",
+     "team": "UTA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.1995654621889676,
+     "d_cat": {
+      "FG%": 0.005700131661679098,
+      "FT%": -0.007513072295521783,
+      "3PTM": 0.021252774981056377,
+      "PTS": 0.0010546558235894898,
+      "REB": 0.07742038499667636,
+      "AST": 0.008427415709447217,
+      "ST": 0.049221057428702863,
+      "BLK": 0.04436970248126493,
+      "TO": -0.00036758859792695997
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.1995654621889676,
+     "games": 2,
+     "games_left": 2,
+     "value": -2.75,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0241
+    },
+    {
+     "add": "Kevin Porter Jr.",
+     "team": "ORL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.18375865585938705,
+     "d_cat": {
+      "FG%": -0.0101453815782106,
+      "FT%": 0.004128989747832601,
+      "3PTM": 0.0058586886469632615,
+      "PTS": 0.0007231613491576749,
+      "REB": 0.05901390503710252,
+      "AST": 0.01975619980252913,
+      "ST": 0.08160119969804519,
+      "BLK": 0.02353241571780651,
+      "TO": -0.000710522561839233
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.18375865585938705,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.38,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0958
+    },
+    {
+     "add": "Bilal Coulibaly",
+     "team": "WAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.18359709937724933,
+     "d_cat": {
+      "FG%": -0.010647780595206213,
+      "FT%": -0.012708284094234967,
+      "3PTM": 0.0058586886469632615,
+      "PTS": 0.00027802586074737734,
+      "REB": 0.05474966279028948,
+      "AST": 0.0032726694203395468,
+      "ST": 0.06478035509245278,
+      "BLK": 0.07815858612530135,
+      "TO": -0.00014482386940328773
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.18359709937724933,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.31,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1113
+    },
+    {
+     "add": "T.J. McConnell",
+     "team": "IND",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.18136990377478052,
+     "d_cat": {
+      "FG%": 0.027534830251863485,
+      "FT%": -0.0011078014986161122,
+      "3PTM": 0.0005622641257044259,
+      "PTS": 0.0003569884018453928,
+      "REB": 0.03190423495353861,
+      "AST": 0.034082530521109045,
+      "ST": 0.06478035509245278,
+      "BLK": 0.02353241571780651,
+      "TO": -0.0002759137909236209
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.18136990377478052,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.98,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1107
+    },
+    {
+     "add": "Obi Toppin",
+     "team": "IND",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.17552585500935064,
+     "d_cat": {
+      "FG%": 0.035716237889775015,
+      "FT%": -0.0030368324681233627,
+      "3PTM": 0.017617651660360667,
+      "PTS": 0.0007077444597896609,
+      "REB": 0.06794560276274758,
+      "AST": 0.004854587789209108,
+      "ST": 0.028333271067188748,
+      "BLK": 0.02353241571780651,
+      "TO": -0.00014482386940328773
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.17552585500935064,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.52,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0663
+    },
+    {
+     "add": "Scotty Pippen Jr.",
+     "team": "MEM",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.17018437780728285,
+     "d_cat": {
+      "FG%": 0.00326134200137429,
+      "FT%": -0.014145287537103757,
+      "3PTM": 0.007909749401958821,
+      "PTS": 0.0003569884018453928,
+      "REB": 0.03539376293996055,
+      "AST": 0.01328198229156774,
+      "ST": 0.09046236684325204,
+      "BLK": 0.03428946124641574,
+      "TO": -0.0006259877819879689
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.17018437780728285,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.55,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1604
+    },
+    {
+     "add": "Luguentz Dort",
+     "team": "ATL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.1488597028485636,
+     "d_cat": {
+      "FG%": -0.03787965914579883,
+      "FT%": -0.001688355514475548,
+      "3PTM": 0.01938165178095469,
+      "PTS": 0.0005683091842946242,
+      "REB": 0.05686509087947661,
+      "AST": 0.004430975822989014,
+      "ST": 0.07303705246411057,
+      "BLK": 0.03428946124641574,
+      "TO": -0.00014482386940328773
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.1488597028485636,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.43,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0788
+    },
+    {
+     "add": "Egor Demin",
+     "team": "BKN",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.14470252455668964,
+     "d_cat": {
+      "FG%": -0.05043542483986502,
+      "FT%": 0.004616754518195765,
+      "3PTM": 0.027550856913758304,
+      "PTS": 0.0007711503942224862,
+      "REB": 0.039008088774693084,
+      "AST": 0.014950861825660133,
+      "ST": 0.06478035509245278,
+      "BLK": 0.04436970248126482,
+      "TO": -0.0009098206036927126
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.14470252455668964,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.06,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0978
+    },
+    {
+     "add": "Ron Holland",
+     "team": "DET",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.14126977971583193,
+     "d_cat": {
+      "FG%": -0.01745434793969003,
+      "FT%": -0.007673238373631985,
+      "3PTM": 0.004070308828793945,
+      "PTS": 0.0002439261095339984,
+      "REB": 0.05474966279028942,
+      "AST": 0.004430975822989014,
+      "ST": 0.049221057428702863,
+      "BLK": 0.053780115173786114,
+      "TO": -9.868012494140821e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.14126977971583193,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.39,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1576
+    },
+    {
+     "add": "Jerami Grant",
+     "team": "MEM",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.14117944272167038,
+     "d_cat": {
+      "FG%": -0.010671051071663828,
+      "FT%": -0.0034916162381916083,
+      "3PTM": 0.021252774981056377,
+      "PTS": 0.0008572275910695426,
+      "REB": 0.030205635432896172,
+      "AST": 0.0057627370428224856,
+      "ST": 0.03496652075827189,
+      "BLK": 0.06253453650458596,
+      "TO": -0.00023732227917661053
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.14117944272167038,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.02,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.088
+    },
+    {
+     "add": "Alex Caruso",
+     "team": "OKC",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.1402325701435399,
+     "d_cat": {
+      "FG%": 0.007380823178190832,
+      "FT%": -0.0004390851534884499,
+      "3PTM": 0.0007425261224572322,
+      "PTS": 6.944161597044474e-05,
+      "REB": 0.024937040823395096,
+      "AST": 0.0017355068674493324,
+      "ST": 0.048256205382286366,
+      "BLK": 0.0576058139914708,
+      "TO": -5.570268419174962e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.187888396788902,
+     "games": 2,
+     "games_left": 2,
+     "value": -1.49,
+     "status": null,
+     "missed": "2026-12-23",
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.037531043401699715,
+      "games": 1
+     },
+     "season_d_ecw": -0.018
+    },
+    {
+     "add": "Jay Huff",
+     "team": "IND",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.1396556551144269,
+     "d_cat": {
+      "FG%": 0.013113661592986658,
+      "FT%": -0.0005374981227390663,
+      "3PTM": 0.006849485039566228,
+      "PTS": 0.00015954975437054708,
+      "REB": 0.030205635432896172,
+      "AST": 0.001398235405239534,
+      "ST": 0.010387299350996748,
+      "BLK": 0.07815858612530158,
+      "TO": -7.92994641914957e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.1396556551144269,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.48,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1927
+    },
+    {
+     "add": "Javonte Green",
+     "team": "DET",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.13333429373493055,
+     "d_cat": {
+      "FG%": -0.013332077624435279,
+      "FT%": 0.0018553273413386417,
+      "3PTM": 0.009043415820526202,
+      "PTS": 0.0002014496919680031,
+      "REB": 0.03539376293996055,
+      "AST": 0.001135501555452223,
+      "ST": 0.06478035509245278,
+      "BLK": 0.03428946124641574,
+      "TO": -3.2902328748307674e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.13333429373493055,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.63,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1491
+    },
+    {
+     "add": "Noah Clowney",
+     "team": "BKN",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.13222940372303688,
+     "d_cat": {
+      "FG%": -0.027774046684627463,
+      "FT%": -0.005253047206129735,
+      "3PTM": 0.011547161663848837,
+      "PTS": 0.0003316801681236825,
+      "REB": 0.0590139050371028,
+      "AST": 0.003640767042347115,
+      "ST": 0.028333271067188748,
+      "BLK": 0.06253453650458618,
+      "TO": -0.00014482386940328773
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.13222940372303688,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.54,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.146
+    },
+    {
+     "add": "Kyle Filipowski",
+     "team": "UTA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.12448722898398656,
+     "d_cat": {
+      "FG%": 0.009425817638170797,
+      "FT%": -0.02296278683602071,
+      "3PTM": 0.0032654284952048362,
+      "PTS": 0.00020716676685972324,
+      "REB": 0.07261479520221359,
+      "AST": 0.003640767042347115,
+      "ST": 0.03496652075827189,
+      "BLK": 0.02353241571780673,
+      "TO": -0.00020289580086740866
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.12448722898398656,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.2,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.2447
+    },
+    {
+     "add": "Yves Missi",
+     "team": "NOP",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.12348710289280568,
+     "d_cat": {
+      "FG%": 0.009235098320130586,
+      "FT%": -0.01726668217887173,
+      "3PTM": 0.0,
+      "PTS": 6.91470893653956e-05,
+      "REB": 0.05762199921289257,
+      "AST": 0.0015641515691917074,
+      "ST": 0.010577241589178554,
+      "BLK": 0.06173495147763974,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.12348710289280568,
+     "games": 1,
+     "games_left": 1,
+     "value": -4.92,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1002
+    },
+    {
+     "add": "Andre Drummond",
+     "team": "NYK",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.1221468173711433,
+     "d_cat": {
+      "FG%": 0.009919440083125064,
+      "FT%": -0.014338309251078263,
+      "3PTM": -0.0047322518434593785,
+      "PTS": -2.710678098549746e-05,
+      "REB": 0.08565572795099785,
+      "AST": -0.002152650988645477,
+      "ST": -0.009772414151059339,
+      "BLK": 0.0576058139914708,
+      "TO": -1.1431639222458934e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1698026440165054,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.51,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.024837298918840178,
+      "games": 1
+     },
+     "season_d_ecw": -0.2436
+    },
+    {
+     "add": "Jaylen Wells",
+     "team": "MEM",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.11788792303997664,
+     "d_cat": {
+      "FG%": -0.007342617050654088,
+      "FT%": -0.003809644039946325,
+      "3PTM": 0.01938165178095469,
+      "PTS": 0.0004963234893424207,
+      "REB": 0.04466773576067662,
+      "AST": 0.0032726694203395468,
+      "ST": 0.049221057428702863,
+      "BLK": 0.01209942637550232,
+      "TO": -9.868012494140821e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.11788792303997664,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.38,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1862
+    },
+    {
+     "add": "Keon Ellis",
+     "team": "BKN",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.1173385594090326,
+     "d_cat": {
+      "FG%": -0.021100181746070035,
+      "FT%": -0.004431785271442501,
+      "3PTM": 0.007909749401958821,
+      "PTS": 0.00013653591539353194,
+      "REB": 0.02064310718288276,
+      "AST": 0.003640767042347115,
+      "ST": 0.056839551174368286,
+      "BLK": 0.053780115173786114,
+      "TO": -7.92994641914957e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.1173385594090326,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.74,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.187
+    },
+    {
+     "add": "Matisse Thybulle",
+     "team": "LAL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": "2026-12-26",
+     "d_exp": 0.11594844056873427,
+     "d_cat": {
+      "FG%": -0.0028079148176066715,
+      "FT%": -0.0028167354472091732,
+      "3PTM": 0.004727489010807051,
+      "PTS": 0.0001063264949562881,
+      "REB": 0.020194173591401576,
+      "AST": 0.002168581499832345,
+      "ST": 0.05653581948800812,
+      "BLK": 0.03792588999974855,
+      "TO": -8.518925120382104e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.11594844056873427,
+     "games": 1,
+     "games_left": 1,
+     "value": -1.54,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.022
+    },
+    {
+     "add": "Adem Bona",
+     "team": "PHI",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.1133201377061584,
+     "d_cat": {
+      "FG%": 0.03563743911033951,
+      "FT%": -0.010838714731651877,
+      "3PTM": -0.005220853600583275,
+      "PTS": -3.17257956714001e-05,
+      "REB": 0.030576117003966452,
+      "AST": -0.0024181946695077117,
+      "ST": -0.01674543805400791,
+      "BLK": 0.08233724762800088,
+      "TO": 2.426081527373558e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1609759643515205,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.8,
+     "status": "P",
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.04445520843840184,
+      "games": 1
+     },
+     "season_d_ecw": -0.228
+    },
+    {
+     "add": "Royce O'Neale",
+     "team": "CHA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.11157503942056524,
+     "d_cat": {
+      "FG%": -0.026414956533927447,
+      "FT%": -0.0014729849424990338,
+      "3PTM": 0.017617651660360667,
+      "PTS": 0.00019584388798027375,
+      "REB": 0.05266747207191658,
+      "AST": 0.003640767042347115,
+      "ST": 0.04192925624091526,
+      "BLK": 0.02353241571780651,
+      "TO": -0.0001204257243346829
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.11157503942056524,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.6,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.1626
+    },
+    {
+     "add": "Maxime Raynaud",
+     "team": "SAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.10902147666875545,
+     "d_cat": {
+      "FG%": 0.03437859790940062,
+      "FT%": -0.003028941004351693,
+      "3PTM": 0.0008689396802285532,
+      "PTS": 0.0001317523153815392,
+      "REB": 0.04097454032223513,
+      "AST": 0.002168581499832345,
+      "ST": 0.010577241589178554,
+      "BLK": 0.023046719283178807,
+      "TO": -9.595492632841207e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10902147666875545,
+     "games": 1,
+     "games_left": 1,
+     "value": -4.55,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1802
+    },
+    {
+     "add": "Luke Kornet",
+     "team": "SAS",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.10686455786254045,
+     "d_cat": {
+      "FG%": 0.04156659255543599,
+      "FT%": 9.637728120592826e-05,
+      "3PTM": -0.005220853600583275,
+      "PTS": -2.3445010572942238e-05,
+      "REB": 0.0334569728011157,
+      "AST": -0.0015382635782179577,
+      "ST": -0.0191187880064152,
+      "BLK": 0.0576058139914708,
+      "TO": 4.015142910140934e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.15452038450790256,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.79,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.026433074058348105,
+      "games": 1
+     },
+     "season_d_ecw": -0.2222
+    },
+    {
+     "add": "Oso Ighodaro",
+     "team": "PHX",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.10564297372927339,
+     "d_cat": {
+      "FG%": 0.0236191064964687,
+      "FT%": -0.01984468181911625,
+      "3PTM": 0.0,
+      "PTS": 6.603348796158093e-05,
+      "REB": 0.03717010784303121,
+      "AST": 0.003996417104051797,
+      "ST": 0.022806055543456216,
+      "BLK": 0.03792588999974855,
+      "TO": -9.595492632841207e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10564297372927339,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.33,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.151
+    },
+    {
+     "add": "Tobias Harris",
+     "team": "SAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": "2026-12-26",
+     "d_exp": 0.10450442112081743,
+     "d_cat": {
+      "FG%": 0.0026127381799718186,
+      "FT%": 0.002511750310869365,
+      "3PTM": 0.0038201328980969618,
+      "PTS": 0.00018798922453028277,
+      "REB": 0.040010248111065905,
+      "AST": 0.002841877510508739,
+      "ST": 0.029558154853799257,
+      "BLK": 0.023046719283178918,
+      "TO": -8.518925120382104e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10450442112081743,
+     "games": 1,
+     "games_left": 1,
+     "value": -2.04,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0148
+    },
+    {
+     "add": "Isaiah Collier",
+     "team": "UTA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.10337050463398789,
+     "d_cat": {
+      "FG%": 0.005019889504322028,
+      "FT%": -0.03065604535750488,
+      "3PTM": 0.004070308828793945,
+      "PTS": 0.0002709379240090626,
+      "REB": 0.03718520306974549,
+      "AST": 0.02960726197053204,
+      "ST": 0.03496652075827167,
+      "BLK": 0.02353241571780651,
+      "TO": -0.0006259877819879689
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10337050463398789,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.37,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.2445
+    },
+    {
+     "add": "Scoot Henderson",
+     "team": "POR",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.10137396668433174,
+     "d_cat": {
+      "FG%": -0.048334866749511096,
+      "FT%": -0.004618121599465286,
+      "3PTM": 0.015956498290101873,
+      "PTS": 0.0009916514022184075,
+      "REB": 0.04274913211451542,
+      "AST": 0.011745142333341785,
+      "ST": 0.049221057428702863,
+      "BLK": 0.03428946124641574,
+      "TO": -0.0006259877819879689
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10137396668433174,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.38,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1489
+    },
+    {
+     "add": "Dylan Cardwell",
+     "team": "SAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.10029955696661852,
+     "d_cat": {
+      "FG%": 0.014497365080674784,
+      "FT%": -0.014660437599729126,
+      "3PTM": 0.0,
+      "PTS": 3.474379310103304e-05,
+      "REB": 0.0353203197451184,
+      "AST": 0.0008955869645204118,
+      "ST": 0.013476702815748032,
+      "BLK": 0.050784080353906136,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.10029955696661852,
+     "games": 1,
+     "games_left": 1,
+     "value": -6.44,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.2434
+    },
+    {
+     "add": "Jarace Walker",
+     "team": "IND",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.09974379161679864,
+     "d_cat": {
+      "FG%": -0.03384620975528868,
+      "FT%": -0.017615733461876504,
+      "3PTM": 0.007909749401958821,
+      "PTS": 0.00017449260584284643,
+      "REB": 0.05266747207191658,
+      "AST": 0.004430975822989014,
+      "ST": 0.04192925624091526,
+      "BLK": 0.04436970248126493,
+      "TO": -0.0002759137909236209
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.09974379161679864,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.4,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2434
+    },
+    {
+     "add": "Marvin Bagley III",
+     "team": "DEN",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.09496155707180892,
+     "d_cat": {
+      "FG%": 0.05361543759907372,
+      "FT%": -0.016783835222207832,
+      "3PTM": -0.00445482747622955,
+      "PTS": 2.994919215343339e-05,
+      "REB": 0.03525427227926792,
+      "AST": -0.0022559291133626425,
+      "ST": -0.0191187880064152,
+      "BLK": 0.04864130187621951,
+      "TO": 3.3975943309560996e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.14261738371717103,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.06,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.019977465089280777,
+      "games": 1
+     },
+     "season_d_ecw": -0.232
+    },
+    {
+     "add": "Dean Wade",
+     "team": "PHI",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.09183404467429068,
+     "d_cat": {
+      "FG%": 0.00381189499565171,
+      "FT%": -0.006547018953889316,
+      "3PTM": -0.0011598021687858062,
+      "PTS": -1.0899658061502837e-05,
+      "REB": 0.03525427227926792,
+      "AST": -0.0009064167351878205,
+      "ST": 0.01271056160997458,
+      "BLK": 0.04864130187621951,
+      "TO": 4.015142910140934e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1394898713196528,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.76,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.015512327731058206,
+      "games": 1
+     },
+     "season_d_ecw": -0.1125
+    },
+    {
+     "add": "Bobby Portis",
+     "team": "MIA",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.09101586196193528,
+     "d_cat": {
+      "FG%": -0.004750611502210178,
+      "FT%": -0.004771049138129202,
+      "3PTM": 0.0007425261224572322,
+      "PTS": 6.62135477342285e-05,
+      "REB": 0.06156834164879149,
+      "AST": -0.0016754005134714256,
+      "ST": 0.000818611364368671,
+      "BLK": 0.03901720443128753,
+      "TO": 2.600110693418145e-08
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1386716886072974,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.23,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.010764127371991838,
+      "games": 1
+     },
+     "season_d_ecw": -0.1309
+    },
+    {
+     "add": "Tre Jones",
+     "team": "CHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.08946422606253879,
+     "d_cat": {
+      "FG%": 0.01914588827185021,
+      "FT%": 0.0022886803582575777,
+      "3PTM": 0.0008689396802285532,
+      "PTS": 0.0002183630861671837,
+      "REB": 0.015735596886339465,
+      "AST": 0.009776993256814248,
+      "ST": 0.029558154853799257,
+      "BLK": 0.011979095891402336,
+      "TO": -0.00010748622232004124
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.08946422606253879,
+     "games": 1,
+     "games_left": 1,
+     "value": -2.32,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0612
+    },
+    {
+     "add": "Kobe Sanders",
+     "team": "LAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.08911234986027966,
+     "d_cat": {
+      "FG%": -0.014164093570239178,
+      "FT%": 0.002562087998751794,
+      "3PTM": 0.011547161663848837,
+      "PTS": 0.0002504829661431063,
+      "REB": 0.030205635432896227,
+      "AST": 0.004854587789209108,
+      "ST": 0.04192925624091526,
+      "BLK": 0.01209942637550232,
+      "TO": -0.0001721950367478131
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.08911234986027966,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.14,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2037
+    },
+    {
+     "add": "Sandro Mamukelashvili",
+     "team": "LAL",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.086621966258985,
+     "d_cat": {
+      "FG%": 0.015362246813087899,
+      "FT%": -0.00860143781470235,
+      "3PTM": 5.786942887575641e-05,
+      "PTS": 5.69308367878163e-05,
+      "REB": 0.031691098439248666,
+      "AST": -0.0013932230456785155,
+      "ST": 0.000818611364368671,
+      "BLK": 0.04864130187621951,
+      "TO": -1.1431639222458934e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1342777929043471,
+     "games": 2,
+     "games_left": 2,
+     "value": -4.44,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.014250230435129463,
+      "games": 1
+     },
+     "season_d_ecw": -0.1466
+    },
+    {
+     "add": "Jordan Poole",
+     "team": "BKN",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.08496643599142845,
+     "d_cat": {
+      "FG%": -0.0334934222470164,
+      "FT%": 0.012751206949455307,
+      "3PTM": 0.019381651780954745,
+      "PTS": 0.0005683091842946242,
+      "REB": 0.019151494861988583,
+      "AST": 0.008427415709447217,
+      "ST": 0.03496652075827167,
+      "BLK": 0.02353241571780651,
+      "TO": -0.00031915672377380577
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.08496643599142845,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.34,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1667
+    },
+    {
+     "add": "Andrew Wiggins",
+     "team": "MIA",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.08449043168061993,
+     "d_cat": {
+      "FG%": -0.0019251993741549178,
+      "FT%": -0.001556233452719047,
+      "3PTM": 0.0007425261224572322,
+      "PTS": 9.787965709057156e-05,
+      "REB": 0.015705257390190186,
+      "AST": -0.0010777441701170787,
+      "ST": 0.0065994095590675705,
+      "BLK": 0.06592893810336431,
+      "TO": -2.4402154558900158e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.13214625832598204,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.9,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.01576943394226793,
+      "games": 1
+     },
+     "season_d_ecw": -0.1237
+    },
+    {
+     "add": "Dennis Schroder",
+     "team": "CHA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.08420255971947349,
+     "d_cat": {
+      "FG%": -0.03407259356008996,
+      "FT%": 0.0014681578087361036,
+      "3PTM": 0.006849485039566228,
+      "PTS": 0.00034838957122262926,
+      "REB": 0.03190423495353861,
+      "AST": 0.01975619980252913,
+      "ST": 0.03496652075827167,
+      "BLK": 0.02353241571780651,
+      "TO": -0.0005502503721074303
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.08420255971947349,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.81,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2147
+    },
+    {
+     "add": "Al Horford",
+     "team": "GSW",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.078908534346537,
+     "d_cat": {
+      "FG%": -0.015560926108286688,
+      "FT%": 4.981058933228866e-05,
+      "3PTM": -0.0011598021687858062,
+      "PTS": -1.2418476113995602e-05,
+      "REB": 0.02995641484893663,
+      "AST": -0.00053422186975427,
+      "ST": -0.014596795731514622,
+      "BLK": 0.08074738348753974,
+      "TO": 1.908977518372268e-05
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.1265643609918991,
+     "games": 2,
+     "games_left": 2,
+     "value": -5.12,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.01418021796786173,
+      "games": 1
+     },
+     "season_d_ecw": -0.1517
+    },
+    {
+     "add": "Jordan Goodwin",
+     "team": "PHX",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.07656859471756261,
+     "d_cat": {
+      "FG%": -0.015199178804521096,
+      "FT%": -0.001992778987905286,
+      "3PTM": 0.006782040699030267,
+      "PTS": 0.00011033524467451983,
+      "REB": 0.03440842044647463,
+      "AST": 0.0037910674239973186,
+      "ST": 0.03673839699113107,
+      "BLK": 0.011979095891402336,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.07656859471756261,
+     "games": 1,
+     "games_left": 1,
+     "value": -2.57,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0266
+    },
+    {
+     "add": "Gradey Dick",
+     "team": "LAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.07638301147941179,
+     "d_cat": {
+      "FG%": -0.010515631643095102,
+      "FT%": 0.0004494727205690552,
+      "3PTM": 0.004933533392342482,
+      "PTS": 0.00019034728990419136,
+      "REB": 0.039008088774693084,
+      "AST": 0.001963802966498507,
+      "ST": 0.028333271067188748,
+      "BLK": 0.01209942637550232,
+      "TO": -7.92994641914957e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.07638301147941179,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.27,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2582
+    },
+    {
+     "add": "Leonard Miller",
+     "team": "CHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.07488361734484189,
+     "d_cat": {
+      "FG%": 0.00012350143483025322,
+      "FT%": -0.004404597622237771,
+      "3PTM": 0.0022187170202606077,
+      "PTS": 0.00011443291955948176,
+      "REB": 0.026584823460903628,
+      "AST": 0.0024961949225943414,
+      "ST": 0.019590277849033277,
+      "BLK": 0.028235405177900574,
+      "TO": -7.513781800250197e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.07488361734484189,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.1,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1373
+    },
+    {
+     "add": "Ziaire Williams",
+     "team": "LAL",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.074551077943799,
+     "d_cat": {
+      "FG%": 0.016701706938328897,
+      "FT%": 0.0003505788176334512,
+      "3PTM": 0.002281079625766347,
+      "PTS": 8.306020931070357e-05,
+      "REB": 0.008796521822602488,
+      "AST": -0.0015382635782179577,
+      "ST": 0.019155006545753528,
+      "BLK": 0.028721361561514613,
+      "TO": 2.600110693418145e-08
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.12220690458916111,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.51,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.008485381288528326,
+      "games": 1
+     },
+     "season_d_ecw": -0.1215
+    },
+    {
+     "add": "Pelle Larsson",
+     "team": "MIA",
+     "drop": "Collin Gillespie",
+     "timing": "same day",
+     "waiver_date": null,
+     "d_exp": 0.073272461212393,
+     "d_cat": {
+      "FG%": 0.03387487689901769,
+      "FT%": -0.0015817012901979677,
+      "3PTM": -0.0011598021687858062,
+      "PTS": 0.0001767352099412145,
+      "REB": 0.020189174207693394,
+      "AST": 0.0031381596758821018,
+      "ST": 0.01271056160997458,
+      "BLK": 0.00610220729924682,
+      "TO": -0.0001777502303790257
+     },
+     "d_exp_drop": -0.04765582664536211,
+     "d_exp_add": 0.12092828785775511,
+     "games": 2,
+     "games_left": 2,
+     "value": -3.87,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "after tonight",
+      "d_exp": 0.006306626425019113,
+      "games": 1
+     },
+     "season_d_ecw": -0.1266
+    },
+    {
+     "add": "Reed Sheppard",
+     "team": "HOU",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.07237670907921928,
+     "d_cat": {
+      "FG%": -0.016449009296411077,
+      "FT%": 0.00020157324866099113,
+      "3PTM": 0.00919404151770753,
+      "PTS": 0.00013864848731504065,
+      "REB": 0.0122309911167649,
+      "AST": 0.003591049422299375,
+      "ST": 0.04048844789228673,
+      "BLK": 0.023046719283178807,
+      "TO": -6.575259258301269e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.07237670907921928,
+     "games": 1,
+     "games_left": 1,
+     "value": -2.52,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0377
+    },
+    {
+     "add": "Allen Graves",
+     "team": "TOR",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.07112660288396694,
+     "d_cat": {
+      "FG%": -0.007417871878213966,
+      "FT%": -0.002704223649552695,
+      "3PTM": 0.002985572460142416,
+      "PTS": 9.29690290153995e-05,
+      "REB": 0.03440842044647485,
+      "AST": 0.0011520879400879758,
+      "ST": 0.019590277849033277,
+      "BLK": 0.023046719283178807,
+      "TO": -2.7348596199128217e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.07112660288396694,
+     "games": 1,
+     "games_left": 1,
+     "value": -4.81,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1269
+    },
+    {
+     "add": "Will Riley",
+     "team": "WAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06891128719430673,
+     "d_cat": {
+      "FG%": -0.002841187902169917,
+      "FT%": -0.007737847151454091,
+      "3PTM": 0.004933533392342482,
+      "PTS": 0.0003569884018453928,
+      "REB": 0.030205635432896172,
+      "AST": 0.003640767042347115,
+      "ST": 0.028333271067188748,
+      "BLK": 0.01209942637550232,
+      "TO": -7.92994641914957e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06891128719430673,
+     "games": 2,
+     "games_left": 2,
+     "value": -6.97,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2416
+    },
+    {
+     "add": "Gui Santos",
+     "team": "GSW",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06842435869362101,
+     "d_cat": {
+      "FG%": 0.002244308496174907,
+      "FT%": -0.007177996429201805,
+      "3PTM": 0.0033940767479466727,
+      "PTS": 0.00013402592231998023,
+      "REB": 0.029116765689726654,
+      "AST": 0.003591049422299375,
+      "ST": 0.019590277849033277,
+      "BLK": 0.017627805921650364,
+      "TO": -9.595492632841207e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06842435869362101,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.0,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.023290487009816785,
+      "games": 2
+     },
+     "season_d_ecw": -0.1318
+    },
+    {
+     "add": "Kyle Kuzma",
+     "team": "MIL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06588213491650974,
+     "d_cat": {
+      "FG%": 0.0005368903560939442,
+      "FT%": -0.018723556267872254,
+      "3PTM": 0.006236691586700371,
+      "PTS": 0.00023823432689878965,
+      "REB": 0.03440842044647463,
+      "AST": 0.0037910674239973186,
+      "ST": 0.016480736915231664,
+      "BLK": 0.023046719283178807,
+      "TO": -0.0001330691541935325
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06588213491650974,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.03,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1112
+    },
+    {
+     "add": "Buddy Hield",
+     "team": "CHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06580081892280465,
+     "d_cat": {
+      "FG%": 0.0019284834485336355,
+      "FT%": -0.00024878284219886915,
+      "3PTM": 0.010548793054090344,
+      "PTS": 0.00014099798800915053,
+      "REB": 0.019431511203923668,
+      "AST": 0.0024961949225943414,
+      "ST": 0.019590277849033277,
+      "BLK": 0.011979095891402114,
+      "TO": -6.575259258301269e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06580081892280465,
+     "games": 1,
+     "games_left": 1,
+     "value": -3.66,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0684
+    },
+    {
+     "add": "Bub Carrington",
+     "team": "WAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06499081239235804,
+     "d_cat": {
+      "FG%": -0.021929151412418968,
+      "FT%": -0.0028544853391300196,
+      "3PTM": 0.011547161663848837,
+      "PTS": 0.00012795150610550587,
+      "REB": 0.02064310718288276,
+      "AST": 0.0057627370428224856,
+      "ST": 0.028333271067188748,
+      "BLK": 0.02353241571780651,
+      "TO": -0.0001721950367478131
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06499081239235804,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.58,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2625
+    },
+    {
+     "add": "Zach Collins",
+     "team": "CHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06246858724375176,
+     "d_cat": {
+      "FG%": 0.0028917651348761564,
+      "FT%": 0.0008914695856452326,
+      "3PTM": 0.001859151660351499,
+      "PTS": 6.148963299229537e-05,
+      "REB": 0.02412739206403053,
+      "AST": 0.0018581767706473684,
+      "ST": 0.007781227298751026,
+      "BLK": 0.023046719283178807,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06246858724375176,
+     "games": 1,
+     "games_left": 1,
+     "value": -6.56,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.202
+    },
+    {
+     "add": "Marcus Smart",
+     "team": "HOU",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.06215721473272612,
+     "d_cat": {
+      "FG%": -0.02026501472501968,
+      "FT%": -0.002214967045946592,
+      "3PTM": 0.005210117254495217,
+      "PTS": 0.00011033524467451983,
+      "REB": 0.01867673731330921,
+      "AST": 0.004645708435334517,
+      "ST": 0.033094821132459484,
+      "BLK": 0.023046719283178807,
+      "TO": -0.00014724215975936428
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.06215721473272612,
+     "games": 1,
+     "games_left": 1,
+     "value": -4.71,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1892
+    },
+    {
+     "add": "Herbert Jones",
+     "team": "NOP",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.059994703044409736,
+     "d_cat": {
+      "FG%": -0.024487228248393722,
+      "FT%": -0.0017813389606953223,
+      "3PTM": 0.0033940767479466727,
+      "PTS": 7.072975912292279e-05,
+      "REB": 0.017190669997459718,
+      "AST": 0.002168581499832345,
+      "ST": 0.04048844789228673,
+      "BLK": 0.023046719283178807,
+      "TO": -9.595492632841207e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.059994703044409736,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.4,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1753
+    },
+    {
+     "add": "Kentavious Caldwell-Pope",
+     "team": "PHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.059637743850610936,
+     "d_cat": {
+      "FG%": -0.008953144202138719,
+      "FT%": 0.0020034778862509928,
+      "3PTM": 0.004727489010807051,
+      "PTS": 7.890947814753746e-05,
+      "REB": 0.015735596886339465,
+      "AST": 0.002330184081038744,
+      "ST": 0.026128584732764526,
+      "BLK": 0.017627805921650364,
+      "TO": -4.115994424902514e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.059637743850610936,
+     "games": 1,
+     "games_left": 1,
+     "value": -4.55,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.031212983513492887,
+      "games": 2
+     },
+     "season_d_ecw": -0.1331
+    },
+    {
+     "add": "Max Christie",
+     "team": "DAL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.05494110025518162,
+     "d_cat": {
+      "FG%": -0.008225909890430427,
+      "FT%": 0.00267370272983114,
+      "3PTM": 0.006782040699030267,
+      "PTS": 0.00010435487086796202,
+      "REB": 0.015735596886339465,
+      "AST": 0.0014230306786188751,
+      "ST": 0.013476702815748032,
+      "BLK": 0.023046719283178807,
+      "TO": -7.513781800250197e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.05494110025518162,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.67,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1635
+    },
+    {
+     "add": "Ja'Kobe Walter",
+     "team": "TOR",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": "2026-12-26",
+     "d_exp": 0.054524584811133425,
+     "d_cat": {
+      "FG%": -0.01675541725029911,
+      "FT%": -0.002980325665976169,
+      "3PTM": 0.008554977852279266,
+      "PTS": 0.0001433733338246923,
+      "REB": 0.021743345901785782,
+      "AST": 0.002330184081038744,
+      "ST": 0.029558154853799257,
+      "BLK": 0.011979095891402114,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.054524584811133425,
+     "games": 1,
+     "games_left": 1,
+     "value": -3.72,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.0893
+    },
+    {
+     "add": "Collin Sexton",
+     "team": "LAL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.0516452397195431,
+     "d_cat": {
+      "FG%": 0.0019092042869148784,
+      "FT%": -0.0008292721390601443,
+      "3PTM": 0.0038201328980969618,
+      "PTS": 0.00017950290523316426,
+      "REB": 0.011552490765382617,
+      "AST": 0.003591049422299375,
+      "ST": 0.019590277849033277,
+      "BLK": 0.011979095891402336,
+      "TO": -0.00014724215975936428
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.0516452397195431,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.63,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.04624005493704886,
+      "games": 2
+     },
+     "season_d_ecw": -0.1889
+    },
+    {
+     "add": "Tre Johnson",
+     "team": "WAS",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.05013805247660025,
+     "d_cat": {
+      "FG%": -0.03944425293592163,
+      "FT%": 0.0031818819067548354,
+      "3PTM": 0.015956498290101873,
+      "PTS": 0.0003930813537939559,
+      "REB": 0.026899431137173246,
+      "AST": 0.002921611082874309,
+      "ST": 0.028333271067188748,
+      "BLK": 0.01209942637550232,
+      "TO": -0.00020289580086740866
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.05013805247660025,
+     "games": 2,
+     "games_left": 2,
+     "value": -7.25,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2444
+    },
+    {
+     "add": "Jamal Shead",
+     "team": "TOR",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.04402251822176956,
+     "d_cat": {
+      "FG%": -0.020641042294612444,
+      "FT%": -0.0021634477923271334,
+      "3PTM": 0.002985572460142416,
+      "PTS": 0.00010435487086796202,
+      "REB": 0.011552490765382617,
+      "AST": 0.014209978742343032,
+      "ST": 0.026128584732764526,
+      "BLK": 0.011979095891402114,
+      "TO": -0.0001330691541935325
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.04402251822176956,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.13,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1404
+    },
+    {
+     "add": "Nikola Jovic",
+     "team": "MIA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.042332505767241846,
+     "d_cat": {
+      "FG%": -0.01116498134026378,
+      "FT%": -0.008318264539092901,
+      "3PTM": 0.0038201328980969618,
+      "PTS": 8.578478406456869e-05,
+      "REB": 0.02096477011521003,
+      "AST": 0.0033962407948719964,
+      "ST": 0.010577241589178554,
+      "BLK": 0.023046719283178918,
+      "TO": -7.513781800250197e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.042332505767241846,
+     "games": 1,
+     "games_left": 1,
+     "value": -7.0,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.06769934917061154,
+      "games": 2
+     },
+     "season_d_ecw": -0.2032
+    },
+    {
+     "add": "Nique Clifford",
+     "team": "OKC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.04033873489577949,
+     "d_cat": {
+      "FG%": -0.006665828697664744,
+      "FT%": -0.003229645955431737,
+      "3PTM": 0.0015147103179845578,
+      "PTS": 6.758172847765032e-05,
+      "REB": 0.01867673731330921,
+      "AST": 0.0015641515691917074,
+      "ST": 0.016480736915231664,
+      "BLK": 0.011979095891402336,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.04033873489577949,
+     "games": 1,
+     "games_left": 1,
+     "value": -7.32,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.07505739112849635,
+      "games": 2
+     },
+     "season_d_ecw": -0.2528
+    },
+    {
+     "add": "Daeqwon Plowden",
+     "team": "SAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.04014708696323077,
+     "d_cat": {
+      "FG%": -0.004227636757245856,
+      "FT%": -0.00669152521611327,
+      "3PTM": 0.0025939907515331595,
+      "PTS": 7.394778916613998e-05,
+      "REB": 0.015019564071528768,
+      "AST": 0.0018581767706473684,
+      "ST": 0.019590277849033277,
+      "BLK": 0.011979095891402336,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.04014708696323077,
+     "games": 1,
+     "games_left": 1,
+     "value": -6.86,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.2352
+    },
+    {
+     "add": "Kasparas Jakucionis",
+     "team": "MIL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.03979606692972282,
+     "d_cat": {
+      "FG%": -0.005961897298669361,
+      "FT%": 0.0018958032380653744,
+      "3PTM": 0.0033940767479466727,
+      "PTS": 7.890947814753746e-05,
+      "REB": 0.014311136053783258,
+      "AST": 0.003591049422299375,
+      "ST": 0.016480736915231664,
+      "BLK": 0.006102207299246709,
+      "TO": -9.595492632841207e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.03979606692972282,
+     "games": 1,
+     "games_left": 1,
+     "value": -6.54,
+     "status": null,
+     "missed": "2026-12-23",
+     "season_d_ecw": -0.225
+    },
+    {
+     "add": "Malik Monk",
+     "team": "SAC",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.038768392735253066,
+     "d_cat": {
+      "FG%": -0.012286127754749243,
+      "FT%": 0.0038471299004964044,
+      "3PTM": 0.004727489010807051,
+      "PTS": 0.00013402592231998023,
+      "REB": 0.008911554828509693,
+      "AST": 0.005107557175428712,
+      "ST": 0.016480736915231664,
+      "BLK": 0.011979095891402336,
+      "TO": -0.0001330691541935325
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.038768392735253066,
+     "games": 1,
+     "games_left": 1,
+     "value": -6.04,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1945
+    },
+    {
+     "add": "Luke Kennard",
+     "team": "PHX",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.0376244255031522,
+     "d_cat": {
+      "FG%": 0.0051332344561265675,
+      "FT%": -0.0003140013351459192,
+      "3PTM": 0.0057129528521100426,
+      "PTS": 8.578478406456869e-05,
+      "REB": 0.011552490765382617,
+      "AST": 0.0020112806026902907,
+      "ST": 0.013476702815748032,
+      "BLK": 0.0,
+      "TO": -3.4019437823995524e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.0376244255031522,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.96,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1916
+    },
+    {
+     "add": "AJ Green",
+     "team": "MIL",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.03202362191924013,
+     "d_cat": {
+      "FG%": -0.010082315497034477,
+      "FT%": 0.001804800641355686,
+      "3PTM": 0.009858394141771532,
+      "PTS": 0.00012075042578307826,
+      "REB": 0.014311136053783258,
+      "AST": 0.002168581499832345,
+      "ST": 0.007781227298751026,
+      "BLK": 0.006102207299246709,
+      "TO": -4.115994424902514e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.03202362191924013,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.74,
+     "status": null,
+     "missed": null,
+     "season_d_ecw": -0.1566
+    },
+    {
+     "add": "Anfernee Simons",
+     "team": "PHI",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.029853681589793124,
+     "d_cat": {
+      "FG%": -0.014347041563780472,
+      "FT%": 0.002425247316142576,
+      "3PTM": 0.009858394141771532,
+      "PTS": 0.00015818393279920517,
+      "REB": 0.010217511231896403,
+      "AST": 0.0020112806026902907,
+      "ST": 0.013476702815748032,
+      "BLK": 0.006102207299246709,
+      "TO": -4.880418672115194e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.029853681589793124,
+     "games": 1,
+     "games_left": 1,
+     "value": -5.42,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.08471635128808841,
+      "games": 2
+     },
+     "season_d_ecw": -0.167
+    },
+    {
+     "add": "Tim Hardaway Jr.",
+     "team": "MIA",
+     "drop": "Neemias Queta",
+     "timing": "after tonight",
+     "waiver_date": null,
+     "d_exp": 0.013175584391660833,
+     "d_cat": {
+      "FG%": -0.019620344675521262,
+      "FT%": -0.0015636930501217172,
+      "3PTM": 0.0057129528521100426,
+      "PTS": 9.114326304887621e-05,
+      "REB": 0.010881347649627782,
+      "AST": 0.0010220780602909763,
+      "ST": 0.010577241589178554,
+      "BLK": 0.006102207299246709,
+      "TO": -2.7348596199128217e-05
+     },
+     "d_exp_drop": 0.0,
+     "d_exp_add": 0.013175584391660833,
+     "games": 1,
+     "games_left": 1,
+     "value": -7.5,
+     "status": null,
+     "missed": null,
+     "other_timing": {
+      "timing": "same day",
+      "d_exp": -0.12155015762772436,
+      "games": 2
+     },
+     "season_d_ecw": -0.2519
+    }
+   ],
+   "no_games": [
+    "Baylor Scheierman",
+    "Hugo Gonzalez",
+    "Sam Hauser"
+   ],
+   "pool_size": 78,
+   "form": {
+    "AJ Green": {
+     "kind": "rising",
+     "games": 30,
+     "last5": 23.8,
+     "season": 17.4
+    },
+    "Allen Graves": {
+     "kind": "rising",
+     "games": 30,
+     "last5": 28.4,
+     "season": 20.5
+    },
+    "Andre Drummond": {
+     "kind": "falling",
+     "games": 22,
+     "last5": 9.2,
+     "season": 12.9
+    },
+    "Andrew Wiggins": {
+     "kind": "falling",
+     "games": 28,
+     "last5": 17.0,
+     "season": 23.5
+    },
+    "Bub Carrington": {
+     "kind": "falling",
+     "games": 25,
+     "last5": 9.0,
+     "season": 14.2
+    },
+    "Daeqwon Plowden": {
+     "kind": "falling",
+     "games": 20,
+     "last5": 6.8,
+     "season": 9.9
+    },
+    "Deandre Ayton": {
+     "kind": "rising",
+     "games": 24,
+     "last5": 15.6,
+     "season": 12.8
+    },
+    "Dylan Cardwell": {
+     "kind": "falling",
+     "games": 19,
+     "last5": 6.4,
+     "season": 12.6
+    },
+    "Gui Santos": {
+     "kind": "rising",
+     "games": 27,
+     "last5": 25.2,
+     "season": 20.8
+    },
+    "Herbert Jones": {
+     "kind": "falling",
+     "games": 30,
+     "last5": 17.8,
+     "season": 23.7
+    },
+    "Jarace Walker": {
+     "kind": "falling",
+     "games": 23,
+     "last5": 6.6,
+     "season": 15.6
+    },
+    "Javonte Green": {
+     "kind": "falling",
+     "games": 25,
+     "last5": 9.6,
+     "season": 17.7
+    },
+    "Jay Huff": {
+     "kind": "falling",
+     "games": 24,
+     "last5": 7.4,
+     "season": 13.2
+    },
+    "Jordan Poole": {
+     "kind": "falling",
+     "games": 26,
+     "last5": 15.8,
+     "season": 20.3
+    },
+    "Kasparas Jakucionis": {
+     "kind": "falling",
+     "games": 21,
+     "last5": 11.2,
+     "season": 16.8
+    },
+    "Kobe Sanders": {
+     "kind": "rising",
+     "games": 28,
+     "last5": 24.8,
+     "season": 19.4
+    },
+    "Luguentz Dort": {
+     "kind": "rising",
+     "games": 27,
+     "last5": 30.8,
+     "season": 25.6
+    },
+    "Marvin Bagley III": {
+     "kind": "rising",
+     "games": 28,
+     "last5": 15.6,
+     "season": 12.9
+    },
+    "Nikola Jovic": {
+     "kind": "rising",
+     "games": 21,
+     "last5": 19.2,
+     "season": 15.0
+    },
+    "Nique Clifford": {
+     "kind": "rising",
+     "games": 27,
+     "last5": 19.6,
+     "season": 12.9
+    },
+    "Noah Clowney": {
+     "kind": "falling",
+     "games": 30,
+     "last5": 16.6,
+     "season": 22.3
+    },
+    "Ryan Kalkbrenner": {
+     "kind": "rising",
+     "games": 28,
+     "last5": 24.2,
+     "season": 18.5
+    },
+    "Sandro Mamukelashvili": {
+     "kind": "falling",
+     "games": 30,
+     "last5": 14.4,
+     "season": 20.2
+    },
+    "Tobias Harris": {
+     "kind": "thin",
+     "games": 5
+    },
+    "Will Riley": {
+     "kind": "rising",
+     "games": 28,
+     "last5": 26.0,
+     "season": 13.2
+    }
+   },
+   "drop_alone": {
+    "Derik Queen": -0.1179,
+    "Neemias Queta": 0.0,
+    "Collin Gillespie": -0.0477,
+    "John Collins": -0.2332,
+    "Yaxel Lendeborg": -0.0968,
+    "Miles Bridges": -0.0907
+   }
+  }
+ },
+ "best_pickup": {
+  "add": "Robert Williams III",
+  "team": "POR",
+  "drop": "Neemias Queta",
+  "timing": "after tonight",
+  "waiver_date": null,
+  "d_exp": 0.32188960416839774,
+  "likely": 0.16094480208419887,
+  "season_d_ecw": -0.1181,
+  "label": "stream",
+  "clears": true,
+  "text": "add Robert Williams III (POR), drop Neemias Queta, after tonight's games; stream, this week only (-0.12 categories a week if kept); promises +0.32 categories this week, about +0.16 likely; 3 of 4 pickups left"
+ },
+ "lineup_today": {
+  "date": "2026-12-25",
+  "games_today": true,
+  "moves": [],
+  "alerts": [],
+  "d_exp": 0.05,
+  "replacements": {
+   "Derrick White": {
+    "slot": "PG",
+    "candidates": []
+   },
+   "Jaden McDaniels": {
+    "slot": "SF",
+    "candidates": []
+   },
+   "Yaxel Lendeborg": {
+    "slot": "F",
+    "candidates": []
+   },
+   "Neemias Queta": {
+    "slot": "C",
+    "candidates": []
+   }
+  },
+  "slots": {
+   "Derrick White": "PG",
+   "Collin Gillespie": "SG",
+   "Cam Spencer": "G",
+   "Jaden McDaniels": "SF",
+   "Miles Bridges": "PF",
+   "Yaxel Lendeborg": "F",
+   "Neemias Queta": "C",
+   "John Collins": "C",
+   "Kel'el Ware": "UTIL",
+   "Ty Jerome": "UTIL",
+   "Kyrie Irving": "BN",
+   "Kevin Durant": "BN",
+   "Derik Queen": "BN"
+  }
+ },
+ "fa_notice": {
+  "rows": [
+   {
+    "add": "Alex Caruso",
+    "team": "OKC",
+    "drop": "Derik Queen",
+    "gap": 1.14
+   },
+   {
+    "add": "Matisse Thybulle",
+    "team": "LAL",
+    "drop": "Derik Queen",
+    "gap": 1.08
+   }
+  ],
+  "this_week": {
+   "add": "Robert Williams III",
+   "team": "POR",
+   "drop": "Neemias Queta",
+   "timing": "after tonight",
+   "waiver_date": null,
+   "d_exp": 0.32188960416839774,
+   "d_cat": {
+    "FG%": 0.059330634766091406,
+    "FT%": -0.010340293010590917,
+    "3PTM": 0.0,
+    "PTS": 0.00017967362690335387,
+    "REB": 0.13295290460257403,
+    "AST": 0.0022678436530645385,
+    "ST": 0.03496652075827189,
+    "BLK": 0.10265274549641812,
+    "TO": -0.0001204257243346829
+   },
+   "d_exp_drop": 0.0,
+   "d_exp_add": 0.32188960416839774,
+   "games": 2,
+   "games_left": 2,
+   "value": -2.98,
+   "status": null,
+   "missed": null,
+   "season_d_ecw": -0.1181
+  },
+  "gap": 1.0,
+  "d_exp": 0.1
+ },
+ "unpooled_active": [],
+ "board": {
+  "score": {
+   "me": 4,
+   "opp": 4,
+   "tie": 1
+  },
+  "me": {
+   "name": "KEL'EL YAXEL HALQUETA",
+   "seat": 10,
+   "manager": "Me",
+   "rows": [
+    {
+     "slot": "PG",
+     "player": "Derrick White",
+     "team": "BOS",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null,
+     "today": "vs MIA",
+     "to_date": {
+      "fgm": 4,
+      "fga": 15,
+      "ftm": 6,
+      "fta": 6,
+      "tpm": 1,
+      "pts": 15,
+      "reb": 9,
+      "ast": 6,
+      "stl": 4,
+      "blk": 1,
+      "tov": 1
+     },
+     "games": 1
+    },
+    {
+     "slot": "SG",
+     "player": "Collin Gillespie",
+     "team": "PHX",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "G",
+     "player": "Cam Spencer",
+     "team": "MEM",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 12,
+      "fga": 23,
+      "ftm": 4,
+      "fta": 5,
+      "tpm": 7,
+      "pts": 35,
+      "reb": 5,
+      "ast": 18,
+      "stl": 6,
+      "blk": 1,
+      "tov": 9
+     },
+     "games": 2
+    },
+    {
+     "slot": "SF",
+     "player": "Jaden McDaniels",
+     "team": "MIN",
+     "positions": [
+      "SF"
+     ],
+     "status": null,
+     "today": "vs OKC",
+     "to_date": {
+      "fgm": 8,
+      "fga": 21,
+      "ftm": 5,
+      "fta": 6,
+      "tpm": 1,
+      "pts": 22,
+      "reb": 10,
+      "ast": 2,
+      "stl": 1,
+      "blk": 2,
+      "tov": 3
+     },
+     "games": 2
+    },
+    {
+     "slot": "PF",
+     "player": "Miles Bridges",
+     "team": "PHX",
+     "positions": [
+      "PF"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 10,
+      "fga": 22,
+      "ftm": 8,
+      "fta": 8,
+      "tpm": 3,
+      "pts": 31,
+      "reb": 8,
+      "ast": 1,
+      "stl": 2,
+      "blk": 1,
+      "tov": 3
+     },
+     "games": 2
+    },
+    {
+     "slot": "F",
+     "player": "Yaxel Lendeborg",
+     "team": "GSW",
+     "positions": [
+      "SF",
+      "PF"
+     ],
+     "status": null,
+     "today": "vs DEN",
+     "to_date": {
+      "fgm": 9,
+      "fga": 32,
+      "ftm": 2,
+      "fta": 2,
+      "tpm": 2,
+      "pts": 22,
+      "reb": 14,
+      "ast": 14,
+      "stl": 1,
+      "blk": 1,
+      "tov": 1
+     },
+     "games": 2
+    },
+    {
+     "slot": "C",
+     "player": "Neemias Queta",
+     "team": "BOS",
+     "positions": [
+      "C"
+     ],
+     "status": null,
+     "today": "vs MIA",
+     "to_date": {
+      "fgm": 7,
+      "fga": 14,
+      "ftm": 0,
+      "fta": 0,
+      "tpm": 3,
+      "pts": 17,
+      "reb": 16,
+      "ast": 2,
+      "stl": 0,
+      "blk": 1,
+      "tov": 5
+     },
+     "games": 1
+    },
+    {
+     "slot": "C",
+     "player": "John Collins",
+     "team": "DET",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 10,
+      "fga": 18,
+      "ftm": 3,
+      "fta": 4,
+      "tpm": 5,
+      "pts": 28,
+      "reb": 6,
+      "ast": 2,
+      "stl": 0,
+      "blk": 4,
+      "tov": 5
+     },
+     "games": 2
+    },
+    {
+     "slot": "UTIL",
+     "player": "Kel'el Ware",
+     "team": "MIL",
+     "positions": [
+      "C"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 13,
+      "fga": 22,
+      "ftm": 3,
+      "fta": 7,
+      "tpm": 2,
+      "pts": 31,
+      "reb": 29,
+      "ast": 4,
+      "stl": 4,
+      "blk": 2,
+      "tov": 2
+     },
+     "games": 2
+    },
+    {
+     "slot": "UTIL",
+     "player": "Ty Jerome",
+     "team": "MEM",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "BN",
+     "player": "Kyrie Irving",
+     "team": "DAL",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "BN",
+     "player": "Kevin Durant",
+     "team": "HOU",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 8,
+      "fga": 16,
+      "ftm": 7,
+      "fta": 8,
+      "tpm": 3,
+      "pts": 26,
+      "reb": 6,
+      "ast": 3,
+      "stl": 1,
+      "blk": 0,
+      "tov": 3
+     },
+     "games": 1
+    },
+    {
+     "slot": "BN",
+     "player": "Derik Queen",
+     "team": "NOP",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "IL",
+     "player": "Tyrese Haliburton",
+     "team": "IND",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "IL",
+     "player": "Kawhi Leonard",
+     "team": "TOR",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    }
+   ],
+   "departed": {
+    "names": [
+     "Tobias Harris"
+    ],
+    "to_date": {
+     "fgm": 8,
+     "fga": 18,
+     "ftm": 2,
+     "fta": 2,
+     "tpm": 3,
+     "pts": 21,
+     "reb": 11,
+     "ast": 6,
+     "stl": 2,
+     "blk": 0,
+     "tov": 2
+    },
+    "games": 2
+   },
+   "totals": {
+    "fgm": 89,
+    "fga": 201,
+    "ftm": 40,
+    "fta": 48,
+    "tpm": 30,
+    "pts": 248,
+    "reb": 114,
+    "ast": 58,
+    "stl": 21,
+    "blk": 13,
+    "tov": 34
+   },
+   "rows_match_totals": true
+  },
+  "opp": {
+   "name": "Cade n em",
+   "seat": 6,
+   "manager": "Martin",
+   "rows": [
+    {
+     "slot": "PG",
+     "player": "Jalen Brunson",
+     "team": "NYK",
+     "positions": [
+      "PG"
+     ],
+     "status": null,
+     "today": "vs SAS",
+     "to_date": {
+      "fgm": 9,
+      "fga": 20,
+      "ftm": 9,
+      "fta": 9,
+      "tpm": 2,
+      "pts": 29,
+      "reb": 2,
+      "ast": 7,
+      "stl": 1,
+      "blk": 0,
+      "tov": 5
+     },
+     "games": 1
+    },
+    {
+     "slot": "SG",
+     "player": "Quentin Grimes",
+     "team": "LAL",
+     "positions": [
+      "SG",
+      "SF"
+     ],
+     "status": null,
+     "today": "vs PHI",
+     "to_date": {
+      "fgm": 1,
+      "fga": 2,
+      "ftm": 1,
+      "fta": 2,
+      "tpm": 0,
+      "pts": 3,
+      "reb": 3,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 2
+     },
+     "games": 1
+    },
+    {
+     "slot": "G",
+     "player": "Cedric Coward",
+     "team": "MEM",
+     "positions": [
+      "SG",
+      "SF"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 12,
+      "fga": 24,
+      "ftm": 9,
+      "fta": 10,
+      "tpm": 9,
+      "pts": 42,
+      "reb": 12,
+      "ast": 8,
+      "stl": 3,
+      "blk": 0,
+      "tov": 6
+     },
+     "games": 2
+    },
+    {
+     "slot": "SF",
+     "player": "Jake LaRavia",
+     "team": "LAL",
+     "positions": [
+      "SF",
+      "PF"
+     ],
+     "status": null,
+     "today": "vs PHI",
+     "to_date": {
+      "fgm": 5,
+      "fga": 11,
+      "ftm": 1,
+      "fta": 2,
+      "tpm": 2,
+      "pts": 13,
+      "reb": 8,
+      "ast": 1,
+      "stl": 1,
+      "blk": 1,
+      "tov": 2
+     },
+     "games": 2
+    },
+    {
+     "slot": "PF",
+     "player": "Julian Champagnie",
+     "team": "SAS",
+     "positions": [
+      "SF",
+      "PF"
+     ],
+     "status": null,
+     "today": "@ NYK",
+     "to_date": {
+      "fgm": 7,
+      "fga": 19,
+      "ftm": 1,
+      "fta": 2,
+      "tpm": 4,
+      "pts": 19,
+      "reb": 14,
+      "ast": 6,
+      "stl": 2,
+      "blk": 0,
+      "tov": 2
+     },
+     "games": 2
+    },
+    {
+     "slot": "F",
+     "player": "Moussa Diabate",
+     "team": "CHA",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": {
+      "fgm": 1,
+      "fga": 2,
+      "ftm": 1,
+      "fta": 2,
+      "tpm": 0,
+      "pts": 3,
+      "reb": 7,
+      "ast": 4,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1
+     },
+     "games": 1
+    },
+    {
+     "slot": "C",
+     "player": "Naz Reid",
+     "team": "CHA",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 14,
+      "fga": 32,
+      "ftm": 4,
+      "fta": 9,
+      "tpm": 8,
+      "pts": 40,
+      "reb": 25,
+      "ast": 7,
+      "stl": 2,
+      "blk": 4,
+      "tov": 9
+     },
+     "games": 2
+    },
+    {
+     "slot": "C",
+     "player": "Jalen Duren",
+     "team": "DET",
+     "positions": [
+      "C"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "UTIL",
+     "player": "Donovan Mitchell",
+     "team": "CLE",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 15,
+      "fga": 32,
+      "ftm": 5,
+      "fta": 6,
+      "tpm": 4,
+      "pts": 39,
+      "reb": 6,
+      "ast": 13,
+      "stl": 4,
+      "blk": 0,
+      "tov": 7
+     },
+     "games": 2
+    },
+    {
+     "slot": "UTIL",
+     "player": "Mikel Brown Jr.",
+     "team": "BKN",
+     "positions": [
+      "PG"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 4,
+      "fga": 17,
+      "ftm": 2,
+      "fta": 2,
+      "tpm": 2,
+      "pts": 12,
+      "reb": 1,
+      "ast": 5,
+      "stl": 2,
+      "blk": 0,
+      "tov": 5
+     },
+     "games": 1
+    },
+    {
+     "slot": "BN",
+     "player": "Kyshawn George",
+     "team": "WAS",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 19,
+      "fga": 34,
+      "ftm": 6,
+      "fta": 9,
+      "tpm": 5,
+      "pts": 49,
+      "reb": 7,
+      "ast": 8,
+      "stl": 2,
+      "blk": 1,
+      "tov": 7
+     },
+     "games": 2
+    },
+    {
+     "slot": "BN",
+     "player": "Pascal Siakam",
+     "team": "IND",
+     "positions": [
+      "PF",
+      "C"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 16,
+      "fga": 31,
+      "ftm": 7,
+      "fta": 9,
+      "tpm": 3,
+      "pts": 42,
+      "reb": 13,
+      "ast": 3,
+      "stl": 1,
+      "blk": 2,
+      "tov": 5
+     },
+     "games": 2
+    },
+    {
+     "slot": "BN",
+     "player": "Dyson Daniels",
+     "team": "ATL",
+     "positions": [
+      "SG",
+      "SF"
+     ],
+     "status": null,
+     "today": null,
+     "to_date": {
+      "fgm": 1,
+      "fga": 3,
+      "ftm": 0,
+      "fta": 0,
+      "tpm": 0,
+      "pts": 2,
+      "reb": 6,
+      "ast": 6,
+      "stl": 3,
+      "blk": 0,
+      "tov": 1
+     },
+     "games": 1
+    },
+    {
+     "slot": "IL",
+     "player": "Caleb Wilson",
+     "team": "CHI",
+     "positions": [
+      "PF"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    },
+    {
+     "slot": "IL",
+     "player": "Cade Cunningham",
+     "team": "DET",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "O",
+     "today": null,
+     "to_date": null,
+     "games": 0
+    }
+   ],
+   "departed": {
+    "names": [],
+    "to_date": {
+     "fgm": 0,
+     "fga": 0,
+     "ftm": 0,
+     "fta": 0,
+     "tpm": 0,
+     "pts": 0,
+     "reb": 0,
+     "ast": 0,
+     "stl": 0,
+     "blk": 0,
+     "tov": 0
+    },
+    "games": 0
+   },
+   "totals": {
+    "fgm": 103,
+    "fga": 225,
+    "ftm": 45,
+    "fta": 60,
+    "tpm": 39,
+    "pts": 290,
+    "reb": 100,
+    "ast": 68,
+    "stl": 21,
+    "blk": 8,
+    "tov": 51
+   },
+   "rows_match_totals": false
+  }
+ },
+ "method": {
+  "to_date": "Yahoo's week totals (get_matchups through Flaim, the morning pull); the box-score rebuild is the cross-check",
+  "rebuild": "a day with Yahoo's pinned lineup counts its active slots (not BN, IL or IL+); any other day counts every non-IL player on today's roster who played, ten per day by the daily-fill rule when more played; each day's source is in rebuild_rosters",
+  "projection": "season-pool per-game line x each remaining game x today's status availability (a later day: 1.0 from the ESPN return date on); ten-slot daily fill; IL counts 0; unpooled rows through their pool line",
+  "percentages": "total makes / total attempts, actual plus projected",
+  "drop": "no game left this week and board value below the active roster's median",
+  "chances": "P(win) per category: the normal approximation on the final totals; to date fixed, the remaining games' variance from the season per-game CV (FG%/FT%: binomial makes x PCT_MIX_INFL^2); the shared weekly shock left out",
+  "this_week": "each free agent in place of the below-median player whose drop helps most, after tonight or, when his team plays today, the same day if that is better (row 'timing'); ranked by the change in expected categories won (the sum of the nine changes in P(win)); season cost = the change in expected weekly categories against the other eleven teams",
+  "pickups": "Yahoo's available-player list (100 listed, Yahoo-wide ownership order), each from today on at his Yahoo letter's availability, ranked by projected category wins gained, then gap closed"
+ },
+ "inputs": {
+  "state": {
+   "path": "data/league_state.json",
+   "sha256": "da3cceb3e46e977c4311931fabc745a0efde317bddb35f5d073b32056f4b4a38"
+  },
+  "schedule": {
+   "path": "data/league_schedule.json",
+   "sha256": "14fba0fa7c11c785a65f8043eb3e4a7a233f074016ac26f48c215c891a24f306"
+  },
+  "games": {
+   "path": "report/schedule/games-2026-27.csv",
+   "sha256": "43f5854a6a7411d024fe23f95cbf070cda3c34ee6f6400b35001388595719a55"
+  },
+  "actuals": {
+   "path": "data/actuals",
+   "sha256": null
+  },
+  "status": {
+   "path": "data/status",
+   "sha256": null
+  },
+  "yahoo_pull": {
+   "path": "data/source/flaim/pull_2026-12-25.json",
+   "sha256": "730be9a2c5b2e99150a913f0c88c24ad5849a29afc6ec97b0b4da82a524df7b0"
+  },
+  "league_tx": {
+   "path": "data/managers/transactions.json",
+   "sha256": "918096c2110740e39365cde6dabd7d27711902c61d69f43abee47a121ac1500c"
+  },
+  "news_dir": {
+   "path": "data/news",
+   "sha256": null
+  },
+  "status_file": {
+   "path": "data/status/status_2026-12-25.json",
+   "sha256": "9a08da7681e73d68b2aac275670f5ff68d48f31da5eea750e7dc57ca5e47f492"
+  },
+  "pool": {
+   "path": "data/season/pool_season.csv",
+   "sha256": "883b9996c81138aefd1edb4cc836ed5e5fe8ac437466ce70d831f9aa07786e13"
+  }
+ }
+}

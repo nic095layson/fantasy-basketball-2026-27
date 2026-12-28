@@ -1,0 +1,112 @@
+{
+ "date": "2026-12-16",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 24.75,
+  "on_time": 24.665
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 26.38,
+    "d_title": 1.63
+   },
+   "on_time": {
+    "title": 25.045,
+    "d_title": 0.38000000000000256
+   },
+   "week": {
+    "d_exp": -0.016272290675906242,
+    "p_5plus": 0.8882824011272137,
+    "d_p_5plus": -0.0011423309225512268
+   }
+  },
+  {
+   "add": "Tobias Harris",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 25.13,
+    "d_title": 0.38
+   },
+   "on_time": {
+    "title": 24.585,
+    "d_title": -0.0799999999999983,
+    "first_cut": {
+     "when": "Ty Jerome",
+     "return_date": "2027-01-03",
+     "week": 10
+    }
+   },
+   "week": {
+    "d_exp": 0.0003583586202596245,
+    "p_5plus": 0.8896271473095424,
+    "d_p_5plus": 0.00020241525977748864
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ],
+   [
+    "Tobias Harris",
+    "Neemias Queta"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ],
+   [
+    "Tobias Harris",
+    "Neemias Queta"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Neemias Queta",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 1.2149999999999963
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 1.4550000000000018
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 1.7600000000000016
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 1.9150000000000027
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 1.2149999999999963,
+  "high": 1.9150000000000027
+ },
+ "notes": [],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-16.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-16"
+ }
+}

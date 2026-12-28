@@ -1,0 +1,176 @@
+{
+ "date": "2026-12-22",
+ "title": 21.435000000000002,
+ "seasons": 10000,
+ "prev_date": "2026-12-21",
+ "prev_title": 21.939999999999998,
+ "delta": -0.5049999999999955,
+ "band": 0.807733713406838,
+ "moved": false,
+ "gap_days": 1,
+ "merges": [
+  "Merge pull request #333 from nic095layson/claude/blissful-wozniak-761ddf",
+  "Merge pull request #345 from nic095layson/claude/ofs-tier",
+  "Merge pull request #346 from nic095layson/claude/usage-line",
+  "Merge pull request #342 from nic095layson/claude/redteam-coordination-fixes",
+  "Merge pull request #347 from nic095layson/claude/close-picks-rows",
+  "Merge pull request #336 from nic095layson/claude/afternoon-roster-status-floor",
+  "Merge pull request #344 from nic095layson/claude/form-labels",
+  "Merge pull request #348 from nic095layson/claude/corrections-stale-flag",
+  "Merge pull request #349 from nic095layson/claude/playbook-last-day-adds"
+ ],
+ "method_changes": [
+  "constant status_feed.TIERS: {'None': ['healthy', 1.0], 'Q': ['questionable', 0.5], 'O': ['out', 0.0], 'P': ['probable', 0.75], 'NA': ['not active', 0.0], 'D': ['doubtful', 0.25]} to {'None': ['healthy', 1.0], 'Q': ['questionable', 0.5], 'O': ['out', 0.0], 'P': ['probable', 0.75], 'NA': ['not active', 0.0], 'D': ['doubtful', 0.25], 'OFS': ['out for season', 0.0]}",
+  "constant status_feed.MIN_ROWS added",
+  "constant usage_line.HALF_LIFE added",
+  "constant usage_line.PRIOR_GAMES added",
+  "constant usage_line.MIN_PRIOR_MP added"
+ ],
+ "il_title": 25.82,
+ "prev_il_title": 26.89,
+ "il_delta": -1.0700000000000003,
+ "moves": [
+  {
+   "team": "SNOWTIME WHITE WALKERS",
+   "seat": 3,
+   "added": [
+    "Nikola Vucevic"
+   ],
+   "dropped": [],
+   "to_il": [
+    "Jabari Smith Jr.",
+    "Jrue Holiday"
+   ],
+   "from_il": [
+    "Luka Doncic"
+   ],
+   "owner": false
+  },
+  {
+   "team": "Looking Cool Joker!",
+   "seat": 1,
+   "added": [
+    "Precious Achiuwa"
+   ],
+   "dropped": [
+    "Santi Aldama"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "ANONG NANGIANNIS?!",
+   "seat": 5,
+   "added": [
+    "Mitchell Robinson"
+   ],
+   "dropped": [
+    "Quentin Grimes"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "Cade n em",
+   "seat": 6,
+   "added": [
+    "Quentin Grimes"
+   ],
+   "dropped": [
+    "Aaron Wiggins"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "Thompson Telepathy",
+   "seat": 12,
+   "added": [
+    "Jerami Grant"
+   ],
+   "dropped": [
+    "Kevin Porter Jr."
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "ROOKS FTW",
+   "seat": 2,
+   "added": [
+    "Ja'Kobe Walter"
+   ],
+   "dropped": [
+    "Draymond Green"
+   ],
+   "to_il": [
+    "Darryn Peterson"
+   ],
+   "from_il": [
+    "Cameron Boozer"
+   ],
+   "owner": false
+  },
+  {
+   "team": "MAXEYDRIVERBMYSHRINK4THEHR",
+   "seat": 11,
+   "added": [
+    "Nic Claxton"
+   ],
+   "dropped": [
+    "Goga Bitadze"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "John's Cool Team",
+   "seat": 7,
+   "added": [],
+   "dropped": [],
+   "to_il": [
+    "Bones Hyland"
+   ],
+   "from_il": [
+    "Aaron Gordon"
+   ],
+   "owner": false
+  }
+ ],
+ "walk": {
+  "rows": {
+   "prev_inputs": 21.939999999999998,
+   "rosters": 21.805,
+   "today": 21.435000000000002
+  },
+  "steps": [
+   {
+    "what": "the engine and its constants, on the earlier run's inputs",
+    "delta": 0.0,
+    "to": 21.939999999999998
+   },
+   {
+    "what": "rosters and results recorded since",
+    "delta": -0.134999999999998,
+    "to": 21.805
+   },
+   {
+    "what": "the lines file (line method and the day's games)",
+    "delta": -0.36999999999999744,
+    "to": 21.435000000000002
+   }
+  ],
+  "reproduced": true,
+  "error": null
+ },
+ "inputs": {
+  "brief": "brief_2026-12-22.json",
+  "prev_brief": "brief_2026-12-21.json",
+  "prev_ran_at_utc": "2026-12-21T12:41:50Z"
+ }
+}

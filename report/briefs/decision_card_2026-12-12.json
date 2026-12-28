@@ -1,0 +1,107 @@
+{
+ "date": "2026-12-12",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 23.08,
+  "on_time": 21.115000000000002
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 24.33,
+    "d_title": 1.25
+   },
+   "on_time": {
+    "title": 21.75,
+    "d_title": 0.634999999999998
+   },
+   "week": {
+    "d_exp": 0.002545105990522989,
+    "p_5plus": 0.9976084066062187,
+    "d_p_5plus": 0.0005546580007241841
+   }
+  },
+  {
+   "add": "Julian Champagnie",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 24.38,
+    "d_title": 1.3
+   },
+   "on_time": {
+    "title": 21.545,
+    "d_title": 0.4299999999999997
+   },
+   "week": {
+    "d_exp": 0.01118026267829575,
+    "p_5plus": 0.9973206455079291,
+    "d_p_5plus": 0.00026689690243453246
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Julian Champagnie",
+    "Neemias Queta"
+   ],
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ],
+   [
+    "Julian Champagnie",
+    "Neemias Queta"
+   ]
+  ]
+ },
+ "rank_flip": true,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Neemias Queta",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 1.3599999999999994
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 1.6450000000000031
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 1.4899999999999984
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 1.865000000000002
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 1.3599999999999994,
+  "high": 1.865000000000002
+ },
+ "notes": [],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-12.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-12"
+ }
+}

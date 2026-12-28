@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-18",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 25.695,
+  "on_time": 23.005000000000003
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Neemias Queta",
+   "never": {
+    "title": 26.04,
+    "d_title": 0.34
+   },
+   "on_time": {
+    "title": 22.884999999999998,
+    "d_title": -0.12000000000000455
+   },
+   "week": null
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Neemias Queta"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Neemias Queta",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 0.07000000000000384
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 0.3100000000000023
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 0.3149999999999977
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.3149999999999977
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.07000000000000384,
+  "high": 0.3149999999999977
+ },
+ "notes": [
+  "Alex Caruso for Neemias Queta: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-18.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-18"
+ }
+}

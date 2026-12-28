@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-26",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 23.189999999999998,
+  "on_time": 24.700000000000003
+ },
+ "pairs": [
+  {
+   "add": "Jakob Poeltl",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 24.06,
+    "d_title": 0.87
+   },
+   "on_time": {
+    "title": 25.15,
+    "d_title": 0.44999999999999574
+   },
+   "week": null
+  },
+  {
+   "add": "Tobias Harris",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 23.7,
+    "d_title": 0.51
+   },
+   "on_time": {
+    "title": 24.285,
+    "d_title": -0.4150000000000027,
+    "first_cut": {
+     "when": "Kawhi Leonard",
+     "return_date": "2027-02-26",
+     "week": 17
+    }
+   },
+   "week": {
+    "d_exp": 0.15545387284035805,
+    "p_5plus": 0.2971397239651487,
+    "d_p_5plus": 0.11106805768772976
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Jakob Poeltl",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "Jakob Poeltl",
+    "Derik Queen"
+   ],
+   [
+    "Tobias Harris",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Jakob Poeltl",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.88",
+    "d_title": 1.115000000000002
+   },
+   {
+    "label": "healthy at the unfloored fit (0.78)",
+    "d_title": 0.2950000000000017
+   },
+   {
+    "label": "risk at the old 0.75",
+    "d_title": 0.4349999999999987
+   },
+   {
+    "label": "risk at the unfloored fit (0.56)",
+    "d_title": 0.75
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.2950000000000017,
+  "high": 1.115000000000002
+ },
+ "notes": [
+  "Jakob Poeltl for Derik Queen: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-26.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-26"
+ }
+}

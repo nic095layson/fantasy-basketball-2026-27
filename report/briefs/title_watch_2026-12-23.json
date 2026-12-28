@@ -1,0 +1,105 @@
+{
+ "date": "2026-12-23",
+ "title": 20.47,
+ "seasons": 10000,
+ "prev_date": "2026-12-22",
+ "prev_title": 21.435000000000002,
+ "delta": -0.9650000000000034,
+ "band": 0.797604399179192,
+ "moved": true,
+ "gap_days": 1,
+ "merges": [
+  "Merge pull request #350 from nic095layson/claude/roster-floor-cup-final",
+  "Merge pull request #351 from nic095layson/claude/long-week-forecast-date",
+  "Merge pull request #352 from nic095layson/claude/preweek-injury-tags",
+  "Merge pull request #353 from nic095layson/claude/corrections-2026-12-22",
+  "Merge pull request #354 from nic095layson/claude/corrections-category-grading",
+  "Merge pull request #355 from nic095layson/claude/pool-add-stirtz",
+  "Merge pull request #356 from nic095layson/claude/pool-gap-fix",
+  "Merge pull request #357 from nic095layson/claude/blissful-wozniak-761ddf",
+  "Merge pull request #358 from nic095layson/claude/blissful-wozniak-761ddf"
+ ],
+ "method_changes": [
+  "constant season_lines.AVAIL_GAMES added",
+  "constant season_lines.AVAIL_MIN added",
+  "constant season_lines.AVAIL_DAYS added",
+  "constant status_feed.MIN_ROSTER added"
+ ],
+ "il_title": 24.77,
+ "prev_il_title": 25.82,
+ "il_delta": -1.0500000000000007,
+ "moves": [
+  {
+   "team": "SNOWTIME WHITE WALKERS",
+   "seat": 3,
+   "added": [
+    "Zaccharie Risacher"
+   ],
+   "dropped": [
+    "Kingston Flemings",
+    "Nikola Vucevic"
+   ],
+   "to_il": [],
+   "from_il": [
+    "Jrue Holiday"
+   ],
+   "owner": false
+  },
+  {
+   "team": "Looking Cool Joker!",
+   "seat": 1,
+   "added": [
+    "Bennett Stirtz",
+    "Kevin Huerter"
+   ],
+   "dropped": [
+    "Derik Queen",
+    "Tre Jones"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "ANONG NANGIANNIS?!",
+   "seat": 5,
+   "added": [
+    "Kenrich Williams"
+   ],
+   "dropped": [
+    "Landry Shamet"
+   ],
+   "to_il": [
+    "Trey Murphy III"
+   ],
+   "from_il": [
+    "Terrence Shannon Jr"
+   ],
+   "owner": false
+  },
+  {
+   "team": "Thompson Telepathy",
+   "seat": 12,
+   "added": [
+    "Morez Johnson Jr."
+   ],
+   "dropped": [
+    "Jerami Grant"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  }
+ ],
+ "walk": {
+  "rows": {},
+  "steps": [],
+  "reproduced": null,
+  "error": "the simulator did not run for the walk (CalledProcessError): no walk is shown"
+ },
+ "inputs": {
+  "brief": "brief_2026-12-23.json",
+  "prev_brief": "brief_2026-12-22.json",
+  "prev_ran_at_utc": "2026-12-22T12:43:29Z"
+ }
+}
