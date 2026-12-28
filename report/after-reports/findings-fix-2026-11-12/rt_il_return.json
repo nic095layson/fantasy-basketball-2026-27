@@ -5,7 +5,7 @@
   "state": "data/league_state.json",
   "state_as_of": "2026-11-12",
   "espn": "data/status/espn_injuries_2026-11-12.json",
-  "pool": "/tmp/claude-0/s/173003010486/scratchpad/rec1112n/data/season/pool_season.csv",
+  "pool": "/tmp/claude-0/s/173003010486/scratchpad/bld/rec1112x/data/season/pool_season.csv",
   "seasons": 10000,
   "seeds": [
    2026,
@@ -14,7 +14,7 @@
   "n_il": 22
  },
  "fingerprint": {
-  "deck_head": "f261e37",
+  "deck_head": "56be768",
   "kit_sha256": {
    "scripts/il_return.py": "d0602ded8cf39b8d2bc828b2f336ce682c2d3972e21f03a36e50f4a933f4fb37"
   }
@@ -23,42 +23,42 @@
   "never_equals_brief_headline": {
    "ok": true,
    "never": {
-    "2026": 17.71,
-    "2027": 16.62
+    "2026": 13.92,
+    "2027": 13.71
    },
    "brief": {
-    "2026": 17.71,
-    "2027": 16.62
+    "2026": 13.92,
+    "2027": 13.71
    }
   },
   "week1_no_room_equals_include_il": {
    "ok": true,
    "a": {
-    "2026": 28.08,
-    "2027": 27.15
+    "2026": 26.77,
+    "2027": 25.53
    },
    "b": {
-    "2026": 28.08,
-    "2027": 27.15
+    "2026": 26.77,
+    "2027": 25.53
    },
    "note": "exact: identical windows give identical models and draws"
   },
   "after_last_week_equals_headline": {
    "ok": true,
    "a": {
-    "2026": 17.71,
-    "2027": 16.62
+    "2026": 13.92,
+    "2027": 13.71
    },
    "b": {
-    "2026": 17.71,
-    "2027": 16.62
+    "2026": 13.92,
+    "2027": 13.71
    }
   },
   "seat10_only_within_error_of_never_or_above": {
    "ok": true,
-   "seat10_only_on_time": 30.34,
-   "never": 17.16,
-   "error": 0.52,
+   "seat10_only_on_time": 28.23,
+   "never": 13.82,
+   "error": 0.48,
    "note": "the owner's own IL players returning must not lower his title odds beyond sampling error"
   },
   "seat10_monotonic_within_error": {
@@ -66,13 +66,13 @@
    "retired": "2026-11-11: the +2 wk and +4 wk worlds are no longer run"
   },
   "two_seeds_spread": {
-   "never": 1.09,
-   "on_time": 0.84,
-   "seat10_only_on_time": 0.96,
-   "on_time_rule_flipped": 1.37,
-   "check_week1_no_room": 0.93,
-   "check_include_il": 0.93,
-   "check_after_last_week": 1.09
+   "never": 0.21,
+   "on_time": 0.55,
+   "seat10_only_on_time": 0.81,
+   "on_time_rule_flipped": 1.11,
+   "check_week1_no_room": 1.24,
+   "check_include_il": 1.24,
+   "check_after_last_week": 0.21
   }
  },
  "verdict": "PASS"

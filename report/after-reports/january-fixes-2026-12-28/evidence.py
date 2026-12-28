@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""The measurements behind the changes of 2026-12-28 (owner "1", merged Monday 2027-01-04). Reads saved records only.
+
+    python3 evidence.py STEP --records DIR --out FILE [--repo GIT] [--old KIT DECK] [--new KIT DECK] [--jobs N]
+
+--records  a checkout of season/daily (its data/ and report/); --repo a clone holding origin/season/daily's history;
+--old / --new  the two kit checkouts compared, each with its deck checkout.
+
+  active     share of his club's games a player on an active fantasy slot plays, by the simulator's tier, weeks 1-9 (the new
+             tiers), with a 95% interval by resampling players; the same share over the whole frozen pool beside it
+  rate       share of his club's games a listed player plays from ESPN's return date on, by that morning's letter: every
+             morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week; 95% by resampling players
+  boxes      saved box-score games against the schedule file, every saved regular-season day
+  dated      share of ESPN's rows carrying a return date, every saved feed
+  sunday     the next-week forecast of all six matchups, weeks 3-9, old code against new: category Brier
+  morning    the owner's week card on every saved morning, old code against new: category Brier, best pickup
+  afternoon  the owner's 3 PM card on every saved afternoon with that day's tip times: moves named for a started game
+"""
+import argparse
+import collections
+import csv
+import datetime
+import glob
+import json
+import math
+import os
+import random
+import re
+import statistics as st
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIX = {"CHO": "CHA", "BRK": "BKN", "PHO": "PHX"}
+CATS = ["FG%", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO"]
+LAST = "2026-12-27"
+
+
+def load(p):
+    with open(p, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def by_player(rows, draws=2000, seed=1):
+    """rows (player, played, games) -> share, its 95% interval by resampling players, games, players."""
+    p = collections.defaultdict(lambda: [0, 0])
+    for n, y, g in rows:
+        p[n][0] += y; p[n][1] += g
+    v = list(p.values()); rnd = random.Random(seed)
+    if len(v) < 5:   # an interval by resampling so few players says nothing
+        g = sum(x for _, x in v)
+        return dict(share=round(sum(x for x, _ in v) / g, 4) if g else None, lo=None, hi=None, games=g, players=len(v))
+    bs = sorted((lambda s: sum(x for x, _ in s) / sum(g for _, g in s))([rnd.choice(v) for _ in v]) for _ in range(draws))
+    return dict(share=round(sum(x for x, _ in v) / sum(g for _, g in v), 4), lo=round(bs[int(.025 * draws)], 3), hi=round(bs[int(.975 * draws)], 3),
+                games=sum(g for _, g in v), players=len(v))
+
+
+def use(kit, deck):
+    os.environ["DECK_REPO"] = deck
+    sys.path[:0] = [os.path.join(kit, "scripts"), os.path.join(deck, "arena"), os.path.join(deck, "scripts")]
+
+
+# ------------------------------------------------------------------------------------------------ measured shares
+def active(a):
+    use(*a.new)
+    import accuracy_week as AW, arena
+    R = a.records; fl = AW._lines(AW.FROZEN); rows = collections.defaultdict(list); pool = collections.defaultdict(list); wk = {}
+    for w in range(1, 10):
+        g, tg, _ = AW.week_games(w, f"{R}/data/actuals")
+        lines = {r["player"]: r for r in csv.DictReader(open(f"{R}/report/accuracy/lines_week{w}.csv", encoding="utf-8"))}
+        c = collections.defaultdict(lambda: [0, 0])
+        for t in load(f"{R}/report/accuracy/state_week{w}.json")["teams"]:
+            for p in t["players"]:
+                r = lines.get(p["player"]) or fl.get(p["player"]); n = tg.get(p.get("pool_team") or (r or {}).get("team"), 0)
+                if r and n and not str(p["slot"]).startswith("IL"):
+                    k = arena.weekly_tier(r); y = len(g.get(p["player"], [])); rows[k].append((p["player"], y, n)); c[k][0] += y; c[k][1] += n
+        for n, r in fl.items():
+            if tg.get(r["team"]):
+                pool[arena.weekly_tier(r)].append((n, len(g.get(n, [])), tg[r["team"]]))
+        prod = AW.active_availability(w, g, tg, arena, f"{R}/report/accuracy", fl)
+        assert {k: (v["played"], v["team_games"]) for k, v in prod.items()} == {k: tuple(v) for k, v in c.items()}, f"week {w}: the kit's own count differs"
+        wk[w] = {k: dict(played=v[0], games=v[1]) for k, v in sorted(c.items())}
+    return dict(what="share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability gives the same counts",
+                active={k: by_player(v, 20000) for k, v in sorted(rows.items())}, whole_pool={k: by_player(v, 20000) for k, v in sorted(pool.items())}, by_week=wk,
+                engine={k: arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")})
+
+
+def rate(a):
+    use(*a.new)
+    import box_pull as BP, co_gm as CG, status_feed as SF
+    R = a.records; tier = {k: v[1] for k, v in SF.TIERS.items()}; sched = collections.defaultdict(set); played = collections.defaultdict(set)
+    for r in csv.DictReader(open(f"{R}/report/schedule/games-2026-27.csv")):
+        for t in (r["visitor"], r["home"]):
+            sched[FIX.get(t, t)].add(r["date"])
+    for f in glob.glob(f"{R}/data/actuals/2026-*.json"):
+        d = load(f); reg = {g["espn_id"] for g in d["games"] if g["season_type"] == 2}
+        for p in d["players"]:
+            if p["game"] in reg and p.get("min") and not p.get("dnp"):
+                played[BP.name_key(p["name"])].add(d["date"])
+    rows, before = [], []
+    for f in sorted(glob.glob(f"{R}/data/status/status_2026-??-??.json")):
+        day = os.path.basename(f)[7:-5]; e = f.replace("status_2026", "espn_injuries_2026")
+        if not "2026-10-21" <= day <= LAST or not os.path.exists(e):
+            continue
+        ret = {BP.name_key(r["player"]): (r["return_date"][:10], FIX.get(r["team"], r["team"])) for r in load(e)["rows"] if r.get("return_date")}
+        _, _, we = CG.week_of(day); listed = [(r["player"], r["availability"], "rostered") for r in load(f)["rows"]]
+        y = f"{R}/data/source/flaim/pull_{day}.json"
+        if os.path.exists(y):
+            listed += [(x["name"], tier[x["status"]], "free agent") for x in ((load(y).get("free_agents") or {}).get("freeAgents") or []) if x.get("status") and x["status"] in tier]
+        seen = set()
+        for n, av, who in listed:
+            k = BP.name_key(n)
+            if k in seen or k not in ret or av is None:
+                continue
+            seen.add(k); back, club = ret[k]
+            for g in sorted(sched[club]):
+                if day < g <= min(we, LAST):
+                    (rows if back <= g else before).append((av, who, k, int(g in played[k])))
+    name = {0.0: "Out", 0.25: "Doubtful", 0.5: "Questionable", 0.75: "Probable"}
+    cut = lambda R_, f_: by_player([(k, y, 1) for av, who, k, y in R_ if f_(av, who)], 1000)
+    groups = {"all": lambda av, w: True, "Out or Doubtful": lambda av, w: av <= .25, **{name[x]: (lambda av, w, x=x: av == x) for x in name}}
+    return dict(what="share of his club's games played on or after ESPN's return date, by that morning's letter; every morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week",
+                after={g: cut(rows, f) for g, f in groups.items()},
+                after_rostered={g: cut(rows, lambda av, w, f=f: f(av, w) and w == "rostered") for g, f in groups.items()},
+                after_free_agents={g: cut(rows, lambda av, w, f=f: f(av, w) and w == "free agent") for g, f in groups.items()},
+                before={g: cut(before, f) for g, f in groups.items()}, card={"Out or Doubtful": CG.return_share(0.0), "Questionable": CG.return_share(.5), "Probable": CG.return_share(.75)})
+
+
+def boxes(a):
+    use(*a.new)
+    import box_pull as BP
+    text = open(f"{a.records}/report/schedule/games-2026-27.csv", encoding="utf-8").read(); out = []
+    for f in sorted(glob.glob(f"{a.records}/data/actuals/20??-??-??.json")):
+        d = load(f); ev = [dict(id=g["espn_id"], away=(g.get("context") or {}).get("away"), home=(g.get("context") or {}).get("home"), status="STATUS_FINAL", season_type=g["season_type"]) for g in d["games"]]
+        c = BP.schedule_check(d["date"], ev, {e["id"] for e in ev}, text)
+        if c["scheduled"]:
+            out.append(dict(date=d["date"], scheduled=c["scheduled"], saved=c["saved"], missing=c["missing"], unlisted=c["unlisted"]))
+    return dict(what="saved box-score games against report/schedule/games-2026-27.csv, box_pull.schedule_check", days=len(out), scheduled=sum(x["scheduled"] for x in out),
+                saved=sum(x["saved"] for x in out), days_with_a_difference=[x for x in out if x["missing"] or x["unlisted"]], first=out[0]["date"], last=out[-1]["date"])
+
+
+def dated(a):
+    out = []
+    for f in sorted(glob.glob(f"{a.records}/data/status/espn_injuries_*.json")):
+        r = load(f)["rows"]; n = sum(1 for x in r if x.get("return_date")); out.append((os.path.basename(f)[14:-5], n, len(r)))
+    first = next(d for d, n, m in out if n); on = [x for x in out if x[0] >= first]
+    return dict(what="ESPN injury feeds: rows carrying a return date", feeds=len(on), first=on[0][0], last=on[-1][0], smallest_share=round(min(n / m for _, n, m in on), 4),
+                smallest_feed=min(m for _, _, m in on), feeds_before_the_field=len(out) - len(on))
+
+
+# ------------------------------------------------------------------------------------------------ replays, old code against new
+def tree(records, kit):
+    """A kit that reads the records' data and report with this checkout's scripts."""
+    d = tempfile.mkdtemp()
+    for n, src in (("data", f"{records}/data"), ("report", f"{records}/report"), ("scripts", f"{kit}/scripts")):
+        os.symlink(os.path.abspath(src), os.path.join(d, n))
+    return d
+
+
+def call(cwd, deck, code, *args, pool):
+    p = subprocess.run([sys.executable, "-W", "ignore", "-c", code, *args], cwd=cwd, capture_output=True, text=True,
+                       env=dict(os.environ, DECK_REPO=os.path.abspath(deck), SEASON_POOL=pool, OMP_NUM_THREADS="1"))
+    m = [x for x in p.stdout.splitlines() if x.startswith("@@")]
+    if not m:
+        raise SystemExit(f"{args}: {(p.stderr.strip().splitlines() or p.stdout.strip().splitlines() or ['no output'])[-1][:300]}")
+    return json.loads(m[0][2:])
+
+
+def week_lines(records, w):
+    return {t["seat"]: (t["line"], t["opponent"], n) for n, t in load(f"{records}/data/weeks/week_{w}.json")["teams"].items()}
+
+
+def won(x, y, c):
+    return .5 if x[c] == y[c] else float((x[c] < y[c]) if c == "TO" else (x[c] > y[c]))
+
+
+SUNDAY = '''
+import sys, json; sys.path.insert(0, "scripts"); import weekly_preview as WP
+wk, state = int(sys.argv[1]), sys.argv[2]; WP.CG.STATE = state
+out, skipped, as_of = WP.preview_league(wk, int(sys.argv[3]), real_games=True)
+s = json.load(open(state)); seats = {t["seat"] for t in s["teams"]}
+try: outs = WP.week_outs(s, seats, wk, WP.CG.load_pool()[0])[0]
+except Exception: outs = {}
+print("@@" + json.dumps(dict(pairs=[dict(a=o["a"], b=o["b"], cat_p=o["cat_p"]) for o in out], skipped=skipped, out=outs)))
+'''
+
+
+def sunday(a):
+    """Weeks 3-9: from week 3 every Sunday has a saved ESPN file with dates. Each week's own Sunday rosters and lines."""
+    V = {"old": a.old, "new": a.new, "new code on the old tiers": (a.new[0], a.old[1])}; T = {k: tree(a.records, v[0]) for k, v in V.items()}; R = os.path.abspath(a.records)
+    job = lambda k, w: call(T[k], V[k][1], SUNDAY, str(w), f"{R}/report/accuracy/state_week{w}.json", str(a.n), pool=f"{R}/report/accuracy/lines_week{w}.csv")
+    with ThreadPoolExecutor(a.jobs) as ex:
+        F = {(k, w): ex.submit(job, k, w) for k in V for w in range(3, 10)}; r = {k: f.result() for k, f in F.items()}
+    out = {}
+    for k in V:
+        wk = {}
+        for w in range(3, 10):
+            act = week_lines(R, w); wk[w] = [(p["cat_p"][c] - won(act[p["a"]][0], act[p["b"]][0], c)) ** 2 for p in r[k, w]["pairs"] for c in CATS]
+        out[k] = wk
+    res = dict(what=f"next-week forecast, real games, {a.n:,} draws x 2 seeds a matchup; Brier per category against data/weeks", weeks=list(range(3, 10)),
+               matchups=sum(len(r["old", w]["pairs"]) for w in range(3, 10)), players_out={w: r["new", w]["out"] for w in range(3, 10)}, brier={}, against_old={})
+    for k in V:
+        res["brier"][k] = dict(mean=round(st.mean(st.mean(v) for v in out[k].values()), 4), by_week={w: round(st.mean(v), 4) for w, v in out[k].items()})
+        d = [st.mean(out[k][w]) - st.mean(out["old"][w]) for w in out[k]]
+        res["against_old"][k] = dict(mean=round(st.mean(d), 4), se_by_week=round(st.stdev(d) / math.sqrt(len(d)), 4), better_weeks=sum(x < 0 for x in d), of=len(d))
+    return res
+
+
+MORNING = '''
+import sys, json; sys.path.insert(0, "scripts"); import week_matchup as WM
+day, d = sys.argv[1:3]; out = sys.argv[3]
+sys.argv = ["week_matchup.py", "--date", day, "--out-dir", out, "--state", d + "/state.json", "--yahoo-pull", d + "/pull.json"]
+WM.main(); j = json.load(open(out + "/week_matchup_" + day + ".json"))
+print("@@" + json.dumps(dict(week=j["week"], exp=j["exp_cats"], p5=j["p_5plus"], cats={x["cat"]: x.get("p_win", x.get("p")) for x in j["cats"]}, best=(j.get("best_pickup") or {}).get("add"))))
+'''
+
+
+def show(repo, rev, path, dst):
+    p = subprocess.run(["git", "-C", repo, "show", f"{rev}:{path}"], capture_output=True)
+    if p.returncode == 0:
+        with open(dst, "wb") as f:
+            f.write(p.stdout)
+    return p.returncode == 0
+
+
+def commits(repo, pattern):
+    log = subprocess.run(["git", "-C", repo, "log", "origin/season/daily", "--no-merges", "--format=%H|%cI|%s"], capture_output=True, text=True).stdout.splitlines()
+    out = {}
+    for h, t, s in (x.split("|", 2) for x in log):
+        m = re.match(pattern + r" (\d{4}-\d\d-\d\d)", s)
+        if m and (m[1] not in out or t > out[m[1]][0]):
+            out[m[1]] = (t, h)
+    return {d: h for d, (t, h) in out.items()}
+
+
+def days(first):
+    d = datetime.date.fromisoformat(first)
+    while d.isoformat() <= LAST:
+        yield d.isoformat(); d += datetime.timedelta(days=1)
+
+
+def morning(a):
+    """Every morning from 2026-10-27 (the first with ESPN return dates the next day) on that morning's committed inputs."""
+    C = commits(a.repo, "Morning run"); T = {k: tree(a.records, v[0]) for k, v in (("old", a.old), ("new", a.new))}; D = dict(old=a.old[1], new=a.new[1])
+
+    def job(day):
+        if day not in C:
+            return day, None
+        d = tempfile.mkdtemp()
+        if not (show(a.repo, C[day], "data/league_state.json", d + "/state.json") and show(a.repo, C[day], "data/season/pool_season.csv", d + "/pool.csv")):
+            return day, None
+        show(a.repo, C[day], f"data/source/flaim/pull_{day}.json", d + "/pull.json")
+        return day, {k: call(T[k], D[k], MORNING, day, d, f"{d}/{k}", pool=d + "/pool.csv") for k in T}
+    with ThreadPoolExecutor(a.jobs) as ex:
+        R = dict(ex.map(job, days("2026-10-27")))
+    ok = [d for d in sorted(R) if R[d]]; by = {k: collections.defaultdict(list) for k in T}; five = {k: [] for k in T}; W = {}
+    for d in ok:
+        w = R[d]["old"]["week"]
+        if w not in W:
+            act = week_lines(a.records, w); me = act[10]; W[w] = (me[0], next(x[0] for x in act.values() if x[2] == me[1]))
+        real = {c: won(*W[w], c) for c in CATS}
+        for k in T:
+            by[k][w].append(st.mean((R[d][k]["cats"][c] - real[c]) ** 2 for c in CATS)); five[k].append((R[d][k]["p5"] - (sum(real.values()) >= 5)) ** 2)
+    diff = [st.mean(by["new"][w]) - st.mean(by["old"][w]) for w in sorted(by["old"])]
+    return dict(what="the owner's week card on each saved morning, same inputs, old code against new; scored against how the week ended", mornings=len(ok), not_replayed=[d for d in R if not R[d]],
+                brier_per_category={k: round(st.mean(x for v in by[k].values() for x in v), 4) for k in T}, brier_5plus={k: round(st.mean(v), 4) for k, v in five.items()},
+                by_week_new_minus_old=dict(mean=round(st.mean(diff), 4), se=round(st.stdev(diff) / math.sqrt(len(diff)), 4), better_weeks=sum(x < 0 for x in diff), of=len(diff)),
+                best_pickup_differs=[(d, R[d]["old"]["best"], R[d]["new"]["best"]) for d in ok if R[d]["old"]["best"] != R[d]["new"]["best"]],
+                expected_categories={d: [round(R[d][k]["exp"], 2) for k in ("old", "new")] for d in ok})
+
+
+AFTERNOON = '''
+import sys, json, os; sys.path.insert(0, "scripts"); import week_matchup as WM, co_gm as CG
+day, d, act, now = sys.argv[1:5]
+paths = dict(state=d + "/state.json", schedule=CG.SCHEDULE, games=CG.GAMES, actuals=act, status=d, yahoo_pull=d + "/pull.json", status_file=os.path.join(d, "status_%s_pm.json" % day), league_tx=None, news_dir=None, pairs=None)
+keep = lambda r: dict(tw=(r["pickups"]["this_week"] or {}).get("rows") or [], top=r["pickups"]["top"], lt=r["lineup_today"], fc=[r["cats"], r["p_5plus"], r["games"]], tips=r.get("tips"))
+print("@@" + json.dumps(dict(without=keep(WM.build(day, dict(paths), now=now)), with_tips=keep(WM.build(day, dict(paths, tips=d + "/tips.json"), now=now)))))
+'''
+
+
+def afternoon(a):
+    """Every afternoon run from 2026-11-06 on its committed inputs, read at 23:04 UTC, with that day's real tip times."""
+    C = commits(a.repo, r"Afternoon (?:check|report)"); T = tree(a.records, a.new[0]); act = os.path.abspath(f"{a.records}/data/actuals")
+
+    def job(day):
+        if day not in C:
+            return day, None
+        d = tempfile.mkdtemp(); now = day + "T23:04Z"
+        need = [show(a.repo, C[day], p, f"{d}/{n}") for p, n in (("data/league_state.json", "state.json"), ("data/season/pool_season.csv", "pool.csv"), (f"data/status/status_{day}_pm.json", f"status_{day}_pm.json"))]
+        for p, n in ((f"data/source/flaim/pull_{day}_pm.json", "pull.json"), (f"data/status/espn_injuries_{day}_pm.json", f"espn_injuries_{day}_pm.json")):
+            show(a.repo, C[day], p, f"{d}/{n}")
+        if not all(need):
+            return day, None
+        g = [(x["context"]["tip_utc"], x["context"]["away"], x["context"]["home"]) for x in load(f"{act}/{day}.json")["games"] if x["season_type"] == 2]
+        with open(f"{d}/tips.json", "w") as f:
+            json.dump(dict(date=day, fetched=day + "T23:03:50Z", games=[dict(away=x, home=h, tip_utc=t, state="pre" if t[:16] > now[:16] else "in", status="") for t, x, h in g]), f)
+        return day, call(T, a.new[1], AFTERNOON, day, d, act, now, pool=d + "/pool.csv")
+    with ThreadPoolExecutor(a.jobs) as ex:
+        R = dict(ex.map(job, days("2026-11-06")))
+    ok = [d for d in sorted(R) if R[d]]; res = dict(what="the 3 PM week card, new code, with and without that day's tip times", afternoons=len(ok), not_replayed=[d for d in R if not R[d]],
+                                                      with_a_started_game=0, old_pickup_started=[], old_lineup_started=[], new_names_a_started_player=[], forecast_moved=[], changed_with_nothing_started=[], best_add_changes=[])
+    for d in ok:
+        o, n = R[d]["without"], R[d]["with_tips"]; clubs, mine = set(n["tips"]["teams"]), set(n["tips"]["mine"]); res["with_a_started_game"] += bool(clubs)
+        hit = lambda rows: [r for r in rows if r["timing"] == "same day" and (r["team"] in clubs or r["drop"] in mine)]
+        if hit(o["tw"][:8]):
+            res["old_pickup_started"].append(d)
+        moves = lambda r: [(m["start"], m["sit"]) for m in r["lt"]["moves"] if m["start"] in mine or m["sit"] in mine]
+        if moves(o):
+            res["old_lineup_started"].append((d, moves(o)))
+        repl = [(s, c["player"]) for s, v in n["lt"]["replacements"].items() for c in v["candidates"] if s in mine or c["player"] in mine]
+        if hit(n["tw"]) or moves(n) or repl:
+            res["new_names_a_started_player"].append(d)
+        if o["fc"] != n["fc"]:
+            res["forecast_moved"].append(d)
+        if not clubs and (o["tw"], o["top"], o["lt"]) != (n["tw"], n["top"], n["lt"]):
+            res["changed_with_nothing_started"].append(d)
+        x, y = (o["tw"] or [{}])[0], (n["tw"] or [{}])[0]
+        if (x.get("add"), x.get("drop")) != (y.get("add"), y.get("drop")):
+            res["best_add_changes"].append([d] + [f"{q.get('add')} for {q.get('drop')} {q.get('d_exp', 0):+.2f}" for q in (x, y)])
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "sunday", "morning", "afternoon"))
+    ap.add_argument("--records", required=True); ap.add_argument("--out", required=True); ap.add_argument("--repo")
+    ap.add_argument("--old", nargs=2); ap.add_argument("--new", nargs=2); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=10000)
+    a = ap.parse_args(); r = globals()[a.step](a)
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(r, f, indent=1, ensure_ascii=False); f.write("\n")
+    print(json.dumps({k: v for k, v in r.items() if k not in ("by_week", "expected_categories", "players_out")}, ensure_ascii=False)[:2400])
+
+
+if __name__ == "__main__":
+    main()

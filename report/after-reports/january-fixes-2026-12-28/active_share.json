@@ -1,0 +1,220 @@
+{
+ "what": "share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability gives the same counts",
+ "active": {
+  "healthy": {
+   "share": 0.8464,
+   "lo": 0.809,
+   "hi": 0.88,
+   "games": 4330,
+   "players": 190
+  },
+  "mild": {
+   "share": 0.6364,
+   "lo": null,
+   "hi": null,
+   "games": 55,
+   "players": 2
+  },
+  "recovery": {
+   "share": 0.7727,
+   "lo": null,
+   "hi": null,
+   "games": 22,
+   "players": 3
+  },
+  "risk": {
+   "share": 0.7666,
+   "lo": 0.699,
+   "hi": 0.819,
+   "games": 437,
+   "players": 22
+  }
+ },
+ "whole_pool": {
+  "healthy": {
+   "share": 0.7447,
+   "lo": 0.71,
+   "hi": 0.778,
+   "games": 8950,
+   "players": 281
+  },
+  "mild": {
+   "share": 0.6129,
+   "lo": null,
+   "hi": null,
+   "games": 62,
+   "players": 2
+  },
+  "recovery": {
+   "share": 0.1496,
+   "lo": 0.004,
+   "hi": 0.35,
+   "games": 254,
+   "players": 8
+  },
+  "risk": {
+   "share": 0.5969,
+   "lo": 0.487,
+   "hi": 0.699,
+   "games": 1047,
+   "players": 33
+  }
+ },
+ "by_week": {
+  "1": {
+   "healthy": {
+    "played": 338,
+    "games": 382
+   },
+   "mild": {
+    "played": 4,
+    "games": 5
+   },
+   "risk": {
+    "played": 39,
+    "games": 58
+   }
+  },
+  "2": {
+   "healthy": {
+    "played": 392,
+    "games": 452
+   },
+   "mild": {
+    "played": 3,
+    "games": 3
+   },
+   "risk": {
+    "played": 33,
+    "games": 48
+   }
+  },
+  "3": {
+   "healthy": {
+    "played": 437,
+    "games": 498
+   },
+   "mild": {
+    "played": 7,
+    "games": 8
+   },
+   "recovery": {
+    "played": 0,
+    "games": 3
+   },
+   "risk": {
+    "played": 38,
+    "games": 45
+   }
+  },
+  "4": {
+   "healthy": {
+    "played": 391,
+    "games": 457
+   },
+   "mild": {
+    "played": 6,
+    "games": 7
+   },
+   "recovery": {
+    "played": 3,
+    "games": 3
+   },
+   "risk": {
+    "played": 32,
+    "games": 46
+   }
+  },
+  "5": {
+   "healthy": {
+    "played": 387,
+    "games": 459
+   },
+   "mild": {
+    "played": 7,
+    "games": 7
+   },
+   "risk": {
+    "played": 37,
+    "games": 42
+   }
+  },
+  "6": {
+   "healthy": {
+    "played": 385,
+    "games": 448
+   },
+   "mild": {
+    "played": 3,
+    "games": 6
+   },
+   "recovery": {
+    "played": 4,
+    "games": 4
+   },
+   "risk": {
+    "played": 27,
+    "games": 34
+   }
+  },
+  "7": {
+   "healthy": {
+    "played": 554,
+    "games": 662
+   },
+   "mild": {
+    "played": 4,
+    "games": 9
+   },
+   "recovery": {
+    "played": 5,
+    "games": 5
+   },
+   "risk": {
+    "played": 52,
+    "games": 60
+   }
+  },
+  "8": {
+   "healthy": {
+    "played": 396,
+    "games": 495
+   },
+   "mild": {
+    "played": 1,
+    "games": 7
+   },
+   "recovery": {
+    "played": 4,
+    "games": 4
+   },
+   "risk": {
+    "played": 39,
+    "games": 47
+   }
+  },
+  "9": {
+   "healthy": {
+    "played": 385,
+    "games": 477
+   },
+   "mild": {
+    "played": 0,
+    "games": 3
+   },
+   "recovery": {
+    "played": 1,
+    "games": 3
+   },
+   "risk": {
+    "played": 38,
+    "games": 57
+   }
+  }
+ },
+ "engine": {
+  "healthy": 0.85,
+  "risk": 0.77,
+  "mild": 0.64
+ }
+}
