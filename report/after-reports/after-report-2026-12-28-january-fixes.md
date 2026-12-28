@@ -1,6 +1,6 @@
 # After-report 2026-12-28: the January fixes (two settings, three guards), for Monday 2027-01-04
 
-Pull window: 2026-12-28 -> 2026-12-28 (ESPN's injury feed and scoreboard, read in a scratch copy for the 3 PM rehearsal; no
+Pull window: 2026-12-28 → 2026-12-28 (ESPN's injury feed and scoreboard, read in a scratch copy for the 3 PM rehearsal; no
 pull is committed). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c.
 
 Runner impact: code-only. Neither stored prompt changes. From 2027-01-05 the 5 AM page shows a lower title share on the new
@@ -19,10 +19,10 @@ an active roster spot, weeks 1-9 (the Sunday snapshots with the box scores). Ret
 are replayed on their own committed inputs. A fix that makes past forecasts worse comes out.
 
 **Headline.** On the 12-28 rosters the owner's title share reads **16.7%** and the chance to reach the final **30.9%** on the
-new settings, against 20.9% and 36.3% on the live ones. Nothing about the team changed; the old settings counted rivals'
-injury-risk players as missing more games than they do. He is still first of 12. The week card's forecasts improve on past
-mornings (category miss score 0.145 -> 0.131), and the title settings alone do not improve or worsen past forecasts by more
-than noise.
+new settings, against 20.9% and 36.3% on the live ones. Nothing about the team changed. About 2.5 of the four points come from
+injury-risk players playing nearly as often as healthy ones, and about 1.5 from Kyrie Irving staying at 0.64 while everyone
+else moves up (§4). The team is still first of 12. The week card's forecasts improve on past mornings (category miss score 0.145 ->
+0.131); the title settings alone move past forecasts by no more than noise.
 
 ## 1. What changes
 
@@ -67,9 +67,9 @@ Miss score = the average squared miss of the category chances; lower is better.
 | 3 PM card, 51 afternoons: a started game named in the top eight pickups or the lineup moves (`afternoon_replay.json`) | 13 | 0 | the forecast itself never moves | |
 
 - **The settings against the record:** the title settings alone make Sunday's miss score 0.0015 worse (the difference of the two
-  Sunday rows), about one standard error. Weekly results cannot tell the two sets apart, because both teams move together. What
-  does tell them apart is the level: on the old settings teams produced 1.21 times what the model gave them, on the new ones
-  1.06 (Monday's fit, `fit_constants.py`, in the Monday rehearsal of §5).
+  Sunday rows), about one standard error. Weekly results cannot tell the two sets apart, because both teams move together. The
+  level can: in weeks 1-9 teams produced 1.20 times what the model gave their Sunday rosters on the old settings, and 1.05 times
+  on the new ones (`level.json`, the Monday fit's own measure; 1.00 is a match).
 - The best pickup named by the morning card differs on 11 of 62 mornings, the best 3 PM add on 5 of 51 afternoons.
 
 ## 4. Title odds and what moves them (EVIDENCE: `redteam-2026-12-28-active-slots/`)
@@ -80,7 +80,8 @@ Miss score = the average squared miss of the category chances; lower is better.
 | **0.85 / 0.77 / 0.64 (this change)** | **16.7%** | **30.9%** |
 | 0.85 / 0.77 / 0.80 (October's rule for minor knock) | 19.7% | 34.4% |
 
-10,000 seasons x 16 seeds each, sampling error 0.1. The structural band is wider:
+10,000 seasons x 16 seeds each, sampling error 0.1. Step by step (8 seeds, sampling error 0.2): everyone up by the same ratio,
+20.7%; then injury risk at its measured share, 18.2%; then minor knock kept at 0.64, 16.7%. The structural band is wider:
 
 - **Minor knock is the FRAGILE one:** +3.0 points at 0.80 instead of 0.64, all of it Irving.
 - `weekly_availability` is SENSITIVE: +1.3 (risk at its 95% low 0.70) / -1.1 (risk at its 95% high 0.82) / -0.4 (healthy 0.81)
@@ -88,20 +89,29 @@ Miss score = the average squared miss of the category chances; lower is better.
 - `TEAM_WEEK_SHOCK`, FRAGILE until now, is SENSITIVE on these settings: +1.1 (no shared shock) / +0.7 (the old 0.06) / -0.1
   (0.13).
 
-Headline 16.7 +/- 0.1 (sampling), 15.6 to 19.7 over those bands. The 12 standing attacks were rerun on deck 56be768: 12 of 12
-CURRENT, the seven known-answer and consistency checks exact as before. The two standing advice checks do not flip: Jalen
-Johnson for Durant stays positive in every variant, and the drop order keeps its best two.
+Headline 16.7 +/- 0.1 (sampling), 15.6 to 19.7 over those bands. The 12 standing attacks were rerun on deck 56be768 and all 12
+are CURRENT; the known-answer checks (A-1, A-2, A-7, A-9, A-10, A-12) pass. The standing advice checks do not flip: Jalen Johnson
+for Durant stays positive in every variant, and the drop order of 11-12 keeps its best two pairs.
 
-**The return rates' band:** with all three at the low or the high end of their 95% intervals, week 10's expected categories on
-the 12-28 morning card read 6.31 and 6.26 against 6.29, and the best pickup is the same.
+**What the return rates do to this week's card (12-28, old and new code on the same inputs):**
+
+| Expected categories | Old | New | New, rates at the low / high end of their 95% | Best pickup |
+|---|---|---|---|---|
+| 5 AM card | 6.29 | 6.29 | 6.31 / 6.26 | the same |
+| 3 PM card | 5.78 | 6.11 | 6.17 / 6.05 | the same, worth +0.22 instead of +0.25 |
+
+The best pickup is Reed Sheppard for Yaxel Lendeborg. At 3 PM ESPN had moved Kyrie Irving's date to 01-01 and left Stephen
+Curry's, on the other team, at 12-30. The old rule then counted Curry in every game from 12-30. The season pickup list keeps
+the same three pairs in the same order on the new settings (John Collins for Derik Queen first: title +0.5 -> +0.6, inside the
+run-to-run band of 0.8).
 
 ## 5. Tests and rehearsals (EVIDENCE)
 
 | Check | Result |
 |---|---|
-| Each new test on the old code | fails (logs kept in the session, listed in the pull request) |
+| 85 new tests run on the old code | 84 fail; the other one checks that a card made before the active-spot rows still renders as it did |
 | Full kit suite, deck suites, constants, attacks | the pull request's `gates.json` |
-| 5 AM run on 12-28's inputs, this branch merged into season/daily | @@AM@@ |
+| 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps; title 16.6% on its two seeds, and the title watch names the settings as the cause |
 | 3 PM run on 12-28's inputs with ESPN's live scoreboard (23:43Z) | PASS: 4 games read, none started; page built, 0 page errors |
 | Monday runs: week 10 graded by today's code, the merge, week 11 by the new code (stand-in results: weeks 8 and 9 moved on 14 days) | PASS: week 10's row carries no active-spot rows, week 11's carries all 11 weeks, and rows 1-10 are unchanged |
 | Sunday forecast on the new code (week 12) | PASS, method "real games, injury tags, measured returns" |
@@ -117,13 +127,14 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
   main is a small pull request.
 - **Jusuf Nurkic (ROOKS FTW) is counted as never playing** in the title odds, because his preseason tag says "recovery". He has
   been in an active spot since week 7 and played 10 of 12 games. The effect on the odds was not measured.
-- **Monday's fit understates its error for these shares:** it treats games as independent; counted by player the error is about
-  3.5 times wider.
+- **Monday's fit understates its error for these shares:** it treats games as independent. Counted by player, the error is 3.3
+  times wider for healthy players and 1.5 times for injury risk.
 
 ## 7. What this does not cover
 
-- Out of scope by design: rosters move, the simulator keeps 3.5 games a week until the January 11 build, and an injured player's
-  return is only in the separate "if injured players return" figure.
+- Out of scope by design: the simulator keeps 3.5 games a week until the January 11 build, and an injured player's return is only
+  in the separate "if injured players return" figure (21.0% on these settings in the 5 AM rehearsal; the 12-28 page read 25.7%
+  on the settings before that day's merges).
 - In scope and not settled: the minor-knock value rests on two players and 55 games. Whether Yahoo locks a player exactly at tip
   was not checked; the 3 PM card assumes it does (D-TIP-1).
 - The attacker's copy of the settings (A-9) was edited by this session, so its independence is not fresh for that line.
