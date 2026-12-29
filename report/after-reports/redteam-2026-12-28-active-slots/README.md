@@ -50,9 +50,10 @@ points at 0.82, -2.9 at 0.48. Headline: 16.8 +/- 0.1 (sampling), 14.0 to 20.1 ov
 A share is comparable with another only on the same settings (`RULES.md` rule 12): the page will drop by about four points on
 2027-01-05 without anything happening to the team.
 
-**Not part of the change, for the owner** (`title_ab.json`, `nurkic`): the simulator counts Jusuf Nurkic (ROOKS FTW) as never
-playing, because his preseason tag still says "recovery"; he played 10 of 12 games since week 7. Counted as injury risk, ROOKS'
-title share goes from 5.4% to 14.3% and the owner's from 16.8% to 15.4% (final 31.0% to 29.1%).
+**Since added to Monday's set** (owner 2026-12-29, D-NK-1): the simulator counted Jusuf Nurkic (ROOKS FTW) as never playing, because
+his preseason tag still said "recovery". With him in the injury-risk group the owner's title share is 15.3% and the final 29.0%:
+`../redteam-2026-12-29-nurkic-tag/`, which carries the headline. The figures on this page are the settings alone. (`title_ab.json`,
+`nurkic`, is the 8-seed estimate the owner decided on: 15.4% and 29.1%.)
 
 Made by the main session, 2026-12-28 and 29, session model A:
 `python3 scripts/redteam/sweep.py --season league_state.json pool_season.csv --real-schedule league_schedule.json --out sweep.json`
