@@ -1,0 +1,337 @@
+{
+ "what": "the owner's title share, share reaching the final and playoff share, in percent, on the 2026-12-28 rosters with Monday's full set, before and after the corrected notes, clubs and Bennett Stirtz's early games (D-FC-1)",
+ "method": "../redteam-2026-12-28-mild64/title_ab.py on ../redteam-2026-12-29-nurkic-tag/ league_state.json and league_schedule.json, 10,000 seasons a seed, engine 8a69c60 (deck pull request 148); the season pool rewritten by this branch's season_lines.py for 2026-12-28 from the same box scores (changed cells below)",
+ "owner_seat": 10,
+ "before": {
+  "record": "../redteam-2026-12-29-nurkic-tag/title_ab.json",
+  "variant": "0.89 / 0.78 / 0.64, with the tag (Monday's set)",
+  "title": 15.27,
+  "final": 29.04,
+  "playoff": 99.48
+ },
+ "after": {
+  "title": 15.28,
+  "final": 29.06,
+  "playoff": 99.47,
+  "se": {
+   "title": 0.09,
+   "final": 0.13
+  },
+  "seeds": [
+   2026,
+   2041
+  ],
+  "title_by_seed": [
+   15.38,
+   15.26,
+   15.56,
+   15.76,
+   14.88,
+   15.1,
+   16.12,
+   15.16,
+   15.48,
+   15.04,
+   15.07,
+   14.8,
+   14.77,
+   15.29,
+   15.72,
+   15.15
+  ],
+  "final_by_seed": [
+   28.85,
+   28.93,
+   28.78,
+   29.5,
+   28.79,
+   28.96,
+   30.11,
+   28.87,
+   29.31,
+   28.47,
+   29.22,
+   28.81,
+   28.09,
+   29.13,
+   29.93,
+   29.14
+  ]
+ },
+ "shift_same_seeds": {
+  "title": {
+   "points": 0.02,
+   "se": 0.02
+  },
+  "final": {
+   "points": 0.01,
+   "se": 0.02
+  }
+ },
+ "by_seat": {
+  "before": {
+   "1": [
+    0.37,
+    1.08
+   ],
+   "2": [
+    14.2,
+    24.67
+   ],
+   "3": [
+    10.43,
+    22.51
+   ],
+   "4": [
+    1.2,
+    3.16
+   ],
+   "5": [
+    8.71,
+    18.93
+   ],
+   "6": [
+    14.68,
+    28.04
+   ],
+   "7": [
+    0.43,
+    1.27
+   ],
+   "8": [
+    10.4,
+    21.0
+   ],
+   "9": [
+    13.11,
+    24.49
+   ],
+   "10": [
+    15.27,
+    29.04
+   ],
+   "11": [
+    8.61,
+    19.36
+   ],
+   "12": [
+    2.58,
+    6.45
+   ]
+  },
+  "after": {
+   "1": [
+    0.42,
+    1.2
+   ],
+   "2": [
+    14.19,
+    24.62
+   ],
+   "3": [
+    10.44,
+    22.5
+   ],
+   "4": [
+    1.2,
+    3.16
+   ],
+   "5": [
+    8.7,
+    18.94
+   ],
+   "6": [
+    14.7,
+    28.06
+   ],
+   "7": [
+    0.43,
+    1.26
+   ],
+   "8": [
+    10.37,
+    20.94
+   ],
+   "9": [
+    13.1,
+    24.48
+   ],
+   "10": [
+    15.28,
+    29.06
+   ],
+   "11": [
+    8.58,
+    19.33
+   ],
+   "12": [
+    2.57,
+    6.46
+   ]
+  }
+ },
+ "pool_cells_changed": {
+  "Cam Thomas": {
+   "team": [
+    "FA",
+    "UTA"
+   ],
+   "note": [
+    "out-unsigned",
+    "tag-cleared"
+   ]
+  },
+  "Jordan Poole": {
+   "team": [
+    "NOP",
+    "BKN"
+   ]
+  },
+  "Kevin Porter Jr.": {
+   "team": [
+    "MIL",
+    "ORL"
+   ]
+  },
+  "Gary Trent Jr.": {
+   "team": [
+    "MIL",
+    "POR"
+   ]
+  },
+  "Trey Murphy III": {
+   "team": [
+    "NOP",
+    "BKN"
+   ]
+  },
+  "Aaron Gordon": {
+   "team": [
+    "DEN",
+    "LAC"
+   ]
+  },
+  "Max Strus": {
+   "note": [
+    "foot-recovery",
+    "inj-foot-risk"
+   ]
+  },
+  "Ochai Agbaji": {
+   "team": [
+    "NYK",
+    "FA"
+   ],
+   "note": [
+    "camp-deal",
+    "out-unsigned"
+   ]
+  },
+  "Jeremy Sochan": {
+   "team": [
+    "POR",
+    "FA"
+   ],
+   "note": [
+    "camp-deal",
+    "out-unsigned"
+   ]
+  },
+  "Gabe Vincent": {
+   "team": [
+    "FA",
+    "SAC"
+   ]
+  },
+  "Dalton Knecht": {
+   "team": [
+    "LAL",
+    "NYK"
+   ]
+  },
+  "Donte DiVincenzo": {
+   "note": [
+    "achilles-recovery",
+    "inj-achilles-risk"
+   ]
+  },
+  "Johni Broome": {
+   "team": [
+    "MIL",
+    "MIN"
+   ]
+  },
+  "Kris Dunn": {
+   "team": [
+    "LAC",
+    "DEN"
+   ]
+  },
+  "Tony Bradley": {
+   "team": [
+    "NYK",
+    "FA"
+   ],
+   "note": [
+    "camp-deal",
+    "out-unsigned"
+   ]
+  },
+  "Bruce Brown": {
+   "team": [
+    "NYK",
+    "FA"
+   ],
+   "note": [
+    "camp-deal",
+    "out-unsigned"
+   ]
+  },
+  "John Konchar": {
+   "note": [
+    "waived",
+    "out-unsigned"
+   ]
+  },
+  "Terance Mann": {
+   "team": [
+    "BKN",
+    "NOP"
+   ]
+  },
+  "Trevon Brazile": {
+   "pts": [
+    "7.8",
+    "7.7"
+   ],
+   "reb": [
+    "6.8",
+    "6.7"
+   ]
+  },
+  "Mo Bamba": {
+   "pts": [
+    "5.2",
+    "5.0"
+   ],
+   "reb": [
+    "4.1",
+    "4.0"
+   ]
+  },
+  "Bennett Stirtz": {
+   "pts": [
+    "9.6",
+    "10.5"
+   ],
+   "reb": [
+    "2.1",
+    "2.3"
+   ],
+   "ast": [
+    "2.0",
+    "2.2"
+   ]
+  }
+ }
+}

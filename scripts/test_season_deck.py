@@ -48,7 +48,9 @@ def fixtures(d):
         seeds=[2026, 2027], by_seed={"2026": dict(p_win=0.6046, exp_cats=4.9324, cat_p={c: 0.5 for c in ["FG%", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO"]}),
                                      "2027": dict(p_win=0.61, exp_cats=4.95, cat_p={c: 0.5 for c in ["FG%", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO"]})},
         result="pending")}))
-    return dict(brief=brief, board=board, status=status, league_state=league, season_lines=lines,
+    # a normal morning: the fact check ran (2026-12-29, D-FC-1) and named nobody, so the tab carries no card of it
+    facts = j("fact_check.json", dict(date="2026-10-21", windows=dict(played_days=7, idle_days=30, idle_club_games=10), notes=[], clubs=[], idle=[]))
+    return dict(brief=brief, board=board, status=status, league_state=league, season_lines=lines, fact_check=facts,
                 sweep=sweep, calibration=calib)
 
 

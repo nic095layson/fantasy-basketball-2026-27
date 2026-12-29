@@ -194,6 +194,14 @@ def _rows(path):
         return list(csv.DictReader(f))
 
 
+def _day(cell):
+    """The date a decided cell opens with; '' when it opens with none, so that such a row never hides a game."""
+    try:
+        return datetime.date.fromisoformat(cell[:10]).isoformat()
+    except ValueError:
+        return ""
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--date", required=True)
@@ -203,7 +211,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         pool, board = (_rows(os.path.join(a.season, f)) for f in ("pool_season.csv", "projections_season.csv"))
-        tags = {SL.fold(r["player"]): r["decided"][:10] for r in _rows(a.tags)} if os.path.exists(a.tags) else {}
+        tags = {SL.fold(r["player"]): _day(r["decided"]) for r in _rows(a.tags)} if os.path.exists(a.tags) else {}
         rosters = {}
         if os.path.exists(a.state):
             with open(a.state, encoding="utf-8") as f:

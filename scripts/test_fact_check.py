@@ -259,6 +259,14 @@ class Command(unittest.TestCase):
             self.assertEqual(self.run_main(j)[0], 0)
             self.assertEqual([x["player"] for x in FC.load(DAY, j("season"))["idle"]], idle, n)
 
+    def test_a_hand_set_note_is_dated_by_its_row_and_an_undated_row_hides_nothing(self):
+        for decided, named in ((f"{back(1)} owner D-X", ["Max Strus"]), (f"{DAY} owner D-X", []), ("owner D-X, no date", ["Max Strus"])):
+            j = self.tree()
+            with open(j("tags.csv"), "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([["player", "decided"], ["Max Strus", decided]])
+            self.assertEqual(self.run_main(j, "--tags", j("tags.csv"))[0], 0)
+            self.assertEqual([x["player"] for x in FC.load(DAY, j("season"))["notes"]], named, decided)
+
     def test_an_unreadable_input_fails_loudly_and_leaves_no_record(self):
         j = self.tree()
         with open(j("actuals", back(2) + ".json"), "w") as f:
