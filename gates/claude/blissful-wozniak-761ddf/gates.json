@@ -1,7 +1,7 @@
 {
- "ran_at_utc": "2026-12-29T04:17:14Z",
+ "ran_at_utc": "2026-12-29T18:22:59Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-28-january-fixes.md": "fb08e0fa456b66774b47198c723fcc03f3cfd224d685290b60b4927ef1bb0245",
+  "report/after-reports/after-report-2026-12-28-january-fixes.md": "7a8bd8cbf1ea9163eb7a72ef06e5de2a23a3653a339c9d264d897b26d2e3a413",
   "report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json": "5f361dd34bcc18f16cffed7db73993a39cb46584ae3e91aceb9de2489a741a22"
  },
  "gates": [
@@ -37,11 +37,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD c8220b1e merges into origin/season/daily (7020b226) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD c8220b1e merges into origin/season/daily (7020b226) with no conflict"
    ]
   },
   {
@@ -50,12 +50,11 @@
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK parallel suite: 1611 discovered, 1611 run, 373 classes, 0 failed",
+   "pass_line": "OK parallel suite: 1663 discovered, 1663 run, 386 classes, 0 failed",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.PuntVerdict', 'pass')]",
-    "OK parallel suite: 1611 discovered, 1611 run, 373 classes, 0 failed"
+    "OK parallel suite: 1663 discovered, 1663 run, 386 classes, 0 failed"
    ]
   },
   {
@@ -64,11 +63,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD c8220b1e merges into origin/season/daily (7020b226) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD c8220b1e merges into origin/season/daily (7020b226) with no conflict"
    ]
   },
   {
@@ -103,11 +102,11 @@
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 67 registered = 67 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 37",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34"
+    "CONSTANTS CHECK: PASS \u2014 67 registered = 67 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 37"
    ]
   },
   {
@@ -152,5 +151,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "a46d24c14905fb46553e32d6cd95c664a1f70589"
+ "base_commit": "c8220b1e7916914455e0f0f26aaf939ebddc18fa"
 }
