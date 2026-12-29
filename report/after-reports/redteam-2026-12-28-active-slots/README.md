@@ -34,7 +34,16 @@ ratio 20.7 / 36.2; then injury risk at its measured share 18.2 / 32.7; then mino
 | `PCT_MIX_INFL`, `GAMES_PER_WEEK`, `BENCH_WEIGHT` | ROBUST | under 1 |
 
 No swept constant is FRAGILE (2 points or more) on these settings. The minor-knock value, which the sweep does not move, is: +3.0
-points at 0.80. Headline: 16.7 +/- 0.1 (sampling), 15.6 to 19.7 over the bands above.
+points at 0.80, -2.7 at 0.48. Headline: 16.7 +/- 0.1 (sampling), 14.0 to 19.7 over the bands above.
+
+**If the shares are read 0 to 8 weeks past each Sunday** instead of the next week (`../january-fixes-2026-12-28/ahead.json`;
+`title_ab.json`, `ahead`: 8 seeds, sampling error 0.1):
+
+| Healthy / injury risk / minor knock | Title | Reach the final | What it is |
+|---|---|---|---|
+| 0.85 / 0.75 / 0.64 | 17.2% | 31.6% | injury risk at its nine-distance ratio to healthy |
+| 0.85 / 0.77 / 0.48 | 14.0% | 27.5% | the same for minor knock: both players were out in December |
+| 0.785 / 0.695 / 0.64 | 18.1% | 32.7% | plain averages, as if no manager replaced a lost player; team output says they do |
 
 A share is comparable with another only on the same settings (`RULES.md` rule 12): the page will drop by about four points on
 2027-01-05 without anything happening to the team.

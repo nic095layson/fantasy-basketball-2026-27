@@ -74,6 +74,23 @@ Miss score = the average squared miss of the category chances; lower is better.
   match).
 - The best pickup named by the morning card differs on 11 of 62 mornings, the best 3 PM add on 5 of 51 afternoons.
 
+**Do the shares hold to March?** They were measured one week ahead, while title odds run to the end of the season, so each
+Sunday's active players and their teams were followed for 0 to 8 weeks (`ahead.json`).
+
+| Weeks after the Sunday | 0 | 2 | 4 | 6 | 8 |
+|---|---|---|---|---|---|
+| Healthy player's share of games, whatever became of him | 0.85 | 0.81 | 0.78 | 0.76 | 0.72 |
+| Injury-risk player's share | 0.77 | 0.70 | 0.67 | 0.74 | 0.61 |
+| Team output over the model, live settings | 1.20 | 1.21 | 1.20 | 1.22 | 1.07 |
+| **Team output over the model, new settings** | **1.05** | **1.06** | **1.05** | **1.06** | **0.94** |
+
+- **The level holds.** A single player plays less as the weeks pass (hurt, dropped, moved to IL), but his team does not produce
+  less, because managers replace him. Week 8 rests on one Sunday.
+- **The injury-risk ratio holds among players:** 0.84 to 0.97 of a healthy player's share at every distance (new 0.91, live 0.79).
+  Read over all nine distances it would be 0.75, and the title share 17.2%. Team results cannot tell the two ratios apart
+  (0 backs the new one, 1 the live one: +0.7, 95% by team -1.2 to +2.6).
+- **Minor knock does not hold:** both players were out in December, so over all nine distances they read 0.48 (§4).
+
 ## 4. Title odds and what moves them (EVIDENCE: `redteam-2026-12-28-active-slots/`)
 
 | Healthy / injury risk / minor knock | Title | Reach the final |
@@ -85,13 +102,14 @@ Miss score = the average squared miss of the category chances; lower is better.
 10,000 seasons x 16 seeds each, sampling error 0.1. Step by step (8 seeds, sampling error 0.2): everyone up by the same ratio,
 20.7%; then injury risk at its measured share, 18.2%; then minor knock kept at 0.64, 16.7%. The structural band is wider:
 
-- **Minor knock is the FRAGILE one:** +3.0 points at 0.80 instead of 0.64, all of it Irving.
+- **Minor knock is the FRAGILE one:** +3.0 points at 0.80 instead of 0.64, -2.7 at 0.48 (the two players' share read 0 to 8
+  weeks ahead: title 14.0%, final 27.5%), all of it Irving.
 - `weekly_availability` is SENSITIVE: +1.3 (risk at its 95% low 0.70) / -1.1 (risk at its 95% high 0.82) / -0.4 (healthy 0.81)
   / +0.4 (healthy 0.88).
 - `TEAM_WEEK_SHOCK`, FRAGILE until now, is SENSITIVE on these settings: +1.1 (no shared shock) / +0.7 (the old 0.06) / -0.1
   (0.13).
 
-Headline 16.7 +/- 0.1 (sampling), 15.6 to 19.7 over those bands. The 12 standing attacks were rerun on deck 56be768 and all 12
+Headline 16.7 +/- 0.1 (sampling), 14.0 to 19.7 over those bands. The 12 standing attacks were rerun on deck 56be768 and all 12
 are CURRENT; the known-answer checks (A-1, A-2, A-7, A-9, A-10, A-12) pass. The standing advice checks do not flip: Jalen Johnson
 for Durant stays positive in every variant, and the drop order of 11-12 keeps its best two pairs.
 
@@ -112,7 +130,8 @@ run-to-run band of 0.8).
 | Check | Result |
 |---|---|
 | 85 new tests run on the old code | 84 fail; the other one checks that a card made before the active-spot rows still renders as it did |
-| Full kit suite, deck suites, constants, attacks | the pull request's `gates.json` |
+| Full kit suite, constants, attacks | the pull request's `gates.json` |
+| Deck suites | deck pull request 148's own page |
 | 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps; title 16.6% on its two seeds, and the title watch names the settings as the cause |
 | 3 PM run on 12-28's inputs with ESPN's live scoreboard (23:43Z) | PASS: 4 games read, none started; page built, 0 page errors |
 | 3 PM run on merge day itself: the new kit with the deck code still from that morning | PASS: page built, 7 tabs, 0 page errors |
@@ -130,6 +149,9 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
   main is a small pull request.
 - **Jusuf Nurkic (ROOKS FTW) is counted as never playing** in the title odds, because his preseason tag says "recovery". He has
   been in an active spot since week 7 and played 10 of 12 games. The effect on the odds was not measured.
+- **Four kit test classes fail on the Runner's branch, before and after this change:** they read the live rosters with the
+  preseason player list, which has no Bennett Stirtz (`test_season_cv`, `test_real_games` x 2, `test_daily_brief`). The runs use
+  the season's list, so no page is affected; the suite passes on main and on this branch.
 - **Monday's fit understates its error for these shares:** it treats games as independent. Counted by player, the error is 3.3
   times wider for healthy players and 1.5 times for injury risk.
 
@@ -144,9 +166,11 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 
 ## 8. Decisions for the owner
 
-1. **Minor knock:** 0.64 as measured (built), or 0.80 by October's rule (title 19.7%, final 34.4%). The data are two players.
+1. **Minor knock:** 0.64 as measured (built), or 0.80 by October's rule (title 19.7%, final 34.4%). The data are two players, and
+   the longer view points down, not up (0.48: title 14.0%).
 2. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
-   totals then match what teams produce. Against: on their own they score a hair worse on past Sundays, inside the noise.
+   totals then match what teams produce, up to six weeks ahead. Against: on their own they score a hair worse on past Sundays,
+   inside the noise.
 3. **The merge,** Monday 2027-01-04 after that morning's grading: deck #148 first, then this pull request.
 
 ## 9. On merge day

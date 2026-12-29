@@ -302,5 +302,88 @@
     "seeds": 8
    }
   }
+ },
+ "ahead": {
+  "what": "the settings if the shares are read 0 to 8 weeks past each Sunday instead of the next week (../january-fixes-2026-12-28/ahead.json), 10,000 seasons x seeds 2026-2033",
+  "variants": {
+   "0.85 / 0.75 / 0.64: injury risk at its share over 0-8 weeks ahead": {
+    "title": 17.18,
+    "final": 31.61,
+    "title_se": 0.08,
+    "seeds": 8,
+    "title_by_seed": [
+     17.5,
+     17.22,
+     16.79,
+     17.45,
+     17.06,
+     17.23,
+     17.24,
+     16.95
+    ],
+    "final_by_seed": [
+     31.65,
+     31.62,
+     31.24,
+     31.65,
+     31.83,
+     31.53,
+     31.89,
+     31.43
+    ]
+   },
+   "0.85 / 0.77 / 0.48: minor knock at its share over 0-8 weeks ahead": {
+    "title": 13.98,
+    "final": 27.47,
+    "title_se": 0.13,
+    "seeds": 8,
+    "title_by_seed": [
+     14.31,
+     13.79,
+     13.8,
+     14.22,
+     13.7,
+     14.42,
+     14.23,
+     13.38
+    ],
+    "final_by_seed": [
+     27.83,
+     27.59,
+     27.2,
+     27.13,
+     27.44,
+     27.43,
+     28.2,
+     26.94
+    ]
+   },
+   "0.785 / 0.695 / 0.64: healthy and injury risk at their plain averages over 0-8 weeks ahead, no replacement of the players lost": {
+    "title": 18.05,
+    "final": 32.68,
+    "title_se": 0.12,
+    "seeds": 8,
+    "title_by_seed": [
+     18.05,
+     17.78,
+     18.14,
+     17.93,
+     17.73,
+     18.68,
+     18.38,
+     17.69
+    ],
+    "final_by_seed": [
+     32.6,
+     32.26,
+     32.58,
+     32.66,
+     32.89,
+     33.11,
+     32.91,
+     32.42
+    ]
+   }
+  }
  }
 }

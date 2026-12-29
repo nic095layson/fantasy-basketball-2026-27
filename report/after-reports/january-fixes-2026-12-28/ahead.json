@@ -1,0 +1,259 @@
+{
+ "what": "players on an active slot on the Sunday before weeks 1-9 and their teams, h weeks on (list position h = 0 is the next week)",
+ "share_of_club_games": {
+  "healthy": [
+   {
+    "share": 0.8464,
+    "lo": 0.808,
+    "hi": 0.878,
+    "games": 4330,
+    "players": 190
+   },
+   {
+    "share": 0.8245,
+    "lo": 0.786,
+    "hi": 0.858,
+    "games": 3948,
+    "players": 186
+   },
+   {
+    "share": 0.8111,
+    "lo": 0.771,
+    "hi": 0.848,
+    "games": 3499,
+    "players": 185
+   },
+   {
+    "share": 0.7963,
+    "lo": 0.754,
+    "hi": 0.837,
+    "games": 3014,
+    "players": 184
+   },
+   {
+    "share": 0.7842,
+    "lo": 0.738,
+    "hi": 0.828,
+    "games": 2539,
+    "players": 180
+   },
+   {
+    "share": 0.7775,
+    "lo": 0.733,
+    "hi": 0.823,
+    "games": 2072,
+    "players": 177
+   },
+   {
+    "share": 0.7616,
+    "lo": 0.712,
+    "hi": 0.81,
+    "games": 1644,
+    "players": 169
+   },
+   {
+    "share": 0.7406,
+    "lo": 0.681,
+    "hi": 0.801,
+    "games": 979,
+    "players": 153
+   },
+   {
+    "share": 0.724,
+    "lo": 0.653,
+    "hi": 0.793,
+    "games": 471,
+    "players": 134
+   }
+  ],
+  "risk": [
+   {
+    "share": 0.7666,
+    "lo": 0.698,
+    "hi": 0.817,
+    "games": 437,
+    "players": 22
+   },
+   {
+    "share": 0.7146,
+    "lo": 0.62,
+    "hi": 0.787,
+    "games": 396,
+    "players": 22
+   },
+   {
+    "share": 0.7049,
+    "lo": 0.597,
+    "hi": 0.785,
+    "games": 349,
+    "players": 22
+   },
+   {
+    "share": 0.6797,
+    "lo": 0.559,
+    "hi": 0.77,
+    "games": 306,
+    "players": 22
+   },
+   {
+    "share": 0.6667,
+    "lo": 0.54,
+    "hi": 0.761,
+    "games": 267,
+    "players": 22
+   },
+   {
+    "share": 0.7111,
+    "lo": 0.588,
+    "hi": 0.806,
+    "games": 225,
+    "players": 21
+   },
+   {
+    "share": 0.7382,
+    "lo": 0.593,
+    "hi": 0.844,
+    "games": 191,
+    "players": 21
+   },
+   {
+    "share": 0.6694,
+    "lo": 0.504,
+    "hi": 0.809,
+    "games": 121,
+    "players": 20
+   },
+   {
+    "share": 0.6061,
+    "lo": 0.441,
+    "hi": 0.762,
+    "games": 66,
+    "players": 20
+   }
+  ],
+  "mild": [
+   {
+    "share": 0.6364,
+    "lo": null,
+    "hi": null,
+    "games": 55,
+    "players": 2
+   },
+   {
+    "share": 0.5849,
+    "lo": null,
+    "hi": null,
+    "games": 53,
+    "players": 2
+   },
+   {
+    "share": 0.5319,
+    "lo": null,
+    "hi": null,
+    "games": 47,
+    "players": 2
+   },
+   {
+    "share": 0.45,
+    "lo": null,
+    "hi": null,
+    "games": 40,
+    "players": 2
+   },
+   {
+    "share": 0.4118,
+    "lo": null,
+    "hi": null,
+    "games": 34,
+    "players": 2
+   },
+   {
+    "share": 0.16,
+    "lo": null,
+    "hi": null,
+    "games": 25,
+    "players": 2
+   },
+   {
+    "share": 0.2105,
+    "lo": null,
+    "hi": null,
+    "games": 19,
+    "players": 2
+   },
+   {
+    "share": 0.0909,
+    "lo": null,
+    "hi": null,
+    "games": 11,
+    "players": 2
+   },
+   {
+    "share": 0.0,
+    "lo": null,
+    "hi": null,
+    "games": 7,
+    "players": 2
+   }
+  ]
+ },
+ "all_weeks_pooled": {
+  "healthy": 0.8036,
+  "risk": 0.7091,
+  "mild": 0.4536
+ },
+ "at_healthy_085": {
+  "risk": 0.75,
+  "mild": 0.48
+ },
+ "team_output_over_model": {
+  "old": [
+   1.198,
+   1.207,
+   1.207,
+   1.203,
+   1.202,
+   1.21,
+   1.22,
+   1.176,
+   1.075
+  ],
+  "new": [
+   1.048,
+   1.056,
+   1.056,
+   1.053,
+   1.051,
+   1.056,
+   1.065,
+   1.025,
+   0.936
+  ],
+  "new level, old ratio": [
+   1.059,
+   1.067,
+   1.067,
+   1.063,
+   1.062,
+   1.069,
+   1.078,
+   1.039,
+   0.949
+  ]
+ },
+ "which_injury_risk_ratio": {
+  "note": "0 backs the new ratio (0.77/0.85), 1 the old (0.59/0.75); 95% by resampling the 12 teams",
+  "next_week": {
+   "slope": 0.69,
+   "lo": -1.15,
+   "hi": 2.63,
+   "team_weeks": 108
+  },
+  "all_weeks": {
+   "slope": 1.62,
+   "lo": -1.64,
+   "hi": 5.21,
+   "team_weeks": 483
+  }
+ }
+}

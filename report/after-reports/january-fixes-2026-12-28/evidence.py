@@ -13,6 +13,9 @@
   boxes      saved box-score games against the schedule file, every saved regular-season day
   dated      share of ESPN's rows carrying a return date, every saved feed
   level      what the 12 teams produced in weeks 1-9 over what the model gave their Sunday rosters, old settings against new
+  ahead      do the one-week shares hold for the rest of the season? Players on an active slot on a Sunday, followed 0 to 8 weeks
+             on whatever happens to them; what their team produced that many weeks later over the model of that Sunday's roster;
+             and whether teams with more injury-risk output side with the old or the new injury-risk ratio
   sunday     the next-week forecast of all six matchups, weeks 3-9, old code against new: category Brier
   morning    the owner's week card on every saved morning, old code against new: category Brier, best pickup
   afternoon  the owner's 3 PM card on every saved afternoon with that day's tip times: moves named for a started game
@@ -190,6 +193,46 @@ def level(a):
     return dict(what="team totals over the model's expectation for the Sunday roster, mean of 7 counting categories, weeks 1-9; 1.00 means the model gives teams what they produce", **r)
 
 
+def ahead(a):
+    use(*a.new); os.environ["SEASON_POOL"] = f"{os.path.abspath(a.records)}/data/season/pool_season.csv"
+    import accuracy_week as AW, fit_constants as FC, arena
+    R, WK = a.records, range(1, 10); fl = AW._lines(AW.FROZEN); G = {w: AW.week_games(w, f"{R}/data/actuals") for w in WK}
+    snap = {w: {p["player"]: p for t in load(f"{R}/report/accuracy/state_week{w}.json")["teams"] for p in t["players"]} for w in WK}; rows = collections.defaultdict(list)
+    for w0 in WK:
+        lines = {r["player"]: r for r in csv.DictReader(open(f"{R}/report/accuracy/lines_week{w0}.csv", encoding="utf-8"))}
+        for n, p in snap[w0].items():
+            r = lines.get(n) or fl.get(n)
+            for h in range(10 - w0) if r and not str(p["slot"]).startswith("IL") else ():
+                g, tg, _ = G[w0 + h]; m = tg.get((snap[w0 + h].get(n) or p).get("pool_team") or r["team"], 0)
+                if m:
+                    rows[arena.weekly_tier(r), h].append((n, len(g.get(n, [])), m))
+    share = {k: [by_player(rows[k, h], 2000) for h in range(9) if rows[k, h]] for k in ("healthy", "risk", "mild")}
+    pooled = {k: round(sum(y for (t, _), v in rows.items() if t == k for _, y, _ in v) / sum(g for (t, _), v in rows.items() if t == k for _, _, g in v), 4) for k in share}
+    C, sets = FC.COUNTING, {"old": (.75, .59, .64), "new": (.85, .77, .64), "new level, old ratio": (.85, .669, .725)}; mod = {}
+    L = {w: x["scale"] or 1 for w, x in FC.long_week_scales(list(WK), {w: FC.week_days(w) for w in WK}, {w: FC.team_games(w, f"{R}/data/actuals") for w in WK}).items()}
+    for k, v in sets.items():
+        arena.WEEKLY_TIERS.update(zip(("healthy", "risk", "mild"), v)); mod[k] = {w: {x["_team"]: x for x in FC.team_week_rows(w, f"{R}/data/weeks", f"{R}/report/accuracy")[0]} for w in WK}
+    act = lambda w, t, c: mod["new"][w][t][c]["actual"] / L.get(w, 1)
+    pairs = lambda h: [(w0, w0 + h, t) for w0 in WK if w0 + h <= 9 for t in mod["new"][w0] if t in mod["new"][w0 + h]]
+    level = {k: [round(st.mean(st.mean(act(w, t, c) / mod[k][w0][t][c]["mu"] for c in C) for w0, w, t in pairs(h)), 3) for h in range(9)] for k in sets}
+
+    def side(H):   # y = log(output / new model), x = log(old-ratio model / new model), both within the week: 0 backs the new ratio, 1 the old
+        P = []
+        for h in H:
+            for w0 in WK:
+                T = [t for a0, _, t in pairs(h) if a0 == w0]
+                if T:
+                    x, y = ([st.mean(math.log(f(t, c) / mod["new"][w0][t][c]["mu"]) for c in C) for t in T] for f in (lambda t, c: mod["new level, old ratio"][w0][t][c]["mu"], lambda t, c: act(w0 + h, t, c)))
+                    P += [(t, i - st.mean(x), j - st.mean(y)) for t, i, j in zip(T, x, y)]
+        b = lambda Q: sum(x * y for _, x, y in Q) / sum(x * x for _, x, _ in Q)
+        ts = sorted({t for t, _, _ in P}); by = {t: [p for p in P if p[0] == t] for t in ts}; rnd = random.Random(1)
+        bs = sorted(b([p for t in [rnd.choice(ts) for _ in ts] for p in by[t]]) for _ in range(2000))
+        return dict(slope=round(b(P), 2), lo=round(bs[50], 2), hi=round(bs[1949], 2), team_weeks=len(P))
+    return dict(what="players on an active slot on the Sunday before weeks 1-9 and their teams, h weeks on (list position h = 0 is the next week)", share_of_club_games=share, all_weeks_pooled=pooled,
+                at_healthy_085={k: round(.85 * pooled[k] / pooled["healthy"], 2) for k in ("risk", "mild")},
+                team_output_over_model=level, which_injury_risk_ratio=dict(note="0 backs the new ratio (0.77/0.85), 1 the old (0.59/0.75); 95% by resampling the 12 teams", next_week=side([0]), all_weeks=side(range(9))))
+
+
 SUNDAY = '''
 import sys, json; sys.path.insert(0, "scripts"); import weekly_preview as WP
 wk, state = int(sys.argv[1]), sys.argv[2]; WP.CG.STATE = state
@@ -338,7 +381,7 @@ def afternoon(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "level", "sunday", "morning", "afternoon"))
+    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "level", "ahead", "sunday", "morning", "afternoon"))
     ap.add_argument("--records", required=True); ap.add_argument("--out", required=True); ap.add_argument("--repo")
     ap.add_argument("--old", nargs=2); ap.add_argument("--new", nargs=2); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=10000)
     a = ap.parse_args(); r = globals()[a.step](a)
