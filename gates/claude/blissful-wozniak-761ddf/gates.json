@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-29T00:01:32Z",
+ "ran_at_utc": "2026-12-29T00:54:16Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-28-january-fixes.md": "166bfff527575e8c544f5264377a18a518f51957780c814184d7ecef9720eea7",
-  "report/after-reports/redteam-2026-12-28-active-slots/sweep.json": "da7ab8447d7587ddcd9eaf611b813a5befa918f2506e9c1f7de85a71140f2b05"
+  "report/after-reports/after-report-2026-12-28-january-fixes.md": "9cd6bd4f9e6ea934324687ab30eac5203736a10316df7d78ceb5c7f1a7bd47b3",
+  "report/after-reports/redteam-2026-12-28-active-slots/sweep.json": "27f539221ae19642102ed8427b0a84f26222d77f0b880885f47e21834099564e"
  },
  "gates": [
   {
@@ -37,11 +37,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 8162a368 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 8162a368 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -50,12 +50,12 @@
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK parallel suite: 1600 discovered, 1600 run, 370 classes, 0 failed",
+   "pass_line": "OK parallel suite: 1601 discovered, 1601 run, 370 classes, 0 failed",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.AfternoonRefresh', 'pass'), ('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass'), ('scripts.test_season_deck.WordingPassTwo', 'pass'), ('scripts.test_season_deck.PuntView', 'pass')]",
-    "OK parallel suite: 1600 discovered, 1600 run, 370 classes, 0 failed"
+    "rerun alone: [('scripts.test_season_deck.WeekMatchupCard', 'pass'), ('scripts.test_season_deck.BoardPositionFilter', 'pass')]",
+    "OK parallel suite: 1601 discovered, 1601 run, 370 classes, 0 failed"
    ]
   },
   {
@@ -64,11 +64,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 8162a368 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 8162a368 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -90,11 +90,11 @@
    "cwd": ".",
    "pass_re": "^ATTACKS CHECK: PASS",
    "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 56be768 (engine files last changed 56be768), simulator aa470f8; CURRENT 12",
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 56be768 (engine files last changed 56be768), simulator aa470f8; CURRENT 12"
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12"
    ]
   },
   {
@@ -103,11 +103,11 @@
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck 56be768; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck 56be768; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34"
+    "CONSTANTS CHECK: PASS \u2014 64 registered = 64 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 34"
    ]
   },
   {
@@ -116,11 +116,11 @@
    "cwd": ".",
    "pass_re": "^BANDS CHECK: PASS",
    "exit": 0,
-   "pass_line": "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine 56be768",
+   "pass_line": "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine c7d6143",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine 56be768"
+    "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine c7d6143"
    ]
   },
   {
@@ -129,11 +129,11 @@
    "cwd": ".",
    "pass_re": "^ATTACKS CHECK: PASS",
    "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine 56be768 (engine files last changed 56be768), simulator aa470f8; CURRENT 12",
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine 56be768 (engine files last changed 56be768), simulator aa470f8; CURRENT 12"
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12"
    ]
   },
   {
@@ -152,5 +152,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "8162a368931188ff1ed9fde226c8fc381b487666"
+ "base_commit": "1adb4f8589d2e4de75bc1248450399041ba65c24"
 }
