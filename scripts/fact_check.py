@@ -141,40 +141,40 @@ def _listed(x):
     return _club(pool) + (f" ({_club(board)} on the Board)" if board not in (None, pool) else "")
 
 
-def sentences(rec):
-    """One plain sentence per find, no figure changed for any of them."""
-    w, who, day = rec["windows"], lambda x: f"{x['player']} ({x['fantasy_team'] or 'free agent'})", lambda d: d[5:]
-    out = []
+def rows(rec):
+    """One row per find: who, what the tool says of him, what the box scores show."""
+    w, day, out = rec["windows"], lambda d: d[5:], []
+    who = lambda x: f"{x['player']} ({x['fantasy_team'] or 'free agent'})".replace("|", "/")
     for x in rec["notes"]:
         one = x["games"] == 1
-        out.append(f"{who(x)} is noted as never playing but played {x['games']} game{'' if one else 's'} in the last {w['played_days']} days, "
-                   f"{'' if one else 'the latest '}on {day(x['last'])} ({x['minutes']} minutes)")
-    out += [f"{who(x)} is listed with {_listed(x)} but played for {x['club']} on {day(x['last'])}" for x in rec["clubs"]]
+        out.append([who(x), "never plays", f"{x['games']} game{'' if one else 's'} in the last {w['played_days']} days, "
+                                           f"{'' if one else 'the latest '}on {day(x['last'])} ({x['minutes']} minutes)"])
+    out += [[who(x), f"with {_listed(x)}", f"played for {x['club']} on {day(x['last'])}"] for x in rec["clubs"]]
     for x in rec["idle"] or []:
-        out.append(f"{who(x)} is counted as playing but has " + (f"no club and no game in {w['idle_days']} days," if x["club"] == TU.NO_CLUB
-                   else f"no game in {w['idle_days']} days ({x['club']} played {x['club_games']})") + " and ESPN lists no injury")
+        out.append([who(x), "is playing", (f"no club and no game in {w['idle_days']} days" if x["club"] == TU.NO_CLUB
+                                           else f"no game in {w['idle_days']} days ({x['club']} played {x['club_games']})") + "; ESPN lists no injury"])
     return out
 
 
-def brief_line(rec):
-    """The brief's line under its header."""
+def brief_lines(rec):
+    """The brief's lines under its header."""
     if rec is None:
-        return "**Notes and clubs not checked:** no fact-check record for the day."
-    s = sentences(rec)
-    unread = " " + UNREAD if rec["idle"] is None else ""
-    if not s:
-        return "Notes and clubs agree with the box scores." + unread
-    return f"**Notes or clubs to check ({len(s)}):** " + "; ".join(s) + "." + unread \
-        + " MAIN corrects them on the owner's word; no figure here was changed for them."
+        return ["**Notes and clubs not checked:** no fact-check record for the day."]
+    r, unread = rows(rec), " " + UNREAD if rec["idle"] is None else ""
+    if not r:
+        return ["Notes and clubs agree with the box scores." + unread]
+    return [f"**Notes or clubs to check ({len(r)}).** MAIN corrects them on the owner's word; no figure here was changed for them." + unread,
+            "", "| player | the tool says | the box scores show |", "|---|---|---|"] + ["| " + " | ".join(x) + " |" for x in r]
 
 
-def page_line(rec):
-    """The note on the deck's Today tab. Empty when all is well."""
+def page_note(rec):
+    """The card on the deck's Today tab: a heading, the rows and a line below; None when all is well."""
     if rec is None:
-        return "Notes and clubs were not checked against the box scores this morning."
-    s = sentences(rec)
-    found = [f"Notes or clubs to check ({len(s)}): " + "; ".join(s) + ". No figure on this page was changed for them."] if s else []
-    return " ".join(found + ([UNREAD] if rec["idle"] is None else []))
+        return dict(head="Notes and clubs were not checked against the box scores this morning.", rows=[], foot="")
+    r, unread = rows(rec), UNREAD if rec["idle"] is None else ""
+    if r:
+        return dict(head=f"Notes or clubs to check ({len(r)})", rows=r, foot=" ".join(["No figure on this page was changed for them."] + ([unread] if unread else [])))
+    return dict(head=unread, rows=[], foot="") if unread else None
 
 
 def status_tail(rec):

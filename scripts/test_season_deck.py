@@ -1448,8 +1448,8 @@ class FactNote(unittest.TestCase):
     def test_both_pages_name_the_finds(self):
         for phase in (None, "pm"):
             txt, data = self.page(self.rec(clubs=[self.CLUB]), phase)
-            self.assertEqual(txt, "Notes or clubs to check (1): Kris Dunn (THEM) is listed with LAC but played for DEN on 10-20. "
-                                  "No figure on this page was changed for them.")
+            self.assertEqual(txt, "Notes or clubs to check (1)" + "playerthe tool saysthe box scores show"
+                                  + "Kris Dunn (THEM)with LACplayed for DEN on 10-20" + "No figure on this page was changed for them.")
 
     def test_a_clean_day_adds_nothing_and_a_missing_record_is_said(self):
         self.assertIsNone(self.page(self.rec())[0])

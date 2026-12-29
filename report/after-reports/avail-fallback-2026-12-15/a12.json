@@ -1,12 +1,12 @@
 {
  "attack": "A-12",
  "mode": "rebuild",
- "made_utc": "2026-12-29T03:59:23Z",
+ "made_utc": "2026-12-29T18:04:19Z",
  "rule": "a player the build's status file lists has its availability; one it does not list is healthy (1.0) (daily_brief.py)",
  "fingerprint": {
   "deck_head": "8a69c60",
   "kit_sha256": {
-   "scripts/season_deck.py": "cf9e1e4935a50c51c94685204cad4cec6024abc0e43158657bc8e56fd27b17cd",
+   "scripts/season_deck.py": "f94a40307f854edebe58c858535d482a4cd6693d178c89233c024e2f80ec4999",
    "scripts/redteam/avail_consistency.py": "77ab41ff39714a08f5f3845322d02b02cb38a27c108d62d135e1df4413baa6cb"
   }
  },
@@ -22,6 +22,7 @@
    "decision_card",
    "draft_check",
    "espn_injuries",
+   "fact_check",
    "form",
    "games",
    "league",

@@ -157,27 +157,38 @@ class Words(unittest.TestCase):
     CLUB = dict(player="Kris Dunn", fantasy_team="ANONG", club="DEN", last="2026-12-28", listed={"pool": "LAC", "board": "LAC"})
     IDLE = dict(player="Caris LeVert", fantasy_team=None, club="DET", club_games=14, last="2026-11-20")
 
-    def test_each_kind_reads_as_one_plain_sentence(self):
-        self.assertEqual(FC.sentences(self.rec(notes=[self.NOTE], clubs=[self.CLUB], idle=[self.IDLE])), [
-            "Max Strus (free agent) is noted as never playing but played 3 games in the last 7 days, the latest on 12-27 (33 minutes)",
-            "Kris Dunn (ANONG) is listed with LAC but played for DEN on 12-28",
-            "Caris LeVert (free agent) is counted as playing but has no game in 30 days (DET played 14) and ESPN lists no injury"])
-        one = dict(self.NOTE, games=1)
-        self.assertIn("played 1 game in the last 7 days, on 12-27 (33 minutes)", FC.sentences(self.rec(notes=[one]))[0])
-        self.assertEqual(FC.sentences(self.rec(clubs=[dict(self.CLUB, listed={"board": "BKN"})])),
-                         ["Kris Dunn (ANONG) is listed with BKN on the Board but played for DEN on 12-28"])
-        self.assertEqual(FC.sentences(self.rec(clubs=[dict(self.CLUB, listed={"pool": "FA"})])),
-                         ["Kris Dunn (ANONG) is listed with no club but played for DEN on 12-28"])
-        self.assertEqual(FC.sentences(self.rec(idle=[dict(self.IDLE, club="FA", club_games=0)])),
-                         ["Caris LeVert (free agent) is counted as playing but has no club and no game in 30 days, and ESPN lists no injury"])
+    def test_each_kind_is_a_row_of_what_the_tool_says_and_what_the_box_scores_show(self):
+        self.assertEqual(FC.rows(self.rec(notes=[self.NOTE], clubs=[self.CLUB], idle=[self.IDLE])), [
+            ["Max Strus (free agent)", "never plays", "3 games in the last 7 days, the latest on 12-27 (33 minutes)"],
+            ["Kris Dunn (ANONG)", "with LAC", "played for DEN on 12-28"],
+            ["Caris LeVert (free agent)", "is playing", "no game in 30 days (DET played 14); ESPN lists no injury"]])
+        says = lambda **k: FC.rows(self.rec(**k))[0][1:]
+        self.assertEqual(says(notes=[dict(self.NOTE, games=1)]), ["never plays", "1 game in the last 7 days, on 12-27 (33 minutes)"])
+        self.assertEqual(says(clubs=[dict(self.CLUB, listed={"board": "BKN"})])[0], "with BKN on the Board")
+        self.assertEqual(says(clubs=[dict(self.CLUB, listed={"pool": "LAC", "board": "BKN"})])[0], "with LAC (BKN on the Board)")
+        self.assertEqual(says(clubs=[dict(self.CLUB, listed={"pool": "FA"})])[0], "with no club")
+        self.assertEqual(says(idle=[dict(self.IDLE, club="FA", club_games=0)]), ["is playing", "no club and no game in 30 days; ESPN lists no injury"])
+        self.assertEqual(FC.rows(self.rec(clubs=[dict(self.CLUB, fantasy_team="A | B")]))[0][0], "Kris Dunn (A / B)")      # a table cell
 
-    def test_the_briefs_line_says_what_was_found_or_that_nothing_was(self):
-        self.assertEqual(FC.brief_line(self.rec()), "Notes and clubs agree with the box scores.")
-        line = FC.brief_line(self.rec(notes=[self.NOTE], clubs=[self.CLUB]))
-        self.assertTrue(line.startswith("**Notes or clubs to check (2):** Max Strus (free agent) is noted as never playing"), line)
-        self.assertIn("; Kris Dunn (ANONG) is listed with LAC", line); self.assertTrue(line.endswith("no figure here was changed for them."), line)
-        self.assertIn("ESPN's injury feed was not read today", FC.brief_line(self.rec(idle=None)))
-        self.assertEqual(FC.brief_line(None), "**Notes and clubs not checked:** no fact-check record for the day.")
+    def test_the_brief_carries_a_table_or_says_that_nothing_was_found(self):
+        self.assertEqual(FC.brief_lines(self.rec()), ["Notes and clubs agree with the box scores."])
+        got = FC.brief_lines(self.rec(notes=[self.NOTE], clubs=[self.CLUB]))
+        self.assertEqual(got, ["**Notes or clubs to check (2).** MAIN corrects them on the owner's word; no figure here was changed for them.", "",
+                               "| player | the tool says | the box scores show |", "|---|---|---|",
+                               "| Max Strus (free agent) | never plays | 3 games in the last 7 days, the latest on 12-27 (33 minutes) |",
+                               "| Kris Dunn (ANONG) | with LAC | played for DEN on 12-28 |"])
+        for rec in (self.rec(idle=None), self.rec(idle=None, clubs=[self.CLUB])):
+            self.assertTrue(FC.brief_lines(rec)[0].endswith(" " + FC.UNREAD))
+        self.assertEqual(FC.brief_lines(None), ["**Notes and clubs not checked:** no fact-check record for the day."])
+
+    def test_the_page_gets_a_card_only_when_there_is_something_to_say(self):
+        self.assertIsNone(FC.page_note(self.rec()))
+        got = FC.page_note(self.rec(clubs=[self.CLUB]))
+        self.assertEqual((got["head"], got["rows"], got["foot"]), ("Notes or clubs to check (1)", [["Kris Dunn (ANONG)", "with LAC", "played for DEN on 12-28"]],
+                                                                   "No figure on this page was changed for them."))
+        self.assertTrue(FC.page_note(self.rec(idle=None, clubs=[self.CLUB]))["foot"].endswith(" " + FC.UNREAD))
+        self.assertEqual(FC.page_note(self.rec(idle=None)), dict(head=FC.UNREAD, rows=[], foot=""))
+        self.assertEqual(FC.page_note(None), dict(head="Notes and clubs were not checked against the box scores this morning.", rows=[], foot=""))
 
     def test_the_status_lines_tail_is_short_and_silent_when_all_is_well(self):
         # the morning report quotes the waiver scan's status line, so this is what reaches the owner's phone

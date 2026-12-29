@@ -365,7 +365,7 @@ class FactCheckLines(unittest.TestCase):
     def test_the_brief_prints_the_days_record_in_both_places(self):
         src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_brief.py"), encoding="utf-8").read()
         self.assertEqual(src.count("FC.load(a.date)"), 1)
-        head, line, tail = src.index("FC.load(a.date)"), src.index('L += ["", FC.brief_line(facts)]'), src.index("FC.status_tail(facts))")
+        head, line, tail = src.index("FC.load(a.date)"), src.index('L += [""] + FC.brief_lines(facts)'), src.index("FC.status_tail(facts))")
         self.assertLess(head, line); self.assertLess(line, src.index('"## Your players today"')); self.assertLess(src.index('f"Status from {srcs}"'), tail)
         self.assertLess(tail - src.index('" Set aside as Out: "'), 200)          # the same line, after the names set aside
 

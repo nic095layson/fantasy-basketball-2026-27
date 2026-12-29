@@ -531,7 +531,7 @@ def main():
     if not_rated_line(a.date):
         L += ["", not_rated_line(a.date)]
     facts = FC.load(a.date)      # owner 2026-12-29 (D-FC-1): notes and clubs the box scores contradict
-    L += ["", FC.brief_line(facts)]
+    L += [""] + FC.brief_lines(facts)
     L += ["", "## Your players today", "", "| player | NBA | game | status | availability | games left this week |", "|---|---|---|---|---|---|"]
     for n, t, g, s, av, gl in rows_today:
         L.append(f"| {n} | {t} | {g or '—'} | {s or '—'} | {av:.2f} | {gl} |")
