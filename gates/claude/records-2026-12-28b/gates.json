@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-29T23:41:23Z",
+ "ran_at_utc": "2026-12-29T23:45:07Z",
  "inputs": {
   "OPEN.md": "215b0cddf602e525e4e049114b04f02a7b96b4d394920c302227b2cfa7d2e57f",
-  "report/corrections-log.md": "4df82504281e59441028e115c5fd2788a69e9dd18bed427d1e0dfab4b0c67ebb",
+  "report/corrections-log.md": "73874fcd40cdd180b9e540462e8184486904a577f196b179e120a6af48cc5fed",
   "report/runner/README.md": "31619c45f752afb8beb18c45f2580efb45d5e8e495b26f5a512028eb882bc1f7",
   "report/runner/morning_prompt.txt": "177fdb7d4d14710b65e61fd650d4a7f76cf80e782b4a103f296c5e002a651e7b",
   "report/runner/afternoon_prompt.txt": "d227967c1fc6539f181e16e2fde03b12b8bc7ea3dd7dc4af9d71968ddcec71a7"
@@ -18,7 +18,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.SeasonCompare', 'pass')]",
+    "rerun alone: [('scripts.test_season_deck.MatchupBoard', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass'), ('scripts.test_season_deck.RoleWatchCards', 'pass')]",
     "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
    ]
   },
@@ -28,11 +28,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 4685059e merges into origin/season/daily (7e6dc134) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a71fd85a merges into origin/season/daily (7e6dc134) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 4685059e merges into origin/season/daily (7e6dc134) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD a71fd85a merges into origin/season/daily (7e6dc134) with no conflict"
    ]
   },
   {
@@ -103,5 +103,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "4685059eee3c5e24a2285bde10b42cb374aaee09"
+ "base_commit": "a71fd85a2b6bf6a85f79778dbbcd972b7300579d"
 }
