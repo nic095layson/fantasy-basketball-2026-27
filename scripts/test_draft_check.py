@@ -115,7 +115,7 @@ class SeasonLines(unittest.TestCase):
         self.assertEqual(days, ["2026-10-20"]); self.assertEqual(out["a"][0]["pts"], 10.0)
 
     def test_the_cup_final_is_no_season_game(self):
-        # box_pull files it as "cup_final" (2026-12-11, San Antonio at New York): it counts in no season stat, so not here
+        # box_pull files it as "cup_final" (2026-12-11, San Antonio at Boston): it counts in no season stat, so not here
         # either. The draft checks of 12-14, 12-21 and 12-28 counted it for 16 players and both clubs (owner 2026-12-29)
         self.day("2026-12-10", [box("A", "SAS", "g1", 10)])
         self.day("2026-12-11", [box("A", "SAS", "cup", 50)], types={"cup": "cup_final"})

@@ -88,14 +88,18 @@ def fetch(url, cache=None, binary=False, timeout=30):
 
 # ---------------------------------------------------------------- ESPN
 def _season_type(e):
-    """ESPN's season type, except the NBA Cup final (owner 2026-12-22, "Build both fixes"): ESPN types it 2, regular
-    season, and names it only in the notes, but it counts in no season stat (Yahoo and Basketball-Reference leave it
-    out). Whatever counts a season's or a week's games takes type 2 only, so "cup_final" keeps its box score on file and
-    out of the averages (the draft check, the decision grades and the constants fit since 2026-12-29)."""
-    notes = " ".join(str(n.get("headline") or "") for c in e.get("competitions") or [] for n in c.get("notes") or []).lower()
+    """ESPN's season type, except two kinds of game that it types 2, regular season, and that count in no season stat: the
+    NBA Cup final (owner 2026-12-22, "Build both fixes"; Yahoo and Basketball-Reference leave it out), known by its note,
+    and the All-Star games (owner 2026-12-29, "Yes proceed with the fixes"), known by ESPN's competition type or the note.
+    Whatever counts a season's or a week's games takes type 2 only, so "cup_final" and "all_star" keep their box scores on
+    file and out of the averages (the draft check, the decision grades and the constants fit since 2026-12-29)."""
+    comps = e.get("competitions") or []
+    notes = " ".join(str(n.get("headline") or "") for c in comps for n in c.get("notes") or []).lower()
     t = (e.get("season") or {}).get("type")
     if t == 2 and "championship" in notes and ("nba cup" in notes or "in-season tournament" in notes):
         return "cup_final"
+    if t == 2 and ("all-star" in notes or any((c.get("type") or {}).get("abbreviation") == "ALLSTAR" for c in comps)):
+        return "all_star"
     return t
 
 

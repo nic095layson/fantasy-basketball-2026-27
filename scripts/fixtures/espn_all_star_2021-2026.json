@@ -1,0 +1,477 @@
+{
+ "what": "ESPN's scoreboards of the last six All-Star Sundays, trimmed to the fields scripts/box_pull.py reads",
+ "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=YYYYMMDD&limit=300",
+ "fetched": "2026-12-29T23:23Z",
+ "sha256_of_each_page": {
+  "2021-03-07": "b7523a18b5023a5b5fb2f5e60c66f796f05764cb3a618f27231b8450af4cc16e",
+  "2022-02-20": "6e61505868c80e92dc6b7c410ba1e1a977b7d83754196ddea8fd0cf9234dad0b",
+  "2023-02-19": "7cd8dd1068f0074aa22228de34c298002585d02899b82ea87c58b71582827334",
+  "2024-02-18": "edd158df4e254f6bbb5f68d6a42cb17d1993797560e13ff97e5af673f7e4c26f",
+  "2025-02-16": "9710b1b54ce09a0c12c16880d6b5392528c84ab50de9223695150f6ad51506f6",
+  "2026-02-15": "58ce8d0b80fd6c78c22177bd3c10597170a63a521eddabf8b44f27a88df44861"
+ },
+ "events": [
+  {
+   "id": "401306581",
+   "date": "2021-03-08T01:00Z",
+   "name": "Team LeBron Team LeBron at Team Durant Team Durant",
+   "season": {
+    "year": 2021,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star Game"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "DUR"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "LEB"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401410564",
+   "date": "2022-02-21T01:00Z",
+   "name": "Team Durant Team Durant at Team LeBron Team LeBron",
+   "season": {
+    "year": 2022,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star Game First team to 163 wins. 4th quarter untimed."
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "LEB"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "DUR"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401524696",
+   "date": "2023-02-20T00:30Z",
+   "name": "Team Giannis Team Giannis at Team LeBron Team LeBron",
+   "season": {
+    "year": 2023,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star Game First team to 182 wins. 4th quarter untimed."
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "LEB"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "GIA"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401623259",
+   "date": "2024-02-19T01:00Z",
+   "name": "Western Conf All-Stars at Eastern Conf All-Stars",
+   "season": {
+    "year": 2024,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star Game"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "EAST"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "WEST"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401752955",
+   "date": "2025-02-17T01:20Z",
+   "name": "Team Kenny Team Kenny at Team Chuck Team Chuck",
+   "season": {
+    "year": 2025,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Semifinals First team to 40 points wins - Untimed"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "CHK"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "KEN"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401752956",
+   "date": "2025-02-17T02:10Z",
+   "name": "Team Candace Team Candace at Team Shaq Team Shaq",
+   "season": {
+    "year": 2025,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Semifinals First team to 40 points wins - Untimed"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "SHQ"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "CAN"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401752957",
+   "date": "2025-02-17T03:00Z",
+   "name": "Team Shaq Team Shaq at Team Chuck Team Chuck",
+   "season": {
+    "year": 2025,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Championship First team to 40 points wins - Untimed"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "CHK"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "SHQ"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401838140",
+   "date": "2026-02-15T22:00Z",
+   "name": "World World at Team Stars Team Stars",
+   "season": {
+    "year": 2026,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Round Robin"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "STARS"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "WORLD"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401838141",
+   "date": "2026-02-15T22:55Z",
+   "name": "Team Stars Team Stars at Team Stripes Team Stripes",
+   "season": {
+    "year": 2026,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Round Robin"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "STRIPES"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "STARS"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401838142",
+   "date": "2026-02-15T23:25Z",
+   "name": "World World at Team Stripes Team Stripes",
+   "season": {
+    "year": 2026,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Round Robin"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "STRIPES"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "WORLD"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401838143",
+   "date": "2026-02-16T00:10Z",
+   "name": "Team Stars Team Stars at Team Stripes Team Stripes",
+   "season": {
+    "year": 2026,
+    "type": 2
+   },
+   "status": {
+    "type": {
+     "name": "STATUS_FINAL"
+    }
+   },
+   "competitions": [
+    {
+     "type": {
+      "id": "4",
+      "abbreviation": "ALLSTAR"
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA All-Star - Championship"
+      }
+     ],
+     "competitors": [
+      {
+       "homeAway": "home",
+       "team": {
+        "abbreviation": "STRIPES"
+       }
+      },
+      {
+       "homeAway": "away",
+       "team": {
+        "abbreviation": "STARS"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
