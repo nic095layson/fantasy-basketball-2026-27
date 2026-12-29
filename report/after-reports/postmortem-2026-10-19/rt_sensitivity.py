@@ -64,17 +64,17 @@ def run(args):
         champ,po=arena.simulate_seasons(ros,SEASONS,rng)
     return name,sd,100*champ[10]/SEASONS,100*po[10]/SEASONS,{i:100*champ[i]/SEASONS for i in champ}
 VARIANTS={
- "baseline (shipped: 17 weeks, reseeded bracket, category record, 0.85/0.77, shock 0.11)":{},
+ "baseline (shipped: 17 weeks, reseeded bracket, category record, 0.89/0.78, shock 0.11)":{},
  "18 regular-season weeks (the engine of the draft grade)":{"const":{"WEEKS":18}},
  "20 regular-season weeks":{"const":{"WEEKS":20}},
  "fixed bracket, no reseed after round 1 (the engine of the draft grade)":{"fixed_bracket":True},
  "standings by weekly wins (not the category record)":{"weekly_win":True},
  # the tier variants are the registry's band: since D-AV-2 (2026-12-28) the fit's 95% interval by player, one tier at a time;
  # the 2026-12-15 band was 0.80 / 0.70 healthy, 0.65 / 0.53 risk, the 2026-11-16 band 0.88 / 0.78 and 0.75 / 0.56
- "healthy at its 95% low 0.81":{"avail":(0.81,0.77)},
- "healthy at its 95% high 0.88":{"avail":(0.88,0.77)},
- "risk at its 95% low 0.70":{"avail":(0.85,0.70)},
- "risk at its 95% high 0.82":{"avail":(0.85,0.82)},
+ "healthy at its 95% low 0.87":{"avail":(0.87,0.78)},
+ "healthy at its 95% high 0.91":{"avail":(0.91,0.78)},
+ "risk at its 95% low 0.73":{"avail":(0.89,0.73)},
+ "risk at its 95% high 0.83":{"avail":(0.89,0.83)},
  # the shock variants are the registry's band since the Council of 2026-11-16 (live 0.11): none, the old 0.06, the fit + 2 SE
  "no shared games shock":{"const":{"TEAM_WEEK_SHOCK":0.0}},
  "shock at the old 0.06":{"const":{"TEAM_WEEK_SHOCK":0.06}},
@@ -87,7 +87,7 @@ if __name__=="__main__":
     jobs=[(n,p,sd) for n,p in VARIANTS.items() for sd in SEEDS]
     with ProcessPoolExecutor(4) as ex: R=list(ex.map(run,jobs))
     # harness self-check: the baseline must reproduce league_sim's 10,000-season figures within 3 SE on both seeds
-    ref={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}_w17r_av0_t8577_m64_s11.json"))["teams"]["10"]["champ"] for sd in SEEDS}  # the live engine's reference (_av0: recovery/out 0.0, 2026-10-21; _t8065: tiers 0.80/0.65, 2026-11-16)
+    ref={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}_w17r_av0_t8978_m64_s11.json"))["teams"]["10"]["champ"] for sd in SEEDS}  # the live engine's reference (_av0: recovery/out 0.0, 2026-10-21; _t8065: tiers 0.80/0.65, 2026-11-16)
     ref_old={sd:json.load(open(f"{DECK}/arena/results/m100_league_sim_10k_s{sd}.json"))["teams"]["10"]["champ"] for sd in SEEDS}
     out={}
     for n,sd,c,p,allc in R: out.setdefault(n,{})[sd]=dict(title=round(c,2),playoff=round(p,2),all=allc)

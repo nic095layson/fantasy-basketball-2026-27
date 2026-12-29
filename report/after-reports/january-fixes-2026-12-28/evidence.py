@@ -7,7 +7,10 @@
 --old / --new  the two kit checkouts compared, each with its deck checkout.
 
   active     share of his club's games a player on an active fantasy slot plays, by the simulator's tier, weeks 1-9 (the new
-             tiers), with a 95% interval by resampling players; the same share over the whole frozen pool beside it
+             tiers), with a 95% interval by resampling players; the same share over the whole frozen pool beside it. The box
+             pull spells some players another way than the rosters: the count here joins by every spelling of the alias table
+             and must equal the kit's own (another join); joined as written it is kept beside, because it was the first
+             version of this measurement (0.846 / 0.767) and is what the settings of 2026-12-28 rest on (0.745 / 0.597)
   rate       share of his club's games a listed player plays from ESPN's return date on, by that morning's letter: every
              morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week; 95% by resampling players
   boxes      saved box-score games against the schedule file, every saved regular-season day
@@ -67,27 +70,41 @@ def use(kit, deck):
 
 
 # ------------------------------------------------------------------------------------------------ measured shares
+def spellings(BP):
+    """name -> the suffix-free keys he may be filed under: his own and those of every spelling the alias table groups with him."""
+    groups = [{BP.name_key(x) for x in (canon, *vs)} for canon, vs in BP.load_aliases().items()]
+    return lambda n: {BP.name_key(n)}.union(*(g for g in groups if BP.name_key(n) in g))
+
+
 def active(a):
     use(*a.new)
-    import accuracy_week as AW, arena
+    import accuracy_week as AW, arena, box_pull as BP
     R = a.records; fl = AW._lines(AW.FROZEN); rows = collections.defaultdict(list); pool = collections.defaultdict(list); wk = {}
+    keys = spellings(BP); raw, raw_pool, missed, none = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0])
     for w in range(1, 10):
-        g, tg, _ = AW.week_games(w, f"{R}/data/actuals")
+        g, tg, _ = AW.week_games(w, f"{R}/data/actuals"); by_key = collections.Counter(BP.name_key(r["name"]) for v in g.values() for r in v)
         lines = {r["player"]: r for r in csv.DictReader(open(f"{R}/report/accuracy/lines_week{w}.csv", encoding="utf-8"))}
-        c = collections.defaultdict(lambda: [0, 0])
+        c = collections.defaultdict(lambda: [0, 0]); count = lambda n: sum(by_key[k] for k in keys(n))
         for t in load(f"{R}/report/accuracy/state_week{w}.json")["teams"]:
             for p in t["players"]:
                 r = lines.get(p["player"]) or fl.get(p["player"]); n = tg.get(p.get("pool_team") or (r or {}).get("team"), 0)
                 if r and n and not str(p["slot"]).startswith("IL"):
-                    k = arena.weekly_tier(r); y = len(g.get(p["player"], [])); rows[k].append((p["player"], y, n)); c[k][0] += y; c[k][1] += n
+                    k = arena.weekly_tier(r); y, y0 = count(p["player"]), len(g.get(p["player"], [])); rows[k].append((p["player"], y, n)); c[k][0] += y; c[k][1] += n
+                    raw[k].append((p["player"], y0, n)); none[p["player"]][0] += y; none[p["player"]][1] += n
+                    if y != y0:
+                        missed[p["player"]][0] += y - y0; missed[p["player"]][1] += n
         for n, r in fl.items():
             if tg.get(r["team"]):
-                pool[arena.weekly_tier(r)].append((n, len(g.get(n, [])), tg[r["team"]]))
+                pool[arena.weekly_tier(r)].append((n, count(n), tg[r["team"]])); raw_pool[arena.weekly_tier(r)].append((n, len(g.get(n, [])), tg[r["team"]]))
         prod = AW.active_availability(w, g, tg, arena, f"{R}/report/accuracy", fl)
         assert {k: (v["played"], v["team_games"]) for k, v in prod.items()} == {k: tuple(v) for k, v in c.items()}, f"week {w}: the kit's own count differs"
         wk[w] = {k: dict(played=v[0], games=v[1]) for k, v in sorted(c.items())}
-    return dict(what="share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability gives the same counts",
+    return dict(what="share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability, which joins the names another way, gives the same counts",
                 active={k: by_player(v, 20000) for k, v in sorted(rows.items())}, whole_pool={k: by_player(v, 20000) for k, v in sorted(pool.items())}, by_week=wk,
+                joined_as_written=dict(what="the same shares when a box line counts only under the roster's exact spelling: the fault found 2026-12-29",
+                                       active={k: by_player(v, 2000)["share"] for k, v in sorted(raw.items())}, whole_pool={k: by_player(v, 2000)["share"] for k, v in sorted(raw_pool.items())},
+                                       players_missed={n: dict(games=v[0], club_games=v[1]) for n, v in sorted(missed.items())}),
+                active_players_who_played_none={n: v[1] for n, v in sorted(none.items()) if not v[0]},
                 engine={k: arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")})
 
 
@@ -196,19 +213,20 @@ def level(a):
 def ahead(a):
     use(*a.new); os.environ["SEASON_POOL"] = f"{os.path.abspath(a.records)}/data/season/pool_season.csv"
     import accuracy_week as AW, fit_constants as FC, arena
-    R, WK = a.records, range(1, 10); fl = AW._lines(AW.FROZEN); G = {w: AW.week_games(w, f"{R}/data/actuals") for w in WK}
+    R, WK = a.records, range(1, 10); fl = AW._lines(AW.FROZEN)
     snap = {w: {p["player"]: p for t in load(f"{R}/report/accuracy/state_week{w}.json")["teams"] for p in t["players"]} for w in WK}; rows = collections.defaultdict(list)
+    G = {w: (AW.games_by_roster_name({n for s in snap.values() for n in s}, g), tg) for w in WK for g, tg, _ in [AW.week_games(w, f"{R}/data/actuals")]}
     for w0 in WK:
         lines = {r["player"]: r for r in csv.DictReader(open(f"{R}/report/accuracy/lines_week{w0}.csv", encoding="utf-8"))}
         for n, p in snap[w0].items():
             r = lines.get(n) or fl.get(n)
             for h in range(10 - w0) if r and not str(p["slot"]).startswith("IL") else ():
-                g, tg, _ = G[w0 + h]; m = tg.get((snap[w0 + h].get(n) or p).get("pool_team") or r["team"], 0)
+                g, tg = G[w0 + h]; m = tg.get((snap[w0 + h].get(n) or p).get("pool_team") or r["team"], 0)
                 if m:
-                    rows[arena.weekly_tier(r), h].append((n, len(g.get(n, [])), m))
+                    rows[arena.weekly_tier(r), h].append((n, g[n], m))
     share = {k: [by_player(rows[k, h], 2000) for h in range(9) if rows[k, h]] for k in ("healthy", "risk", "mild")}
     pooled = {k: round(sum(y for (t, _), v in rows.items() if t == k for _, y, _ in v) / sum(g for (t, _), v in rows.items() if t == k for _, _, g in v), 4) for k in share}
-    C, sets = FC.COUNTING, {"old": (.75, .59, .64), "new": (.85, .77, .64), "new level, old ratio": (.85, .669, .725)}; mod = {}
+    C, sets = FC.COUNTING, {"old": (.75, .59, .64), "new": (.89, .78, .64), "new level, old ratio": (.89, .70, .76)}; mod = {}
     L = {w: x["scale"] or 1 for w, x in FC.long_week_scales(list(WK), {w: FC.week_days(w) for w in WK}, {w: FC.team_games(w, f"{R}/data/actuals") for w in WK}).items()}
     for k, v in sets.items():
         arena.WEEKLY_TIERS.update(zip(("healthy", "risk", "mild"), v)); mod[k] = {w: {x["_team"]: x for x in FC.team_week_rows(w, f"{R}/data/weeks", f"{R}/report/accuracy")[0]} for w in WK}
@@ -229,8 +247,8 @@ def ahead(a):
         bs = sorted(b([p for t in [rnd.choice(ts) for _ in ts] for p in by[t]]) for _ in range(2000))
         return dict(slope=round(b(P), 2), lo=round(bs[50], 2), hi=round(bs[1949], 2), team_weeks=len(P))
     return dict(what="players on an active slot on the Sunday before weeks 1-9 and their teams, h weeks on (list position h = 0 is the next week)", share_of_club_games=share, all_weeks_pooled=pooled,
-                at_healthy_085={k: round(.85 * pooled[k] / pooled["healthy"], 2) for k in ("risk", "mild")},
-                team_output_over_model=level, which_injury_risk_ratio=dict(note="0 backs the new ratio (0.77/0.85), 1 the old (0.59/0.75); 95% by resampling the 12 teams", next_week=side([0]), all_weeks=side(range(9))))
+                at_the_new_healthy={k: round(.89 * pooled[k] / pooled["healthy"], 2) for k in ("risk", "mild")},
+                team_output_over_model=level, which_injury_risk_ratio=dict(note="0 backs the new ratio (0.78/0.89), 1 the old (0.59/0.75); 95% by resampling the 12 teams", next_week=side([0]), all_weeks=side(range(9))))
 
 
 SUNDAY = '''

@@ -79,7 +79,7 @@ def grade_lines(lines, games, min_games=MIN_GAMES):
 # D-AV-1 (owner 2026-12-15, "Re-fit to measured, Monday"): healthy moves to 0.75, the value risk carried before
 # 2026-11-16, so a row keyed by value alone no longer says its tier. Each row names its tier as its week's engine
 # assigns it. The same day's "Set to 0.75, = healthy" put healthy and mild both at 0.75 (mild is 0.64 since 2026-12-28,
-# council 4-1; healthy 0.85 and risk 0.77 since 2027-01-04, D-AV-2), so from week 10 each row is keyed by the tier NAME the
+# council 4-1; healthy 0.89 and risk 0.78 since 2027-01-04, D-AV-2), so from week 10 each row is keyed by the tier NAME the
 # engine gives the player (arena.weekly_tier), never by the value.
 
 
@@ -106,13 +106,29 @@ def grade_availability(tier, team, played, team_games, names=None):
     return out
 
 
+def games_by_roster_name(names, games):
+    """{name: games played} for the rosters' own spellings. The box pull files a line under the kit file's spelling
+    ("Michael Porter Jr", "Cam Johnson"); the rosters and the in-season lines carry "Michael Porter Jr." and "Cameron
+    Johnson". Joined as written, eleven active players of weeks 1-9 counted as never playing (211 games) and the healthy
+    share read 0.846 for 0.894 (found 2026-12-29). The join is the week card's (week_matchup._card_name): the source's
+    spelling, then the pool name, through box_pull's index and the alias table."""
+    import box_pull as BP
+    index = BP.name_index(sorted(names), BP.load_aliases())
+    out = dict.fromkeys(names, 0)
+    for pool, rows in games.items():
+        for r in rows:
+            n = BP.match_name(r.get("name") or pool, index) or BP.match_name(pool, index)
+            if n in out:
+                out[n] += 1
+    return out
+
+
 def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, frozen=None):
     """D-AV-2 (owner 2026-12-28): grade_availability over the players the simulator plays: those on an active fantasy
     slot (not IL) of any of the 12 teams in the Sunday snapshot before the week (state_week<N>.json), each by the tier the
     live engine gives his line that Sunday (lines_week<N>.csv; frozen {player: line} for a name it lacks), on his club in
     the snapshot. None when the week has no snapshot. The settings of D-AV-1 (0.75 / 0.59) and D-AV-2 differ by this group
-    alone: the frozen pool also holds IL players and free agents, who play less. Unpooled players are left out: a box line is
-    joined by its pool name, which they may lack (13 players, 86 club games, weeks 1-9)."""
+    alone: the frozen pool also holds IL players and free agents, who play less. A player with no line is left out."""
     state, lines = (os.path.join(snapshots, n) for n in (f"state_week{week}.json", f"lines_week{week}.csv"))
     if not (os.path.exists(state) and os.path.exists(lines)):
         return None
@@ -121,7 +137,7 @@ def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, fro
     with open(state, encoding="utf-8") as f:
         rows = [p for t in json.load(f)["teams"] for p in t["players"] if not str(p.get("slot")).startswith("IL") and p["player"] in by]
     club = {p["player"]: p.get("pool_team") or by[p["player"]]["team"] for p in rows}
-    return grade_availability({n: arena.weekly_availability(by[n]) for n in club}, club, {n: len(games.get(n, [])) for n in club},
+    return grade_availability({n: arena.weekly_availability(by[n]) for n in club}, club, games_by_roster_name(club, games),
                               team_games, names=tier_names(arena, {n: by[n] for n in club}))
 
 

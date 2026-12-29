@@ -156,7 +156,7 @@ class BoardComparison(unittest.TestCase):
     def test_the_instruments_are_read_from_the_engines(self):
         i = FC.board_instruments()
         self.assertEqual(i["risk"]["deck"], 0.78); self.assertEqual(i["mild"]["deck"], 0.85)
-        self.assertAlmostEqual(i["risk"]["simulator"], round(0.77 / 0.85, 4))   # live tiers, D-AV-2 2027-01-04 (0.59 / 0.75 before)
+        self.assertAlmostEqual(i["risk"]["simulator"], round(0.78 / 0.89, 4))   # live tiers, D-AV-2 2027-01-04 (0.59 / 0.75 before)
         self.assertIn("kit", i["risk"])
 
     def test_the_weekly_record_carries_the_comparison(self):
@@ -170,8 +170,8 @@ class BoardComparison(unittest.TestCase):
 
 class ActiveGroup(unittest.TestCase):
     """D-AV-2 (owner 2026-12-28): the tiers are judged on the players the simulator plays, those on active fantasy slots.
-    D-AV-1's fit divided by the whole frozen pool (IL players and free agents too) and read healthy 0.745 where the active
-    slots read 0.846. The pool's share stays: the draft boards are compared with it."""
+    D-AV-1's fit divided by the whole frozen pool (IL players and free agents too): 0.777 healthy where the active slots
+    read 0.894. The pool's share stays: the draft boards are compared with it."""
     POOL = {"healthy": dict(tier="healthy", assumed=0.75, played=700, team_games=1000), "risk": dict(tier="risk", assumed=0.59, played=60, team_games=100)}
     ACTIVE = {"healthy": dict(tier="healthy", assumed=0.75, played=425, team_games=500), "risk": dict(tier="risk", assumed=0.59, played=39, team_games=50)}
 
@@ -199,7 +199,7 @@ class ActiveGroup(unittest.TestCase):
         r, _ = self.fit(True)
         c = r["board_comparison"]["risk"]
         self.assertAlmostEqual(c["measured"], 0.60 / 0.70); self.assertAlmostEqual(c["measured_active"], 0.78 / 0.85)
-        # the simulator's ratio (0.77 / 0.85 = 0.906) sits on the active slots' 0.918, not on the pool's 0.857
+        # these rows' active ratio is 0.918, the pool's 0.857; the simulator's 0.78 / 0.89 = 0.876 is within 2 SE of the active one
         self.assertTrue(c["within_2se"]["simulator"])
 
     def test_a_record_without_the_active_rows_says_whole_pool(self):

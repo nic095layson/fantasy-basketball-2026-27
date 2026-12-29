@@ -118,6 +118,19 @@ class ActiveSlots(unittest.TestCase):
         self.assertEqual({k: (r["played"], r["team_games"]) for k, r in a.items()}, {"healthy": (5, 7), "risk": (1, 4)})
         self.assertEqual(a["healthy"]["assumed"], CG.arena.WEEKLY_TIERS["healthy"]); self.assertEqual(a["risk"]["tier"], "risk")
 
+    def test_a_player_the_box_pull_spells_another_way_is_counted(self):
+        # 2026-12-29: the box pull files a line under the kit file's spelling, the rosters carry Yahoo's. Joined as written,
+        # eleven active players of weeks 1-9 (211 games) read as never playing: healthy 0.846 for 0.894
+        import co_gm as CG
+        with open(os.path.join(self.d, "lines_week3.csv"), "a") as f:
+            f.write("Michael Porter Jr.,X,\nCameron Johnson,Y,\n")
+        st = json.load(open(os.path.join(self.d, "state_week3.json")))
+        st["teams"][0]["players"] += [dict(player=n, slot="SF", pool_team=t) for n, t in (("Michael Porter Jr.", "X"), ("Cameron Johnson", "Y"))]
+        json.dump(st, open(os.path.join(self.d, "state_week3.json"), "w"))
+        games = dict(self.games, **{"Michael Porter Jr": [dict(box(20), name="Michael Porter Jr.")] * 3, "Cam Johnson": [dict(box(12), name="Cameron Johnson")] * 4})
+        a = AW.active_availability(3, games, self.team_games, CG.arena, self.d)
+        self.assertEqual((a["healthy"]["played"], a["healthy"]["team_games"]), (5 + 3 + 4, 7 + 3 + 4))
+
     def test_a_week_without_a_snapshot_has_no_row(self):
         import co_gm as CG
         self.assertIsNone(AW.active_availability(4, self.games, self.team_games, CG.arena, self.d))

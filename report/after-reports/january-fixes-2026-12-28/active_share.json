@@ -1,10 +1,10 @@
 {
- "what": "share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability gives the same counts",
+ "what": "share of his club's games played, players on active fantasy slots in the Sunday snapshot, weeks 1-9 of 2026-27; the kit's accuracy_week.active_availability, which joins the names another way, gives the same counts",
  "active": {
   "healthy": {
-   "share": 0.8464,
-   "lo": 0.809,
-   "hi": 0.88,
+   "share": 0.8935,
+   "lo": 0.874,
+   "hi": 0.911,
    "games": 4330,
    "players": 190
   },
@@ -23,18 +23,18 @@
    "players": 3
   },
   "risk": {
-   "share": 0.7666,
-   "lo": 0.699,
-   "hi": 0.819,
+   "share": 0.7826,
+   "lo": 0.731,
+   "hi": 0.828,
    "games": 437,
    "players": 22
   }
  },
  "whole_pool": {
   "healthy": {
-   "share": 0.7447,
-   "lo": 0.71,
-   "hi": 0.778,
+   "share": 0.7768,
+   "lo": 0.747,
+   "hi": 0.805,
    "games": 8950,
    "players": 281
   },
@@ -53,9 +53,9 @@
    "players": 8
   },
   "risk": {
-   "share": 0.5969,
-   "lo": 0.487,
-   "hi": 0.699,
+   "share": 0.6074,
+   "lo": 0.502,
+   "hi": 0.705,
    "games": 1047,
    "players": 33
   }
@@ -63,7 +63,7 @@
  "by_week": {
   "1": {
    "healthy": {
-    "played": 338,
+    "played": 357,
     "games": 382
    },
    "mild": {
@@ -71,13 +71,13 @@
     "games": 5
    },
    "risk": {
-    "played": 39,
+    "played": 42,
     "games": 58
    }
   },
   "2": {
    "healthy": {
-    "played": 392,
+    "played": 408,
     "games": 452
    },
    "mild": {
@@ -85,13 +85,13 @@
     "games": 3
    },
    "risk": {
-    "played": 33,
+    "played": 34,
     "games": 48
    }
   },
   "3": {
    "healthy": {
-    "played": 437,
+    "played": 461,
     "games": 498
    },
    "mild": {
@@ -109,7 +109,7 @@
   },
   "4": {
    "healthy": {
-    "played": 391,
+    "played": 409,
     "games": 457
    },
    "mild": {
@@ -127,7 +127,7 @@
   },
   "5": {
    "healthy": {
-    "played": 387,
+    "played": 407,
     "games": 459
    },
    "mild": {
@@ -141,7 +141,7 @@
   },
   "6": {
    "healthy": {
-    "played": 385,
+    "played": 404,
     "games": 448
    },
    "mild": {
@@ -159,7 +159,7 @@
   },
   "7": {
    "healthy": {
-    "played": 554,
+    "played": 592,
     "games": 662
    },
    "mild": {
@@ -177,7 +177,7 @@
   },
   "8": {
    "healthy": {
-    "played": 396,
+    "played": 420,
     "games": 495
    },
    "mild": {
@@ -195,7 +195,7 @@
   },
   "9": {
    "healthy": {
-    "played": 385,
+    "played": 411,
     "games": 477
    },
    "mild": {
@@ -207,10 +207,77 @@
     "games": 3
    },
    "risk": {
-    "played": 38,
+    "played": 41,
     "games": 57
    }
   }
+ },
+ "joined_as_written": {
+  "what": "the same shares when a box line counts only under the roster's exact spelling: the fault found 2026-12-29",
+  "active": {
+   "healthy": 0.8464,
+   "mild": 0.6364,
+   "recovery": 0.7727,
+   "risk": 0.7666
+  },
+  "whole_pool": {
+   "healthy": 0.7447,
+   "mild": 0.6129,
+   "recovery": 0.1496,
+   "risk": 0.5969
+  },
+  "players_missed": {
+   "Cameron Johnson": {
+    "games": 23,
+    "club_games": 24
+   },
+   "Darius Acuff Jr.": {
+    "games": 30,
+    "club_games": 30
+   },
+   "Herbert Jones": {
+    "games": 3,
+    "club_games": 3
+   },
+   "Jabari Smith Jr.": {
+    "games": 30,
+    "club_games": 31
+   },
+   "Jaime Jaquez Jr.": {
+    "games": 24,
+    "club_games": 26
+   },
+   "Jaren Jackson Jr.": {
+    "games": 7,
+    "club_games": 9
+   },
+   "Kelly Oubre Jr.": {
+    "games": 15,
+    "club_games": 15
+   },
+   "Kevin Porter Jr.": {
+    "games": 4,
+    "club_games": 3
+   },
+   "Michael Porter Jr.": {
+    "games": 30,
+    "club_games": 31
+   },
+   "Mikel Brown Jr.": {
+    "games": 15,
+    "club_games": 17
+   },
+   "Wendell Carter Jr.": {
+    "games": 30,
+    "club_games": 31
+   }
+  }
+ },
+ "active_players_who_played_none": {
+  "Goga Bitadze": 4,
+  "Jimmy Butler": 3,
+  "Kon Knueppel": 3,
+  "Kristaps Porzingis": 3
  },
  "engine": {
   "healthy": 0.85,

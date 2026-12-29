@@ -1899,7 +1899,7 @@ class PlainLanguageWeek(WordingPassTwo):
         for g in ("brier card", "brier lead", "lead-only", "mae", "mean p", "hit rate", "stated p", "d-ml-1", "d-rg-1",
                   "minutes candidate", "league matchups scored", "skill"):
             self.assertNotIn(g, text, f"still visible: {g}")
-        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "from week 11 0.85 healthy, 0.64 minor knock (mild), 0.77 injury risk",
+        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "from week 11 0.89 healthy, 0.64 minor knock (mild), 0.78 injury risk",
                   "week 10 ran on 0.75 / 0.64 / 0.59"):
             self.assertIn(k, hov, f"lost from the hovers: {k}")
         for sh in ("How good were our daily win chances?", "Our miss score", "Scoreboard miss score", "Beat the scoreboard by",
@@ -2080,17 +2080,17 @@ class AvailabilityTierNames(unittest.TestCase):
 
 class AvailabilityActiveSlots(unittest.TestCase):
     """D-AV-2 (owner 2026-12-28): the tiers are set from players on active roster slots, so from the first week graded with
-    those rows the panel reads them, for every week, and no longer the whole pool's. Read on the pool, 0.85 would have shown
+    those rows the panel reads them, for every week, and no longer the whole pool's. Read on the pool, 0.89 would have shown
     "plays less than we assume" in red on IL players and free agents the season odds never let play."""
     @unittest.skipUnless(RENDER_OK, RENDER_WHY)
     def test_the_panel_reads_the_active_rows_of_every_week(self):
         d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record()
         av = lambda s, p, g, t: dict(assumed=s, played=p, team_games=g, share=p / g, tier=t)
         w = json.loads(json.dumps(rec["weeks"]["2"])); w["week"] = 11
-        w["availability"] = {"healthy": av(0.85, 700, 1000, "healthy"), "risk": av(0.77, 60, 110, "risk")}
+        w["availability"] = {"healthy": av(0.89, 700, 1000, "healthy"), "risk": av(0.78, 60, 110, "risk")}
         w["availability_active"] = {"2": {"healthy": av(0.88, 400, 480, "healthy"), "risk": av(0.75, 40, 50, "risk")},
                                     "10": {"healthy": av(0.75, 420, 500, "healthy"), "risk": av(0.59, 38, 50, "risk")},
-                                    "11": {"healthy": av(0.85, 430, 500, "healthy"), "risk": av(0.77, 36, 48, "risk")}}
+                                    "11": {"healthy": av(0.89, 440, 500, "healthy"), "risk": av(0.78, 36, 48, "risk")}}
         rec["weeks"]["11"] = w
         fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
         html, _, _ = SD.build(fx, date="2026-10-21")
@@ -2099,9 +2099,9 @@ class AvailabilityActiveSlots(unittest.TestCase):
         errs, rows, det = AvailabilitySummary.summary_rows(t)
         self.assertEqual(errs, [])
         by = {r[0][0]: r for r in rows}
-        # healthy: now 0.85; season (400+420+430)/1,480 = 0.84; last 2 weeks 850/1,000; the verdict on week 11 alone, 0.86
-        self.assertEqual([c[0] for c in by["Healthy"][1:5]], ["0.85", "0.84", "0.85", "1,480"])
-        self.assertFalse(by["Healthy"][5][1]); self.assertIn("about right: 0.86 over wk 11 (500 games)", by["Healthy"][5][0])
+        # healthy: now 0.89; season (400+420+440)/1,480 = 0.85; last 2 weeks 860/1,000; the verdict on week 11 alone, 0.88
+        self.assertEqual([c[0] for c in by["Healthy"][1:5]], ["0.89", "0.85", "0.86", "1,480"])
+        self.assertFalse(by["Healthy"][5][1]); self.assertIn("about right: 0.88 over wk 11 (500 games)", by["Healthy"][5][0])
         self.assertIn("too few games to judge: 0.75 over wk 11 (48 games)", by["Injury risk"][5][0])
         self.assertIn("6 rows", det["summary"])
         dom = visible_dom(t.page, "Week", "pane-week")["text"]
@@ -2114,9 +2114,9 @@ class AvailabilityActiveSlots(unittest.TestCase):
         t = visible_dom(p, "Week", "pane-week")["text"]
         self.assertIn("Every player in the preseason pool, players on IL and free agents included.", t)
         # the table's "we assume now" is the latest graded week's; from the first page on the new tiers to week 11's grade it lags them
-        self.assertIn("The season odds now assume 0.85 healthy, 0.77 injury risk and 0.64 minor knock", t)
+        self.assertIn("The season odds now assume 0.89 healthy, 0.78 injury risk and 0.64 minor knock", t)
         import co_gm as CG
-        self.assertEqual([CG.arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")], [0.85, 0.77, 0.64])   # the sentence is typed: a new value fails here
+        self.assertEqual([CG.arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")], [0.89, 0.78, 0.64])   # the sentence is typed: a new value fails here
 
     def test_an_empty_history_falls_back_to_the_pool(self):
         d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record(); rec["weeks"]["2"]["availability_active"] = {}
