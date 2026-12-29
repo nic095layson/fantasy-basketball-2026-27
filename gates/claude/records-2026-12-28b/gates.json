@@ -1,0 +1,107 @@
+{
+ "ran_at_utc": "2026-12-29T23:45:07Z",
+ "inputs": {
+  "OPEN.md": "215b0cddf602e525e4e049114b04f02a7b96b4d394920c302227b2cfa7d2e57f",
+  "report/corrections-log.md": "73874fcd40cdd180b9e540462e8184486904a577f196b179e120a6af48cc5fed",
+  "report/runner/README.md": "31619c45f752afb8beb18c45f2580efb45d5e8e495b26f5a512028eb882bc1f7",
+  "report/runner/morning_prompt.txt": "177fdb7d4d14710b65e61fd650d4a7f76cf80e782b4a103f296c5e002a651e7b",
+  "report/runner/afternoon_prompt.txt": "d227967c1fc6539f181e16e2fde03b12b8bc7ea3dd7dc4af9d71968ddcec71a7"
+ },
+ "gates": [
+  {
+   "name": "FULL-SUITE",
+   "cmd": "python3 /tmp/claude-0/s/173003010486/scratchpad/ptest.py",
+   "cwd": ".",
+   "pass_re": "^OK",
+   "exit": 0,
+   "pass_line": "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "rerun alone: [('scripts.test_season_deck.MatchupBoard', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass'), ('scripts.test_season_deck.RoleWatchCards', 'pass')]",
+    "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
+   ]
+  },
+  {
+   "name": "RECORDS-MERGE",
+   "cmd": "python3 scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a71fd85a merges into origin/season/daily (7e6dc134) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD a71fd85a merges into origin/season/daily (7e6dc134) with no conflict"
+   ]
+  },
+  {
+   "name": "HANDOVER",
+   "cmd": "python3 report/main/check_handover.py",
+   "cwd": ".",
+   "pass_re": "PASS",
+   "exit": 0,
+   "pass_line": "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean"
+   ]
+  },
+  {
+   "name": "PROMPTS",
+   "cmd": "python3 report/main/prompt_check.py check-all report/runner --jsonl /root/.claude/projects/-home-user-fantasy-basketball-2026-27/b2050d87-8de5-5a6b-ac04-9e2a6be5dd66.jsonl",
+   "cwd": ".",
+   "pass_re": "^PROMPTS MATCH: PASS",
+   "exit": 0,
+   "pass_line": "PROMPTS MATCH: PASS \u2014 2 of 2 copies equal the scheduler's record byte for byte",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "PROMPTS MATCH: PASS \u2014 2 of 2 copies equal the scheduler's record byte for byte"
+   ]
+  },
+  {
+   "name": "REDTEAM",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/decknew",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12"
+   ]
+  },
+  {
+   "name": "CONSTANTS",
+   "cmd": "python3 scripts/redteam/check_constants.py",
+   "cwd": ".",
+   "pass_re": "^CONSTANTS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33"
+   ]
+  },
+  {
+   "name": "kit check_claims --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/records/scripts/check_claims.py --gate",
+   "cwd": ".",
+   "pass_re": "^CLAIM GATE: PASS",
+   "exit": 0,
+   "pass_line": "CLAIM GATE: PASS",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CLAIM GATE: 7 claim(s), 7 as expected, 0 changed",
+    "CLAIM GATE: PASS"
+   ]
+  }
+ ],
+ "verdict": "PASS",
+ "base_commit": "a71fd85a2b6bf6a85f79778dbbcd972b7300579d"
+}
