@@ -7,7 +7,10 @@ graded and appended to report/accuracy.json (one row per week, never rewritten),
                    --snapshot), each against the week's regular-season box scores: per category the average
                    projection and result, the bias, the mean absolute error and the rank correlation; FG% and FT%
                    pooled as total makes over total attempts. Players with 2+ games in the week (method of the
-                   2026-10-27 audit).
+                   2026-10-27 audit). From week 11 every game counts, whatever spelling the box pull filed it under
+                   (D-SP-1, owner 2026-12-29); weeks 1-10 left about nine players a week out. Their rows stay as they
+                   were, and the first row on the new count carries those weeks recounted ("recounted"), this part and
+                   the whole pool's availability.
   2 availability   the share of his NBA team's games each player played, grouped by the availability the simulator
                    assumes for him (arena.weekly_availability on the frozen line's tag). Two groups: every player in the
                    frozen pool ("availability"), and since D-AV-2 (owner 2026-12-28) the players on ACTIVE fantasy slots in
@@ -41,6 +44,7 @@ LEAGUE = os.path.join(KIT, "report", "calibration_league.json")
 LEAGUE_REAL = os.path.join(KIT, "report", "calibration_league_real.json")   # build 5, first slice: the real-games forecast
 CATS = ("pts", "reb", "ast", "stl", "blk", "tpm", "tov")
 MIN_GAMES = 2
+NAMES = "every spelling"      # a graded row's method.names since D-SP-1; weeks 1-10 have none (joined on the pool's spelling alone)
 
 
 class AccuracyError(Exception):
@@ -56,9 +60,35 @@ def _spearman(x, y):
     return 1 - 6 * sum((a[i] - b[i]) ** 2 for i in range(n)) / (n * (n * n - 1))
 
 
+def rows_by_name(names, games):
+    """{name: [his box rows]} for the spellings a line file or a roster carries; a name with no game has no entry. The box
+    pull files a row under the kit file's spelling ("Michael Porter Jr", "Cam Johnson"); the rosters and both line files
+    carry "Michael Porter Jr." and "Cameron Johnson". Joined as written, eleven active players of weeks 1-9 counted as never
+    playing (211 games) and the healthy share read 0.846 for 0.894 (found 2026-12-29), and the line grades of weeks 1-10
+    left about nine players a week out (D-SP-1). The join is the week card's (week_matchup._card_name): the source's
+    spelling, then the pool name, through box_pull's index and the alias table."""
+    import box_pull as BP
+    index = BP.name_index(sorted(names), BP.load_aliases())
+    out = {}
+    for pool, rows in games.items():
+        for r in rows:
+            n = BP.match_name(r.get("name") or pool, index) or BP.match_name(pool, index)
+            if n in names:
+                out.setdefault(n, []).append(r)
+    return out
+
+
+def games_by_roster_name(names, games):
+    """{name: games played}, 0 for a name with none (rows_by_name)."""
+    rows = rows_by_name(names, games)
+    return {n: len(rows.get(n, ())) for n in names}
+
+
 def grade_lines(lines, games, min_games=MIN_GAMES):
-    """lines {name: {cat: per-game, fg_pct, fga, ft_pct, fta}}; games {name: [box rows]}."""
-    q = [n for n in games if n in lines and len(games[n]) >= min_games]
+    """lines {name: {cat: per-game, fg_pct, fga, ft_pct, fta}}; games {the box pull's spelling: [box rows]}, joined to the
+    lines' own (rows_by_name)."""
+    games = rows_by_name(lines, games)
+    q = [n for n in games if len(games[n]) >= min_games]
     out = dict(players=len(q), cats={}, pct={})
     if not q:
         return out
@@ -106,30 +136,13 @@ def grade_availability(tier, team, played, team_games, names=None):
     return out
 
 
-def games_by_roster_name(names, games):
-    """{name: games played} for the rosters' own spellings. The box pull files a line under the kit file's spelling
-    ("Michael Porter Jr", "Cam Johnson"); the rosters and the in-season lines carry "Michael Porter Jr." and "Cameron
-    Johnson". Joined as written, eleven active players of weeks 1-9 counted as never playing (211 games) and the healthy
-    share read 0.846 for 0.894 (found 2026-12-29). The join is the week card's (week_matchup._card_name): the source's
-    spelling, then the pool name, through box_pull's index and the alias table."""
-    import box_pull as BP
-    index = BP.name_index(sorted(names), BP.load_aliases())
-    out = dict.fromkeys(names, 0)
-    for pool, rows in games.items():
-        for r in rows:
-            n = BP.match_name(r.get("name") or pool, index) or BP.match_name(pool, index)
-            if n in out:
-                out[n] += 1
-    return out
-
-
 def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, frozen=None):
     """D-AV-2 (owner 2026-12-28): grade_availability over the players the simulator plays: those on an active fantasy
     slot (not IL) of any of the 12 teams in the Sunday snapshot before the week (state_week<N>.json), each by the tier the
     live engine gives his line that Sunday (lines_week<N>.csv; frozen {player: line} for a name it lacks), on his club in
     the snapshot. None when the week has no snapshot. The settings of D-AV-1 (0.75 / 0.59) came from the whole frozen pool:
-    it also holds IL players and free agents, who play less, and it still counts the players the box pull spells another way
-    as absent (grade_availability reads games under the pool's spelling). A player with no line is left out."""
+    it also holds IL players and free agents, who play less, and until D-SP-1 it counted the players the box pull spells
+    another way as absent. A player with no line is left out."""
     state, lines = (os.path.join(snapshots, n) for n in (f"state_week{week}.json", f"lines_week{week}.csv"))
     if not (os.path.exists(state) and os.path.exists(lines)):
         return None
@@ -142,20 +155,25 @@ def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, fro
                               team_games, names=tier_names(arena, {n: by[n] for n in club}))
 
 
-def active_history(week, rec, load, arena, snapshots=SNAPSHOTS, frozen=None):
-    """{week: active_availability} for every week up to `week`, each tier at the value its own week assumed (rec, the
-    accuracy record: a row names its tier since week 10, and before that is keyed by the value alone). load(w) returns the
-    week's (games, team_games). The rows of weeks 1-10 hold the frozen pool only and are never rewritten, so the newest row
-    carries the whole history on the one group."""
+def assumed_then(rec, week):
+    """{tier: the availability that week assumed}, from its own graded row: a row names its tier since week 10, and before that
+    is keyed by the value alone."""
     import fit_constants as FC
+    return {t: r["assumed"] for k, r in (rec["weeks"].get(str(week), {}).get("availability") or {}).items()
+            for t in ([r["tier"]] if r.get("tier") else [FC.VALUE_TIER[k]] if k in FC.VALUE_TIER else ["out", "recovery"])}   # "0.00" was both
+
+
+def active_history(week, rec, load, arena, snapshots=SNAPSHOTS, frozen=None):
+    """{week: active_availability} for every week up to `week`, each tier at the value its own week assumed (assumed_then;
+    rec, the accuracy record). load(w) returns the week's (games, team_games). The rows of weeks 1-10 hold the frozen pool
+    only and are never rewritten, so the newest row carries the whole history on the one group."""
     out = {}
     for w in range(1, week + 1):
         a = active_availability(w, *load(w), arena, snapshots, frozen)
         if a is None:
             continue
         if w != week:
-            then = {t: r["assumed"] for k, r in (rec["weeks"].get(str(w), {}).get("availability") or {}).items()
-                    for t in ([r["tier"]] if r.get("tier") else [FC.VALUE_TIER[k]] if k in FC.VALUE_TIER else ["out", "recovery"])}   # "0.00" was both
+            then = assumed_then(rec, w)
             for t, r in a.items():
                 r["assumed"] = then.get(t)
         out[str(w)] = a
@@ -203,7 +221,8 @@ def _weeks():
 
 
 def week_games(week, actuals):
-    """{pool name: [box rows]} and {team: games} from the week's regular-season box-score days."""
+    """{the box pull's spelling (the pool's, or the source's own for a row filed under none): [box rows]}, {team: games} and
+    the days, from the week's regular-season box scores."""
     import datetime
     s, e = next((s, e) for n, s, e in _weeks() if n == week)
     d, end = datetime.date.fromisoformat(s), datetime.date.fromisoformat(e)
@@ -217,8 +236,8 @@ def week_games(week, actuals):
                 for r in a["players"]:
                     if (r["team"], r["game"]) not in seen:
                         seen.add((r["team"], r["game"])); team_games[r["team"]] = team_games.get(r["team"], 0) + 1
-                    if r.get("pool_name") and not r.get("dnp"):
-                        games.setdefault(r["pool_name"], []).append(r)
+                    if not r.get("dnp"):
+                        games.setdefault(r.get("pool_name") or r["name"], []).append(r)
         d += datetime.timedelta(days=1)
     return games, team_games, days
 
@@ -245,6 +264,40 @@ def grade_snapshots(week, games, snapshots):
     return out
 
 
+def counted(week, games, team_games, arena, flines, snapshots):
+    """The part of a week's row that reads box scores by name: the line grades and the whole frozen pool's availability."""
+    tier = {n: arena.weekly_availability(p) for n, p in flines.items()}
+    return dict(lines=dict(preseason=grade_lines(flines, games), **grade_snapshots(week, games, snapshots)),
+                availability=grade_availability(tier, {n: p["team"] for n, p in flines.items()}, games_by_roster_name(flines, games),
+                                                team_games, names=tier_names(arena, flines)))
+
+
+def recount(week, rec, load, arena, flines, snapshots):
+    """D-SP-1: {week: {days, lines, availability}} for every week graded before `week` on the pool's spelling alone, counted
+    again on every spelling, each tier at what its own week assumed. load(w) returns the week's (games, team_games, days); a
+    week with no box score on disk is left out. {} when no such week is left or a graded row already carries them: the old
+    rows are never rewritten, so the first row on the new count carries them, once."""
+    if any(r.get("recounted") for r in rec["weeks"].values()):
+        return {}
+    out = {}
+    for w in sorted(int(k) for k, r in rec["weeks"].items() if int(k) < week and not (r.get("method") or {}).get("names")):
+        games, team_games, days = load(w)
+        if not days:
+            continue
+        again = counted(w, games, team_games, arena, flines, snapshots); then = assumed_then(rec, w)
+        was = rec["weeks"][str(w)].get("lines") or {}      # a line that week's row did not grade is not graded now
+        again["lines"] = {k: g if (was[k] or {}).get("cats") else was[k] for k, g in again["lines"].items() if k in was}
+        for t, r in again["availability"].items():
+            r["assumed"] = then.get(t)
+        out[str(w)] = dict(days=days, **again)
+    return out
+
+
+def recounted(weeks):
+    """The weeks a later row carries recounted (recount), {} while none does. weeks: the accuracy record's rows."""
+    return next((weeks[k]["recounted"] for k in sorted(weeks, key=int) if weeks[k].get("recounted")), {})
+
+
 def grade_week_lines(week, actuals, frozen):
     games, _, days = week_games(week, actuals)
     return dict(grade_lines(_lines(frozen), games), days=days)
@@ -252,20 +305,21 @@ def grade_week_lines(week, actuals, frozen):
 
 def run(week, actuals=ACTUALS, out=OUT, frozen=FROZEN, weeks_dir=WEEKS, ledger=LEDGER, daily=DAILY, league=LEAGUE,
         snapshots=SNAPSHOTS, league_real=LEAGUE_REAL):
-    games, team_games, days = week_games(week, actuals)
+    read = {}
+    load = lambda w: read[w] if w in read else read.setdefault(w, week_games(w, actuals))
+    games, team_games, days = load(week)
     flines = _lines(frozen)
-    row = dict(week=week, days=days, method=dict(min_games=MIN_GAMES, frozen=os.path.basename(frozen)))
-    row["lines"] = dict(preseason=grade_lines(flines, games), **grade_snapshots(week, games, snapshots))
+    row = dict(week=week, days=days, method=dict(min_games=MIN_GAMES, frozen=os.path.basename(frozen), names=NAMES))
     for d in (os.path.join(DECK, "scripts"), os.path.join(DECK, "arena")):
         if d not in sys.path:
             sys.path.insert(0, d)
     import arena
-    tier = {n: arena.weekly_availability(p) for n, p in flines.items()}
-    row["availability"] = grade_availability(tier, {n: p["team"] for n, p in flines.items()},
-                                             {n: len(g) for n, g in games.items()}, team_games, names=tier_names(arena, flines))
+    row.update(counted(week, games, team_games, arena, flines, snapshots))
     past = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"weeks": {}}
-    row["availability_active"] = active_history(week, past, lambda w: (games, team_games) if w == week else week_games(w, actuals)[:2],
-                                                arena, snapshots, flines)
+    row["availability_active"] = active_history(week, past, lambda w: load(w)[:2], arena, snapshots, flines)
+    again = recount(week, past, load, arena, flines, snapshots)
+    if again:
+        row["recounted"] = again
     led = json.load(open(ledger, encoding="utf-8")) if os.path.exists(ledger) else {"weeks": {}}
     dl = json.load(open(daily, encoding="utf-8")) if os.path.exists(daily) else {"weeks": {}}
     w = led["weeks"].get(str(week)) or {}
@@ -297,13 +351,21 @@ def render(rec):
     L = ["# Forecast accuracy — week by week", "",
          "Each finished week graded against the box scores and the final scores (`scripts/accuracy_week.py`; "
          "`report/accuracy.json` is the record, one row per week, never rewritten). Players with 2+ games in the week.", ""]
+    again = recounted(rec["weeks"])
+    rows = [x for k in sorted(rec["weeks"], key=int) for x in [(k, rec["weeks"][k])] + ([(f"{k} recounted", again[k])] if k in again else [])]
+    if again:
+        first, last = min(again, key=int), max(again, key=int)
+        L += [f"Week{'s' if first != last else ''} {first}{'-' + last if first != last else ''} first left out players whose names the box scores "
+              "spell another way (Michael Porter Jr., Cameron Johnson and others; D-SP-1, 2026-12-29). Those rows stay as they were; the "
+              "\"recounted\" row under each is the same week with every game counted, as every later week is, and the switch rules below read it."
+              + "".join(f" Week {k} recounted leaves out {', '.join(gone)}: no longer a regular-season day in the box scores."
+                        for k in sorted(again, key=int) for gone in [sorted(set(rec["weeks"][k].get("days") or []) - set(again[k]["days"]))] if gone), ""]
     L += ["## Player lines: points per game (projected / actual, bias, MAE, rank correlation)", "",
           "| week | players | preseason | bias | MAE | rank | in-season | bias | MAE | rank | minutes candidate | bias | MAE | rank |",
           "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     cell = lambda s: (f"{f(s.get('proj'))} / {f(s.get('actual'))} | {f(s.get('bias_pct'), 1)}% | {f(s.get('mae'))} | {f(s.get('rank_corr'))}"
                       if s else "no snapshot | | | ")
-    for k in sorted(rec["weeks"], key=int):
-        r = rec["weeks"][k]["lines"]
+    for k, r in ((k, x["lines"]) for k, x in rows):
         # a week graded before a snapshot column existed (week 1 predates candidate_minutes) renders "no snapshot"
         L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("pts", {})) for x in ("preseason", "in_season", "candidate_minutes")) + " |")
     L += ["", "Switch rule (D-ML-1, pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the "
@@ -312,16 +374,14 @@ def render(rec):
     L += ["", "## Player lines: threes made per game (projected / actual, bias, MAE, rank correlation)", "",
           "| week | players | in-season | bias | MAE | rank | threes-split candidate | bias | MAE | rank |",
           "|---|---|---|---|---|---|---|---|---|---|"]
-    for k in sorted(rec["weeks"], key=int):
-        r = rec["weeks"][k]["lines"]
+    for k, r in ((k, x["lines"]) for k, x in rows):
         L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("tpm", {})) for x in ("in_season", "candidate_threes")) + " |")
     L += ["", "Switch rule (D-TS-1, pre-committed 2026-11-12): the threes-split candidate replaces nothing until its MAE on threes "
           "made beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word."]
     L += ["", "## Player lines: points per game, usage-share candidate (projected / actual, bias, MAE, rank correlation)", "",
           "| week | players | in-season | bias | MAE | rank | usage-share candidate | bias | MAE | rank |",
           "|---|---|---|---|---|---|---|---|---|---|"]
-    for k in sorted(rec["weeks"], key=int):
-        r = rec["weeks"][k]["lines"]
+    for k, r in ((k, x["lines"]) for k, x in rows):
         L.append(f"| {k} | {r['preseason']['players']} | " + " | ".join(cell((r.get(x) or {}).get("cats", {}).get("pts", {})) for x in ("in_season", "candidate_usage")) + " |")
     L += ["", "Switch rule (D-US-1, pre-committed 2026-12-21): the usage-share candidate replaces nothing until its MAE on points "
           "beats the in-season line's in 3 of 4 consecutive graded weeks, on the owner's word."]
@@ -339,9 +399,9 @@ def render(rec):
     if act:
         L += ["Every player in the frozen preseason pool, IL players and free agents included: the draft boards' group.", ""]
     L += ["| week | tier | assumed | played / team games | share |", "|---|---|---|---|---|"]
-    for k in sorted(rec["weeks"], key=int):
-        for t, a in sorted(rec["weeks"][k]["availability"].items()):
-            L.append(f"| {k} | {t} | {a['assumed']:.2f} | {a['played']} / {a['team_games']} | {a['share']:.2f} |")
+    for k, x in rows:
+        for t, a in sorted(x["availability"].items()):
+            L.append(f"| {k} | {t} | {f(a['assumed'])} | {a['played']} / {a['team_games']} | {a['share']:.2f} |")
     L += ["", "## Forecasts", "", "| week | your P(win) | result | daily card Brier vs lead | league matchups scored | league Brier (real games, primary) | league Brier (flat 3.5, shadow) |",
           "|---|---|---|---|---|---|---|"]
     for k in sorted(rec["weeks"], key=int):
@@ -385,10 +445,12 @@ def summary(r):
     pts = p["cats"].get("pts")
     m = r["matchups"]
     act = (r.get("availability_active") or {}).get(str(r["week"])) or {}
+    again = r.get("recounted") or {}
     return (f"week {r['week']}: {p['players']} players" + (f", points {pts['proj']:.2f} projected / {pts['actual']:.2f} actual" if pts else "")
             + f"; {m.get('n', 0)} league matchup(s) scored" + (f" (Brier {m['brier']:.3f})" if m.get("n") else "")
             + ("; active slots played " + ", ".join(f"{t} {a['share']:.2f} (assumed {a['assumed']:.2f}, n {a['team_games']})" for t, a in sorted(act.items()))
-               if act else "; active slots: no Sunday snapshot for this week"))
+               if act else "; active slots: no Sunday snapshot for this week")
+            + (f"; week{'s' if len(again) > 1 else ''} {', '.join(again)} recounted on every spelling beside the first rows" if again else ""))
 
 
 if __name__ == "__main__":

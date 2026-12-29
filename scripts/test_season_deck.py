@@ -2054,6 +2054,56 @@ class AccuracyCard(unittest.TestCase):
         self.assertEqual(len(rec["inputs"]["accuracy"]["sha256"]), 64)
 
 
+class AccuracyRecounted(unittest.TestCase):
+    """D-SP-1 (owner 2026-12-29, "Yes add both"): weeks 1-10 were first graded without the players whose names the box scores spell
+    another way. The first row on the new count carries those weeks recounted: the table then shows every week on the one count and
+    the rows as first counted sit under it, closed."""
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_table_reads_the_recounted_weeks_and_the_first_rows_sit_under_it(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record()
+        again = json.loads(json.dumps({k: dict(days=w["days"], lines=w["lines"], availability=w["availability"]) for k, w in rec["weeks"].items()}))
+        for k, n, mae in (("1", 270, 3.53), ("2", 261, 3.59)):
+            again[k]["lines"]["preseason"].update(players=n); again[k]["lines"]["preseason"]["cats"]["pts"].update(mae=mae)
+        w = json.loads(json.dumps(rec["weeks"]["2"])); w.update(week=11, recounted=again); w["lines"]["preseason"].update(players=266)
+        rec["weeks"]["11"] = w
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        self.assertEqual(DRC.check(p)["status"], "PASS")
+        errs, main, first = self.lines(p)
+        self.assertEqual(errs, [])
+        self.assertEqual([(r[0], r[1], r[4]) for r in main], [("1", "270", "3.53"), ("2", "261", "3.59"), ("11", "266", "3.60")])
+        self.assertFalse(first["open"]); self.assertEqual(first["summary"], "Show weeks 1–2 as first counted")
+        self.assertEqual([(r[0], r[1], r[4]) for r in first["rows"]], [("1", "261", "3.50"), ("2", "252", "3.60")])
+        self.assertIn("Weeks 1–2 are recounted", visible_dom(p, "Week", "pane-week")["text"])
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_without_a_recount_nothing_is_said_about_one(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d)
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(accuracy_record(), open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        errs, main, first = self.lines(p)
+        self.assertEqual((errs, first), ([], None)); self.assertEqual([(r[0], r[1]) for r in main], [("1", "261"), ("2", "252")])
+        self.assertNotIn("recounted", visible_dom(p, "Week", "pane-week")["text"])
+
+    def lines(self, page):
+        """(page errors, the points table's rows, the closed toggle's rows)."""
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b, exe, tried = DRC._launch(p)
+            try:
+                pg = b.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(page), wait_until="load")
+                pg.click("nav.tabs button:has-text('Week')")
+                got = pg.evaluate("""() => { const cells=(t)=>[...t.querySelectorAll('tr')].slice(1).map(tr=>[...tr.querySelectorAll('td')].map(td=>td.textContent.trim()));
+                    const d=document.getElementById('lines-first');
+                    return {main:cells(document.getElementById('lines-week')), first:d? {open:d.open, summary:d.querySelector('summary').innerText, rows:cells(d.querySelector('table'))} : null}; }""")
+                return errs, got["main"], got["first"]
+            finally:
+                b.close()
+
+
 class AvailabilityTierNames(unittest.TestCase):
     """D-AV-1 (owner 2026-12-15): from week 10 healthy is 0.75, the value risk had in weeks 1-3; the Health group of a
     row that names its tier is that name, so week 10's healthy games never land in Injury risk."""

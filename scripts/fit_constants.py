@@ -409,7 +409,9 @@ def run(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, accuracy=ACCURACY, out_dir=O
     shock = shock_estimate([{c: r[c] for c in COUNTING} for r in rows], boots=boots, seed=week) if rows else dict(n=0, shock=None, se=None, note="no team-weeks")
     acc = json.load(open(accuracy, encoding="utf-8"))["weeks"] if os.path.exists(accuracy) else {}
     graded = [k for k in sorted(acc, key=int) if int(k) <= week]
-    pool = availability_pool([acc[k]["availability"] for k in graded if acc[k].get("availability")], live=tier_values())
+    import accuracy_week as AW
+    again = AW.recounted({k: acc[k] for k in graded})      # D-SP-1: weeks 1-10 with nobody read as absent for his spelling
+    pool = availability_pool([again.get(k, acc[k])["availability"] for k in graded if acc[k].get("availability")], live=tier_values())
     history = next((acc[k]["availability_active"] for k in reversed(graded) if acc[k].get("availability_active")), None)   # D-AV-2
     active = availability_pool([history[k] for k in sorted(history, key=int)], live=tier_values()) if history else None
     if active is None:

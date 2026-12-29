@@ -13,6 +13,10 @@
              version of this measurement (0.846 / 0.767) and is what the settings of 2026-12-28 rest on (0.745 / 0.597)
   rate       share of his club's games a listed player plays from ESPN's return date on, by that morning's letter: every
              morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week; 95% by resampling players
+  score      Monday's projection-error score of weeks 1-9 as first graded and recounted with every player's games (D-SP-1): players
+             graded, typical miss, the whole pool's availability, what the two open switch rules read. The recount is the kit's own
+             (accuracy_week.recount); a second count here goes from the raw box lines by ESPN's athlete number, each line's player found
+             by club and the first letters of his name instead of the alias table, and must give the same figures
   boxes      saved box-score games against the schedule file, every saved regular-season day
   dated      share of ESPN's rows carrying a return date, every saved feed
   level      what the 12 teams produced in weeks 1-9 over what the model gave their Sunday rosters, old settings against new
@@ -37,6 +41,7 @@ import statistics as st
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,6 +156,90 @@ def rate(a):
                 after_rostered={g: cut(rows, lambda av, w, f=f: f(av, w) and w == "rostered") for g, f in groups.items()},
                 after_free_agents={g: cut(rows, lambda av, w, f=f: f(av, w) and w == "free agent") for g, f in groups.items()},
                 before={g: cut(before, f) for g, f in groups.items()}, card={"Out or Doubtful": CG.return_share(0.0), "Questionable": CG.return_share(.5), "Probable": CG.return_share(.75)})
+
+
+SUFFIX = {"jr", "sr", "ii", "iii", "iv", "v"}
+
+
+def short_name(n):
+    """The first three letters of the first name and the last name without its suffix: "Cam Johnson" and "Cameron Johnson" agree."""
+    t = [w for w in re.sub(r"[^a-z ]", "", unicodedata.normalize("NFKD", n.replace("-", " ")).encode("ascii", "ignore").decode().lower()).split() if w not in SUFFIX]
+    return (t[0][:3], " ".join(t[1:])) if t else ("", "")
+
+
+def score(a):
+    use(*a.new)
+    import accuracy_week as AW, arena, box_pull as BP, fit_constants as FC
+    R = a.records; act = f"{R}/data/actuals"; snap = f"{R}/report/accuracy"; rec = load(f"{R}/report/accuracy.json"); fl = AW._lines(AW.FROZEN)
+    kit = AW.recount(10, rec, lambda w: AW.week_games(w, act), arena, fl, snap)
+    who = collections.defaultdict(lambda: collections.defaultdict(set)); box = collections.defaultdict(list)      # short name -> athlete -> clubs; day -> lines
+    for f in sorted(glob.glob(f"{act}/20??-??-??.json")):
+        d = load(f)
+        if d.get("games") and all(g.get("season_type") == 2 for g in d["games"]):
+            box[d["date"]] = d["players"]
+            for r in d["players"]:
+                who[short_name(r["name"])][r["espn_id"]].add(r["team"])
+
+    def athlete(name, club):
+        ids = who.get(short_name(name), {})
+        hit = [i for i, t in ids.items() if club in t] if len(ids) > 1 else list(ids)
+        return hit[0] if len(hit) == 1 else None
+    files = dict(in_season="", candidate_minutes="_mt", candidate_threes="_3s", candidate_usage="_usg"); weeks = {}; off = []; rules = dict(threes={}, minutes={})
+    miss = lambda g, c: round(g["cats"][c]["mae"], 3) if g and g.get("cats") else None
+    for w in range(1, 10):
+        old, new = rec["weeks"][str(w)], kit[str(w)]; mine = collections.defaultdict(list); club_games = collections.defaultdict(set)
+        for day in new["days"]:
+            for r in box[day]:
+                club_games[r["team"]].add(r["game"])
+                if not r.get("dnp"):
+                    mine[r["espn_id"]].append(r)
+        out = dict(players_first=old["lines"]["preseason"]["players"], players_recounted=new["lines"]["preseason"]["players"], typical_miss_points={})
+        for key, grade in new["lines"].items():
+            if not (grade or {}).get("cats"):
+                continue
+            lines = fl if key == "preseason" else AW._lines(f"{snap}/lines_week{w}{files[key]}.csv")
+            g = {n: mine[i] for n, l in lines.items() for i in [athlete(n, l["team"])] if i and len(mine[i]) >= 2}
+            if len(g) != grade["players"]:
+                off.append((w, key, "players", len(g), grade["players"]))
+            for c in AW.CATS:
+                m = sum(abs(float(lines[n][c]) - sum(r[c] for r in v) / len(v)) for n, v in g.items()) / len(g)
+                if abs(m - grade["cats"][c]["mae"]) > 1e-9:
+                    off.append((w, key, c, m, grade["cats"][c]["mae"]))
+            out["typical_miss_points"][key] = [miss(old["lines"][key], "pts"), miss(grade, "pts")]
+        t = collections.defaultdict(lambda: [0, 0])
+        for n, l in fl.items():
+            if club_games.get(l["team"]):
+                i = athlete(n, l["team"]); k = arena.weekly_tier(l); t[k][0] += len(mine[i]) if i else 0; t[k][1] += len(club_games[l["team"]])
+        if {k: tuple(v) for k, v in t.items()} != {k: (v["played"], v["team_games"]) for k, v in new["availability"].items()}:
+            off.append((w, "whole pool", dict(t), {k: (v["played"], v["team_games"]) for k, v in new["availability"].items()}))
+        was = collections.defaultdict(lambda: [0, 0])
+        for k, v in old["availability"].items():
+            x = was[v.get("tier") or FC.VALUE_TIER.get(k, "out or recovery")]; x[0] += v["played"]; x[1] += v["team_games"]
+        out["whole_pool_share"] = {k: [round(was[k][0] / was[k][1], 3), round(new["availability"][k]["share"], 3)] for k in ("healthy", "risk")}
+        gone = sorted(set(old["days"]) - set(new["days"]))
+        if gone:
+            out["days_no_longer_counted"] = gone
+        weeks[w] = out
+        for rule, key, cats in (("minutes", "candidate_minutes", ("pts", "reb", "ast")), ("threes", "candidate_threes", ("tpm",))):
+            r = [all(x["lines"][key]["cats"][c]["mae"] < x["lines"]["in_season"]["cats"][c]["mae"] for c in cats) for x in (old, new) if (x["lines"].get(key) or {}).get("cats")]
+            if r:
+                rules[rule][w] = dict(first=r[0], recounted=r[-1])
+    assert not off, f"the second count differs: {off[:6]}"
+    spelled = collections.Counter(); index = BP.name_index(sorted(fl), BP.load_aliases())
+    for w in range(1, 10):
+        g = AW.week_games(w, act)[0]
+        for n in {n for p, v in g.items() if len(v) >= 2 for n in [BP.match_name(v[0]["name"], index)] if n in fl and n not in g}:
+            spelled[n] += 1
+    live, mt = (AW._lines(f"{snap}/lines_week10{x}.csv") for x in ("", "_mt"))
+    graded = [str(w) for w in range(1, 10)]; tv = FC.tier_values()
+    pools = {k: FC.board_comparison(FC.availability_pool([x[w]["availability"] for w in graded], live=tv), FC.board_instruments()) for k, x in (("first", rec["weeks"]), ("recounted", kit))}
+    return dict(what="Monday's projection-error score, weeks 1-9 of 2026-27: as first graded and recounted with every player's games; the second count by ESPN's athlete number gives the same players, "
+                     "typical misses in all seven counting categories and whole-pool games, every week and line", weeks=weeks,
+                left_out_weeks=dict(sorted(spelled.items(), key=lambda x: (-x[1], x[0]))), left_out_a_week=round(sum(spelled.values()) / 9, 1),
+                candidate_beat_the_live_line=rules,
+                boards={k: {t: {q: (round(v, 3) if isinstance(v, float) else v) for q, v in x[t].items() if q in ("measured", "se", "deck", "kit")} for t in ("risk", "mild")} for k, x in pools.items()},
+                minutes_candidate_left_unscaled=dict(what="players whose minutes candidate in the week-10 snapshot is not the live line, though the live line has carried that candidate since 2026-11-16: "
+                                                          "minutes_line.build looks box minutes up under the line's own spelling only", players=sorted(n for n in live if n in mt and live[n]["pts"] != mt[n]["pts"])))
 
 
 def boxes(a):
@@ -403,7 +492,7 @@ def afternoon(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("step", choices=("active", "rate", "boxes", "dated", "level", "ahead", "sunday", "morning", "afternoon"))
+    ap.add_argument("step", choices=("active", "rate", "score", "boxes", "dated", "level", "ahead", "sunday", "morning", "afternoon"))
     ap.add_argument("--records", required=True); ap.add_argument("--out", required=True); ap.add_argument("--repo")
     ap.add_argument("--old", nargs=2); ap.add_argument("--new", nargs=2); ap.add_argument("--jobs", type=int, default=4); ap.add_argument("--n", type=int, default=10000)
     a = ap.parse_args(); r = globals()[a.step](a)

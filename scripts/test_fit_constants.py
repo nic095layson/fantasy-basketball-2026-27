@@ -208,6 +208,22 @@ class ActiveGroup(unittest.TestCase):
         self.assertIn("whole pool", FC.summary(r)); self.assertTrue(any("active slots" in n for n in r["notes"]), r["notes"])
 
 
+class Recounted(unittest.TestCase):
+    """D-SP-1 (owner 2026-12-29): the whole-pool rows of weeks 1-10 count about nine players a week as absent, their names being
+    spelled another way in the box scores. Once a later row carries those weeks recounted, the boards are compared with that count,
+    never with a mix of the two."""
+    def test_the_boards_are_compared_with_the_recounted_weeks(self):
+        av = lambda s, p, g, t: dict(tier=t, assumed=s, played=p, team_games=g)
+        old, again, new = {"0.80": dict(assumed=0.80, played=70, team_games=100), "0.65": dict(assumed=0.65, played=40, team_games=100)}, \
+            {"healthy": av(0.80, 80, 100, "healthy"), "risk": av(0.65, 50, 100, "risk")}, {"healthy": av(0.89, 82, 100, "healthy"), "risk": av(0.78, 54, 100, "risk")}
+        d = tempfile.mkdtemp(); acc = os.path.join(d, "accuracy.json")
+        json.dump({"weeks": {"10": {"availability": old}, "11": {"availability": new, "recounted": {"10": {"availability": again}}}}}, open(acc, "w"))
+        fit = lambda w: FC.run(w, weeks_dir=d, snapshots=d, accuracy=acc, out_dir=os.path.join(d, "fits"), boots=10)["weekly_availability_pool"]
+        r = fit(11)
+        self.assertEqual((r["healthy"]["played"], r["healthy"]["n"], r["risk"]["played"], r["risk"]["n"]), (80 + 82, 200, 50 + 54, 200))
+        self.assertEqual(fit(10)["healthy"]["played"], 70)      # a week-10 fit reads week 10's own record, as it did that Monday
+
+
 class LongWeeks(unittest.TestCase):
     """Owner picks 2026-12-15 ("Fix the fit code", then "Games ratio, long weeks"; D-W7-1): a Yahoo matchup longer
     than 7 days is scored against an expectation scaled by its real game count, the week's NBA team-games over the

@@ -1705,13 +1705,22 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     if(!wks.length){ card.append(h("div",{class:"zero"},absentWhy("accuracy","accuracy.json")||"No week graded yet — the card fills at Monday's intake.")); p.append(card); return; }
     const cols=[["preseason","Draft-day line"],["in_season","Current line"],["candidate_minutes","Test line (minutes trend)"]];
     const L=(w,k)=>{ const l=(w.lines||{})[k]; return l&&l.cats&&l.cats.pts? l.cats.pts : null; };
-    const lt=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"players"),
+    const linesTable=(ws,at)=>{ const lt=h("table",Object.assign({class:"lg"},at||{}),h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"players"),
       ...cols.map(c=>[h("th",{},c[1]),h("th",{class:"num"},"Too high / too low by"),h("th",{class:"num"},"Typical miss"),h("th",{class:"num"},"Got the order right?")]).flat()));
-    wks.forEach(w=>{ const n=((w.lines||{}).preseason||{}).players;
-      lt.append(h("tr",{},h("td",{class:"num wk"},String(w.week)),h("td",{class:"num"},n==null?"–":String(n)),
-        ...cols.map(c=>{ const x=L(w,c[0]); return x? [h("td",{},f2(x.proj)+" / "+f2(x.actual)),h("td",{class:"num"},pc(x.bias_pct)),h("td",{class:"num"},f2(x.mae)),h("td",{class:"num"},f2(x.rank_corr))]
-          : [h("td",{class:"muted"},"no snapshot"),h("td",{},""),h("td",{},""),h("td",{},"")]; }).flat())); });
-    card.append(h("h3",{},"Points per game: projected / actual"),h("div",{class:"tablebox"},lt),
+      ws.forEach(w=>{ const n=((w.lines||{}).preseason||{}).players;
+        lt.append(h("tr",{},h("td",{class:"num wk"},String(w.week)),h("td",{class:"num"},n==null?"–":String(n)),
+          ...cols.map(c=>{ const x=L(w,c[0]); return x? [h("td",{},f2(x.proj)+" / "+f2(x.actual)),h("td",{class:"num"},pc(x.bias_pct)),h("td",{class:"num"},f2(x.mae)),h("td",{class:"num"},f2(x.rank_corr))]
+            : [h("td",{class:"muted"},"no snapshot"),h("td",{},""),h("td",{},""),h("td",{},"")]; }).flat())); });
+      return lt; };
+    // D-SP-1 (owner 2026-12-29): weeks 1-10 first left out the players whose names the box scores spell another way; the first
+    // week graded on the new count carries them recounted. The table reads every week on the one count, the first rows sit under it
+    const again=(wks.find(w=>w.recounted)||{}).recounted||{}, redone=wks.filter(w=>again[w.week]);
+    card.append(h("h3",{},"Points per game: projected / actual"),
+      h("div",{class:"tablebox"},linesTable(wks.map(w=>again[w.week]? Object.assign({},w,{lines:again[w.week].lines}) : w),{id:"lines-week"})));
+    if(redone.length){ const span=redone[0].week+"–"+redone[redone.length-1].week;
+      card.append(h("p",{class:"note"},"Weeks "+span+" are recounted: the first count left out players whose names the box scores spell another way, Michael Porter Jr. for one."),
+        h("details",{id:"lines-first"},h("summary",{},"Show weeks "+span+" as first counted"),h("div",{class:"tablebox"},linesTable(redone)))); }
+    card.append(
       noteMore("The test line was more accurate on PTS, REB and AST in weeks 2, 3 and 4; since 2026-11-16 the current line uses it for those three.",
         "Switch rule D-ML-1 (pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2-4; switched on PTS, REB and AST 2026-11-16 (owner: \"Switch now\")."));
     // D-AV-1 (owner 2026-12-15): a row that names its tier is grouped by the name; healthy is 0.75 from week 10, the
