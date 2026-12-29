@@ -176,8 +176,9 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
   been in an active spot since week 7 and played 10 of 12 games. Counted as injury risk, ROOKS' title share goes from 5.4%
   to 14.3% and the owner's from 16.8% to 15.4% (final 31.0% to 29.1%); on the live settings the owner's goes from 20.9% to 19.4%.
   The kit has a place for the fix, one row in `data/tag_overrides.csv` (D-RR-1).
-- **The spelling fault also sits in Monday's other scores:** the projection-error score leaves out ten of these players, and the
-  whole-pool availability rows of weeks 1-10 count them as absent. The active-spot rows do not have it.
+- **The spelling fault also sits in Monday's other scores:** the projection-error score leaves out about nine of some 260 players
+  a week (twelve over the season: the eleven above and Gary Trent Jr.), and the whole-pool availability rows count them as
+  absent. The active-spot rows do not have it.
 - **Code that lives only on the Runner's branch:** the box-score disagreement flag and `scripts/lineup_gaps.py` (owner picks of
   2026-12-02, in the Runner's conversation). Main never got them, so a main change to the same lines conflicts (D-RB-1).
 - **Four kit test classes fail on the Runner's branch, before and after this change:** they read the live rosters with the
