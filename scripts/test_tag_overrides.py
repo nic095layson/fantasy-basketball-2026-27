@@ -131,6 +131,24 @@ class Override(unittest.TestCase):
                 snap = next(r for r in csv.DictReader(f) if r["player"] == "De'Andre Hunter")
             self.assertEqual(S.note_tag(snap["note"]), "inj-eye-risk")
 
+    def test_a_player_back_from_a_long_injury_plays_again_in_the_season_odds(self):
+        # D-NK-1 (owner 2026-12-29, "Yes add both"): Nurkic's October tag says recovery, which the season simulator reads as
+        # never playing. The October note (D-1008-1) set the condition for a risk tier: two outlets show him back. They list
+        # 12 games from 2026-11-27 (data/source/nurkic-2026-12-29/). On the real inputs, he and Hunter are the only two moved
+        with tempfile.TemporaryDirectory() as d:
+            p = subprocess.run([sys.executable, os.path.join(HERE, "season_lines.py"), "--date", "2026-10-22", "--out", d],
+                               capture_output=True, text=True)
+            self.assertIn("SEASON LINES: PASS", p.stdout, p.stdout + p.stderr)
+            now = {r["player"]: r for r in pool(d)}
+            with open(S.DECK_CSV, encoding="utf-8") as f:
+                snap = {r["player"]: r for r in csv.DictReader(f)}
+            him = "Jusuf Nurkic"
+            self.assertEqual(co_gm.arena.weekly_availability(snap[him]), 0.0)                       # the frozen snapshot is not edited
+            self.assertEqual((S.note_tag(now[him]["note"]), co_gm.arena.weekly_tier(now[him])), ("inj-foot-risk", "risk"))
+            self.assertEqual(co_gm.arena.weekly_availability(now[him]), co_gm.arena.WEEKLY_TIERS["risk"])
+            self.assertIn("re-evaluated in four weeks", now[him]["note"])                           # October's prose stays
+            self.assertEqual(sorted(n for n in snap if S.note_tag(snap[n]["note"]) != S.note_tag(now[n]["note"])), ["De'Andre Hunter", him])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
