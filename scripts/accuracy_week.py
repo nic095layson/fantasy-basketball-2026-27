@@ -127,8 +127,9 @@ def active_availability(week, games, team_games, arena, snapshots=SNAPSHOTS, fro
     """D-AV-2 (owner 2026-12-28): grade_availability over the players the simulator plays: those on an active fantasy
     slot (not IL) of any of the 12 teams in the Sunday snapshot before the week (state_week<N>.json), each by the tier the
     live engine gives his line that Sunday (lines_week<N>.csv; frozen {player: line} for a name it lacks), on his club in
-    the snapshot. None when the week has no snapshot. The settings of D-AV-1 (0.75 / 0.59) and D-AV-2 differ by this group
-    alone: the frozen pool also holds IL players and free agents, who play less. A player with no line is left out."""
+    the snapshot. None when the week has no snapshot. The settings of D-AV-1 (0.75 / 0.59) came from the whole frozen pool:
+    it also holds IL players and free agents, who play less, and it still counts the players the box pull spells another way
+    as absent (grade_availability reads games under the pool's spelling). A player with no line is left out."""
     state, lines = (os.path.join(snapshots, n) for n in (f"state_week{week}.json", f"lines_week{week}.csv"))
     if not (os.path.exists(state) and os.path.exists(lines)):
         return None
