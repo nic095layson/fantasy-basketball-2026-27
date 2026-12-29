@@ -47,8 +47,10 @@ UNREAD = "Players who stopped playing were not looked for: ESPN's injury feed wa
 
 def played(records, before):
     """(find, club_days): find(name) gives a player's regular-season games before `before` as [(date, club, minutes), oldest
-    first], under any spelling the box scores or the pool used; club_days {club: {dates it played}}. Clubs in pool codes."""
+    first], under any spelling the box scores or the pool used; club_days {club: {dates it played}}. Clubs in pool codes. A
+    team the season schedule does not list is no club: ESPN files the All-Star games as regular season too."""
     log, key_of, club_days = {}, {}, {}
+    nba = CG.games_left(CG.load_games(), "", "9999")      # {club: games}: the thirty clubs of the schedule
     for a in sorted(records, key=lambda r: r.get("date") or ""):
         if not a.get("date") or a["date"] >= before:
             continue
@@ -57,6 +59,8 @@ def played(records, before):
             if p.get("game") not in regular:
                 continue
             club = CG.TEAM_CODE.get(p["team"], p["team"])
+            if club not in nba:
+                continue
             club_days.setdefault(club, set()).add(a["date"])
             if p.get("dnp") or not (p.get("min") or 0) > 0:
                 continue

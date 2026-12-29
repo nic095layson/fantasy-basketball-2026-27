@@ -106,6 +106,14 @@ class Clubs(unittest.TestCase):
         p = pool(("A", "BKN", ""), ("B", "PHX", ""), ("C", "CHA", ""))
         self.assertEqual(self.clubs(p, [], [record(back(1), ("A", "BRK", 9), ("B", "PHO", 9), ("C", "CHO", 9))]), [])
 
+    def test_an_all_star_game_is_no_game_for_a_new_club(self):
+        # ESPN's scoreboards of 2024-02-18, 2025-02-16 and 2026-02-15 type the All-Star games 2, regular season, under teams that
+        # are no NBA club (EAST, KEN, STARS); read 2026-12-29
+        p = pool(("Kevin Durant", "HOU", ""))
+        rec = [record(back(3), ("Kevin Durant", "HOU", 36)), record(back(1), ("Kevin Durant", "STARS", 11))]
+        self.assertEqual(FC.build(DAY, p, [], rec)["clubs"], [])
+        self.assertEqual(FC.played(rec, DAY)[0]("Kevin Durant"), [(back(3), "HOU", 36)])
+
     def test_an_automatic_row_already_carries_todays_club(self):
         p = pool(("A", "MIA", "auto: available, no pool row (Yahoo's list); 9-game box line"))
         self.assertEqual(self.clubs(p, board(("A", "MIA")), [record(back(1), ("A", "ATL", 20))]), [])

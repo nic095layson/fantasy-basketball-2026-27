@@ -1,0 +1,232 @@
+{
+ "what": "What the All-Star games would do to the season lines (found 2026-12-29, not fixed): ESPN types them 2, regular season. Reads\nESPN's scoreboards of the last three, pulls the box scores of 2026-02-15 with scripts/box_pull.py, puts them into this season\nas the day 2026-12-29 and runs scripts/season_lines.py for 2026-12-30 with and without that day.",
+ "scoreboards": [
+  {
+   "day": "2024-02-18",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20240218",
+   "fetched": "2026-12-29T18:20Z",
+   "sha256": "edd158df4e254f6bbb5f68d6a42cb17d1993797560e13ff97e5af673f7e4c26f",
+   "games": [
+    [
+     "Western Conf All-Stars at Eastern Conf All-Stars",
+     "WEST",
+     "EAST",
+     "season_type 2"
+    ]
+   ]
+  },
+  {
+   "day": "2025-02-16",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20250216",
+   "fetched": "2026-12-29T18:20Z",
+   "sha256": "9710b1b54ce09a0c12c16880d6b5392528c84ab50de9223695150f6ad51506f6",
+   "games": [
+    [
+     "Team Kenny Team Kenny at Team Chuck Team Chuck",
+     "KEN",
+     "CHK",
+     "season_type 2"
+    ],
+    [
+     "Team Candace Team Candace at Team Shaq Team Shaq",
+     "CAN",
+     "SHQ",
+     "season_type 2"
+    ],
+    [
+     "Team Shaq Team Shaq at Team Chuck Team Chuck",
+     "SHQ",
+     "CHK",
+     "season_type 2"
+    ]
+   ]
+  },
+  {
+   "day": "2026-02-15",
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20260215",
+   "fetched": "2026-12-29T18:20Z",
+   "sha256": "58ce8d0b80fd6c78c22177bd3c10597170a63a521eddabf8b44f27a88df44861",
+   "games": [
+    [
+     "World World at Team Stars Team Stars",
+     "WORLD",
+     "STARS",
+     "season_type 2"
+    ],
+    [
+     "Team Stars Team Stars at Team Stripes Team Stripes",
+     "STARS",
+     "STRIPES",
+     "season_type 2"
+    ],
+    [
+     "World World at Team Stripes Team Stripes",
+     "WORLD",
+     "STRIPES",
+     "season_type 2"
+    ],
+    [
+     "Team Stars Team Stars at Team Stripes Team Stripes",
+     "STARS",
+     "STRIPES",
+     "season_type 2"
+    ]
+   ]
+  }
+ ],
+ "box_pull": "BOX PULL: PASS — 2026-02-15: 4 games, 73 player lines, 73 in the pool, 0 unpooled; single-source (ESPN only)",
+ "players_moved": 25,
+ "mean_change_in_points": -0.174,
+ "points_a_game": [
+  {
+   "player": "Chet Holmgren",
+   "without": 15.9,
+   "with_all_star": 11.3,
+   "change": -0.289
+  },
+  {
+   "player": "Anthony Edwards",
+   "without": 29.8,
+   "with_all_star": 22.7,
+   "change": -0.238
+  },
+  {
+   "player": "Jalen Duren",
+   "without": 15.3,
+   "with_all_star": 12.0,
+   "change": -0.216
+  },
+  {
+   "player": "De'Aaron Fox",
+   "without": 15.1,
+   "with_all_star": 11.9,
+   "change": -0.212
+  },
+  {
+   "player": "Donovan Mitchell",
+   "without": 26.2,
+   "with_all_star": 20.7,
+   "change": -0.21
+  },
+  {
+   "player": "Scottie Barnes",
+   "without": 24.8,
+   "with_all_star": 19.6,
+   "change": -0.21
+  },
+  {
+   "player": "Kawhi Leonard",
+   "without": 22.8,
+   "with_all_star": 18.2,
+   "change": -0.202
+  },
+  {
+   "player": "Cade Cunningham",
+   "without": 24.7,
+   "with_all_star": 19.8,
+   "change": -0.198
+  },
+  {
+   "player": "Devin Booker",
+   "without": 27.0,
+   "with_all_star": 21.7,
+   "change": -0.196
+  },
+  {
+   "player": "LeBron James",
+   "without": 18.9,
+   "with_all_star": 15.2,
+   "change": -0.196
+  },
+  {
+   "player": "Jalen Johnson",
+   "without": 19.6,
+   "with_all_star": 15.8,
+   "change": -0.194
+  },
+  {
+   "player": "Jalen Brunson",
+   "without": 26.5,
+   "with_all_star": 21.4,
+   "change": -0.192
+  },
+  {
+   "player": "Tyrese Maxey",
+   "without": 24.7,
+   "with_all_star": 20.1,
+   "change": -0.186
+  },
+  {
+   "player": "Kevin Durant",
+   "without": 22.3,
+   "with_all_star": 18.3,
+   "change": -0.179
+  },
+  {
+   "player": "Jaylen Brown",
+   "without": 20.1,
+   "with_all_star": 16.8,
+   "change": -0.164
+  },
+  {
+   "player": "Brandon Ingram",
+   "without": 18.0,
+   "with_all_star": 15.1,
+   "change": -0.161
+  },
+  {
+   "player": "Alperen Sengun",
+   "without": 22.3,
+   "with_all_star": 18.8,
+   "change": -0.157
+  },
+  {
+   "player": "Deni Avdija",
+   "without": 22.9,
+   "with_all_star": 19.6,
+   "change": -0.144
+  },
+  {
+   "player": "Norman Powell",
+   "without": 21.5,
+   "with_all_star": 18.4,
+   "change": -0.144
+  },
+  {
+   "player": "Karl-Anthony Towns",
+   "without": 21.7,
+   "with_all_star": 18.9,
+   "change": -0.129
+  },
+  {
+   "player": "Jamal Murray",
+   "without": 25.1,
+   "with_all_star": 21.9,
+   "change": -0.127
+  },
+  {
+   "player": "Pascal Siakam",
+   "without": 21.9,
+   "with_all_star": 19.2,
+   "change": -0.123
+  },
+  {
+   "player": "Victor Wembanyama",
+   "without": 31.2,
+   "with_all_star": 27.5,
+   "change": -0.119
+  },
+  {
+   "player": "Luka Doncic",
+   "without": 34.2,
+   "with_all_star": 31.3,
+   "change": -0.085
+  },
+  {
+   "player": "Nikola Jokic",
+   "without": 23.9,
+   "with_all_star": 21.9,
+   "change": -0.084
+  }
+ ]
+}

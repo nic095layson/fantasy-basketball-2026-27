@@ -40,6 +40,8 @@ The check ran over all 73 saved mornings, 2026-10-17 to 12-29, each on its own f
 - As first built the third line also named six players just back from an injury (Ingram, Strawther, Raynaud, Schroder, Bronny James,
   Kawhi Leonard). It now reads ESPN's list back over 7 days, and none of them is named.
 - On the corrected files of 2026-12-29 it names nobody.
+- It would have raised false alarms on the All-Star games, which ESPN files as regular season under made-up teams (STARS, WORLD).
+  A team the season schedule does not list is now no club to it. The rest of the kit still counts those games (next section).
 - ESPN's feed was not saved before 2026-10-28, so the third line starts there.
 
 ## Title odds: unchanged (`title_ab.json`)
@@ -71,6 +73,14 @@ his 30 October minutes for his points, rebounds and assists, and keeps his three
 | 30.4 (his October line) | +0.07 | 1 |
 
 Categories a week, held all season. He is worth the spot from about 27 minutes a game.
+
+## Found on the way, not fixed: the All-Star games (`allstar.py`, `allstar.json`)
+
+ESPN types the last three All-Star Sundays (2024-02-18, 2025-02-16, 2026-02-15) as regular season, as it does the Cup final, and
+`scripts/box_pull.py` takes its word. The kit's schedule has no games from 2027-02-19 to 02-24. With the box scores of 2026-02-15 put
+into this season as one more day, the points forecast of 25 players falls by 17% on average: Kevin Durant 22.3 to 18.3, Kawhi Leonard
+22.8 to 18.2. That would stand from the first morning after the games and fade as they play. The fix is one more case beside the Cup
+final in `box_pull._season_type`. It is not in the owner's order, so it waits for a word (`OPEN.md` D-ASG-1).
 
 ## Not covered
 

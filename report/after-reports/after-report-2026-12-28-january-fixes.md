@@ -252,7 +252,7 @@ and keeps his threes and steals at October's rate. He plays 21 to 24. At 22.5 mi
 | Check | Result |
 |---|---|
 | 97 new tests run on the old code | 95 fail (one of them needs the season's real box scores and was run on them); the other two check that old pages and old cards still read as they did |
-| 51 more for the notes, clubs, Cup final, Stirtz and the warning, run on the code before them (ea5f511) | all 51 fail |
+| 52 more for the notes, clubs, Cup final, Stirtz and the warning, run on the code before them (ea5f511) | all 52 fail |
 | Full kit suite, constants, attacks | the pull request's `gates.json` |
 | Deck suites | deck pull request 148's own page |
 | 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps, 2 tag overrides applied; title 15.3% on its two seeds, and the title watch names the settings as the cause |
@@ -271,6 +271,10 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 
 ## 6. Found on the way, not fixed (each is the owner's call)
 
+- **The All-Star games would count as regular-season games,** because ESPN files them so (the last three years checked 2026-12-29);
+  the kit's schedule is empty from 2027-02-19 to 02-24. With last February's box scores put in as a test, the points forecast of 25 stars
+  falls by 17% on average (Kevin Durant 22.3 to 18.3) from the next morning on. The new warning already ignores those games; the
+  season lines do not. One more case beside the Cup final fixes it (D-ASG-1, `notes-clubs-2026-12-29/`).
 - **The minutes test line still has the spelling fault:** `scripts/minutes_line.py` looks minutes up under a line's own spelling, so
   its file leaves the same twelve players unscaled. No figure depends on it: the current line has carried the right minutes for all
   of them since 2026-11-16. It only makes week 7's recount read as a win for the test line by 0.001 of a point.
@@ -315,7 +319,8 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
    the longer view points down, not up (0.48: title 12.6%).
 2. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
    totals then match what teams produce, up to six weeks ahead. Against: past Sunday forecasts are no better for them.
-3. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
+3. **The All-Star games (§6):** fix with Monday's set, or with the January 11 build. It must land before 2027-02-19.
+4. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
 
 Decided since the first version of this report, all built here (2026-12-29): Nurkic's tag, the projection score, and the corrected notes
 and clubs with the daily warning.
