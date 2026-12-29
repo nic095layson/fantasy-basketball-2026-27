@@ -1,17 +1,22 @@
-# After-report 2026-12-28: the January fixes (two settings, three guards, one tag, one score), for Monday 2027-01-04
+# After-report 2026-12-28: the January fixes (two settings, three guards, one score, old notes and clubs, one daily warning), for Monday 2027-01-04
 
 Pull window: 2026-12-28 → 2026-12-29 (ESPN's injury feed and scoreboard, read in a scratch copy for the rehearsals and not
-committed; three pages on Jusuf Nurkic, fetched 2026-12-29 03:44Z to 03:45Z, committed in `data/source/nurkic-2026-12-29/`). Kit
-main 57162b7f, deck main b61863f4, season/daily cc78202c.
+committed; three pages on Jusuf Nurkic, fetched 2026-12-29 03:44Z to 03:45Z, committed in `data/source/nurkic-2026-12-29/`; 44
+pages, ESPN's 30 rosters among them, on eighteen players' notes and clubs, fetched 17:25Z to 17:33Z, committed as extracts in
+`data/source/notes-clubs-2026-12-29/`). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c, and 7020b226 for the additions
+of 2026-12-29's afternoon.
 
 Runner impact: code-only. Neither stored prompt changes. From 2027-01-05 the 5 AM page shows a lower title share on the new
 settings; a box-score day short of a game prints a SCHEDULE CHECK line and raises the run's alert; the 3 PM run writes
 `data/status/tips_<date>_pm.json`, which its commit step already covers. From 2027-01-11 Monday's grading writes weeks 1-10 a
-second time, recounted, inside week 11's row of `report/accuracy.json`.
+second time, recounted, inside week 11's row of `report/accuracy.json`. The 5 AM run gains one step, "fact check" (it cannot stop the
+run), and one file, `data/season/fact_check_<date>.json`, which its commit step already covers. What it names stands at the end of
+the waiver scan's status line, a line the 5 AM prompt already tells the run to quote (both stored prompts read 2026-12-29).
 
 Pool rows touched: none
 
-(No projection file changes. Nurkic's tag moves through `data/tag_overrides.csv`, which the season lines read.)
+(No projection file changes. Notes move through `data/tag_overrides.csv` and clubs through the new `data/club_overrides.csv`, which
+the season lines read.)
 
 **Request (owner, 2026-12-28, typed "1"):** option 1 of the Runner-and-main report: "Fix for Monday, January 4. One pull
 request covers both settings and the three gaps, and you merge it after Monday's grading. Week 10 stays on one set of rules."
@@ -20,21 +25,27 @@ It takes two linked pull requests, because the settings live in the deck reposit
 **Added (owner, 2026-12-29, typed "Yes add both and provide after report"):** Nurkic's tag (D-NK-1) and the fix to Monday's
 projection score (D-SP-1). Both were found while building the first five and left for the owner to decide.
 
+**Added (owner, 2026-12-29, typed "1" to the integrity report):** "Fix plus warning. I correct the notes, clubs, Cup game and Stirtz
+in Monday's set, and log my mistakes. Each morning run then names any note or club that disagrees with the box scores." (D-FC-1;
+the warning is new and was okayed under the feature freeze of 2026-12-21.)
+
 **Method, stated to the owner before the build (22:56Z):** availability is the share of his club's games played by a player in
 an active roster spot, weeks 1-9 (the Sunday snapshots with the box scores). Return rates use every morning file from
 2026-10-21 to 12-27: each later game of the same fantasy week on or after ESPN's date, by that morning's letter. Past mornings
 are replayed on their own committed inputs. A fix that makes past forecasts worse comes out. For the two additions, stated
 on 2026-12-29 before the first write: Nurkic moves to injury risk on two outlets' game logs; the score counts a player's games
-under every spelling, keeps its 2-games minimum, and recounts weeks 1-10 beside the old rows without rewriting them.
+under every spelling, keeps its 2-games minimum, and recounts weeks 1-10 beside the old rows without rewriting them. For D-FC-1, stated
+at 17:37Z: a note or club changes only on two sources; the warning looks for games in the last 7 days, for 30 days without a game and
+for 10 or more club games, and is replayed on the saved mornings.
 
-**Headline.** On the 12-28 rosters the owner's title share reads **15.3%** and the chance to reach the final **29.0%** with
+**Headline.** On the 12-28 rosters the owner's title share reads **15.3%** and the chance to reach the final **29.1%** with
 Monday's full set, against 20.9% and 36.3% on the live page's settings. The owner's team did not change. The settings take the
 title share to 16.8%: about half of that because injury-risk players play nearly as often as healthy ones, about half because Kyrie
-Irving stays at 0.64 while everyone else moves up (§4). Nurkic's tag takes it to 15.3%, because the simulation had ROOKS FTW
-playing all season one man short (5.4% -> 14.2%). **The lead is thin:** the owner is first of 12, but Cade n em (14.7%), ROOKS (14.2%)
-and Podz (13.1%) are within about two points, and the order changes inside the bands of §4. In weeks 1-9 teams produced 1.00
-times what the new settings give them, against 1.20 times on the live ones, and the week card's forecasts improve on past mornings
-(category miss score 0.145 -> 0.131).
+Irving stays at 0.64 while everyone else moves up (§4). Nurkic's tag takes it to 15.3%, because since his return on 2026-11-27 the
+simulation had ROOKS FTW one man short (5.4% -> 14.2%). The other corrected notes and clubs do not move it (+0.02).
+**The lead is thin:** the owner is first of 12, but Cade n em (14.7%), ROOKS (14.2%) and Podz (13.1%) are within about two points,
+and the order changes inside the bands of §4. In weeks 1-9 teams produced 1.00 times what the new settings give them, against 1.20
+times on the live ones, and the week card's forecasts improve on past mornings (category miss score 0.145 -> 0.131).
 
 **Corrected before the merge (2026-12-29).** The first version of the two settings, 0.85 and 0.77, was wrong. The count behind
 it looked players up by the exact spelling of their names, and the box scores spell eleven of them another way (§2). The
@@ -55,6 +66,13 @@ right values are 0.89 and 0.78. Everything below was rerun on them.
 | Monday's grade of the settings | every preseason player | players in active roster spots, counted under every spelling, from week 11 (2027-01-11) |
 | Jusuf Nurkic (ROOKS FTW) in the title odds | never plays, on an October tag | **injury risk**, like everyone else in that group |
 | Monday's score of our projections, and its whole-pool share of games | left out 8 to 11 players a week whose names the box scores spell another way | counts them from week 11; weeks 1-10 recounted beside the old rows |
+| DiVincenzo, Strus, Cam Thomas (free agents) | never play, so no list named them | injury risk, injury risk, healthy |
+| Five unsigned players | counted as playing | set aside |
+| Eleven players' NBA club (a twelfth on the Board alone) | the club of October | the club they play for, so the game counts are right |
+| The Board, for a player whose note is corrected | still left him out | shows him at the usual games count of his new group |
+| The Cup final of 12-11 in the draft check, the decision grades and the settings fit | counted as a regular game | left out |
+| Bennett Stirtz's games before his pool row | left out of his line | counted: 10.5 points, was 9.6 |
+| **A note or club that the box scores contradict** | nothing said | named each morning in the brief, on the Today tab and in the run's message |
 
 ## 2. The measurements (EVIDENCE: `january-fixes-2026-12-28/`, made by `evidence.py` from the saved records)
 
@@ -98,6 +116,18 @@ playing.
 | ESPN's injury feed | day-to-day with the same right foot, estimate 2026-12-30: he **missed 12-26 and 12-27** |
 
 So injury risk (78% of games) and not healthy. He is the only player in an active spot whom the simulator counted as never playing.
+The first version of this fix reached the title odds and not the Board, which leaves out a player with 25 games or fewer; found by the
+integrity check of 2026-12-29 and fixed with D-FC-1.
+
+**The other notes and clubs, and the warning (D-FC-1):** each correction with its two sources, the replay and the title odds are in
+`notes-clubs-2026-12-29/README.md`. In short:
+
+| | Result |
+|---|---|
+| The warning run over all 73 saved mornings, none of the corrections applied | Strus from 11-03, Nurkic 11-28, Cam Thomas 12-02, DiVincenzo 12-26, 13 old clubs from the morning after each first game, 11 players who had stopped playing; nobody who was right |
+| The same with other windows (3 to 14 days; 21 to 40; 6 to 12 club games) | the same four notes on the same mornings; 9 to 12 players who had stopped playing |
+| On the corrected files of 2026-12-29 | nobody |
+| Title share and final on 16 seeds | 15.28% and 29.06%; without these corrections 15.27% and 29.04% |
 
 **Monday's projection score (D-SP-1), weeks 1-9 recounted (`score.json`):**
 
@@ -164,7 +194,8 @@ Sunday's active players and their teams were followed for 0 to 8 weeks (`ahead.j
 |---|---|---|
 | 0.75 / 0.59 / 0.64 (live), October tag on Nurkic | 20.9% | 36.3% |
 | 0.89 / 0.78 / 0.64, October tag | 16.8% | 31.0% |
-| **0.89 / 0.78 / 0.64 and Nurkic at injury risk (Monday's set)** | **15.3%** | **29.0%** |
+| 0.89 / 0.78 / 0.64 and Nurkic at injury risk | 15.3% | 29.0% |
+| **The same with the other corrected notes, clubs and Stirtz's games (Monday's set)** | **15.3%** | **29.1%** |
 | Monday's set with minor knock at 0.82 (October's rule) | 18.4% | 32.7% |
 | Monday's set with minor knock at 0.48 (read 0 to 8 weeks ahead) | 12.6% | 25.6% |
 
@@ -193,9 +224,10 @@ The structural band is wider than the sampling error:
   owner's figure. The shock was SENSITIVE before the tag (+1.6 / -0.6). Checked on 8 seeds of 10,000: the change is real. With less
   chance in a week the strongest teams gain, and with the tag that is ROOKS (+4.4), not the owner (-0.1 +/- 0.2).
 
-Headline 15.3 +/- 0.1 (sampling), 12.6 to 18.4 over those bands. The 12 standing attacks were rerun on deck 8a69c60 and all 12
-are CURRENT; the known-answer checks (A-1, A-2, A-7, A-9, A-10, A-12) pass. The standing advice checks do not flip: Jalen Johnson
-for Durant stays positive in every variant, and the drop order of 11-12 keeps its best two pairs.
+Headline 15.3 +/- 0.1 (sampling), 12.6 to 18.4 over those bands (measured before D-FC-1, which moves the title share by 0.02). The 12
+standing attacks were rerun on deck 8a69c60, A-12 once more after D-FC-1, and all 12 are CURRENT; the known-answer checks (A-1,
+A-2, A-7, A-9, A-10, A-12) pass. The standing advice checks do not flip: Jalen Johnson for Durant stays positive in every
+variant, and the drop order of 11-12 keeps its best two pairs.
 
 **What the return rates do to this week's card (12-28, old and new code on the same inputs):**
 
@@ -210,11 +242,17 @@ the same three pairs in the same order on the new settings (John Collins for Der
 run-to-run band of 0.8). With Nurkic's tag it keeps the first two (Collins for Queen -0.2, still inside that band) and drops the
 third, Jordan Goodwin for Queen, which was worth 0.0006 of a category a week. The best pickup of the week does not change.
 
+**From 2027-01-05 the season pickup list can show Donte DiVincenzo at or near the top, and that is a watch, not a pickup.** On the
+12-29 morning's inputs he comes first for Derik Queen at +0.05 categories a week, because the tool forecasts 27 of his 30 October minutes
+and keeps his threes and steals at October's rate. He plays 21 to 24. At 22.5 minutes the swap loses 0.06; it breaks even near 27
+(`notes-clubs-2026-12-29/`).
+
 ## 5. Tests and rehearsals (EVIDENCE)
 
 | Check | Result |
 |---|---|
 | 97 new tests run on the old code | 95 fail (one of them needs the season's real box scores and was run on them); the other two check that old pages and old cards still read as they did |
+| 51 more for the notes, clubs, Cup final, Stirtz and the warning, run on the code before them (ea5f511) | all 51 fail |
 | Full kit suite, constants, attacks | the pull request's `gates.json` |
 | Deck suites | deck pull request 148's own page |
 | 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps, 2 tag overrides applied; title 15.3% on its two seeds, and the title watch names the settings as the cause |
@@ -223,6 +261,8 @@ third, Jordan Goodwin for Queen, which was worth 0.0006 of a category a week. Th
 | 3 PM run on merge day itself: the new kit with the deck code still from that morning (rerun with both additions, 04:09Z) | PASS: page built, 7 tabs, 0 page errors, the same card |
 | Monday runs: week 10 graded by today's code, the merge, weeks 11 and 12 by the new code (stand-in results: weeks 8 and 9 moved on 14 and 21 days) | PASS: week 10's row carries no active-spot rows, week 11's carries all 11 weeks and weeks 1-10 recounted, week 12's no second recount, and rows 1-10 are unchanged; the level reads 1.01 |
 | The page with weeks 1-10 recounted (week 11's stand-in record), at desktop and phone width | PASS: 7 tabs, 0 page errors, the first count one tap below; the page grows from 0.89 to 0.98 MB |
+| 5 AM run on 12-29's inputs with everything in (this branch in season/daily 7020b22; four fetches skipped) | PASS: 21 steps; the fact check names nobody; title 14.7% +/- 0.5 on its two seeds; page 7 tabs, 318 Board rows, 0 page errors |
+| The page with 22 names, with 4 names and with no record of the check, at desktop and phone width | PASS each time: a small table, one line when the check did not run |
 | Sunday forecast on the new code (week 12) | PASS, method "real games, injury tags, measured returns" |
 
 **The rehearsal found one real fault, fixed here.** The Runner's branch rewrote the box pull's PASS line on 2026-12-02
@@ -234,9 +274,14 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 - **The minutes test line still has the spelling fault:** `scripts/minutes_line.py` looks minutes up under a line's own spelling, so
   its file leaves the same twelve players unscaled. No figure depends on it: the current line has carried the right minutes for all
   of them since 2026-11-16. It only makes week 7's recount read as a win for the test line by 0.001 of a point.
-- **Nothing warns when an injury tag goes stale.** Nurkic's stood for a month after his return. He was the only such case among
-  active players on 2026-12-28; a player coming back in January would need the same check. From week 11 the page's table of who plays
-  how often shows such a player in its "Out" row, assumed 0.00.
+- **The tool does not know a minutes limit.** A player back from a long injury is counted near his October minutes until his own
+  games pull the forecast down (October's minutes weigh as much as three games). DiVincenzo is today's case (§4).
+- **The automatic trade ledger misses most moves.** It wrote 6 this season; 11 more needed a hand row. It acts only when Yahoo's club
+  differs and an ESPN item names the player as arriving, so it does not read a signing, a player named after "in exchange for" or a
+  name spelled another way ("Kriss Dunn"). The new warning now names such a player the morning after his first game. Letting the
+  box scores move a club by themselves would close it: a new automatic change, not built.
+- **The threes and usage test lines read a player's games by the pool's name alone,** so they miss Stirtz's first games as the live
+  line did. No figure depends on them.
 - **Code that lives only on the Runner's branch:** the box-score disagreement flag and `scripts/lineup_gaps.py` (owner picks of
   2026-12-02, in the Runner's conversation). Main never got them, so a main change to the same lines conflicts (D-RB-1).
 - **Four kit test classes fail on the Runner's branch, before and after this change:** they read the live rosters with the
@@ -251,7 +296,11 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
   only in the separate "if injured players return" figure (18.3% with Monday's set in the 5 AM rehearsal; the 12-28 page read 25.7%
   on the settings before that day's merges).
 - Out of scope by design: week 10 is graded on 2027-01-04 by today's code, so its first row has the fault and is recounted a week
-  later. The week-11 snapshot is taken on 2027-01-03, before the merge, so that week's table still lists Nurkic as "Out".
+  later. The week-11 snapshot is taken on 2027-01-03, before the merge, so that week's table still lists Nurkic as "Out" (and
+  DiVincenzo, Strus and Cam Thomas in its whole-pool rows).
+- Out of scope by design: past records keep the Cup final, Stirtz's short line and the old clubs; nothing already written is changed.
+- The warning compares notes and clubs with the box scores. It cannot see a trade before the player's first game for the new club,
+  and it does not judge his minutes.
 - In scope and not settled: the minor-knock value rests on two players and 55 games.
 - In scope and not settled: whether Nurkic stays healthy. He missed his last two games, and ESPN's estimate is 2026-12-30. If ROOKS
   move him to IL or drop him, he leaves their odds by himself; nothing has to be undone.
@@ -268,7 +317,8 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
    totals then match what teams produce, up to six weeks ahead. Against: past Sunday forecasts are no better for them.
 3. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
 
-Decided since the first version of this report: Nurkic's tag and the projection score, both built here (2026-12-29).
+Decided since the first version of this report, all built here (2026-12-29): Nurkic's tag, the projection score, and the corrected notes
+and clubs with the daily warning.
 
 ## 9. On merge day
 
@@ -278,9 +328,12 @@ Decided since the first version of this report: Nurkic's tag and the projection 
    marked stale.
 3. Tuesday's page drops by about five and a half points. The title watch names the settings, not the team; Nurkic's part shows in its
    "lines file" step, without his name.
+4. The 3 PM page of merge day says that notes and clubs were not checked: that morning ran the old code. The first check runs on Tuesday
+   2027-01-05. The draft check and the decision grades run on Mondays, so their corrected counts first show on 2027-01-11.
 
 ## 10. Provenance
 
 Main session, 2026-12-28 and 29, session model A. Evidence scripts and records: `january-fixes-2026-12-28/`,
-`redteam-2026-12-28-active-slots/`, `redteam-2026-12-29-nurkic-tag/`, `scripts/redteam/attacks.json`,
-`data/source/nurkic-2026-12-29/`. Re-check a figure with `evidence.py STEP` on a checkout of season/daily.
+`redteam-2026-12-28-active-slots/`, `redteam-2026-12-29-nurkic-tag/`, `notes-clubs-2026-12-29/`, `scripts/redteam/attacks.json`,
+`data/source/nurkic-2026-12-29/`, `data/source/notes-clubs-2026-12-29/`.
+Re-check a figure with `evidence.py STEP` on a checkout of season/daily.

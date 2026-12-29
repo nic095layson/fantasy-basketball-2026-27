@@ -34,7 +34,7 @@ This is Monday's full set: the active-spot settings of deck pull request 148 and
 
 **Is 5.4% to 14.2% believable for one player?** On the same seeds, ROOKS lose about as much when any other regular is counted as
 never playing: Nikola Vucevic 14.5 to 5.4, Anthony Black 3.5, Cameron Boozer 3.2. The simulator gives an absent player's spot to
-nobody, so the old tag had ROOKS playing the whole season one man short.
+nobody, so the old tag had ROOKS one man short for every week it simulates (wrong since his return on 2026-11-27).
 
 **What else moves the owner's title share** (`sweep.json`, points; one setting moved, the rest held):
 

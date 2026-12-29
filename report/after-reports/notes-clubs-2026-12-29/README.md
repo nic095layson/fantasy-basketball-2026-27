@@ -19,8 +19,8 @@ owner's pick the same day ("1", fix plus warning, D-FC-1) corrects them and adds
 
 - The corrections stand in `data/tag_overrides.csv` and the new `data/club_overrides.csv`, one row each with its receipt. The
   October files are not edited.
-- A corrected note now also reaches the Board. Nurkic's, two days older, had not: the Board leaves out a player with 25 games
-  or fewer, and nothing raised his 25. He, DiVincenzo and Strus now carry 60, the usual number of their group, Cam Thomas 68.
+- A corrected note now also reaches the Board. Nurkic's, built the night before, had not: the Board leaves out a player with 25
+  games or fewer, and nothing raised his 25. He, DiVincenzo and Strus now carry 60, the usual number of their group, Cam Thomas 68.
 - **Two counts:** the Cup final of 12-11 no longer counts in the draft check, the decision grades and the Monday settings fit (its
   shared-shock estimate moves from 0.1300 to 0.1308, error 0.011). Bennett Stirtz's games before he joined the pool
   now count in his line (9.6 to 10.5 points); so do two of Mo Bamba's and Trevon Brazile's.
@@ -51,13 +51,15 @@ The check ran over all 73 saved mornings, 2026-10-17 to 12-29, each on its own f
 | change on the same 16 seeds | +0.02 +/- 0.02 | +0.01 +/- 0.02 |
 
 10,000 seasons a seed, sampling error 0.1; the structural band of `../redteam-2026-12-29-nurkic-tag/` (12.6 to 18.4, minor knock
-FRAGILE) stands. Only Stirtz is on a roster (seat 1). The simulator gives every NBA club 3.5 games a week, so a corrected club
-does not reach it; it does reach the week card, the Sunday forecast and the pickup lists.
+FRAGILE) stands. Of the players whose note or line changed, only Stirtz is on a roster (seat 1). Murphy III and Gordon are rostered
+too, but only their club changed, and the simulator gives every NBA club 3.5 games a week, so a corrected club does not reach it. It
+does reach the week card, the Sunday forecast and the pickup lists.
 
 ## What the pickup list will say about DiVincenzo (`divincenzo.py`, `divincenzo.json`)
 
-With his note corrected and Monday's settings the tool puts him first (for Derik Queen). It forecasts 27 of his 30 October
-minutes for his points, rebounds and assists, and keeps his threes, steals and blocks at October's rate. He plays 21 to 24.
+With his note corrected and Monday's settings, the tool puts him first on 2026-12-29's inputs (for Derik Queen). It forecasts 27 of
+his 30 October minutes for his points, rebounds and assists, and keeps his threes, steals and blocks at October's rate. He plays
+21 to 24.
 
 | Minutes a game | DiVincenzo for Queen | Place on the list |
 |---|---|---|
