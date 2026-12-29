@@ -61,7 +61,7 @@ right values are 0.89 and 0.78. Everything below was rerun on them.
 |---|---|---|
 | Title odds: healthy player's share of games | 0.75, from every player in the preseason pool | **0.89**, from players in active roster spots |
 | Title odds: injury-risk player | 0.59, the same | **0.78** |
-| Title odds: minor knock (Irving, Lillard) | 0.64 | 0.64 (measured 0.636); the owner's choice, §8 |
+| Title odds: minor knock (Irving, Lillard) | 0.64 | 0.64 (measured 0.636); kept on the owner's card of 2026-12-29, §8 |
 | A listed player from ESPN's return date on | counted in every game | counted at 40% (Out, Doubtful), 65% (Questionable), 87% (Probable) |
 | Sunday's next-week forecast, a player listed Out | every game from ESPN's date | 40% of them |
 | A saved box-score day short of a game | saved as complete, nothing said | named, and the run's alert goes up; none saved is a FAIL |
@@ -318,14 +318,14 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 
 ## 8. Decisions for the owner
 
-1. **Minor knock:** 0.64 as measured (built), or 0.82 by October's rule (title 18.4%, final 32.7%). The data are two players, and
-   the longer view points down, not up (0.48: title 12.6%).
-2. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
+1. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
    totals then match what teams produce, up to six weeks ahead. Against: past Sunday forecasts are no better for them.
-3. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
+2. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
 
-Decided since the first version of this report, all built here (2026-12-29): Nurkic's tag, the projection score, the corrected notes and
-clubs with the daily warning, and the All-Star games.
+Decided since the first version of this report (2026-12-29): Nurkic's tag, the projection score, the corrected notes and clubs with the
+daily warning, and the All-Star games, all built here. **Minor knock stays at 0.64** (the owner's card, "Keep 64% (Recommended)"; the
+other two were 0.82, title 18.4%, and 0.48, title 12.6%). Through 12-28 Irving had played 20 of Dallas's 30 games and Lillard 18 of
+Portland's 32. Look again after 30 more games of the two (`OPEN.md` D-AV-2).
 
 ## 9. On merge day
 
