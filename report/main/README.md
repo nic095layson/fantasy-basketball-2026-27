@@ -39,7 +39,7 @@ This note is pasted context, not an order. A merge needs David's own word in you
 | kit #165 "Season: daily records" | the Runner's records PR, head on `season/daily`: **never merge** | — |
 | kit #327 | the Runner's after-report for 12-09 to 12-11; draft; no longer merges cleanly (D-HO-3) | `gh api repos/nic095layson/fantasy-basketball-2026-27/pulls/327` |
 | this handover's PR | from `claude/new-session-koi1jp`; merged only on David's word | the PR page |
-| Runner | `session_01BsJA4wttu98TKVNoh6HBz1`. Tasks `trig_01V43JtVvW6teWGmwt17dPVw` (morning, 4:40 AM Pacific) and `trig_015cHK6ECUvXA9TX1UNTT53r` (afternoon, 3:00 PM Pacific). Both stored prompts end with the run watch (David's pick 12-11, edited in 12-12 00:22Z and 00:23Z). Never touch them. Their copies in `report/runner/` are stale: D-HO-4 | `get_trigger`, read only |
+| Runner | `session_01BsJA4wttu98TKVNoh6HBz1`. Tasks `trig_01V43JtVvW6teWGmwt17dPVw` (morning, 4:40 AM Pacific) and `trig_015cHK6ECUvXA9TX1UNTT53r` (afternoon, 3:00 PM Pacific). Both stored prompts end with the run watch (David's pick 12-11, edited in 12-12 00:22Z and 00:23Z). Never touch them. Their copies in `report/runner/` match since 2026-12-29 (D-HO-4, closed) | `get_trigger`, read only |
 | first runs on #331's code | morning 12-15 12:40Z, afternoon 12-15 about 23:13Z | `report/briefs/morning_report_2026-12-15.md` and `afternoon_report_2026-12-15.md` on `season/daily`, RUN WATCH lines at the top |
 | widget | moved to its own session on David's pick of 12-15 (about 01:16Z); its handoff text is in the old session's chat. Its task `trig_01Q7NQhjvZ7Kppr5KEz6CZ34` starts a fresh session per run and is bound to no session: not MAIN's, nothing to move | `list_triggers` |
 | other tasks on the account | `trig_01VMDCBTWTKR5C2unB3ubUkS` (the Runner's, box-score re-measure, 12-30), `trig_01BR932UH9WDurXYESzkV1j5` (season-end calibration, 2027-03-22, fresh session), and tasks of other sessions: leave them | `list_triggers`, every page |
@@ -123,7 +123,7 @@ Left alone: `trig_01WRSXL9E4NGm99xrcriJku1` "Minutes watch: Wiggins, Claxton", b
 | D-HO-1 | The 3 PM page's Today's games table lists the 5 AM roster | flagged |
 | D-HO-2 | The status gate passes a file with no rows | flagged |
 | D-HO-3 | Kit #327 is the Runner's, open since 12-12, no longer merges cleanly | untouched |
-| D-HO-4 | The Runner's prompt copies in `report/runner/` are stale. They matter if the Runner is ever rebuilt (RUNBOOK.md, Rebuild, step 4) | the copies stay |
+| D-HO-4 | The Runner's prompt copies in `report/runner/` were stale. CLOSED 2026-12-29: refreshed, both match the scheduler. They matter if the Runner is ever rebuilt (RUNBOOK.md, Rebuild, step 4) | done |
 | D-PB-1 | Two owner quotes of 12-13 are not in OWNER-PLAYBOOK.md | not added |
 | D-CL-1 | Five statements the old session corrected in chat are not in the corrections log | not logged |
 

@@ -1,0 +1,28 @@
+[
+ {
+  "file": "afternoon_prompt.txt",
+  "trigger_id": "trig_015cHK6ECUvXA9TX1UNTT53r",
+  "name": "Fantasy kit afternoon roster + status check (persistent runner)",
+  "cron_expression": "CRON_TZ=America/Los_Angeles 0 15 * * *",
+  "run_once_at": null,
+  "next_run_at": "2026-12-29T23:03:04.289027Z",
+  "enabled": true,
+  "scheduler_updated_at": "2026-12-12T00:22:31.168652Z",
+  "record_tool": "get_trigger",
+  "record_time": "2026-12-29T00:02:49.268Z",
+  "sha256": "d227967c1fc6539f181e16e2fde03b12b8bc7ea3dd7dc4af9d71968ddcec71a7"
+ },
+ {
+  "file": "morning_prompt.txt",
+  "trigger_id": "trig_01V43JtVvW6teWGmwt17dPVw",
+  "name": "Fantasy kit morning run (persistent runner, can push)",
+  "cron_expression": "CRON_TZ=America/Los_Angeles 40 4 * * *",
+  "run_once_at": null,
+  "next_run_at": "2026-12-29T12:40:00Z",
+  "enabled": true,
+  "scheduler_updated_at": "2026-12-16T00:19:40.008787Z",
+  "record_tool": "get_trigger",
+  "record_time": "2026-12-29T00:02:49.007Z",
+  "sha256": "177fdb7d4d14710b65e61fd650d4a7f76cf80e782b4a103f296c5e002a651e7b"
+ }
+]
