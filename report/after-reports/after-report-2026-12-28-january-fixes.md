@@ -160,8 +160,10 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 - Out of scope by design: the simulator keeps 3.5 games a week until the January 11 build, and an injured player's return is only
   in the separate "if injured players return" figure (21.0% on these settings in the 5 AM rehearsal; the 12-28 page read 25.7%
   on the settings before that day's merges).
-- In scope and not settled: the minor-knock value rests on two players and 55 games. Whether Yahoo locks a player exactly at tip
-  was not checked; the 3 PM card assumes it does (D-TIP-1).
+- In scope and not settled: the minor-knock value rests on two players and 55 games.
+- The 3 PM card's rule that a player locks when his game starts matches Yahoo's help pages, quoted by a web search on 2026-12-29
+  because help.yahoo.com refuses this container (`OPEN.md` D-TIP-1). One edge is cautious: a benched player can still be dropped
+  after his tip, and the card counts that swap from tomorrow.
 - The attacker's copy of the settings (A-9) was edited by this session, so its independence is not fresh for that line.
 
 ## 8. Decisions for the owner
