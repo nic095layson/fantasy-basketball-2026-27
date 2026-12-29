@@ -1,0 +1,275 @@
+{
+ "purpose": "The owner's \"1\" of 2026-12-29 (\"Fix plus warning\"): October notes and clubs in the player pool that no longer hold. Compact extracts; each full response is named by its hash",
+ "file": {
+  "evidence.json": {
+   "sha256": "e27faf862df03e6c071a2eb3efa6b1cdafe15d4f2e8c38f06c5bd6de16ed062a",
+   "bytes": 19182
+  }
+ },
+ "responses": {
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3934673/gamelog": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "5d9e8595cc22a4b855fd104ed40dbd4c27682206af6d109f9ce342d4ae3080f3",
+   "bytes": 22322,
+   "used_for": "Donte DiVincenzo: games played"
+  },
+  "https://www.basketball-reference.com/players/d/divindo01/gamelog/2027": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "78b8e98e25b3b6fd7f23479aa1be276940193701b7db836f1759b67b70611ae2",
+   "bytes": 208684,
+   "used_for": "Donte DiVincenzo: games played"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4065778/gamelog": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "3e37ed49c619a27df760e3408636cd3438a370aaa2d71a76a619c92c860096f0",
+   "bytes": 250230,
+   "used_for": "Max Strus: games played"
+  },
+  "https://www.basketball-reference.com/players/s/strusma01/gamelog/2027": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "5f5e85d64d1b49737c6fcf48b0c1ccb60fa37070fd18eb9aaec3a862ac7a6889",
+   "bytes": 240569,
+   "used_for": "Max Strus: games played"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432174/gamelog": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "4d36d8c27144b086e02a81c2fb4c15ff71774479b6ee7eac8455379abcc0ed21",
+   "bytes": 116772,
+   "used_for": "Cam Thomas: games played"
+  },
+  "https://www.basketball-reference.com/players/t/thomaca02/gamelog/2027": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "6cd5b8b962ec95dd74615eadd48a72352d66e5b92e5e616780a55ddc4573ede2",
+   "bytes": 193168,
+   "used_for": "Cam Thomas: games played"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "1a985f64c9a53e37ef5e130d2dd81fd589f334e854f6362190562de86f398757",
+   "bytes": 1277186,
+   "used_for": "who is on the injury feed"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3934673/overview": {
+   "fetched": "2026-12-29T17:25Z (curl, HTTP 200)",
+   "sha256": "3b55202c4a34b2f04615bc8c971ea04fed80587ce62c9394f04e38eb2caa2956",
+   "bytes": 195388,
+   "used_for": "the note on his return"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/1/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "817059899fd4748859f6cd5d86302240843c58da4d89714112febc12cf07bd21",
+   "bytes": 91021,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/2/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "9e3ebbd2525be39aa0343a578142df67dc57d59a8105dc65efef510a5b0beb28",
+   "bytes": 87916,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/3/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "18f91073a93556e432f648039dd52cde637aafa9c85b2a7bbc03d71b5533a064",
+   "bytes": 92222,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/4/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "98e2cc1f378db7531d796809d5ea98821dd57ee1166cd6e932d7ded8fcfe4b8d",
+   "bytes": 89544,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/5/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "3bffd63efb4b51c03fc458f8614c965e7afc84cdd250dfa8ce0a96619363241c",
+   "bytes": 84462,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "e50689300bcc36682463407aa09bb3c199227b8b367b4a8fac2ac71efd739e44",
+   "bytes": 89572,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/7/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "b3e4fe1abfb5ee856572a8edd81a40132949df3ff478d4e69ce4ea2925532c7b",
+   "bytes": 87543,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/8/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "24208143bc384aef7be37fbf71d4c2ced27862435f6186d748d4cc991cb8db63",
+   "bytes": 90114,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/9/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "cd7f70cb1699eac4601489fadbb0c2467823d900bcc68a4f268bc2c7f773723a",
+   "bytes": 94755,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/10/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "74a70cd9585b51a4768a517782c1eb9bda4f82a401ee2913ea9fa2513cc96502",
+   "bytes": 88215,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/11/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "23f020aae6e59be0eb5d84a39cc7cf6552a95404c4007ef71952ef184a625696",
+   "bytes": 94463,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/12/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "7dee5e0daed7b4e107d4507503c421bc436d2ab87565cc79d25a0d6bbb18ef2a",
+   "bytes": 90656,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/13/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "3b2cd201dd9b0486447d15805728a8935e72193bd6b77b06cb488d3599730623",
+   "bytes": 93059,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "a8c1fea56a15489811f215c6e2f7567a3867d7852ac15cb8c0eda43ce8c94648",
+   "bytes": 87778,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/15/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "9aae6d273dbe4d0434b5bfdd9afe9eea6d2b6180aef71b33e5bd0e6bbbd93760",
+   "bytes": 84279,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/16/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "f499cddfd35022e3b31bedf63e4f1545382de5275a92cb0eb95a8db181d4ed43",
+   "bytes": 83899,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/17/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "0e2b057a5d26c6260abc7d7e622fe2fbcbef97665d44ab86cfd5547f4ee3297a",
+   "bytes": 88160,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/18/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "5aad7af830210e230c312047c0eae936c73764da5325335fe866477c17bcd6dc",
+   "bytes": 88616,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/19/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "60a1b1d7163c41b5d17c8de41b3752fdfb0e8555f07f4736b5772e63db19aae7",
+   "bytes": 92852,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "73c4231958f123597728ff3f525e3706116de00c7ad711466647f261cf3ae3cb",
+   "bytes": 85889,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/21/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "3b90c8b0502ea7f2a83ed0df744d7f599bf8cd4a535a851dededf19c10751180",
+   "bytes": 85821,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/22/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "9b26f6481aa4647c5f88d05ed96f2cc4bfcc80d999a0b32c065ae155d638f823",
+   "bytes": 92230,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "79fb8debe5604639197148e4ef152d4343fa8858578183d90b420ce795202439",
+   "bytes": 86006,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "b37b8ef49e24438b7ae5931a793c8ed5270de560d9304799e6fd7dea796bcd35",
+   "bytes": 86395,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/25/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "78ce3e11c4e7e7270dd03908cd8592cb179a52d4256b33b4daadf5669775354f",
+   "bytes": 90877,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "b3abd83866cc452b0052c3a6ce1955434b755c8963c27a1aa430e6c0300f76ff",
+   "bytes": 91471,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/27/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "ee67c3372a50c2f7ebb0de95b0ad58080d23fb4f3805907573a57bd567fa16d1",
+   "bytes": 90561,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/28/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "54301f88fb576591a5d34d48b627393d60be46f3d885d2d12f4e36458c16113e",
+   "bytes": 90073,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/29/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "7fbeb7cd16a58df1306772c81e4e04c509ee9c410038c4e6cdb07a7377c32990",
+   "bytes": 94646,
+   "used_for": "club rosters"
+  },
+  "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/roster": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "ed9d41ef634feb3f20f7e0ffa168d218da8bf4fbcd36601e2d677b6df6998872",
+   "bytes": 90477,
+   "used_for": "club rosters"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3134932": {
+   "fetched": "2026-12-29T17:33Z (curl, HTTP 200)",
+   "sha256": "2ea2ba9bafcce68339314f5d749777703448530c6d2e75c543c83964dde5f828",
+   "bytes": 76622,
+   "used_for": "John Konchar: signed or not"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4065670": {
+   "fetched": "2026-12-29T17:33Z (curl, HTTP 200)",
+   "sha256": "59070f963078643c69bd421360ae6925940b2a0b4efbfa759f4dcb2faf2e5a4d",
+   "bytes": 85213,
+   "used_for": "Bruce Brown: signed or not"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4397018": {
+   "fetched": "2026-12-29T17:33Z (curl, HTTP 200)",
+   "sha256": "d4ccf4dd66f58bda3c2a4d0233052a244494b14fedd3ddab74a3ad91fefe0650",
+   "bytes": 86432,
+   "used_for": "Ochai Agbaji: signed or not"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4610139": {
+   "fetched": "2026-12-29T17:33Z (curl, HTTP 200)",
+   "sha256": "74e4ce6d7eceefa9a161b7a67b48067b198dc81d81434835ad0f0670fa08a99e",
+   "bytes": 57780,
+   "used_for": "Jeremy Sochan: signed or not"
+  },
+  "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4065673": {
+   "fetched": "2026-12-29T17:33Z (curl, HTTP 200)",
+   "sha256": "e632e3b42e77a4de1dbd729ec1aa46dd2a3a1418e74fc6fb8261d6900a0c777a",
+   "bytes": 87484,
+   "used_for": "Tony Bradley: signed or not"
+  },
+  "https://www.basketball-reference.com/leagues/NBA_2027_transactions.html": {
+   "fetched": "2026-12-29T17:31Z (curl, HTTP 200)",
+   "sha256": "ab6d96892dab450b2c91f4f09cf5dfd1cb2c5728eabdb432abf8b2afe3e1fc65",
+   "bytes": 293788,
+   "used_for": "signings and waivers"
+  }
+ }
+}

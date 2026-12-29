@@ -156,7 +156,7 @@ class BoardComparison(unittest.TestCase):
     def test_the_instruments_are_read_from_the_engines(self):
         i = FC.board_instruments()
         self.assertEqual(i["risk"]["deck"], 0.78); self.assertEqual(i["mild"]["deck"], 0.85)
-        self.assertAlmostEqual(i["risk"]["simulator"], round(0.59 / 0.75, 4))   # live tiers, owner pick 2026-12-15 (0.65 / 0.80 before)
+        self.assertAlmostEqual(i["risk"]["simulator"], round(0.78 / 0.89, 4))   # live tiers, D-AV-2 2027-01-04 (0.59 / 0.75 before)
         self.assertIn("kit", i["risk"])
 
     def test_the_weekly_record_carries_the_comparison(self):
@@ -166,6 +166,62 @@ class BoardComparison(unittest.TestCase):
         self.assertIn("risk", r["board_comparison"])
         self.assertIn("board comparison", open(os.path.join(d, "fits.md")).read())
 
+
+
+class ActiveGroup(unittest.TestCase):
+    """D-AV-2 (owner 2026-12-28): the tiers are judged on the players the simulator plays, those on active fantasy slots.
+    D-AV-1's fit divided by the whole frozen pool (IL players and free agents too): 0.777 healthy where the active slots
+    read 0.894. The pool's share stays: the draft boards are compared with it."""
+    POOL = {"healthy": dict(tier="healthy", assumed=0.75, played=700, team_games=1000), "risk": dict(tier="risk", assumed=0.59, played=60, team_games=100)}
+    ACTIVE = {"healthy": dict(tier="healthy", assumed=0.75, played=425, team_games=500), "risk": dict(tier="risk", assumed=0.59, played=39, team_games=50)}
+
+    def fit(self, history):
+        d = tempfile.mkdtemp(); acc = os.path.join(d, "accuracy.json"); wk = {"availability": self.POOL}
+        if history:
+            wk["availability_active"] = {"9": self.ACTIVE, "10": self.ACTIVE}
+        json.dump({"weeks": {"10": wk}}, open(acc, "w"))
+        return FC.run(10, weeks_dir=d, snapshots=d, accuracy=acc, out_dir=os.path.join(d, "fits"), boots=10), open(os.path.join(d, "fits.md")).read()
+
+    def test_the_tiers_are_judged_on_active_slots_and_the_pool_stays_beside_them(self):
+        r, md = self.fit(True)
+        self.assertEqual((r["weekly_availability"]["healthy"]["played"], r["weekly_availability"]["healthy"]["n"]), (850, 1000))
+        self.assertAlmostEqual(r["weekly_availability"]["risk"]["measured"], 0.78)
+        self.assertEqual(r["weekly_availability_pool"]["healthy"]["n"], 1000); self.assertAlmostEqual(r["weekly_availability_pool"]["healthy"]["measured"], 0.70)
+        self.assertIn("| 10 | active slots | healthy", md); self.assertIn("active slots", FC.summary(r))
+
+    def test_rows_keyed_by_name_are_judged_by_the_live_value_not_the_first_weeks(self):
+        # the real history starts at week 1's 0.88: pooled by name, the first week's value was read as the live one
+        weeks = [{"healthy": dict(tier="healthy", assumed=0.88, played=85, team_games=100)}, {"healthy": dict(tier="healthy", assumed=0.85, played=85, team_games=100)}]
+        a = FC.availability_pool(weeks, live=dict(healthy=0.85))["healthy"]
+        self.assertEqual((a["live"], a["n"], a["live_within_2se"]), (0.85, 200, True))
+
+    def test_the_boards_ratio_is_the_pools_and_the_simulators_is_the_active_slots(self):
+        r, _ = self.fit(True)
+        c = r["board_comparison"]["risk"]
+        self.assertAlmostEqual(c["measured"], 0.60 / 0.70); self.assertAlmostEqual(c["measured_active"], 0.78 / 0.85)
+        # these rows' active ratio is 0.918, the pool's 0.857; the simulator's 0.78 / 0.89 = 0.876 is within 2 SE of the active one
+        self.assertTrue(c["within_2se"]["simulator"])
+
+    def test_a_record_without_the_active_rows_says_whole_pool(self):
+        r, md = self.fit(False)
+        self.assertEqual(r["weekly_availability"]["healthy"]["n"], 1000); self.assertIn("| 10 | whole pool | healthy", md)
+        self.assertIn("whole pool", FC.summary(r)); self.assertTrue(any("active slots" in n for n in r["notes"]), r["notes"])
+
+
+class Recounted(unittest.TestCase):
+    """D-SP-1 (owner 2026-12-29): the whole-pool rows of weeks 1-10 count about nine players a week as absent, their names being
+    spelled another way in the box scores. Once a later row carries those weeks recounted, the boards are compared with that count,
+    never with a mix of the two."""
+    def test_the_boards_are_compared_with_the_recounted_weeks(self):
+        av = lambda s, p, g, t: dict(tier=t, assumed=s, played=p, team_games=g)
+        old, again, new = {"0.80": dict(assumed=0.80, played=70, team_games=100), "0.65": dict(assumed=0.65, played=40, team_games=100)}, \
+            {"healthy": av(0.80, 80, 100, "healthy"), "risk": av(0.65, 50, 100, "risk")}, {"healthy": av(0.89, 82, 100, "healthy"), "risk": av(0.78, 54, 100, "risk")}
+        d = tempfile.mkdtemp(); acc = os.path.join(d, "accuracy.json")
+        json.dump({"weeks": {"10": {"availability": old}, "11": {"availability": new, "recounted": {"10": {"availability": again}}}}}, open(acc, "w"))
+        fit = lambda w: FC.run(w, weeks_dir=d, snapshots=d, accuracy=acc, out_dir=os.path.join(d, "fits"), boots=10)["weekly_availability_pool"]
+        r = fit(11)
+        self.assertEqual((r["healthy"]["played"], r["healthy"]["n"], r["risk"]["played"], r["risk"]["n"]), (80 + 82, 200, 50 + 54, 200))
+        self.assertEqual(fit(10)["healthy"]["played"], 70)      # a week-10 fit reads week 10's own record, as it did that Monday
 
 
 class LongWeeks(unittest.TestCase):
@@ -256,14 +312,25 @@ class LevelAndInWeek(unittest.TestCase):
         json.dump({"week": 4, "teams": {"A": {"seat": 1, "line": line}}}, open(os.path.join(d, "weeks", "week_4.json"), "w"))
         json.dump({"teams": [{"seat": 1, "players": [{"player": "Jaime Jaquez Jr.", "slot": "F"}, {"player": "Hurt Guy", "slot": "IL"}]}]},
                   open(os.path.join(d, "snap", "state_week4.json"), "w"))
-        box = lambda name, pts: dict(name=name, pool_name=None, dnp=False, min=30, pts=pts, reb=5, ast=3, stl=1, blk=0, tpm=1, tov=2)
-        json.dump({"date": "2026-11-10", "players": [box("Jaime Jaquez Jr", 12), box("Hurt Guy", 40)]}, open(os.path.join(d, "actuals", "2026-11-10.json"), "w"))
-        json.dump({"date": "2026-11-12", "players": [box("Jaime Jaquez Jr", 13)]}, open(os.path.join(d, "actuals", "2026-11-12.json"), "w"))
+        box = lambda name, pts: dict(name=name, pool_name=None, game="g", dnp=False, min=30, pts=pts, reb=5, ast=3, stl=1, blk=0, tpm=1, tov=2)
+        day = lambda date, rows, kind=2: json.dump({"date": date, "games": [dict(espn_id="g", season_type=kind)], "players": rows},
+                                                   open(os.path.join(d, "actuals", date + ".json"), "w"))
+        day("2026-11-10", [box("Jaime Jaquez Jr", 12), box("Hurt Guy", 40)])
+        day("2026-11-12", [box("Jaime Jaquez Jr", 13)])
+        day("2026-11-13", [box("Jaime Jaquez Jr", 50)], kind="cup_final")       # Yahoo's total leaves it out, so the roster's does too
         f = FC.in_week_factors(4, os.path.join(d, "weeks"), os.path.join(d, "snap"), os.path.join(d, "actuals"))
         # PTS 30 / 25 = 1.2 (the IL player's 40 never counts); the other six counting categories each Yahoo / Sunday roster
         roster = dict(PTS=25, REB=10, AST=6, ST=2, BLK=0, **{"3PTM": 2}, TO=4)
         want = sum(line[c] / roster[c] for c in FC.COUNTING if roster[c]) / sum(1 for c in FC.COUNTING if roster[c])
         self.assertAlmostEqual(f["1"], want)
+
+    def test_the_cup_final_is_not_one_of_the_weeks_team_games(self):
+        # the 2026-12-11 Cup final counts in no season stat: week 7 has 146 team-games, not 148 (owner 2026-12-29)
+        d = tempfile.mkdtemp()
+        for day, kinds in (("2026-12-10", (2, 2, 2)), ("2026-12-11", ("cup_final",))):
+            json.dump(dict(date=day, players=[], games=[dict(espn_id=str(i), season_type=k) for i, k in enumerate(kinds)]),
+                      open(os.path.join(d, day + ".json"), "w"))
+        self.assertEqual(FC.team_games(7, d), 6)
 
     def test_the_shock_is_also_read_relative_to_the_level(self):
         # the Council of 2026-11-16 set the shock from its level-relative value (raw shock / mean actual-over-model)

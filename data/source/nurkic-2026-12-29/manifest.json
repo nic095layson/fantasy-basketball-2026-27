@@ -1,0 +1,33 @@
+{
+ "purpose": "Jusuf Nurkic tag review (D-NK-1, owner 2026-12-29: 'Yes add both and provide after report'). D-1008-1 (2026-10-09) set the tag to recovery and said to move him to a risk tier when two outlets report him cleared and playing",
+ "files": {
+  "espn_gamelog_2026-12-29T0345Z.json": {
+   "url": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3102530/gamelog",
+   "fetched": "2026-12-29T03:45Z (curl, HTTP 200)",
+   "published": "live game log at fetch time",
+   "sha256": "ad1934c0811f47c3f47d83116bcc3911f905ae6d2aeb0dafbd4e1d33298abc35",
+   "bytes": 126556
+  },
+  "bref_gamelog_2026-12-29T0345Z.html": {
+   "url": "https://www.basketball-reference.com/players/n/nurkiju01/gamelog/2027",
+   "fetched": "2026-12-29T03:45Z (curl, HTTP 200)",
+   "published": "live game log at fetch time",
+   "sha256": "e1c183de323c0d2208af364890e942cf7f9355b5255dfa2810e352559f5e4047",
+   "bytes": 227128
+  },
+  "espn_injuries_2026-12-29T0344Z.nurkic.json": {
+   "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries",
+   "fetched": "2026-12-29T03:44Z (curl, HTTP 200)",
+   "published": "live feed at fetch time",
+   "sha256": "d97e73dd9383d539133224b27c82c86d786c97b6605293e3b0ad183713c4bf98",
+   "bytes": 975,
+   "full_response_sha256": "2704b23b9dc5cf3ec2d9641564d28b2bb202a68336303bdbbfaabc1a882142e5",
+   "full_response_bytes": 1242843
+  }
+ },
+ "reading": {
+  "games": "both game logs list the same 12 regular-season games, 2026-11-27 (vs DEN) to 2026-12-23 (at NYK), 17 to 26 minutes; ESPN dates them in UTC, so its date reads a day later for a West Coast or evening game",
+  "utah": "12 of Utah's 14 games from 2026-11-27 to 2026-12-27 (data/actuals); missed 2026-12-26 and 2026-12-27",
+  "now": "ESPN 2026-12-28: day-to-day, right foot, estimate 2026-12-30"
+ }
+}

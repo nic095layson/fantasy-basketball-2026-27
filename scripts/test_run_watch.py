@@ -104,6 +104,34 @@ class MissingDays(unittest.TestCase):
         f = dict(self.AM, **{"data/actuals/2026-11-09.json": "{}"})
         self.assertEqual(RW.check(D, "am", reader(f))[0], "PASS")
 
+    def test_a_day_saved_one_game_short_alerts_with_the_game_and_the_command(self):
+        # owner 2026-12-28 ("1", saved games counted against the schedule): the box pull names the game in its own record
+        two = self.SCHED + "2026-11-09,4,LAL,DEN,\n"
+        rec = dict(games=[dict(season_type=2)], schedule_check=dict(scheduled=2, saved=1, off=[], unlisted=[],
+                   missing=[dict(game="LAL at DEN", why="not on ESPN's scoreboard")]))
+        f = dict(self.AM, **{"report/schedule/games-2026-27.csv": two, "data/actuals/2026-11-09.json": json.dumps(rec)})
+        v, line = RW.check(D, "am", reader(f))
+        self.assertEqual(v, "ALERT")
+        self.assertIn("box scores for 2026-11-09 hold 1 of 2 scheduled games (missing LAL at DEN)", line)
+        self.assertIn("python3 scripts/box_pull.py --date 2026-11-09", line)
+        rec["schedule_check"].update(missing=[], off=[dict(game="LAL at DEN", why="STATUS_POSTPONED")])
+        f["data/actuals/2026-11-09.json"] = json.dumps(rec)
+        self.assertEqual(RW.check(D, "am", reader(f))[0], "PASS")           # a postponed game is no hole
+
+    def test_a_record_without_the_check_is_counted_here(self):
+        # a day saved by the code before 2027-01-04 carries no schedule_check: its regular-season games are counted
+        two = self.SCHED + "2026-11-09,4,LAL,DEN,\n"
+        f = dict(self.AM, **{"report/schedule/games-2026-27.csv": two,
+                             "data/actuals/2026-11-09.json": json.dumps(dict(games=[dict(season_type=2), dict(season_type="cup_final")]))})
+        v, line = RW.check(D, "am", reader(f))
+        self.assertEqual(v, "ALERT"); self.assertIn("hold 1 of 2 scheduled games", line)
+        f["data/actuals/2026-11-09.json"] = json.dumps(dict(games=[dict(season_type=2)] * 2))
+        self.assertEqual(RW.check(D, "am", reader(f))[0], "PASS")
+
+    def test_an_unreadable_box_file_alerts(self):
+        v, line = RW.check(D, "am", reader(dict(self.AM, **{"data/actuals/2026-11-09.json": "{not json"})))
+        self.assertEqual(v, "ALERT"); self.assertIn("box scores for 2026-11-09 are unreadable", line)
+
     def test_the_frozen_manager_log_day_is_not_required(self):
         # owner pick 2026-12-10 ("Quiet step, then watch"): the manager log is frozen (owner 2026-12-08), so a missing
         # manager-log day is no longer a hole; requiring it made every morning a false ALERT

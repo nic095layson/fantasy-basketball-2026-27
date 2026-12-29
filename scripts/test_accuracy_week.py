@@ -92,6 +92,109 @@ class TierNames(unittest.TestCase):
         self.assertEqual(n, {"A": "healthy", "C": "risk", "M": "mild", "D": "out"})
 
 
+class ActiveSlots(unittest.TestCase):
+    """D-AV-2 (owner 2026-12-28, "1": the availability settings measured on active-roster players): the simulator plays
+    active fantasy slots only (an IL player counts zero, D-IS-8), so a tier's share is graded on the players on active
+    slots in the Sunday snapshot. The whole-pool rows stay beside it: they are what the draft boards are compared with."""
+    def setUp(self):
+        import csv
+        self.d = tempfile.mkdtemp()
+        rows = [("Starter", "X", ""), ("Hurt On IL", "X", ""), ("Risky", "Y", "inj-knee-risk"), ("Free Agent", "Y", ""), ("Traded", "OLD", "")]
+        with open(os.path.join(self.d, "lines_week3.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=["player", "team", "note"]); w.writeheader()
+            w.writerows(dict(player=n, team=t, note=k) for n, t, k in rows)
+        slot = lambda n, s, tm: dict(player=n, slot=s, pool_team=tm)
+        json.dump(dict(teams=[dict(seat=1, players=[slot("Starter", "PG", "X"), slot("Hurt On IL", "IL", "X"), slot("Traded", "BN", "Y")]),
+                              dict(seat=2, players=[slot("Risky", "C", "Y"), slot("No Line", "BN", "Y")])]),
+                  open(os.path.join(self.d, "state_week3.json"), "w"))
+        self.games = {"Starter": [box(10)] * 3, "Risky": [box(5)], "Free Agent": [box(9)] * 4, "Traded": [box(7)] * 2}
+        self.team_games = {"X": 3, "Y": 4}
+
+    def test_only_active_slots_count_each_by_that_sundays_tag(self):
+        import co_gm as CG
+        a = AW.active_availability(3, self.games, self.team_games, CG.arena, self.d)
+        # healthy: Starter 3 of X's 3 and Traded 2 of 4 (his club in the snapshot, not the line's); the IL player, the free agent
+        # and a player with no line are not in it. risk: Risky 1 of 4
+        self.assertEqual({k: (r["played"], r["team_games"]) for k, r in a.items()}, {"healthy": (5, 7), "risk": (1, 4)})
+        self.assertEqual(a["healthy"]["assumed"], CG.arena.WEEKLY_TIERS["healthy"]); self.assertEqual(a["risk"]["tier"], "risk")
+
+    def test_a_player_the_box_pull_spells_another_way_is_counted(self):
+        # 2026-12-29: the box pull files a line under the kit file's spelling, the rosters carry Yahoo's. Joined as written,
+        # eleven active players of weeks 1-9 (211 games) read as never playing: healthy 0.846 for 0.894
+        import co_gm as CG
+        with open(os.path.join(self.d, "lines_week3.csv"), "a") as f:
+            f.write("Michael Porter Jr.,X,\nCameron Johnson,Y,\n")
+        st = json.load(open(os.path.join(self.d, "state_week3.json")))
+        st["teams"][0]["players"] += [dict(player=n, slot="SF", pool_team=t) for n, t in (("Michael Porter Jr.", "X"), ("Cameron Johnson", "Y"))]
+        json.dump(st, open(os.path.join(self.d, "state_week3.json"), "w"))
+        games = dict(self.games, **{"Michael Porter Jr": [dict(box(20), name="Michael Porter Jr.")] * 3, "Cam Johnson": [dict(box(12), name="Cameron Johnson")] * 4})
+        a = AW.active_availability(3, games, self.team_games, CG.arena, self.d)
+        self.assertEqual((a["healthy"]["played"], a["healthy"]["team_games"]), (5 + 3 + 4, 7 + 3 + 4))
+
+    def test_a_week_without_a_snapshot_has_no_row(self):
+        import co_gm as CG
+        self.assertIsNone(AW.active_availability(4, self.games, self.team_games, CG.arena, self.d))
+
+    def test_the_weeks_row_carries_every_week_so_far_each_at_what_that_week_assumed(self):
+        import co_gm as CG
+        rec = {"weeks": {"3": {"availability": {"0.80": dict(assumed=0.80, played=1, team_games=2, share=0.5),
+                                                "0.65": dict(assumed=0.65, played=1, team_games=2, share=0.5)}},
+                         "4": {"availability": {"healthy": dict(tier="healthy", assumed=0.75, played=1, team_games=2, share=0.5)}}}}
+        load = lambda w: (self.games, self.team_games)
+        h = AW.active_history(5, rec, load, CG.arena, self.d)
+        self.assertEqual(sorted(h), ["3"])                       # weeks 4 and 5 have no snapshot here
+        self.assertEqual((h["3"]["healthy"]["assumed"], h["3"]["risk"]["assumed"]), (0.80, 0.65))
+        self.assertEqual(h["3"]["healthy"]["played"], 5)
+
+    def test_a_recovery_player_on_an_active_slot_carries_that_weeks_zero(self):
+        # the real weeks 1-9 hold one (22 club games): those rows are keyed "0.00", which is out and recovery alike
+        import co_gm as CG, fit_constants as FC
+        with open(os.path.join(self.d, "lines_week3.csv"), "a") as f:
+            f.write("Back Early,Y,inj-achilles-recovery\n")
+        st = json.load(open(os.path.join(self.d, "state_week3.json")))
+        st["teams"][1]["players"].append(dict(player="Back Early", slot="SG", pool_team="Y")); json.dump(st, open(os.path.join(self.d, "state_week3.json"), "w"))
+        rec = {"weeks": {"3": {"availability": {"0.80": dict(assumed=0.80, played=1, team_games=2, share=0.5),
+                                                "0.00": dict(assumed=0.0, played=0, team_games=2, share=0.0)}}}}
+        h = AW.active_history(4, rec, lambda w: (dict(self.games, **{"Back Early": [box(3)] * 2}), self.team_games), CG.arena, self.d)
+        self.assertEqual((h["3"]["recovery"]["assumed"], h["3"]["recovery"]["played"]), (0.0, 2))
+        self.assertIsNone(h["3"]["risk"]["assumed"])                       # a tier that week's record does not name: no guess
+        a = FC.availability_pool([h["3"]], live=dict(healthy=0.85, mild=0.64))
+        self.assertIsNone(a["risk"]["live_within_2se"]); self.assertEqual(a["recovery"]["live"], 0.0)
+        self.assertIn("| 3 | risk | – |", AW.render({"weeks": {"4": dict(lines=dict(preseason=dict(players=1, cats={})), owner={}, matchups={}, availability={},
+                                                                          availability_active=h)}}))
+
+    def test_the_card_prints_the_active_rows_under_their_own_heading(self):
+        wk = dict(lines=dict(preseason=dict(players=5, cats={})), owner=dict(p_win=None, exp_cats=None, score=None, daily=None), matchups={},
+                  availability={"healthy": dict(tier="healthy", assumed=0.85, played=70, team_games=100, share=0.70)},
+                  availability_active={"3": {"healthy": dict(tier="healthy", assumed=0.80, played=84, team_games=100, share=0.84)}})
+        md = AW.render({"weeks": {"11": wk}})
+        a, b = md.split("## Availability on active roster slots")[1].split("## Availability: ")
+        self.assertIn("| 3 | healthy | 0.80 | 84 / 100 | 0.84 |", a); self.assertIn("| 11 | healthy | 0.85 | 70 / 100 | 0.70 |", b)
+
+    def test_the_monday_run_writes_both_groups(self):
+        # the real run() on a one-day week: 2026-11-02 is in week 3
+        import csv
+        act = os.path.join(self.d, "actuals"); os.makedirs(act)
+        ply = lambda n, tm, g: dict(box(10, team=tm, game=g), pool_name=n, name=n, dnp=False, min=30)
+        json.dump(dict(date="2026-11-02", games=[dict(season_type=2)], players=[ply("Starter", "X", "g1"), ply("Risky", "Y", "g2"), ply("Free Agent", "Y", "g2")]),
+                  open(os.path.join(act, "2026-11-02.json"), "w"))
+        cols = ["player", "team", "note", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg_pct", "fga", "ft_pct", "fta"]
+        fz = os.path.join(self.d, "frozen.csv")
+        with open(fz, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
+            for n, t, k in (("Starter", "X", ""), ("Hurt On IL", "X", ""), ("Free Agent", "Y", ""), ("Risky", "Y", "inj-knee-risk")):
+                w.writerow(dict({c: "0" for c in cols}, player=n, team=t, note=k))
+        with open(fz) as f, open(os.path.join(self.d, "lines_week3.csv"), "w", newline="") as g:
+            g.write(f.read()); csv.DictWriter(g, fieldnames=cols).writerow(dict({c: "0" for c in cols}, player="Traded", team="OLD", note=""))
+        json.dump({"teams": {}}, open(os.path.join(self.d, "week_3.json"), "w"))
+        none = os.path.join(self.d, "none.json"); out = os.path.join(self.d, "accuracy.json")
+        r = AW.run(3, act, out, frozen=fz, weeks_dir=self.d, ledger=none, daily=none, league=none, snapshots=self.d, league_real=none)
+        self.assertEqual((r["availability"]["healthy"]["played"], r["availability"]["healthy"]["team_games"]), (2, 3))    # the whole pool, as ever
+        a = r["availability_active"]["3"]
+        self.assertEqual((a["healthy"]["played"], a["healthy"]["team_games"]), (1, 2)); self.assertEqual(a["risk"]["played"], 1)
+        self.assertIn("active", AW.summary(r))
+
+
 class Matchups(unittest.TestCase):
     def week(self):
         t = {}
@@ -232,16 +335,110 @@ class UsageCandidate(unittest.TestCase):
         self.assertIn("D-US-1", md)
 
 
+class EverySpelling(unittest.TestCase):
+    """D-SP-1 (owner 2026-12-29, "Yes add both"): the box pull files a row under the kit file's spelling ("Michael Porter Jr",
+    "Cam Johnson") or, for a player the pool gained later, under none; the line files carry Yahoo's ("Michael Porter Jr.",
+    "Cameron Johnson"). Joined as written, weeks 1-10 left about nine players a week out of the line grades and counted them
+    absent in the whole pool's availability. From week 11 every game is joined on every spelling; the old rows are never
+    rewritten, so the first row on the new count carries the earlier weeks recounted, once."""
+    COLS = ["player", "team", "note", "pts", "reb", "ast", "stl", "blk", "tpm", "tov", "fg_pct", "fga", "ft_pct", "fta"]
+    LINES = [("Plain", "X", "10"), ("Michael Porter Jr.", "X", "20"), ("Cameron Johnson", "Y", "12"), ("Added Later", "Y", "8")]
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.act = os.path.join(self.d, "actuals"); os.makedirs(self.act)
+        self.none = os.path.join(self.d, "none.json"); self.out = os.path.join(self.d, "accuracy.json"); self.fz = self.csv("frozen.csv", self.LINES[:3])
+        # 2026-10-26 is in week 2, 2026-11-02 in week 3, 2026-11-09 in week 4
+        ply = lambda n, pool, tm, g, pts: dict(box(pts, team=tm, game=g), pool_name=pool, name=n, dnp=False, min=30)
+        for w, days in ((2, ("2026-10-26", "2026-10-28")), (3, ("2026-11-02", "2026-11-04")), (4, ("2026-11-09", "2026-11-11"))):
+            for i, day in enumerate(days):
+                g = f"g{w}{i}"
+                json.dump(dict(date=day, games=[dict(season_type=2)], players=[
+                    ply("Plain", "Plain", "X", g, 10), ply("Michael Porter Jr.", "Michael Porter Jr", "X", g, 24), ply("Cameron Johnson", "Cam Johnson", "Y", g, 12),
+                    ply("Added Later", None, "Y", g, 9), dict(ply("Sat Out", "Sat Out", "Y", g, 0), dnp=True)]), open(os.path.join(self.act, day + ".json"), "w"))
+            json.dump({"teams": {}}, open(os.path.join(self.d, f"week_{w}.json"), "w"))
+            self.csv(f"lines_week{w}.csv", self.LINES); self.csv(f"lines_week{w}_mt.csv", self.LINES); self.csv(f"lines_week{w}_usg.csv", self.LINES)
+
+    def csv(self, name, rows):
+        import csv
+        p = os.path.join(self.d, name)
+        with open(p, "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=self.COLS); w.writeheader()
+            w.writerows(dict({c: "0" for c in self.COLS}, player=n, team=t, note="", pts=pts) for n, t, pts in rows)
+        return p
+
+    def old_row(self, week):
+        """A row as weeks 1-10 were graded: joined on the pool's spelling alone, keyed by the tier's value of that week."""
+        cat = dict(pts=dict(proj=10.0, actual=10.0, bias_pct=0.0, mae=0.0, rank_corr=None))
+        return dict(week=week, days=["2026-10-26", "2026-10-28", "2026-10-31"] if week == 2 else [], method=dict(min_games=2, frozen="players_v69.csv"),
+                    lines=dict(preseason=dict(players=1, cats=cat, pct={}), in_season=dict(players=1, cats=cat, pct={}), candidate_minutes=dict(note="no minutes")),
+                    availability={"0.80": dict(assumed=0.80, played=2, team_games=6, share=2 / 6)}, owner={}, matchups={}, matchups_real={})
+
+    def run_week(self, week):
+        return AW.run(week, self.act, self.out, frozen=self.fz, weeks_dir=self.d, ledger=self.none, daily=self.none, league=self.none,
+                      snapshots=self.d, league_real=self.none)
+
+    def test_every_line_grade_counts_him_under_any_spelling(self):
+        games = {"Plain": [box(10)] * 2, "Michael Porter Jr": [dict(box(24), name="Michael Porter Jr.")] * 2, "Cam Johnson": [dict(box(12), name="Cameron Johnson")] * 2}
+        lines = {n: line(float(p)) for n, _, p in self.LINES[:3]}
+        g = AW.grade_lines(lines, games)
+        self.assertEqual(g["players"], 3); self.assertAlmostEqual(g["cats"]["pts"]["mae"], (0 + 4 + 0) / 3)
+        # the same through the pool's own spelling, when the source gives none
+        self.assertEqual(AW.grade_lines(lines, {"Michael Porter Jr": [box(24)] * 2})["players"], 1)
+
+    def test_the_weeks_rows_count_every_game_he_played(self):
+        r = self.run_week(3)
+        self.assertEqual(r["lines"]["preseason"]["players"], 3)      # the frozen file: Plain, Porter, Johnson
+        self.assertEqual(r["lines"]["in_season"]["players"], 4)      # and the one the pool gained later, filed under no pool name
+        self.assertAlmostEqual(r["lines"]["in_season"]["cats"]["pts"]["mae"], (0 + 4 + 0 + 1) / 4)
+        a = r["availability"]["healthy"]
+        self.assertEqual((a["played"], a["team_games"]), (6, 6))     # the whole pool: nobody who played reads as absent
+        self.assertEqual(r["method"]["names"], AW.NAMES)
+
+    def test_the_first_new_row_carries_the_old_weeks_recounted_and_leaves_them_as_they_were(self):
+        json.dump({"weeks": {"2": self.old_row(2)}}, open(self.out, "w"))
+        r = self.run_week(3)
+        a = r["recounted"]["2"]
+        self.assertEqual(sorted(r["recounted"]), ["2"]); self.assertEqual((a["lines"]["preseason"]["players"], a["lines"]["in_season"]["players"]), (3, 4))
+        self.assertAlmostEqual(a["lines"]["in_season"]["cats"]["pts"]["mae"], 5 / 4)
+        self.assertEqual((a["availability"]["healthy"]["played"], a["availability"]["healthy"]["team_games"]), (6, 6))
+        self.assertEqual(a["availability"]["healthy"]["assumed"], 0.80)                              # at what week 2 assumed, not today's 0.89
+        self.assertEqual(a["lines"]["candidate_minutes"], dict(note="no minutes"))                   # its file is on disk now (setUp); that week's row had none
+        self.assertNotIn("candidate_usage", a["lines"])
+        self.assertEqual(json.load(open(self.out))["weeks"]["2"], self.old_row(2))                   # never rewritten
+        self.assertIn("week 2 recounted", AW.summary(r))
+        r4 = self.run_week(4)
+        self.assertNotIn("recounted", r4); self.assertNotIn("recounted", AW.summary(r4))             # once: week 3's row carries them for good
+
+    def test_a_week_whose_box_scores_are_gone_is_not_recounted(self):
+        json.dump({"weeks": {"1": self.old_row(1), "2": self.old_row(2)}}, open(self.out, "w"))      # no box score of week 1 on disk here
+        self.assertEqual(sorted(self.run_week(3)["recounted"]), ["2"])
+
+    def test_the_card_prints_each_recounted_row_under_the_first_one(self):
+        json.dump({"weeks": {"2": self.old_row(2)}}, open(self.out, "w")); self.run_week(3)
+        md = open(self.out[:-5] + ".md").read()
+        pts = md.split("## Player lines: points per game (")[1].split("\n## ")[0].splitlines()
+        i = next(n for n, l in enumerate(pts) if l.startswith("| 2 | 1 |"))
+        self.assertTrue(pts[i + 1].startswith("| 2 recounted | 3 |"), pts[i:i + 3]); self.assertTrue(pts[i + 2].startswith("| 3 | 3 |"), pts[i:i + 3])
+        pool = md.split("## Availability: share")[1].split("\n## ")[0]
+        self.assertIn("| 2 | 0.80 | 0.80 | 2 / 6 | 0.33 |", pool); self.assertIn("| 2 recounted | healthy | 0.80 | 6 / 6 | 1.00 |", pool)
+        self.assertIn("D-SP-1", md); self.assertIn("Week 2 recounted leaves out 2026-10-31", md)     # a day the averages stopped counting is named
+
+    def test_without_a_recount_the_card_reads_as_before(self):
+        md = AW.render({"weeks": {"2": self.old_row(2)}})
+        self.assertNotIn("recounted", md); self.assertNotIn("D-SP-1", md)
+
+
 class RealWeekOne(unittest.TestCase):
-    """The back-fill reproduces the 2026-10-27 audit (preseason lines, players with 2+ games, Oct 20-25)."""
-    def test_week_one_matches_the_audit(self):
+    """The back-fill on the real week 1 (preseason lines, players with 2+ games, Oct 20-25): the 2026-10-27 audit's 261 players
+    (13.50 projected, 11.95 actual) and the nine it left out, their names spelled another way in the box scores (D-SP-1)."""
+    def test_week_one_matches_the_audit_and_the_nine_it_left_out(self):
         actuals = os.environ.get("ACCURACY_ACTUALS")
         if not actuals or not os.path.isdir(actuals):
             self.skipTest("set ACCURACY_ACTUALS to the records branch's data/actuals")
         g = AW.grade_week_lines(1, actuals, AW.FROZEN)
-        self.assertEqual(g["players"], 261)
-        self.assertAlmostEqual(g["cats"]["pts"]["proj"], 13.50, places=2)
-        self.assertAlmostEqual(g["cats"]["pts"]["actual"], 11.95, places=2)
+        self.assertEqual(g["players"], 261 + 9)
+        self.assertAlmostEqual(g["cats"]["pts"]["proj"], 13.54, places=2)
+        self.assertAlmostEqual(g["cats"]["pts"]["actual"], 12.05, places=2)
 
 
 

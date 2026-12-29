@@ -48,7 +48,9 @@ def fixtures(d):
         seeds=[2026, 2027], by_seed={"2026": dict(p_win=0.6046, exp_cats=4.9324, cat_p={c: 0.5 for c in ["FG%", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO"]}),
                                      "2027": dict(p_win=0.61, exp_cats=4.95, cat_p={c: 0.5 for c in ["FG%", "FT%", "3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO"]})},
         result="pending")}))
-    return dict(brief=brief, board=board, status=status, league_state=league, season_lines=lines,
+    # a normal morning: the fact check ran (2026-12-29, D-FC-1) and named nobody, so the tab carries no card of it
+    facts = j("fact_check.json", dict(date="2026-10-21", windows=dict(played_days=7, idle_days=30, idle_club_games=10), notes=[], clubs=[], idle=[]))
+    return dict(brief=brief, board=board, status=status, league_state=league, season_lines=lines, fact_check=facts,
                 sweep=sweep, calibration=calib)
 
 
@@ -1408,6 +1410,55 @@ class UnpooledAndNotStarted(unittest.TestCase):
         self.assertEqual(errs, []); self.assertIn("no stats yet", txt)
 
 
+class FactNote(unittest.TestCase):
+    """Owner 2026-12-29 ("1", fix plus warning; D-FC-1): the Today tab names the notes and clubs that the box scores contradict,
+    on the morning page and the 3 PM page; silent when nothing was found, never silent when nothing was checked."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.fx = fixtures(self.d)
+
+    def page(self, rec=None, phase=None):
+        fx = dict(self.fx, fact_check=os.path.join(self.d, "fact_check.json"))
+        if rec is not None:
+            json.dump(rec, open(fx["fact_check"], "w"))
+        elif os.path.exists(fx["fact_check"]):
+            os.remove(fx["fact_check"])
+        html, data, _ = SD.build(fx, date="2026-10-21", phase=phase)
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        self.assertEqual(DRC.check(p)["status"], "PASS")
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b, exe, tried = DRC._launch(pw)
+            try:
+                pg = b.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(p), wait_until="load")
+                txt = pg.evaluate("() => { const e=document.querySelector('#pane-today #fact-note'); return e? e.textContent : null; }")
+            finally:
+                b.close()
+        self.assertEqual(errs, [])
+        return txt, data
+
+    def rec(self, **k):
+        return dict(dict(date="2026-10-21", windows=dict(played_days=7, idle_days=30, idle_club_games=10), notes=[], clubs=[], idle=[]), **k)
+
+    CLUB = dict(player="Kris Dunn", fantasy_team="THEM", club="DEN", last="2026-10-20", listed={"pool": "LAC", "board": "LAC"})
+
+    def test_default_paths_name_the_days_record(self):
+        for phase in ("am", "pm"):          # the 3 PM page reads the morning's record: that run fetches no box scores
+            self.assertTrue(SD.default_paths("2026-12-30", phase)["fact_check"].endswith(os.path.join("data", "season", "fact_check_2026-12-30.json")))
+
+    def test_both_pages_name_the_finds(self):
+        for phase in (None, "pm"):
+            txt, data = self.page(self.rec(clubs=[self.CLUB]), phase)
+            self.assertEqual(txt, "Notes or clubs to check (1)" + "playerthe tool saysthe box scores show"
+                                  + "Kris Dunn (THEM)with LACplayed for DEN on 10-20" + "No figure on this page was changed for them.")
+
+    def test_a_clean_day_adds_nothing_and_a_missing_record_is_said(self):
+        self.assertIsNone(self.page(self.rec())[0])
+        self.assertEqual(self.page()[0], "Notes and clubs were not checked against the box scores this morning.")
+        self.assertEqual(self.page(self.rec(idle=None))[0], "Players who stopped playing were not looked for: ESPN's injury feed was not read today.")
+
+
 class WordingPassTwo(unittest.TestCase):
     """Owner 2026-10-26 (item 4, "Build all 13 lines"): Board, Movers, Week and League notes shortened; every definition
     and name list they carried stays on the page as a hover; two lines that had become wrong now read true."""
@@ -1899,7 +1950,8 @@ class PlainLanguageWeek(WordingPassTwo):
         for g in ("brier card", "brier lead", "lead-only", "mae", "mean p", "hit rate", "stated p", "d-ml-1", "d-rg-1",
                   "minutes candidate", "league matchups scored", "skill"):
             self.assertNotIn(g, text, f"still visible: {g}")
-        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "0.75 healthy, 0.64 minor knock (mild), 0.59 injury risk"):
+        for k in ("Brier = (p − outcome)²", "MAE", "rank correlation", "D-ML-1", "D-RG-1", "from week 11 0.89 healthy, 0.64 minor knock (mild), 0.78 injury risk",
+                  "week 10 ran on 0.75 / 0.64 / 0.59"):
             self.assertIn(k, hov, f"lost from the hovers: {k}")
         for sh in ("How good were our daily win chances?", "Our miss score", "Scoreboard miss score", "Beat the scoreboard by",
                    "When we said X%, did it happen X% of the time?", "It happened",
@@ -2053,6 +2105,56 @@ class AccuracyCard(unittest.TestCase):
         self.assertEqual(len(rec["inputs"]["accuracy"]["sha256"]), 64)
 
 
+class AccuracyRecounted(unittest.TestCase):
+    """D-SP-1 (owner 2026-12-29, "Yes add both"): weeks 1-10 were first graded without the players whose names the box scores spell
+    another way. The first row on the new count carries those weeks recounted: the table then shows every week on the one count and
+    the rows as first counted sit under it, closed."""
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_table_reads_the_recounted_weeks_and_the_first_rows_sit_under_it(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record()
+        again = json.loads(json.dumps({k: dict(days=w["days"], lines=w["lines"], availability=w["availability"]) for k, w in rec["weeks"].items()}))
+        for k, n, mae in (("1", 270, 3.53), ("2", 261, 3.59)):
+            again[k]["lines"]["preseason"].update(players=n); again[k]["lines"]["preseason"]["cats"]["pts"].update(mae=mae)
+        w = json.loads(json.dumps(rec["weeks"]["2"])); w.update(week=11, recounted=again); w["lines"]["preseason"].update(players=266)
+        rec["weeks"]["11"] = w
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        self.assertEqual(DRC.check(p)["status"], "PASS")
+        errs, main, first = self.lines(p)
+        self.assertEqual(errs, [])
+        self.assertEqual([(r[0], r[1], r[4]) for r in main], [("1", "270", "3.53"), ("2", "261", "3.59"), ("11", "266", "3.60")])
+        self.assertFalse(first["open"]); self.assertEqual(first["summary"], "Show weeks 1–2 as first counted")
+        self.assertEqual([(r[0], r[1], r[4]) for r in first["rows"]], [("1", "261", "3.50"), ("2", "252", "3.60")])
+        self.assertIn("Weeks 1–2 are recounted", visible_dom(p, "Week", "pane-week")["text"])
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_without_a_recount_nothing_is_said_about_one(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d)
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(accuracy_record(), open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        errs, main, first = self.lines(p)
+        self.assertEqual((errs, first), ([], None)); self.assertEqual([(r[0], r[1]) for r in main], [("1", "261"), ("2", "252")])
+        self.assertNotIn("recounted", visible_dom(p, "Week", "pane-week")["text"])
+
+    def lines(self, page):
+        """(page errors, the points table's rows, the closed toggle's rows)."""
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            b, exe, tried = DRC._launch(p)
+            try:
+                pg = b.new_page(); errs = []
+                pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(page), wait_until="load")
+                pg.click("nav.tabs button:has-text('Week')")
+                got = pg.evaluate("""() => { const cells=(t)=>[...t.querySelectorAll('tr')].slice(1).map(tr=>[...tr.querySelectorAll('td')].map(td=>td.textContent.trim()));
+                    const d=document.getElementById('lines-first');
+                    return {main:cells(document.getElementById('lines-week')), first:d? {open:d.open, summary:d.querySelector('summary').innerText, rows:cells(d.querySelector('table'))} : null}; }""")
+                return errs, got["main"], got["first"]
+            finally:
+                b.close()
+
+
 class AvailabilityTierNames(unittest.TestCase):
     """D-AV-1 (owner 2026-12-15): from week 10 healthy is 0.75, the value risk had in weeks 1-3; the Health group of a
     row that names its tier is that name, so week 10's healthy games never land in Injury risk."""
@@ -2075,6 +2177,53 @@ class AvailabilityTierNames(unittest.TestCase):
         legacy = sum(v["team_games"] for k, wk in rec["weeks"].items() if k != "10"
                      for t2, v in wk["availability"].items() if t2 in ("0.75", "0.65"))
         self.assertEqual(by["Injury risk"][4][0], f"{legacy + 100:,}")
+
+
+class AvailabilityActiveSlots(unittest.TestCase):
+    """D-AV-2 (owner 2026-12-28): the tiers are set from players on active roster slots, so from the first week graded with
+    those rows the panel reads them, for every week, and no longer the whole pool's. Read on the pool, 0.89 would have shown
+    "plays less than we assume" in red on IL players and free agents the season odds never let play."""
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_panel_reads_the_active_rows_of_every_week(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record()
+        av = lambda s, p, g, t: dict(assumed=s, played=p, team_games=g, share=p / g, tier=t)
+        w = json.loads(json.dumps(rec["weeks"]["2"])); w["week"] = 11
+        w["availability"] = {"healthy": av(0.89, 700, 1000, "healthy"), "risk": av(0.78, 60, 110, "risk")}
+        w["availability_active"] = {"2": {"healthy": av(0.88, 400, 480, "healthy"), "risk": av(0.75, 40, 50, "risk")},
+                                    "10": {"healthy": av(0.75, 420, 500, "healthy"), "risk": av(0.59, 38, 50, "risk")},
+                                    "11": {"healthy": av(0.89, 440, 500, "healthy"), "risk": av(0.78, 36, 48, "risk")}}
+        rec["weeks"]["11"] = w
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21")
+        t = AvailabilitySummary.__new__(AvailabilitySummary); t.page = os.path.join(d, "deck.html")
+        open(t.page, "w", encoding="utf-8").write(html)
+        errs, rows, det = AvailabilitySummary.summary_rows(t)
+        self.assertEqual(errs, [])
+        by = {r[0][0]: r for r in rows}
+        # healthy: now 0.89; season (400+420+440)/1,480 = 0.85; last 2 weeks 860/1,000; the verdict on week 11 alone, 0.88
+        self.assertEqual([c[0] for c in by["Healthy"][1:5]], ["0.89", "0.85", "0.86", "1,480"])
+        self.assertFalse(by["Healthy"][5][1]); self.assertIn("about right: 0.88 over wk 11 (500 games)", by["Healthy"][5][0])
+        self.assertIn("too few games to judge: 0.75 over wk 11 (48 games)", by["Injury risk"][5][0])
+        self.assertIn("6 rows", det["summary"])
+        dom = visible_dom(t.page, "Week", "pane-week")["text"]
+        self.assertIn("Players in active roster spots, the only ones the season odds let play.", dom); self.assertNotIn("700 / 1000", dom)
+
+    def test_before_that_week_the_panel_says_whose_games_it_counts(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d)
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(accuracy_record(), open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        t = visible_dom(p, "Week", "pane-week")["text"]
+        self.assertIn("Every player in the preseason pool, players on IL and free agents included.", t)
+        # the table's "we assume now" is the latest graded week's; from the first page on the new tiers to week 11's grade it lags them
+        self.assertIn("The season odds now assume 0.89 healthy, 0.78 injury risk and 0.64 minor knock", t)
+        import co_gm as CG
+        self.assertEqual([CG.arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")], [0.89, 0.78, 0.64])   # the sentence is typed: a new value fails here
+
+    def test_an_empty_history_falls_back_to_the_pool(self):
+        d = tempfile.mkdtemp(); fx = fixtures(d); rec = accuracy_record(); rec["weeks"]["2"]["availability_active"] = {}
+        fx["accuracy"] = os.path.join(d, "accuracy.json"); json.dump(rec, open(fx["accuracy"], "w"))
+        html, _, _ = SD.build(fx, date="2026-10-21"); p = os.path.join(d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        self.assertIn("1,727", visible_dom(p, "Week", "pane-week")["text"])
 
 
 class AvailabilitySummary(unittest.TestCase):
@@ -2565,6 +2714,90 @@ class AfternoonLineupRefresh(unittest.TestCase):
         self.assertIn("lineup refresh did not run (FileNotFoundError: no pull), the 5 AM record stands", out)
         dom = visible_dom(os.path.join(self.out, "deck_2026-10-21_pm.html"), "Today", "pane-today")
         self.assertIn("the lineup, waiver pairs and title odds are from the 5 AM run", dom["text"])
+
+
+class StartedGamesPage(unittest.TestCase):
+    """Owner 2026-12-28 ("1", started games on the 3 PM page): the page says how many of today's games had started when it
+    was built, or that the tip times could not be read, and names no move a started game rules out."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.fx = fixtures(self.d)
+
+    def tips(self, **k):
+        return dict(dict(file="tips_2026-10-21_pm.json", as_of="2026-10-21T22:03:50Z", checked="2026-10-21T22:04Z", games=8, started=[],
+                         teams=[], off=[], off_teams=[], mine=[]), **k)
+
+    def today(self, tips, slots=None, refreshed=True, **wm_extra):
+        wm = week_matchup_record()
+        wm["lineup_today"] = dict(date="2026-10-21", games_today=True, moves=[], replacements={}, slots=slots or {"Alpha Man": "PG", "Bench Guy": "BN"})
+        if refreshed:
+            wm["phase"] = "pm"
+        if tips is not None:
+            wm["tips"] = tips
+        wm.update(wm_extra)
+        p = os.path.join(self.d, "wm_pm.json"); json.dump(wm, open(p, "w"))
+        html, data, _ = SD.build(dict(self.fx, week_matchup=p), date="2026-10-21", phase="pm")
+        out = os.path.join(self.d, "deck.html"); open(out, "w", encoding="utf-8").write(html)
+        return visible_dom(out, "Today", "pane-today"), data
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_note_says_how_many_games_had_started(self):
+        dom, _ = self.today(self.tips(started=["BOS at DET", "NYK at MIA"], teams=["BOS", "DET", "MIA", "NYK"]))
+        self.assertEqual(dom["errors"], [])
+        self.assertIn("2 of today's 8 games had started (BOS at DET, NYK at MIA): their players are left out of today's pickups and lineup moves.", dom["text"])
+        one = self.today(self.tips(started=["BOS at DET"], teams=["BOS", "DET"], off=["CHI at ATL"], off_teams=["ATL", "CHI"]))[0]["text"]
+        self.assertIn("1 of today's 8 games had started (BOS at DET)", one); self.assertIn("Postponed or canceled: CHI at ATL.", one)
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_tip_times_that_could_not_be_read_are_said_and_nothing_started_is_quiet(self):
+        text = self.today(self.tips(file=None, games=0, warning="tip times could not be read (FileNotFoundError): ..."))[0]["text"]
+        self.assertIn("Today's tip times could not be read: check that a game has not started before you make a move for today.", text)
+        for t in (self.tips(), None):
+            text = self.today(t)[0]["text"]
+            self.assertNotIn("had started", text); self.assertNotIn("tip times", text)
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_an_afternoon_page_on_the_morning_record_says_a_game_can_have_started(self):
+        self.assertIn("they can be out of date after a roster move, a new injury or a tip-off", self.today(None, refreshed=False)[0]["text"])
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_a_bench_player_whose_game_has_started_is_given_that_reason(self):
+        b = json.load(open(self.fx["brief"]))
+        b["today"] = [["Alpha Man", "DEN", "@ LAL", None, 1.0, 3], ["Bench Guy", "DAL", "vs BOS", None, 1.0, 3]]
+        json.dump(b, open(self.fx["brief"], "w"))
+        text = self.today(self.tips(started=["BOS at DAL"], teams=["BOS", "DAL"], mine=["Bench Guy"]))[0]["text"]
+        self.assertIn("Bench Guy already playing — nothing to swap.", text); self.assertNotIn("Bench Guy fits no open slot", text)
+
+    @unittest.skipUnless(RENDER_OK, RENDER_WHY)
+    def test_the_pickup_check_reads_the_afternoons_own_pair(self):
+        # the decision card is the 5 AM run's; its "made today before tip" can name a game that has started by 3 PM
+        pair = dict(add="John Collins", drop="Kris Dunn")
+        self.fx["decision_card"] = os.path.join(self.d, "dc.json")
+        json.dump(dict(DecisionCardDeck.CARD, pairs=[dict(DecisionCardDeck.CARD["pairs"][0], week=dict(pair, timing="same day", d_exp=0.31, p_5plus=0.8, d_p_5plus=0.05))]),
+                  open(self.fx["decision_card"], "w"))
+        pm = [dict(pair, timing="after tonight", d_exp=0.12, p_5plus=0.77, d_p_5plus=0.02)]
+        text = self.today(self.tips(started=["UTA at ATL"], teams=["ATL", "UTA"]), pair_checks=pm)[0]["text"]
+        self.assertIn("+2.0 points (+0.12 categories)", text); self.assertNotIn("made today before tip", text)
+        self.assertIn("+5.0 points (+0.31 categories), made today before tip", self.today(None, refreshed=False, pair_checks=pm)[0]["text"])
+
+    def test_the_out_today_card_offers_nobody_whose_game_has_started(self):
+        me = [dict(player="Star", slot="C", positions=["C"]), dict(player="Early", slot="BN", positions=["C"]),
+              dict(player="Later", slot="BN", positions=["C"]), dict(player="Locked", slot="UTIL", positions=["C"])]
+        rows = [[p["player"], "X", "vs Y", None, 1.0, 1] for p in me]
+        val = {"Star": 5.0, "Early": 3.0, "Later": 1.0, "Locked": 0.5}
+        one = lambda avail, started: SD.out_today(rows, me, avail, val, {}, started=started)
+        self.assertEqual(one({"Star": 0.0}, ())[0]["swap"], "Early")
+        self.assertEqual(one({"Star": 0.0}, {"Early", "Locked"})[0]["swap"], "Later")
+        self.assertEqual(one({"Star": 0.0}, {"Star"}), [])                       # his own game has started: his slot is locked
+        r = one({"Star": 0.0, "Later": 0.0}, {"Early", "Locked"})[0]             # nobody left to bring in: the refill moves no locked player
+        self.assertIsNone(r["swap"]); self.assertEqual(r["refill"], [["UTIL", "Locked"]])
+
+    def test_the_afternoon_refresh_reads_the_days_tip_pin(self):
+        import week_matchup as WM
+        seen, keep = {}, WM.build
+        self.addCleanup(setattr, WM, "build", keep)
+        WM.build = lambda date, paths, **k: seen.update(paths) or {}
+        SD.afternoon_lineup_refresh("2026-12-27", briefs_dir=self.d)
+        self.assertTrue(seen["tips"].endswith(os.path.join("data", "status", "tips_2026-12-27_pm.json")))
 
 
 class StatusRangeLine(unittest.TestCase):

@@ -1,0 +1,142 @@
+{
+ "what": "next-week forecast, real games, 10,000 draws x 2 seeds a matchup; Brier per category against data/weeks",
+ "weeks": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "matchups": 42,
+ "players_out": {
+  "3": {
+   "Chet Holmgren": 0,
+   "Jimmy Butler": 0,
+   "Alex Caruso": 3,
+   "Mikel Brown Jr.": 4
+  },
+  "4": {
+   "Chet Holmgren": 0,
+   "Anthony Davis": 4
+  },
+  "5": {
+   "Fred VanVleet": 3,
+   "Zach Edey": 4,
+   "Daniel Gafford": 3,
+   "Michael Porter Jr.": 3,
+   "Chet Holmgren": 0,
+   "Pelle Larsson": 3,
+   "Scottie Barnes": 3,
+   "Jarrett Allen": 3,
+   "Jalen Smith": 4,
+   "Kingston Flemings": 3,
+   "Donovan Mitchell": 3,
+   "Peyton Watson": 3,
+   "Joel Embiid": 3,
+   "Ty Jerome": 4
+  },
+  "6": {
+   "RJ Barrett": 0,
+   "Jaylen Brown": 4,
+   "Chet Holmgren": 0,
+   "Zion Williamson": 3,
+   "Trey Murphy III": 3,
+   "Cameron Boozer": 4,
+   "Evan Mobley": 1,
+   "Derrick White": 3,
+   "PJ Washington": 2
+  },
+  "7": {
+   "Damian Lillard": 5,
+   "Chet Holmgren": 0,
+   "Norman Powell": 5,
+   "Cade Cunningham": 5,
+   "Evan Mobley": 5,
+   "LaMelo Ball": 5,
+   "Kyrie Irving": 4
+  },
+  "8": {
+   "Jrue Holiday": 3,
+   "Damian Lillard": 3,
+   "Jaylen Brown": 2,
+   "Norman Powell": 4,
+   "Cade Cunningham": 4,
+   "Evan Mobley": 4,
+   "LaMelo Ball": 3
+  },
+  "9": {
+   "Keegan Murray": 3,
+   "Paul Reed": 4,
+   "Jalen Smith": 3,
+   "Aaron Wiggins": 0,
+   "Darryn Peterson": 3,
+   "Goga Bitadze": 4,
+   "PJ Washington": 1,
+   "Collin Gillespie": 3,
+   "Tobias Harris": 4,
+   "Kyrie Irving": 3,
+   "Ty Jerome": 0,
+   "Matisse Thybulle": 4
+  }
+ },
+ "brier": {
+  "old": {
+   "mean": 0.2089,
+   "by_week": {
+    "3": 0.179,
+    "4": 0.1813,
+    "5": 0.2229,
+    "6": 0.23,
+    "7": 0.1975,
+    "8": 0.2658,
+    "9": 0.1856
+   }
+  },
+  "new": {
+   "mean": 0.2037,
+   "by_week": {
+    "3": 0.1876,
+    "4": 0.1795,
+    "5": 0.2191,
+    "6": 0.2303,
+    "7": 0.1802,
+    "8": 0.2556,
+    "9": 0.1737
+   }
+  },
+  "new code on the old tiers": {
+   "mean": 0.2031,
+   "by_week": {
+    "3": 0.1852,
+    "4": 0.1809,
+    "5": 0.2213,
+    "6": 0.2262,
+    "7": 0.1796,
+    "8": 0.2576,
+    "9": 0.1711
+   }
+  }
+ },
+ "against_old": {
+  "old": {
+   "mean": 0.0,
+   "se_by_week": 0.0,
+   "better_weeks": 0,
+   "of": 7
+  },
+  "new": {
+   "mean": -0.0051,
+   "se_by_week": 0.0033,
+   "better_weeks": 5,
+   "of": 7
+  },
+  "new code on the old tiers": {
+   "mean": -0.0057,
+   "se_by_week": 0.0032,
+   "better_weeks": 6,
+   "of": 7
+  }
+ }
+}

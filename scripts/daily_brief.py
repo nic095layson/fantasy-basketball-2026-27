@@ -25,6 +25,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import co_gm as CG  # noqa: E402
+import fact_check as FC  # noqa: E402
 import role_watch as RW  # noqa: E402
 
 OUTDIR = os.path.join(CG.KIT, "report", "briefs")
@@ -228,9 +229,10 @@ def aside_flag(x):
 
 
 def stream_flag(r):
-    """A streamer's status note: games counted from ESPN's earliest return, or the tier's expected games."""
+    """A streamer's status note: his games from ESPN's earliest return and how many to expect at the measured share
+    (co_gm.return_share, owner 2026-12-28), or the tier's expected games."""
     if r.get("return_date"):
-        return f" ({r['status']} today, {EARLIEST} {r['return_date']}: {r['exp_games']:g} from then)"
+        return f" ({r['status']} today, {EARLIEST} {r['return_date']}: {r['games_from_return']:g} from then, {r['exp_games']:g} expected)"
     return f" ({r['status']} today: {r['exp_games']:g} expected)" if r.get("status") else ""
 
 
@@ -528,6 +530,8 @@ def main():
         L += ["", unpooled_line(state, by)]
     if not_rated_line(a.date):
         L += ["", not_rated_line(a.date)]
+    facts = FC.load(a.date)      # owner 2026-12-29 (D-FC-1): notes and clubs the box scores contradict
+    L += [""] + FC.brief_lines(facts)
     L += ["", "## Your players today", "", "| player | NBA | game | status | availability | games left this week |", "|---|---|---|---|---|---|"]
     for n, t, g, s, av, gl in rows_today:
         L.append(f"| {n} | {t} | {g or '—'} | {s or '—'} | {av:.2f} | {gl} |")
@@ -559,7 +563,7 @@ def main():
         miss = [("Yahoo's available list" if k == "yahoo" else "ESPN's injury feed") for k, v in gate["sources"].items() if not v]
         L.append(f"Status from {srcs}" + (f" ({', '.join(miss)} not read today)" if miss else "") + "."
                  + (" Set aside as Out: " + ", ".join(aside_flag(x) for x in aside) + "."
-                    if aside else ""))
+                    if aside else "") + FC.status_tail(facts))
         if not winfo["read"]:
             L.append("Waiver dates not read today (no Yahoo available-player list pinned): a pick may be on waivers.")
         if mv_missing:

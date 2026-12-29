@@ -153,7 +153,8 @@ class Projection(unittest.TestCase):
 
     def test_an_out_player_counts_from_his_espn_return_date_on_later_days(self):
         # owner 2026-11-16 (card: "Build both fixes"): today keeps today's tag; on a later day a return date on or
-        # before that day makes him available (1.0); no return date keeps today's tag all week
+        # before that day makes him available; no return date keeps today's tag all week. Since the owner's 2026-12-28 pick
+        # ("1") at the measured share (co_gm.RETURN_SHARE, Out 0.40), not at 1.0
         roster = [dict(player="Back", team="DEN", positions=["C"], value=1.0),
                   dict(player="Long", team="DEN", positions=["PG"], value=3.0)]
         lines = {"Back": line(pts=20), "Long": line(pts=30)}
@@ -161,14 +162,24 @@ class Projection(unittest.TestCase):
         avail = {"Back": 0.0, "Long": 0.0, WM.RETURNS: {"today": "2026-11-16", "players": {"Back": "2026-11-18"}}}
         r = WM.remaining(roster, sched, avail, lines)
         self.assertEqual(r["games"], {"Back": 2})                # 11-18 and 11-20; Long has no return date
-        self.assertAlmostEqual(r["totals"]["pts"], 40.0)
+        self.assertAlmostEqual(r["totals"]["pts"], 20 * 2 * 0.40)
+
+    def test_each_letter_counts_at_its_own_measured_share_from_the_return_date(self):
+        # owner 2026-12-28 ("1", ESPN return dates at their real rate): the share of club games played from ESPN's date on,
+        # by the letter carried that morning; a player with no letter stays certain
+        for tag, share in ((0.0, 0.40), (0.25, 0.40), (0.5, 0.65), (0.75, 0.87), (1.0, 1.0)):
+            a = {"X": tag, WM.RETURNS: {"today": "2026-11-16", "players": {"X": "2026-11-17"}}}
+            self.assertAlmostEqual(WM.day_avail(a, "2026-11-17")["X"], share, msg=f"tag {tag}")
+            self.assertEqual(WM.day_avail(a, "2026-11-16")["X"], tag)
+        a = {WM.RETURNS: {"today": "2026-11-16", "players": {"No letter": "2026-11-17"}}}
+        self.assertEqual(WM.day_avail(a, "2026-11-18").get("No letter", 1.0), 1.0)
 
     def test_a_return_date_on_today_leaves_todays_tag_for_today(self):
         roster = [dict(player="Q", team="DEN", positions=["C"], value=1.0)]
         sched = {"2026-11-16": {"DEN"}, "2026-11-17": {"DEN"}}
         avail = {"Q": 0.5, WM.RETURNS: {"today": "2026-11-16", "players": {"Q": "2026-11-16T00:00Z"}}}
         r = WM.remaining(roster, sched, avail, {"Q": line(pts=10)})
-        self.assertAlmostEqual(r["totals"]["pts"], 15.0)         # 10 x 0.5 today + 10 x 1.0 on 11-17
+        self.assertAlmostEqual(r["totals"]["pts"], 11.5)         # 10 x 0.5 today + 10 x 0.65 on 11-17 (2026-12-28)
 
     def test_the_ten_slot_cap_applies_to_projected_days_too(self):
         roster = [dict(player=f"P{i}", team="DEN", positions=ALLPOS, value=float(i)) for i in range(1, 12)]
@@ -406,6 +417,95 @@ class ThisWeek(unittest.TestCase):
     def test_swap_candidates_are_the_active_players_below_the_median_finished_or_not(self):
         roster = [dict(player=n, team="BOS", value=v) for n, v in (("A", 5.0), ("B", 3.0), ("C", 1.0), ("D", 2.0), ("E", 4.0))]
         self.assertEqual(WM.swap_candidates(roster), ["C", "D"])
+
+
+class StartedGames(unittest.TestCase):
+    """Owner 2026-12-28 ("1", started games on the 3 PM page): on 9 of the 51 afternoons since November 1 the page's top
+    adds held a same-day pickup whose own game had tipped (12-27: Drummond, Hayes and Raynaud). A player whose game has
+    started can no longer be added for today, moved into a slot or moved out of one."""
+    NOW = "2026-12-27T23:04Z"
+
+    def tips(self, *games):
+        p = os.path.join(tempfile.mkdtemp(), "tips.json")
+        return dump(dict(date="2026-12-27", fetched="2026-12-27T23:03:50Z", games=[dict(away=a, home=h, tip_utc=t, state=s, status=n)
+                                                                                for a, h, t, s, n in games]), p)
+
+    def test_a_game_has_started_by_espns_state_or_by_the_clock(self):
+        p = self.tips(("DEN", "PHI", "2026-12-27T20:00Z", "in", "STATUS_IN_PROGRESS"), ("BOS", "NYK", "2026-12-27T17:00Z", "post", "STATUS_FINAL"),
+                      ("LAL", "SAC", "2026-12-27T23:04Z", "pre", "STATUS_SCHEDULED"), ("MIA", "ORL", "2026-12-28T00:30Z", "pre", "STATUS_SCHEDULED"),
+                      ("CHI", "ATL", "2026-12-27T20:00Z", "post", "STATUS_POSTPONED"))
+        t = WM.read_tips(p, now=self.NOW)
+        self.assertEqual((t["file"], t["as_of"], t["checked"], t["games"]), ("tips.json", "2026-12-27T23:03:50Z", self.NOW, 5))
+        self.assertEqual(t["started"], ["BOS at NYK", "DEN at PHI", "LAL at SAC"])
+        self.assertEqual(t["off"], ["CHI at ATL"])                                # not played: no game today, not a started one
+        self.assertEqual((t["teams"], t["off_teams"]), (["BOS", "DEN", "LAL", "NYK", "PHI", "SAC"], ["ATL", "CHI"]))
+        self.assertNotIn("warning", t)
+
+    def test_a_missing_or_unreadable_pin_is_said_not_guessed(self):
+        bad = os.path.join(tempfile.mkdtemp(), "tips.json"); open(bad, "w").write("{not json")
+        for p in ("/nowhere/tips.json", bad):
+            t = WM.read_tips(p, now=self.NOW)
+            self.assertEqual((t["file"], t["started"], t["teams"], t["off"]), (None, [], [], []))
+            self.assertIn("tip times could not be read", t["warning"])
+
+    def scan(self, drops, started):
+        me_now, opp_now, roster, lines, sched, fas = ThisWeek._fixture(None)
+        opp_rem = dict(totals=box(), var={k: 0.0 for k in ("3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO", "fg_mk", "ft_mk")})
+        return {r["add"]: r for r in WM.scan_this_week(me_now, opp_now, opp_rem, roster, drops, fas, sched, "t0", {}, lines, started=started)}
+
+    def test_an_add_whose_game_has_started_is_never_priced_the_same_day(self):
+        free, late = self.scan(["Done"], ()), self.scan(["Done"], {"LAL"})
+        self.assertEqual((free["Rim"]["timing"], free["Rim"]["games"]), ("same day", 3))
+        self.assertEqual((late["Rim"]["timing"], late["Rim"]["games"]), ("after tonight", 2))
+        self.assertAlmostEqual(late["Rim"]["d_exp"], free["Rim"]["other_timing"]["d_exp"], places=12)
+        self.assertNotIn("other_timing", late["Rim"])
+        self.assertEqual(late["TodayOnly"], free["TodayOnly"])                     # PHX has not started: as before
+
+    def test_a_drop_whose_game_has_started_cannot_make_room_today(self):
+        me_now, opp_now, roster, lines, sched, fas = ThisWeek._fixture(None)
+        team = next(r["team"] for r in roster if r["player"] == "Scorer")
+        self.assertEqual(self.scan(["Scorer"], {team})["Rim"]["timing"], "after tonight")
+        self.assertNotIn("other_timing", self.scan(["Scorer"], {team})["Rim"])
+
+    def test_the_briefs_pairs_follow_the_same_rule(self):
+        me_now, opp_now, roster, lines, sched, fas = ThisWeek._fixture(None)
+        opp_rem = dict(totals=box(), var={k: 0.0 for k in ("3PTM", "PTS", "REB", "AST", "ST", "BLK", "TO", "fg_mk", "ft_mk")})
+        c = lambda started: WM.pair_checks([dict(add="Rim", drop="Done")], roster, [fas[0]], sched, "t0", {}, lines, me_now, opp_now,
+                                           opp_rem, 0.5, started=started)[0]
+        self.assertEqual((c(())["timing"], c({"LAL"})["timing"], c({"LAL"})["games"]), ("same day", "after tonight", 2))
+
+    def test_the_finished_player_scan_does_not_count_a_started_game_for_the_add(self):
+        me_td, opp_fin = box(blk=1, reb=10), box(blk=2, reb=12)
+        roster = [dict(player="Done", team="BOS", positions=["C"], value=-1.0)]
+        fas = [dict(player="Blocker", team="DEN", positions=["C"], value=0.5)]
+        run = lambda sched, started: WM.rank_pickups(me_td, opp_fin, roster, "Done", fas, sched, {}, {"Blocker": line(blk=2.0)}, today="d1", started=started)[0]
+        self.assertEqual([(r["games_left"], r["starts"], r["flips_to_win"]) for r in (run({"d1": {"DEN"}}, ()), run({"d1": {"DEN"}}, {"DEN"}))],
+                         [(1, 1, ["BLK"]), (0, 0, [])])
+        late = run({"d1": {"DEN"}, "d2": {"DEN"}}, {"DEN"})
+        self.assertEqual((late["games_left"], late["starts"], late["flips_to_win"]), (1, 1, ["BLK"]))
+
+    def me(self, *rows):
+        return [dict(player=n, slot=s, positions=pos, team=t) for n, s, pos, t in rows]
+
+    def test_a_bench_player_whose_game_has_started_is_never_put_in(self):
+        me = self.me(("Idle", "C", ["C"], "MIA"), ("Sitter", "BN", ["C"], "BOS"))
+        self.assertEqual(WM.lineup_moves(me, {"BOS"}, {}, {"Idle": 3.0, "Sitter": 0.5}, started={"BOS"}), [])
+
+    def test_a_starter_whose_game_has_started_keeps_his_slot(self):
+        # Low plays now at C, High (bench) plays tonight and fits only C: the second C is open, so he takes that one; with
+        # both C and both Util locked there is no slot left to give him
+        me = self.me(("Low", "C", ["C"], "BOS"), ("High", "BN", ["C"], "LAL"))
+        v = {"Low": 0.1, "High": 3.0}
+        self.assertEqual([(m["start"], m["sit"], m["kind"]) for m in WM.lineup_moves(me, {"BOS", "LAL"}, {}, v, started={"BOS"})], [("High", None, "empty")])
+        full = self.me(("L1", "C", ["C"], "BOS"), ("L2", "C", ["C"], "BOS"), ("L3", "UTIL", ["C"], "BOS"), ("L4", "UTIL", ["C"], "BOS"), ("High", "BN", ["C"], "LAL"))
+        v = {"L1": 0.1, "L2": 0.2, "L3": 0.3, "L4": 0.4, "High": 3.0}
+        self.assertEqual(WM.lineup_moves(full, {"BOS", "LAL"}, {}, v, started={"BOS"}), [])
+        self.assertEqual([m["start"] for m in WM.lineup_moves(full, {"BOS", "LAL"}, {}, v)], ["High"])   # before tip: as today
+
+    def test_the_replacement_table_leaves_out_started_players_on_both_sides(self):
+        me = self.me(("Early", "UTIL", ["C"], "BOS"), ("Later", "C", ["C"], "DAL"), ("BenchEarly", "BN", ["C"], "BOS"), ("BenchLater", "BN", ["C"], "SAS"))
+        t = WM.replacement_table(me, {"BOS", "DAL", "SAS"}, {}, lambda b, s: {c: 0.01 for c in WM.CATS}, started={"BOS"})
+        self.assertEqual(list(t), ["Later"]); self.assertEqual([c["player"] for c in t["Later"]["candidates"]], ["BenchLater"])
 
 
 class LineupToday(unittest.TestCase):
@@ -776,10 +876,71 @@ class Record(unittest.TestCase):
         self.assertIn("espn_injuries_2026-10-21.json is not beside status_2026-10-21.json", w)
         self.assertIn("keeps today's tag all week", w)
         self.assertIn(w, self.cli().stdout)
-        dump(dict(date="2026-10-21", rows=[]), os.path.join(self.paths["status"], "espn_injuries_2026-10-21.json"))
+        dump(dict(date="2026-10-21", rows=[dict(player="Nikola Jokic", status="Out", return_date="2026-10-23")]),
+             os.path.join(self.paths["status"], "espn_injuries_2026-10-21.json"))
         self.assertNotIn("warning", WM.build("2026-10-21", self.paths)["return_dates"])
         out = self.cli().stdout
         self.assertRegex(out, r"(?m)^WEEK MATCHUP: PASS"); self.assertNotIn("WARNING", out)
+
+    def feed(self, dated, blank):
+        """An injury feed with `dated` rows that carry a date (Jokic first) and `blank` rows that carry none."""
+        names = ["Nikola Jokic"] + [f"Made Up {i}" for i in range(dated + blank)]
+        dump(dict(date="2026-10-21", rows=[dict(player=n, status="Out", return_date="2026-10-23" if i < dated else None)
+                                           for i, n in enumerate(names[:dated + blank])]),
+             os.path.join(self.paths["status"], "espn_injuries_2026-10-21.json"))
+        return WM.build("2026-10-21", self.paths)["return_dates"]
+
+    def test_a_feed_that_arrives_with_blank_dates_warns_and_the_dates_it_has_are_used(self):
+        # owner 2026-12-28 ("1"): the file was there and its dates were empty, and nothing said so; the check read only
+        # whether the file existed. Every one of the 121 files on season/daily holds a date in 98.9% of its rows or more
+        r = self.feed(dated=0, blank=100)
+        self.assertEqual((r["file"], r["players"]), ("espn_injuries_2026-10-21.json", {}))
+        self.assertIn("ESPN's return dates are missing: 0 of 100 rows in espn_injuries_2026-10-21.json carry one", r["warning"])
+        self.assertIn("keeps today's tag all week", r["warning"])
+        self.assertIn(r["warning"], self.cli().stdout)
+        r = self.feed(dated=79, blank=21)
+        self.assertIn("79 of 100 rows", r["warning"]); self.assertEqual(r["players"], {"Nikola Jokic": "2026-10-23"})
+        self.assertNotIn("warning", self.feed(dated=80, blank=20))
+
+    def test_a_feed_with_no_rows_at_all_warns(self):
+        self.assertIn("0 of 0 rows", self.feed(dated=0, blank=0)["warning"])
+
+    def tips(self, state, name, tip="2026-10-21T18:00Z"):
+        p = os.path.join(self.paths["status"], "tips_2026-10-21_pm.json")
+        return dump(dict(date="2026-10-21", fetched="2026-10-21T22:03:40Z",
+                         games=[dict(away="DEN", home="PHI", tip_utc=tip, state=state, status=name)]), p)
+
+    def test_the_afternoon_card_names_no_move_for_a_game_that_has_started(self):
+        # owner 2026-12-28 ("1"): DEN at PHI is today's only game; Jokic sits on the bench, White (no game) holds a slot
+        st = json.load(open(self.state))
+        st["teams"][0]["players"][0]["slot"], st["teams"][0]["players"][1]["slot"] = "BN", "UTIL"
+        dump(st, self.state)
+        build = lambda **k: WM.build("2026-10-21", dict(self.paths, pairs=[dict(add="Austin Reaves", drop="Derrick White")], **k), now="2026-10-21T22:04Z")
+        plain = build()
+        self.assertNotIn("tips", plain)                                    # the 5 AM card: nothing has started, nothing is said
+        self.assertEqual([m["start"] for m in plain["lineup_today"]["moves"]], ["Nikola Jokic"])
+        before = build(tips=self.tips("pre", "STATUS_SCHEDULED", tip="2026-10-21T23:00Z"))
+        self.assertEqual((before["tips"]["started"], before["tips"]["mine"]), ([], []))
+        self.assertEqual(before["lineup_today"], plain["lineup_today"]); self.assertEqual(before["pickups"], plain["pickups"])
+        rec = build(tips=self.tips("in", "STATUS_IN_PROGRESS"))
+        self.assertEqual((rec["tips"]["started"], rec["tips"]["mine"], rec["tips"]["games"]), (["DEN at PHI"], ["Nikola Jokic"], 1))
+        self.assertEqual((rec["lineup_today"]["moves"], rec["lineup_today"]["alerts"], rec["lineup_today"]["replacements"]), ([], [], {}))
+        same = lambda r: {x["team"] for x in r["pickups"]["this_week"]["rows"] if x["timing"] == "same day"}
+        self.assertEqual(same(plain), {"DEN", "PHI"}); self.assertEqual(same(rec), set())
+        self.assertEqual(rec["games"], plain["games"]); self.assertEqual(rec["cats"], plain["cats"])   # the forecast is untouched
+        self.assertTrue(rec["inputs"]["tips"]["path"].endswith("tips_2026-10-21_pm.json")); self.assertTrue(rec["inputs"]["tips"]["sha256"])
+
+    def test_a_postponed_game_is_no_game_today(self):
+        rec = WM.build("2026-10-21", dict(self.paths, tips=self.tips("post", "STATUS_POSTPONED")), now="2026-10-21T22:04Z")
+        self.assertEqual((rec["tips"]["off"], rec["tips"]["started"]), (["DEN at PHI"], []))
+        self.assertEqual(rec["games"]["me"]["remaining_by_player"], {"Nikola Jokic": 1})             # 10-23 is left
+        self.assertFalse(rec["lineup_today"]["games_today"])
+
+    def test_tip_times_that_cannot_be_read_leave_the_card_as_it_was_and_say_so(self):
+        plain = WM.build("2026-10-21", self.paths)
+        rec = WM.build("2026-10-21", dict(self.paths, tips=os.path.join(self.d, "none.json")))
+        self.assertIn("tip times could not be read", rec["tips"]["warning"])
+        self.assertEqual(rec["pickups"], plain["pickups"]); self.assertEqual(rec["lineup_today"], plain["lineup_today"])
 
     def cli(self):
         return subprocess.run([sys.executable, os.path.join(HERE, "week_matchup.py"), "--date", "2026-10-21", "--out-dir", os.path.join(self.d, "out"),

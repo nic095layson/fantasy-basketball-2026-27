@@ -41,6 +41,22 @@ class Espn(unittest.TestCase):
         self.assertEqual(got("NBA Cup - Semifinals"), 2); self.assertEqual(got("NBA Cup Quarterfinal"), 2)
         self.assertEqual(got(None), 2); self.assertEqual(got("NBA Finals Championship", 3), 3)
 
+    def test_an_all_star_game_is_not_a_regular_season_game(self):
+        # owner 2026-12-29 ("Yes proceed with the fixes", D-ASG-1): ESPN types every All-Star game 2, regular season. The fixture is
+        # its own scoreboards of the last six All-Star Sundays, trimmed. Each game says so twice, and either sign is enough
+        sb = json.load(open(os.path.join(FX, "espn_all_star_2021-2026.json"), encoding="utf-8"))
+        kinds = lambda sb: {e["season_type"] for e in B.espn_events(sb)}
+        self.assertEqual((len(sb["events"]), {e["season"]["type"] for e in sb["events"]}), (11, {2}))
+        self.assertEqual(kinds(sb), {"all_star"})
+        for left_out in ("type", "notes"):
+            one = json.loads(json.dumps(sb))
+            for e in one["events"]:
+                del e["competitions"][0][left_out]
+            self.assertEqual(kinds(one), {"all_star"}, left_out)
+        for e in sb["events"]:                                      # the same games filed as ESPN files any other: regular season
+            e["competitions"][0].update(type=dict(id="1", abbreviation="STD"), notes=[dict(headline="NBA Paris Game")])
+        self.assertEqual(kinds(sb), {2})
+
     def test_summary_parses_a_known_line(self):
         rows = B.parse_espn_summary(self.sm)
         w = next(r for r in rows if r["name"] == "Andrew Wiggins")
@@ -227,6 +243,91 @@ class Record(unittest.TestCase):
         rec = B.build_record("2026-10-19", [], [], single_source=True, sources={"espn": {"events": 0}, "bref": {"games": 0}})
         self.assertEqual(rec["date"], "2026-10-19"); self.assertEqual(rec["players"], []); self.assertTrue(rec["single_source"])
         self.assertIn("fetched_at_utc", rec)
+
+
+class ScheduleCheck(unittest.TestCase):
+    """Owner 2026-12-28 ("1", saved box-score games counted against the schedule): a day ESPN returned one game short was
+    saved as complete, and every weekly total built on it would have been short with nothing to say so."""
+    SM = "espn_summary_401898406_2026-10-16.json"      # MIA at ORL, the one game with a box score here
+
+    def run_day(self, events, sched, date="2026-10-16", kind="STD"):
+        import contextlib, io, re, shutil, tempfile
+        d = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, d)
+        key = lambda u: re.sub(r"[^A-Za-z0-9._-]+", "_", u)[-150:]
+        ev = [dict(id=i, name=n, date="2026-10-16T23:00Z", season=dict(type=2), status=dict(type=dict(name=st)),
+                   competitions=[dict(type=dict(abbreviation=kind), competitors=[dict(homeAway="away", team=dict(abbreviation=a)),
+                                                                                 dict(homeAway="home", team=dict(abbreviation=h))])])
+              for i, n, a, h, st in events]
+        json.dump(dict(events=ev), open(os.path.join(d, key(B.ESPN_SB.format(ymd=date.replace("-", "")))), "w"))
+        shutil.copy(os.path.join(FX, self.SM), os.path.join(d, key(B.ESPN_SUM.format(eid="401898406"))))
+        s = os.path.join(d, "games.csv")
+        if sched is not None:
+            open(s, "w").write("date,yahoo_week,visitor,home,note\n" + "".join(f"{date},1,{a},{h},\n" for a, h in sched))
+        out = os.path.join(d, "out.json"); buf = io.StringIO(); argv = sys.argv
+        sys.argv = ["box_pull.py", "--date", date, "--cache", d, "--no-bref", "--out", out, "--schedule", s]
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = B.main()
+        finally:
+            sys.argv = argv
+        return rc, buf.getvalue(), (json.load(open(out)) if os.path.exists(out) else None)
+    MIA = ("401898406", "Miami Heat at Orlando Magic", "MIA", "ORL", "STATUS_FINAL")
+
+    def test_a_scheduled_game_that_was_not_saved_is_named(self):
+        rc, line, rec = self.run_day([self.MIA, ("2", "Knicks at Suns", "NY", "PHX", "STATUS_IN_PROGRESS")],
+                                     [("MIA", "ORL"), ("NYK", "PHO"), ("CHI", "ATL")])
+        self.assertEqual(rc, 0)
+        first, second = line.splitlines()                          # a line of its own: the PASS line reads as it always did
+        self.assertRegex(first, r"^BOX PULL: PASS — 2026-10-16: 1 games, .*; written "); self.assertNotIn("scheduled", first)
+        self.assertEqual(second, "SCHEDULE CHECK: WARNING: 1 of 3 scheduled games saved; missing CHI at ATL (not on ESPN's scoreboard), "
+                                 "NYK at PHX (STATUS_IN_PROGRESS)")
+        self.assertEqual((rec["schedule_check"]["scheduled"], rec["schedule_check"]["saved"], len(rec["schedule_check"]["missing"])), (3, 1, 2))
+
+    def test_a_full_day_says_nothing_more(self):
+        rc, line, rec = self.run_day([self.MIA], [("MIA", "ORL")])
+        self.assertEqual(rc, 0); self.assertNotIn("SCHEDULE CHECK", line)
+        self.assertEqual(rec["schedule_check"], dict(scheduled=1, saved=1, missing=[], off=[], unlisted=[]))
+
+    def test_a_postponed_game_is_named_and_is_no_warning(self):
+        rc, line, rec = self.run_day([self.MIA, ("2", "Lakers at Nuggets", "LAL", "DEN", "STATUS_POSTPONED")],
+                                     [("MIA", "ORL"), ("LAL", "DEN")])
+        self.assertEqual(rc, 0); self.assertNotIn("WARNING", line); self.assertIn("not played: LAL at DEN (STATUS_POSTPONED)", line)
+        self.assertEqual(rec["schedule_check"]["off"], [dict(game="LAL at DEN", why="STATUS_POSTPONED")])
+
+    def test_a_day_with_games_and_none_saved_fails_and_writes_nothing(self):
+        rc, line, rec = self.run_day([], [("MIA", "ORL"), ("LAL", "DEN")])
+        self.assertEqual((rc, rec), (1, None))
+        self.assertIn("BOX PULL: FAIL", line); self.assertIn("the schedule lists 2 games for 2026-10-16 and none was saved", line)
+
+    def test_a_day_whose_every_game_was_postponed_still_passes(self):
+        rc, line, _ = self.run_day([("2", "Lakers at Nuggets", "LAL", "DEN", "STATUS_POSTPONED")], [("LAL", "DEN")])
+        self.assertEqual(rc, 0); self.assertIn("BOX PULL: PASS", line)
+
+    def test_a_game_the_schedule_does_not_carry_is_named_not_refused(self):
+        rc, line, rec = self.run_day([self.MIA], [])
+        self.assertEqual(rc, 0); self.assertNotIn("WARNING", line)
+        self.assertEqual(rec["schedule_check"]["unlisted"], ["MIA at ORL"])
+
+    def test_an_all_star_day_is_kept_on_file_and_counts_in_no_average(self):
+        import form_board
+        rc, line, rec = self.run_day([self.MIA], [], kind="ALLSTAR")      # nothing scheduled that day, one All-Star game played
+        self.assertEqual(rc, 0); self.assertNotIn("SCHEDULE CHECK", line)
+        self.assertEqual([g["season_type"] for g in rec["games"]], ["all_star"]); self.assertTrue(rec["players"])
+        self.assertEqual(form_board.game_log([rec]), {})
+
+    def test_with_no_schedule_file_the_check_says_it_did_not_run(self):
+        rc, line, rec = self.run_day([self.MIA], None)
+        self.assertEqual(rc, 0); self.assertIn("SCHEDULE CHECK: not run: no schedule file", line)
+        self.assertIsNone(rec["schedule_check"]["scheduled"])
+
+    def test_the_schedule_and_espn_speak_the_same_thirty_codes(self):
+        # a code one side spells its own way would read as a missing game every night
+        import csv
+        rows = list(csv.DictReader(open(B.SCHEDULE, encoding="utf-8")))
+        sched = {B.pool_team(r[k]) for r in rows for k in ("visitor", "home")}
+        pool = {r["team"] for r in csv.DictReader(open(B.POOL_CSV, encoding="utf-8"))}
+        self.assertEqual(len(sched), 30); self.assertEqual(sched - pool, set())
+        self.assertEqual({v for v in B.ESPN_CODE.values()} - sched, set())
 
 
 if __name__ == "__main__":

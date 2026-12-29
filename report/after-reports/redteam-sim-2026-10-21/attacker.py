@@ -69,12 +69,12 @@ def availability(note):
     if t.endswith("-recovery"):
         return 0.0
     if t.endswith("-risk") or t == "risk" or t == "inj-risk":
-        return 0.59
+        return 0.78
     if "recovery" in t:
         return 0.0
     if "risk" in t:
-        return 0.59
-    return 0.75  # SPEC.md rules 4, 6, 7 as amended 2026-12-15 (edited by a session that had read the engine)
+        return 0.78
+    return 0.89  # SPEC.md rules 4, 6, 7 as amended 2026-12-15 and 2026-12-28 (edited by a session that had read the engine)
 
 
 # ---------------------------------------------------------------- S2

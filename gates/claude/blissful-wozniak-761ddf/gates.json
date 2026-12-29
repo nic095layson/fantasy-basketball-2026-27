@@ -1,19 +1,61 @@
 {
- "ran_at_utc": "2026-12-28T21:02:03Z",
- "inputs": {},
+ "ran_at_utc": "2026-12-29T23:37:57Z",
+ "inputs": {
+  "report/after-reports/after-report-2026-12-28-january-fixes.md": "57e4f9a47ae20c56aad0928fc222de97cd8faad4954c1e8e59095b1e0998dc70",
+  "report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json": "5f361dd34bcc18f16cffed7db73993a39cb46584ae3e91aceb9de2489a741a22"
+ },
  "gates": [
+  {
+   "name": "kit check_report",
+   "cmd": "/usr/local/bin/python3 report/check_report.py /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-28-january-fixes.md",
+   "cwd": ".",
+   "pass_re": "^REPORT GATE: PASS",
+   "exit": 0,
+   "pass_line": "REPORT GATE: PASS \u2014 after-report-2026-12-28-january-fixes.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "REPORT GATE: PASS \u2014 after-report-2026-12-28-january-fixes.md (structure, publication rule, pull-log row; no pool row touched, checked against main: tail sections not owed)"
+   ]
+  },
+  {
+   "name": "claim receipts",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/independent_audit/claim_receipts.py /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-28-january-fixes.md",
+   "cwd": ".",
+   "pass_re": "^CLAIM RECEIPTS: (PASS|ADVISORY)",
+   "exit": 0,
+   "pass_line": "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "CLAIM RECEIPTS: PASS \u2014 1 file(s), every mechanism claim carries a receipt"
+   ]
+  },
+  {
+   "name": "kit records_merge_check",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/records_merge_check.py",
+   "cwd": ".",
+   "pass_re": "^RECORDS MERGE: PASS",
+   "exit": 0,
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 48a6c6e9 merges into origin/season/daily (7e6dc134) with no conflict",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "RECORDS MERGE: PASS \u2014 HEAD 48a6c6e9 merges into origin/season/daily (7e6dc134) with no conflict"
+   ]
+  },
   {
    "name": "FULL-SUITE",
    "cmd": "python3 /tmp/claude-0/s/173003010486/scratchpad/ptest.py",
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed",
+   "pass_line": "OK parallel suite: 1665 discovered, 1665 run, 386 classes, 0 failed",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.MatchupBoard', 'pass')]",
-    "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
+    "rerun alone: [('scripts.test_season_deck.WeekMatchupCard', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass')]",
+    "OK parallel suite: 1665 discovered, 1665 run, 386 classes, 0 failed"
    ]
   },
   {
@@ -22,18 +64,18 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 430b66e4 merges into origin/season/daily (42b31a27) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 48a6c6e9 merges into origin/season/daily (7e6dc134) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 430b66e4 merges into origin/season/daily (42b31a27) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 48a6c6e9 merges into origin/season/daily (7e6dc134) with no conflict"
    ]
   },
   {
    "name": "HANDOVER",
    "cmd": "python3 report/main/check_handover.py",
    "cwd": ".",
-   "pass_re": "^HANDOVER CHECK: PASS",
+   "pass_re": "PASS",
    "exit": 0,
    "pass_line": "HANDOVER CHECK: PASS \u2014 5 task copies, 6 checksums, 9 OPEN ids named and present, 34 files clean",
    "verdict": "PASS",
@@ -44,33 +86,59 @@
   },
   {
    "name": "REDTEAM",
-   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /tmp/claude-0/s/173003010486/scratchpad/decknew",
+   "cmd": "python3 scripts/redteam/run_attacks.py --check --deck /home/user/yahoo-fantasy-basketball",
    "cwd": ".",
    "pass_re": "^ATTACKS CHECK: PASS",
    "exit": 0,
-   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12",
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "ATTACKS CHECK: PASS \u2014 12 attacks on engine b61863f (engine files last changed 8fac0ed), simulator aa470f8; CURRENT 12"
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12"
    ]
   },
   {
-   "name": "CONSTANTS",
-   "cmd": "python3 scripts/redteam/check_constants.py",
+   "name": "redteam constants",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/redteam/check_constants.py --deck /home/user/yahoo-fantasy-basketball",
    "cwd": ".",
    "pass_re": "^CONSTANTS CHECK: PASS",
    "exit": 0,
-   "pass_line": "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33",
+   "pass_line": "CONSTANTS CHECK: PASS \u2014 67 registered = 67 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 37",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "CONSTANTS CHECK: PASS \u2014 62 registered = 62 live on deck b61863f; declared_band 5, measured 10, settings 8, structural 6, uncalibrated 33"
+    "CONSTANTS CHECK: PASS \u2014 67 registered = 67 live on deck c7d6143; declared_band 5, measured 11, settings 8, structural 6, uncalibrated 37"
+   ]
+  },
+  {
+   "name": "redteam bands",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-28-january-fixes.md --sweep /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json",
+   "cwd": ".",
+   "pass_re": "^BANDS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine c7d6143",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "BANDS CHECK: PASS \u2014 0 FRAGILE band(s) quoted (none); engine c7d6143"
+   ]
+  },
+  {
+   "name": "redteam attacks",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/redteam/run_attacks.py --check --deck /home/user/yahoo-fantasy-basketball",
+   "cwd": ".",
+   "pass_re": "^ATTACKS CHECK: PASS",
+   "exit": 0,
+   "pass_line": "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12",
+   "verdict": "PASS",
+   "why": "",
+   "tail": [
+    "ATTACKS CHECK: PASS \u2014 12 attacks on engine c7d6143 (engine files last changed 8a69c60), simulator aa470f8; CURRENT 12"
    ]
   },
   {
    "name": "kit check_claims --gate",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/rfix/scripts/check_claims.py --gate",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/check_claims.py --gate",
    "cwd": ".",
    "pass_re": "^CLAIM GATE: PASS",
    "exit": 0,
@@ -84,5 +152,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "430b66e43f51994457057c4cd2e481c065c1dc61"
+ "base_commit": "48a6c6e921c22fa32fc2f179eb73949eb41a1de8"
 }

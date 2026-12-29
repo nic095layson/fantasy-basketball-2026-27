@@ -33,9 +33,10 @@ def board(path, date, rows):
     json.dump(dict(date=date, board=[dict(name=n, z_adj=z, gp=70) for n, z in rows]), open(path, "w"))
 
 
-def actuals(path, date, rows):
-    json.dump(dict(date=date, games=[], players=[dict(pool_name=n, team=t, min=m, dnp=m == 0, pts=p, reb=0, ast=0, stl=0, blk=0,
-                                                       tov=0, tpm=0, fgm=0, fga=0, ftm=0, fta=0) for n, t, m, p in rows]), open(path, "w"))
+def actuals(path, date, rows, season_type=2):
+    json.dump(dict(date=date, games=[dict(espn_id="g", season_type=season_type)],
+                   players=[dict(pool_name=n, team=t, game="g", min=m, dnp=m == 0, pts=p, reb=0, ast=0, stl=0, blk=0,
+                                 tov=0, tpm=0, fgm=0, fga=0, ftm=0, fta=0) for n, t, m, p in rows]), open(path, "w"))
 
 
 class Ledgers(unittest.TestCase):
@@ -150,6 +151,13 @@ class Grader(unittest.TestCase):
         g = DG.grade(self.rec, [self.move], "2026-11-30", self.boards, self.acts, aliases=ALIASES)
         self.assertEqual((g["games"]["kit_add"]["games"], g["games"]["kit_drop"]["games"]), (28, 28))
 
+    def test_the_cup_final_is_no_game_in_the_window(self):
+        # box_pull files it as "cup_final": it counts in no season stat, for the player or for his club (owner 2026-12-29)
+        day = "2026-11-10"
+        actuals(os.path.join(self.acts, f"{day}.json"), day, [("Cam Johnson", "DEN", 40, 90)], season_type="cup_final")
+        g = DG.grade(self.rec, [self.move], "2026-11-30", self.boards, self.acts, aliases=ALIASES)["games"]["kit_add"]
+        self.assertEqual((g["games"], g["team_games"], g["totals"]["pts"]), (28, 28, 560.0))
+
     def test_open_window_and_too_few_games_stay_pending(self):
         g = DG.grade(self.rec, [self.move], "2026-11-10", self.boards, self.acts, aliases=ALIASES)
         self.assertEqual(g["verdict"], "PENDING"); self.assertIn("window open until 2026-11-28", g["note"])
@@ -218,11 +226,11 @@ class OffBoardPlayer(unittest.TestCase):
         import datetime as dt
         for i in range(29):
             d = (dt.date(2026, 11, 16) + dt.timedelta(days=i)).isoformat()
-            rows = [dict(name="Off Board", pool_name=None, team="CLE", min=30, dnp=False, pts=10, reb=2, ast=0, stl=0, blk=0, tov=1,
+            rows = [dict(name="Off Board", pool_name=None, team="CLE", game="g", min=30, dnp=False, pts=10, reb=2, ast=0, stl=0, blk=0, tov=1,
                          tpm=0, fgm=3, fga=6, ftm=0, fta=0),
-                    dict(name="Collin Gillespie", pool_name="Collin Gillespie", team="PHX", min=20, dnp=False, pts=8, reb=0, ast=0,
+                    dict(name="Collin Gillespie", pool_name="Collin Gillespie", team="PHX", game="g", min=20, dnp=False, pts=8, reb=0, ast=0,
                          stl=0, blk=0, tov=0, tpm=0, fgm=0, fga=0, ftm=0, fta=0)]
-            json.dump(dict(date=d, games=[], players=rows), open(os.path.join(self.acts, f"{d}.json"), "w"))
+            json.dump(dict(date=d, games=[dict(espn_id="g", season_type=2)], players=rows), open(os.path.join(self.acts, f"{d}.json"), "w"))
 
     def test_the_off_board_add_is_scored_from_his_box_line_on_the_boards_scale(self):
         g = DG.grade(self.rec, [], "2026-12-15", self.boards, self.acts, aliases={})

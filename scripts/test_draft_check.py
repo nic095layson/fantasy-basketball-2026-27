@@ -34,6 +34,11 @@ def box(name, team, game, pts, minutes=30, dnp=False, **k):
     return b
 
 
+def played(date, players, types=None):
+    """A box-score record: its players and the games they played in, regular season (type 2) unless `types` says otherwise."""
+    return dict(date=date, players=players, games=[dict(espn_id=g, season_type=(types or {}).get(g, 2)) for g in sorted({p["game"] for p in players})])
+
+
 class Fold(unittest.TestCase):
     def test_accents_suffixes_and_punctuation_fold_to_one_key(self):
         self.assertEqual(DC.fold("Nikola Jokić"), DC.fold("Nikola Jokic"))
@@ -87,9 +92,9 @@ class SeasonLines(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp()
 
-    def day(self, date, players):
+    def day(self, date, players, types=None):
         with open(os.path.join(self.d, f"{date}.json"), "w") as f:
-            json.dump(dict(date=date, players=players), f)
+            json.dump(played(date, players, types), f)
 
     def test_per_game_lines_games_and_team_games(self):
         self.day("2026-10-20", [box("A", "DEN", "g1", 10), box("B", "DEN", "g1", 0, minutes=0, dnp=True)])
@@ -108,6 +113,16 @@ class SeasonLines(unittest.TestCase):
         self.day("2026-10-26", [box("A", "DEN", "g2", 40)])      # the record's own Monday: not counted
         out, days = DC.season_lines(self.d, "2026-10-26")
         self.assertEqual(days, ["2026-10-20"]); self.assertEqual(out["a"][0]["pts"], 10.0)
+
+    def test_the_cup_final_is_no_season_game(self):
+        # box_pull files it as "cup_final" (2026-12-11, San Antonio at Boston): it counts in no season stat, so not here
+        # either. The draft checks of 12-14, 12-21 and 12-28 counted it for 16 players and both clubs (owner 2026-12-29)
+        self.day("2026-12-10", [box("A", "SAS", "g1", 10)])
+        self.day("2026-12-11", [box("A", "SAS", "cup", 50)], types={"cup": "cup_final"})
+        self.day("2026-12-13", [box("A", "SAS", "g2", 20), box("A2", "WST", "allstar", 90)], types={"allstar": 3})
+        out, days = DC.season_lines(self.d, "2026-12-14")
+        self.assertEqual(days, ["2026-12-10", "2026-12-13"]); self.assertEqual(sorted(out), ["a"])
+        self.assertEqual((out["a"][0]["pts"], out["a"][1], out["a"][2]), (15.0, 2, 2))
 
     def test_a_day_with_no_game_is_not_a_box_score_day(self):
         self.day("2026-10-20", [box("A", "DEN", "g1", 10)])
@@ -141,8 +156,8 @@ def world(d, standings=True, games=6):
     act = os.path.join(d, "actuals"); os.makedirs(act)
     for g in range(games):
         day = f"2026-10-{20 + g:02d}"
-        json.dump(dict(date=day, players=[box("Star One", "DEN", f"g{g}", 20), box("Mid Two", "DEN", f"g{g}", 20),
-                                          box("Low Three", "DEN", f"g{g}", 30, dnp=g >= 2, minutes=0 if g >= 2 else 30)]),
+        json.dump(played(day, [box("Star One", "DEN", f"g{g}", 20), box("Mid Two", "DEN", f"g{g}", 20),
+                               box("Low Three", "DEN", f"g{g}", 30, dnp=g >= 2, minutes=0 if g >= 2 else 30)]),
                   open(os.path.join(act, f"{day}.json"), "w"))
     weeks = os.path.join(d, "weeks"); os.makedirs(weeks)
     json.dump(dict(week=1, owner=dict(won=["FG%", "PTS"], lost=["AST"], tied=["TO"])), open(os.path.join(weeks, "week_1.json"), "w"))

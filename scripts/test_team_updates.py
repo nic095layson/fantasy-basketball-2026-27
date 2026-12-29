@@ -253,11 +253,111 @@ class SeasonFiles(unittest.TestCase):
         self.assertTrue(TU.LEDGER.endswith(os.path.join("data", "team_changes.jsonl")))
 
 
+OF = ["player", "club_from", "club_to", "decided", "receipt"]
+
+
+def clubs(rows, fields=OF):
+    p = os.path.join(tempfile.mkdtemp(), "club_overrides.csv")
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f); w.writerow(fields); w.writerows(rows)
+    return p
+
+
+class Overrides(unittest.TestCase):
+    """data/club_overrides.csv (owner 2026-12-29, D-FC-1): the clubs the ledger's rule cannot reach (a player named after
+    "in exchange for", or on no fantasy roster), checked by hand. The newest entry stands, and it reaches both files."""
+    MURPHY = ["Nikola Jokic", "DEN", "BKN", "2026-12-29 owner \"1\"", "r"]
+
+    def lines(self, clubs_csv=None, ledger=None, kit_name="Nikola Jokic", deck_name="Nikola Jokic"):
+        d = tempfile.mkdtemp(); kit, deck = os.path.join(d, "kit.csv"), os.path.join(d, "deck.csv")
+        kf = ["name", "team", "pos", "gp", "mpg", "fgp", "fga", "ftp", "fta", "tpm", "pts", "reb", "ast", "stl", "blk", "tov"]
+        df = ["player", "team", "pos", "fg_pct", "fga", "ft_pct", "fta", "tpm", "pts", "reb", "ast", "stl", "blk", "tov", "note"]
+        with open(kit, "w", newline="") as f:
+            csv.writer(f).writerows([kf, [kit_name, "DEN", "C", 70, 34, 0.55, 17, 0.83, 6, 1.4, 26, 12, 10, 1.6, 1.0, 3.3]])
+        with open(deck, "w", newline="") as f:
+            csv.writer(f).writerows([df, [deck_name, "DEN", "C", 0.55, 17, 0.83, 6, 1.4, 26, 12, 10, 1.6, 1.0, 3.3, ""]])
+        out = os.path.join(d, "out")
+        rec = SL.run("2026-12-30", [], kit_csv=kit, deck_csv=deck, out_dir=out, team_ledger=ledger, clubs_csv=clubs_csv)
+        rd = lambda n: next(csv.DictReader(open(os.path.join(out, n))))["team"]
+        return rd("projections_season.csv"), rd("pool_season.csv"), rec["team_updates"]
+
+    def ledger(self, date, player="Nikola Jokic", to="LAL"):
+        p = os.path.join(tempfile.mkdtemp(), "team_changes.jsonl")
+        TU.append(p, [{"id": f"T-{date}-01", "date": date, "player": player, "from": "DEN", "to": to, "yahoo": {}, "espn": {}}])
+        return p
+
+    def test_both_files_carry_the_corrected_club(self):
+        self.assertEqual(self.lines(clubs([self.MURPHY])), ("BKN", "BKN", [dict(player="Nikola Jokic", team="BKN")]))
+        self.assertEqual(self.lines(None), ("DEN", "DEN", []))
+
+    def test_a_later_trade_in_the_ledger_wins_and_an_earlier_one_does_not(self):
+        c = clubs([self.MURPHY])
+        self.assertEqual(self.lines(c, self.ledger("2027-02-04"))[:2], ("LAL", "LAL"))
+        self.assertEqual(self.lines(c, self.ledger("2026-12-12"))[:2], ("BKN", "BKN"))
+        self.assertEqual(self.lines(c, self.ledger("2026-12-29"))[:2], ("LAL", "LAL"))     # the same day: two sources, that morning
+        led = self.ledger("2027-02-04")
+        TU.append(led, [TU.revert_row(TU.read(led), "Nikola Jokic", "2027-02-05", "owner")])
+        self.assertEqual(self.lines(c, led)[:2], ("BKN", "BKN"))                           # a revert undoes that trade only
+
+    def test_the_club_reaches_a_file_that_spells_him_another_way(self):
+        # Michael Porter Jr. (ledger and pool) is "Michael Porter Jr" in the Board's file: his 12-12 row never reached it
+        led = self.ledger("2026-12-12", player="Michael Porter Jr.", to="NOP")
+        self.assertEqual(self.lines(None, led, kit_name="Michael Porter Jr", deck_name="Michael Porter Jr."),
+                         ("NOP", "NOP", [dict(player="Michael Porter Jr.", team="NOP")]))
+        # "Cameron Johnson" in the pool is "Cam Johnson" in the Board's file (the alias table)
+        led = self.ledger("2026-12-12", player="Cameron Johnson", to="NOP")
+        self.assertEqual(self.lines(None, led, kit_name="Cam Johnson", deck_name="Cameron Johnson")[:2], ("NOP", "NOP"))
+
+    def test_a_row_that_does_not_fit_the_files_is_refused(self):
+        for row, why in ((["Nikola Jokic", "LAL", "BKN", "2026-12-29 x", "r"], "club is 'DEN', the override expects 'LAL'"),
+                         (["Nobody Here", "LAL", "BKN", "2026-12-29 x", "r"], "Nobody Here is not in the deck plane"),
+                         (["Nikola Jokic Jr.", "DEN", "BKN", "2026-12-29 x", "r"], "is not in the deck plane"),    # the ledger's spelling, or none
+                         (["Nikola Jokic", "DEN", "Brooklyn", "2026-12-29 x", "r"], "Brooklyn"),
+                         (["Nikola Jokic", "DEN", "BKN", "owner", "r"], "date"),
+                         (["Nikola Jokic", "DEN", "BKN", "2026-12-29 x", " "], "receipt")):
+            with self.assertRaisesRegex(ValueError, why):
+                self.lines(clubs([row]))
+        with self.assertRaisesRegex(ValueError, "columns"):
+            self.lines(clubs([["a", "b"]], fields=["player", "team"]))
+        with self.assertRaisesRegex(ValueError, "twice"):
+            self.lines(clubs([self.MURPHY, self.MURPHY]))
+
+    def test_the_roster_intake_reads_the_corrected_club(self):
+        t = Intake("roster"); t.setUp()
+        def intake(team, as_of):
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(LI.run(t.roster(team), t.out, POOL, {}, draft={10: ["Tyrese Haliburton"], 1: ["Nikola Jokic"]}, as_of=as_of,
+                                        team_ledger=t.ledger, news_dir=t.news, clubs_csv=c), 0)
+            st = json.load(open(t.out))
+            return st["nba_team_disagreements"], t.clifford(st)["pool_team"]
+        c = clubs([["Nique Clifford", "SAC", "OKC", "2026-11-10 owner", "r"]])
+        self.assertEqual(intake("OKC", "2026-11-11"), ([], "OKC"))
+        self.assertFalse(os.path.exists(t.ledger))                                          # nothing to decide: no ledger row
+        t.espn([dict(date="2026-11-12", nba_team="OKC", description="Traded G Nique Clifford to the Utah Jazz.", player="Nique Clifford")], date="2026-11-12")
+        self.assertEqual(intake("UTA", "2026-11-13"), ([], "UTA"))                          # traded again: both sources agree
+        self.assertEqual([(r["from"], r["to"]) for r in TU.read(t.ledger)], [("OKC", "UTA")])
+        self.assertEqual(intake("UTA", "2026-11-14"), ([], "UTA"))
+
+    def test_the_real_file_puts_every_listed_player_on_his_club(self):
+        want = {"Cam Thomas": "UTA", "Jordan Poole": "BKN", "Kevin Porter Jr.": "ORL", "Gary Trent Jr.": "POR", "Trey Murphy III": "BKN",
+                "Aaron Gordon": "LAC", "Gabe Vincent": "SAC", "Dalton Knecht": "NYK", "Johni Broome": "MIN", "Kris Dunn": "DEN",
+                "Terance Mann": "NOP", "Bruce Brown": "FA", "Ochai Agbaji": "FA", "Jeremy Sochan": "FA", "Tony Bradley": "FA"}
+        self.assertEqual({r["player"]: r["to"] for r in TU.overrides()}, want)
+        d = tempfile.mkdtemp()
+        SL.run("2026-12-30", [], out_dir=d, additions_csv=SL.ADDITIONS, overrides_csv=SL.OVERRIDES, clubs_csv=TU.OVERRIDES)
+        kit = {r["name"].rstrip("."): r["team"] for r in csv.DictReader(open(os.path.join(d, "projections_season.csv"), encoding="utf-8"))}
+        deck = {r["player"]: r["team"] for r in csv.DictReader(open(os.path.join(d, "pool_season.csv"), encoding="utf-8"))}
+        self.assertEqual({n: deck[n] for n in want}, want)
+        off = ("Gabe Vincent", "Ochai Agbaji")                                              # on no Board row
+        self.assertEqual({n: kit.get(n.rstrip(".")) for n in want}, {n: None if n in off else t for n, t in want.items()})
+
+
 class Wiring(unittest.TestCase):
     def test_the_live_roster_step_and_the_intake_command_pass_the_ledger(self):
         for fn in ("league_live.py", "league_intake.py", "season_lines.py"):
             src = open(os.path.join(HERE, fn), encoding="utf-8").read()
             self.assertIn("team_updates.LEDGER", src, fn)
+            self.assertIn("clubs_csv=team_updates.OVERRIDES", src, fn)
 
     def test_the_command_lists_and_reverts(self):
         d = tempfile.mkdtemp(); p = os.path.join(d, "team_changes.jsonl")

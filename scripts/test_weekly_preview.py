@@ -65,7 +65,7 @@ class ForecastSwitch(unittest.TestCase):
     NBA team's real games; the flat 3.5 forecast is still made beside it as a shadow, and each row names its method."""
     def test_the_owner_preview_runs_on_real_games_and_keeps_a_flat_shadow(self):
         p = WP.preview(3, n=20)
-        self.assertEqual(p["method"], "real games, injury tags")   # owner 2026-12-22
+        self.assertEqual(p["method"], "real games, injury tags, measured returns")   # owner 2026-12-22; returns 2026-12-28
         self.assertEqual(p["shadow"]["method"], "flat 3.5")
         self.assertTrue(0.0 <= p["shadow"]["p_win"] <= 1.0)
         self.assertEqual(WP.FORECAST, "real_games")
@@ -91,7 +91,17 @@ class InjuryTags(unittest.TestCase):
     def test_out_counts_only_games_from_the_return_date(self):
         got = WP.out_games(self.state(A="O", B="O", C="OFS", D="NA"), (10,), ("2026-12-21", "2026-12-27"), self.GAMES,
                            {"A": "2026-12-26", "B": "2026-12-20"})
-        self.assertEqual(got, {"A": 1, "C": 0, "D": 0})     # B is back before the week starts: his full schedule stands
+        # B's date has already passed on the forecast's morning and he is still listed out: all three games, at the
+        # measured share (owner 2026-12-28, "1"); until then his full schedule stood at the healthy rate
+        self.assertEqual(got, {"A": 1, "B": 3, "C": 0, "D": 0})
+
+    def test_a_player_ruled_out_plays_his_later_games_at_the_measured_share(self):
+        self.assertEqual(WP.out_shares({"A": 1, "B": 3, "C": 0}), {"A": 0.40, "B": 0.40})
+        import real_games as RG, co_gm as CG
+        by = CG.load_pool()[1]; r = [by[n] for n in ("Nikola Jokic", "Anthony Edwards")]; g = {p["team"]: 4 for p in r}
+        one = lambda **k: RG.team_week_model_games(r[:1], CG.arena.SEASON_CV, g, **k)[0]["PTS"]
+        self.assertAlmostEqual(one(by_player={"Nikola Jokic": 2}, shares={"Nikola Jokic": 0.40}), r[0]["pts"] * 2 * 0.40, places=6)
+        self.assertEqual(one(), one(shares={}))
 
     def test_questionable_doubtful_probable_and_healthy_are_left_alone(self):
         self.assertEqual(WP.out_games(self.state(A="Q", B="D", C="P", E=None), (10,), ("2026-12-21", "2026-12-27"), self.GAMES, {}), {})
@@ -106,6 +116,19 @@ class InjuryTags(unittest.TestCase):
         note = lambda f: WP._tag_note(dict(injuries=dict(file=f, out={"A": 0})))
         self.assertIn("(no ESPN file: out all week)", note(None))
         self.assertNotIn("no ESPN file", note("espn_injuries_2026-12-27.json"))
+
+    def test_an_espn_file_with_blank_dates_is_said_on_the_preview(self):
+        # owner 2026-12-28 ("1"): the file is there, its dates are not; the week card's own warning rides to the forecast
+        import week_matchup as WM
+        keep = WM._return_dates
+        self.addCleanup(setattr, WM, "_return_dates", keep)
+        WM._return_dates = lambda f, P: dict(file="espn_injuries_x.json", players={}, warning="WARNING: ESPN's return dates are missing: 0 of 90 rows")
+        p = WP.preview(3, n=20)
+        self.assertIn("0 of 90 rows", p["injuries"]["warning"])
+        self.assertIn("(ESPN's return dates are missing: out all week)", WP._tag_note(p))
+        WM._return_dates = lambda f, P: dict(file="espn_injuries_x.json", players={})
+        p = WP.preview(3, n=20)
+        self.assertNotIn("warning", p["injuries"]); self.assertNotIn("missing", WP._tag_note(p))
 
     def test_the_forecast_names_who_it_took_out_and_the_flat_shadow_is_unchanged(self):
         p = WP.preview(3, n=20)
@@ -203,17 +226,17 @@ class StructuralBand(unittest.TestCase):
         self.assertEqual(a.TEAM_WEEK_SHOCK, shock); self.assertIs(a.weekly_availability, avail)
         labels = [v["label"] for v in b["variants"]]
         self.assertEqual(len(labels), 7)          # 3 shock variants (band of 2026-11-16) + 4 availability
-        self.assertIn("no shared games shock (0.0)", labels); self.assertIn("healthy at the old 0.80", labels)   # the band of 2026-12-15 (D-AV-1)
+        self.assertIn("no shared games shock (0.0)", labels); self.assertIn("healthy at its 95% low 0.87", labels)   # the band of 2026-12-28 (D-AV-2)
         v = {x["label"]: x for x in b["variants"]}
-        # live shock 0.11 (Council 2026-11-16) + healthy at 0.75 (owner pick 2026-12-15): 0.40 + 0.11 - 0.05
-        self.assertAlmostEqual(b["baseline"], 0.46)
-        self.assertAlmostEqual(v["no shared games shock (0.0)"]["p_win"], 0.35)
-        self.assertAlmostEqual(v["healthy at the old 0.80"]["p_win"], 0.51)
-        self.assertAlmostEqual(v["healthy at the mirror 0.70"]["p_win"], 0.41)
-        self.assertAlmostEqual(v["risk at the old 0.65"]["p_win"], 0.46)          # the fake reads only the healthy tier
-        self.assertAlmostEqual(v["shock at the old 0.06"]["p_win"], 0.41)
-        self.assertAlmostEqual(v["shock at the fit + 2 SE (0.13)"]["p_win"], 0.48)
-        self.assertAlmostEqual(b["lo"], 0.35); self.assertAlmostEqual(b["hi"], 0.51)   # shock 0.0 -> 0.35; healthy 0.80 -> 0.51
+        # live shock 0.11 (Council 2026-11-16) + healthy at 0.89 (D-AV-2, owner pick 2026-12-28): 0.40 + 0.11 + 0.09
+        self.assertAlmostEqual(b["baseline"], 0.60)
+        self.assertAlmostEqual(v["no shared games shock (0.0)"]["p_win"], 0.49)
+        self.assertAlmostEqual(v["healthy at its 95% low 0.87"]["p_win"], 0.58)
+        self.assertAlmostEqual(v["healthy at its 95% high 0.91"]["p_win"], 0.62)
+        self.assertAlmostEqual(v["risk at its 95% low 0.73"]["p_win"], 0.60)       # the fake reads only the healthy tier
+        self.assertAlmostEqual(v["shock at the old 0.06"]["p_win"], 0.55)
+        self.assertAlmostEqual(v["shock at the fit + 2 SE (0.13)"]["p_win"], 0.62)
+        self.assertAlmostEqual(b["lo"], 0.49); self.assertAlmostEqual(b["hi"], 0.62)   # shock 0.0 -> 0.49; healthy 0.91 and shock 0.13 -> 0.62
 
     def test_the_preview_prints_the_band_and_says_what_it_is(self):
         p = {"week": 4, "opponent_team": "THEM", "opponent_manager": "M", "p_win": 0.41, "exp_cats": 4.22, "n_per_seed": 10000,

@@ -84,6 +84,9 @@ def default_paths(date, phase="am"):
                 # optional (owner 2026-11-11, "replacing the Movers tab"): the newest Monday draft check on or before
                 # the date (draft_check.py: the draft-day system beside the season so far), read-only here
                 draft_check=_draft_check_path(date),
+                # optional (owner 2026-12-29, D-FC-1): the morning's notes and clubs that the box scores contradict
+                # (fact_check.py; the morning's in both phases, the 3 PM run fetches no box scores), read-only here
+                fact_check=os.path.join(KIT, "data", "season", f"fact_check_{date}.json"),
                 # optional (owner 2026-10-28, item 4): the day's two status pins the brief's waiver gate reads
                 # optional (owner 2026-11-10, "Playoff games column"): the season's game file and the league schedule's
                 # playoff weeks, for each board row's games in the fantasy playoffs (display only)
@@ -145,6 +148,9 @@ def afternoon_lineup_refresh(date, briefs_dir=None):
                  yahoo_pull=pm_pull if os.path.exists(pm_pull) else am_pull,
                  **({"status_file": pm_status} if os.path.exists(pm_status) else {}),
                  league_tx=WM.LEAGUE_TX, news_dir=WM.NEWS,           # owner 2026-11-10: the adds counter on the afternoon card
+                 # owner 2026-12-28 ("1"): today's tip times (status_feed --phase pm pins them), so no move for a game that
+                 # has started is named; a pin that is not there is said on the page
+                 tips=os.path.join(KIT, "data", "status", f"tips_{date}_pm.json"),
                  pairs=WM.brief_pairs(date, briefs_dir))   # owner 2026-11-10: the brief's pairs on the afternoon card too
     try:
         rec = WM.build(date, paths)
@@ -230,7 +236,7 @@ def swap_keep(today_rows, me, avail, repl, moves=None):
     return rows[0] if rows and rows[0]["d_exp"] <= 0 else None
 
 
-def out_today(today_rows, me, avail, values, repl=None):
+def out_today(today_rows, me, avail, values, repl=None, started=()):
     """Owner 2026-11-02 ("Kyrie Irving is out today ... who is the best player from my bench to play in his spot?")
     and 2026-11-03 ("dynamic based on categorical needs for the matchup"). me: my players [{player, slot, positions}]
     with their live Yahoo slots; a starter with a game today whose availability by the build's own status file (the
@@ -238,18 +244,23 @@ def out_today(today_rows, me, avail, values, repl=None):
     who adds the most expected categories this week by week_matchup's replacement table from the 5 AM run (repl:
     {starter: {slot, candidates: [{player, d_exp, cats}]}}), basis "matchup", with the categories it helps; with no
     table row for him in that slot, the highest season value (board z total), basis "season". When nobody fits the
-    slot, the lineup re-filled by co_gm.daily_lineup is given instead. Read-only: it names a swap, it changes nothing."""
+    slot, the lineup re-filled by co_gm.daily_lineup is given instead. Read-only: it names a swap, it changes nothing.
+    started (owner 2026-12-28, "1"): my players whose game has tipped. Such a starter keeps his slot, Out or not, and such
+    a bench player is offered to nobody."""
     import co_gm  # local, as build() imports it (the engine path is set up by then)
     today = {r[0]: r for r in today_rows or []}
     av = lambda n: avail.get(n, today[n][4] if n in today else 1.0)
     game = lambda n: bool(n in today and today[n][2])
     bench_slots = ("BN", "IL", "IL+")
-    outs = [p for p in me if p["slot"] not in bench_slots and game(p["player"]) and (av(p["player"]) or 0) <= 0]
+    outs = [p for p in me if p["slot"] not in bench_slots and game(p["player"]) and (av(p["player"]) or 0) <= 0
+            and p["player"] not in started]
     if not outs:
         return []
     elig = {k.upper(): v for k, v in co_gm.SLOTS}
     fits = lambda slot, p: elig.get(slot.upper()) is None or any(x in elig[slot.upper()] for x in p.get("positions") or [])
-    bench = {p["player"]: p for p in me if p["slot"] == "BN" and game(p["player"]) and (av(p["player"]) or 0) > 0}
+    bench = {p["player"]: p for p in me if p["slot"] == "BN" and game(p["player"]) and (av(p["player"]) or 0) > 0
+             and p["player"] not in started}
+    held = [[p["slot"], p["player"]] for p in me if p["slot"] not in bench_slots and p["player"] in started]
     used, res = set(), []
     for o in outs:
         n, slot = o["player"], o["slot"]
@@ -273,8 +284,9 @@ def out_today(today_rows, me, avail, values, repl=None):
         else:
             players = [dict(player=p["player"], positions=p.get("positions") or [], value=values[p["player"]],
                             availability=av(p["player"]) or 0)
-                       for p in me if p["slot"] not in ("IL", "IL+") and game(p["player"]) and p["player"] in values]
-            r["refill"] = [[sl, x] for sl, x in co_gm.daily_lineup(players)[0]]
+                       for p in me if p["slot"] not in ("IL", "IL+") and game(p["player"]) and p["player"] in values
+                       and p["player"] not in started]
+            r["refill"] = held + [[sl, x] for sl, x in co_gm.daily_lineup(players, co_gm.open_slots([s for s, _ in held]))[0]]
         res.append(r)
     return res
 
@@ -400,6 +412,7 @@ def faab_bids(tx, pull):
 def build(paths, date, phase=None):
     import co_gm
     import box_pull as BP
+    import fact_check as FC
     my_seat = co_gm.OWNER_SEAT
     brief = _load(paths["brief"], "brief"); board = _load(paths["board"], "board")
     status = _load(paths["status"], "status"); league = _load(paths["league_state"], "league state")
@@ -446,7 +459,8 @@ def build(paths, date, phase=None):
                                                   positions=p.get("positions") or []) for p in mine_l],
                         av_map,
                         {p["player"]: zt[rmap[p["player"]]] for p in mine_l if zt.get(rmap[p["player"]]) is not None},
-                        ((week_matchup or {}).get("lineup_today") or {}).get("replacements"))
+                        ((week_matchup or {}).get("lineup_today") or {}).get("replacements"),
+                        set(((week_matchup or {}).get("tips") or {}).get("mine") or []))
     # owner 2026-11-05: today's bench->starter swaps ranked by this week's categorical need (swap_grid), same inputs
     swap_args = (brief.get("today"), [dict(player=p["player"], slot=p.get("slot") or "BN",
                                            positions=p.get("positions") or []) for p in mine_l],
@@ -538,6 +552,7 @@ def build(paths, date, phase=None):
                 absent_inputs=sorted(k for k, p in paths.items() if not (p and os.path.exists(p))),
                 punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, avail_now=avail_now, **({"today_now": today_now[0]} if today_now else {}), out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
                 not_on_board=[dict(player=n, team=own[n][0]) for n in not_on_board],
+                fact_note=FC.page_note(opt("fact_check")),
                 # owner 2026-10-28 ("Rebuild, flag morning parts"): the 3 PM run's rebuild says which parts are the 5 AM run's
                 **({"refresh": {"phase": phase, "not_on_board": not_on_board,
                                 # owner 2026-11-06 ("why does Today still show Matkovic?", "please build it"): the morning brief's
@@ -944,6 +959,9 @@ function decisionCard(){
   const on=C.base && C.base.on_time!=null, R=C.robust;
   // 2026-12-28 (council 4-1 on the owner's word): the week card prices a pair from the day it is made; say when that is today
   const WT={"same day":", made today before tip","after waivers":", from the day the add clears waivers"};
+  // owner 2026-12-28 ("1"): on a refreshed afternoon page the pair is the 3 PM card's, so a started game is not offered
+  const PC=D.refresh&&D.refresh.lineup_refreshed&&D.week_matchup&&D.week_matchup.pair_checks;
+  const wkOf=(p)=> (PC&&PC.find(x=>x.add===p.add&&x.drop===p.drop))||p.week;
   const wk=(w)=> w&&w.d_p_5plus!=null ? swk(100*w.d_p_5plus,1)+" points ("+swk(w.d_exp,2)+" categories)"+(WT[w.timing]||"") : "not shown";
   return h("div",{class:"card"},h("h2",{},"Pickup check"),
     h("div",{class:"tablebox"},h("table",{},
@@ -954,7 +972,7 @@ function decisionCard(){
       C.pairs.map(p=>h("tr",{},h("td",{},p.add),h("td",{},p.drop),
         h("td",{class:"num"},p.never&&p.never.d_title!=null?swk(p.never.d_title,1):"—"),
         h("td",{class:"num"},p.on_time&&p.on_time.d_title!=null?swk(p.on_time.d_title,1)+(p.on_time.first_cut? " ("+p.add+" leaves when "+p.on_time.first_cut.when+" returns)":""):"not scored"),
-        h("td",{class:"num"},wk(p.week)))))),
+        h("td",{class:"num"},wk(wkOf(p))))))),
     on? h("p",{class:"note"},"Title share with no move: "+f1(C.base.never)+"% (never return), "+f1(C.base.on_time)+"% (return on time).") : null,
     C.rank_flip===true? h("p",{},h("b",{},"The order changes between the two worlds.")," Check the return-on-time column before acting.")
       : C.rank_flip===false? h("p",{class:"note"},"The order is the same in both worlds.") : null,
@@ -1072,9 +1090,9 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
       return {card:card,has:true}; }
     // owner 2026-12-14 (pick "Name who and why"): with no swap, name each bench player and why he cannot come in
     const LT=D.week_matchup&&D.week_matchup.lineup_today;
-    const benchWhy=()=>{ const T={}; (b.today||[]).forEach(r=>{T[r[0]]=r;}); const A=D.avail_now||{};
+    const benchWhy=()=>{ const T={}; (b.today||[]).forEach(r=>{T[r[0]]=r;}); const A=D.avail_now||{}, ON=((D.week_matchup||{}).tips||{}).mine||[];
       return benchNames().map(n=>{ const av=(n in A)?A[n].availability:(T[n]?T[n][4]:null);
-        return [n, !(T[n]&&T[n][2])?"no game":(av!=null&&av<=0)?"Out":"fits no open slot"]; }); };
+        return [n, !(T[n]&&T[n][2])?"no game":(av!=null&&av<=0)?"Out":ON.includes(n)?"already playing":"fits no open slot"]; }); };
     const zeroText=()=>{ if(LT&&LT.games_today===false) return "No game for your players today.";
       if(!LT) return "No start/sit record from the 5 AM run — nothing to swap.";
       const W=benchWhy(); if(!W.length) return "No one on your bench — nothing to swap.";
@@ -1102,12 +1120,21 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
   if(UN.length||UA.length) p.append(h("div",{class:"card"},h("p",{class:"note",id:"unpooled-note"},
     (UN.length? "Not in the pool, not simulated: "+unl(UN)+". Each needs a pool row before the simulator counts him." : "")
     +(UN.length&&UA.length? " " : "")+(UA.length? "Auto row (blended), simulated: "+unl(UA)+"." : ""))));
+  // owner 2026-12-29 (D-FC-1): the notes and clubs the box scores contradict, in fact_check.py's words
+  if(D.fact_note){ const F=D.fact_note, wrap={style:"white-space:normal"}, line=(tag,xs)=>h("tr",{},...xs.map(x=>h(tag,wrap,x)));   // wraps on a phone
+    p.append(h("div",{class:"card",id:"fact-note"},h("p",{class:"note"},F.rows.length? h("b",{},F.head) : F.head),
+      F.rows.length? h("div",{class:"tablebox"},h("table",{class:"lg"},line("th",["player","the tool says","the box scores show"]),...F.rows.map(r=>line("td",r)))) : null,
+      F.foot? h("p",{class:"note"},F.foot) : null)); }
   // owner 2026-11-20: the morning page names a rostered player with no board row (the 3 PM page says it in its own note)
   if(!(D.refresh&&D.refresh.phase==="pm")&&(D.not_on_board||[]).length) p.append(h("div",{class:"card"},h("p",{class:"note",id:"off-board-note"},
     "Rostered with no row on the board (no season line on this page): "+D.not_on_board.map(x=>x.player+", on "+T(x.team)).join("; ")+".")));
+  const TP=D.refresh&&D.refresh.lineup_refreshed&&D.week_matchup&&D.week_matchup.tips;   // owner 2026-12-28: started games
   if(D.refresh&&D.refresh.phase==="pm") p.append(h("div",{class:"card"},h("p",{class:"note",id:"pm-note"},
     (D.refresh.lineup_refreshed? "Afternoon refresh: rosters, injury status, today's lineup, the start/sit pairs and this week's adds are from the 3 PM run; the waiver pairs and title odds are the 5 AM run's."
-      : "Afternoon refresh: rosters, ownership and injury status are from the 3 PM run; the lineup, waiver pairs and title odds are from the 5 AM run (they can be out of date after a roster move or a new injury).")
+      : "Afternoon refresh: rosters, ownership and injury status are from the 3 PM run; the lineup, waiver pairs and title odds are from the 5 AM run (they can be out of date after a roster move, a new injury or a tip-off).")
+    +(!TP? "" : !TP.file? " Today's tip times could not be read: check that a game has not started before you make a move for today."
+      : (TP.started.length? " "+TP.started.length+" of today's "+TP.games+" games had started ("+TP.started.join(", ")+"): their players are left out of today's pickups and lineup moves." : "")
+        +(TP.off.length? " Postponed or canceled: "+TP.off.join(", ")+"." : ""))
     +((D.refresh.not_on_board||[]).length? " Added since the 5 AM board (no season line on this page): "+D.refresh.not_on_board.join(", ")+"." : "")
     +((D.refresh.gone||[]).length? " No longer on your roster since the 5 AM run (their morning lines are marked): "+D.refresh.gone.join(", ")+"." : ""))));
   $("#hdate").textContent=D.date;
@@ -1684,17 +1711,26 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     const f2=(x)=>x==null?"–":x.toFixed(2), f3=(x)=>x==null?"–":x.toFixed(3), pc=(x)=>x==null?"–":x.toFixed(1)+"%";
     const card=h("div",{class:"card"},h("h2",{},"How close were our player projections?"),
       noteMore("Each finished week, every player with 2+ games is checked against what he actually did.",
-        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers (from week 10): 0.75 healthy, 0.64 minor knock (mild), 0.59 injury risk, 0.00 out or recovery. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
+        "Technical terms: too high / too low by = bias (projected over actual, %); typical miss = MAE (mean absolute error, points per game); got the order right? = rank correlation (1 = exact order, 0 = random). Draft-day line = preseason; current line = the in-season blend; test line = the minutes-trend candidate. Tiers: from week 11 0.89 healthy, 0.64 minor knock (mild), 0.78 injury risk, 0.00 out or recovery, set from players in active roster spots; week 10 ran on 0.75 / 0.64 / 0.59, set from every player in the preseason pool. Forecasts: daily miss score = the morning card's Brier, scoreboard = the lead-only guess (accuracy_week.py)."));
     if(!wks.length){ card.append(h("div",{class:"zero"},absentWhy("accuracy","accuracy.json")||"No week graded yet — the card fills at Monday's intake.")); p.append(card); return; }
     const cols=[["preseason","Draft-day line"],["in_season","Current line"],["candidate_minutes","Test line (minutes trend)"]];
     const L=(w,k)=>{ const l=(w.lines||{})[k]; return l&&l.cats&&l.cats.pts? l.cats.pts : null; };
-    const lt=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"players"),
+    const linesTable=(ws,at)=>{ const lt=h("table",Object.assign({class:"lg"},at||{}),h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"players"),
       ...cols.map(c=>[h("th",{},c[1]),h("th",{class:"num"},"Too high / too low by"),h("th",{class:"num"},"Typical miss"),h("th",{class:"num"},"Got the order right?")]).flat()));
-    wks.forEach(w=>{ const n=((w.lines||{}).preseason||{}).players;
-      lt.append(h("tr",{},h("td",{class:"num wk"},String(w.week)),h("td",{class:"num"},n==null?"–":String(n)),
-        ...cols.map(c=>{ const x=L(w,c[0]); return x? [h("td",{},f2(x.proj)+" / "+f2(x.actual)),h("td",{class:"num"},pc(x.bias_pct)),h("td",{class:"num"},f2(x.mae)),h("td",{class:"num"},f2(x.rank_corr))]
-          : [h("td",{class:"muted"},"no snapshot"),h("td",{},""),h("td",{},""),h("td",{},"")]; }).flat())); });
-    card.append(h("h3",{},"Points per game: projected / actual"),h("div",{class:"tablebox"},lt),
+      ws.forEach(w=>{ const n=((w.lines||{}).preseason||{}).players;
+        lt.append(h("tr",{},h("td",{class:"num wk"},String(w.week)),h("td",{class:"num"},n==null?"–":String(n)),
+          ...cols.map(c=>{ const x=L(w,c[0]); return x? [h("td",{},f2(x.proj)+" / "+f2(x.actual)),h("td",{class:"num"},pc(x.bias_pct)),h("td",{class:"num"},f2(x.mae)),h("td",{class:"num"},f2(x.rank_corr))]
+            : [h("td",{class:"muted"},"no snapshot"),h("td",{},""),h("td",{},""),h("td",{},"")]; }).flat())); });
+      return lt; };
+    // D-SP-1 (owner 2026-12-29): weeks 1-10 first left out the players whose names the box scores spell another way; the first
+    // week graded on the new count carries them recounted. The table reads every week on the one count, the first rows sit under it
+    const again=(wks.find(w=>w.recounted)||{}).recounted||{}, redone=wks.filter(w=>again[w.week]);
+    card.append(h("h3",{},"Points per game: projected / actual"),
+      h("div",{class:"tablebox"},linesTable(wks.map(w=>again[w.week]? Object.assign({},w,{lines:again[w.week].lines}) : w),{id:"lines-week"})));
+    if(redone.length){ const span=redone[0].week+"–"+redone[redone.length-1].week;
+      card.append(h("p",{class:"note"},"Weeks "+span+" are recounted: the first count left out players whose names the box scores spell another way, Michael Porter Jr. for one."),
+        h("details",{id:"lines-first"},h("summary",{},"Show weeks "+span+" as first counted"),h("div",{class:"tablebox"},linesTable(redone)))); }
+    card.append(
       noteMore("The test line was more accurate on PTS, REB and AST in weeks 2, 3 and 4; since 2026-11-16 the current line uses it for those three.",
         "Switch rule D-ML-1 (pre-committed 2026-10-27): the minutes candidate replaces nothing until its MAE beats the in-season line's on PTS, REB and AST in 3 of 4 consecutive graded weeks, on the owner's word. Met in weeks 2-4; switched on PTS, REB and AST 2026-11-16 (owner: \"Switch now\")."));
     // D-AV-1 (owner 2026-12-15): a row that names its tier is grouped by the name; healthy is 0.75 from week 10, the
@@ -1707,9 +1743,13 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
     // that same value (owner's pick the same day, "Weeks on today's assumption"): pooling weeks run on an older value
     // hid the gap. Red only where that share is 0.05+ under the assumption AND those weeks hold AV_MIN_GAMES+ team
     // games (a small group's gap is noise). Display only: nothing here feeds the simulator.
-    const AV_MIN_GAMES=100, AV_GAP=0.05, wkNums=wks.map(w=>Number(w.week)), last2=new Set(wkNums.sort((a,z)=>z-a).slice(0,2));
+    // D-AV-2 (owner 2026-12-28): from week 11 the newest graded week carries every week's rows over the players on active
+    // roster slots, the only ones the simulator plays; the panel reads those and drops the whole pool's (accuracy.md has both)
+    const act=wks.map(w=>w.availability_active).filter(x=>x&&Object.keys(x).length).pop(),
+      avw=act? Object.keys(act).sort((a,z)=>a-z).map(k=>({week:Number(k),availability:act[k]})) : wks;
+    const AV_MIN_GAMES=100, AV_GAP=0.05, wkNums=avw.map(w=>Number(w.week)), last2=new Set(wkNums.sort((a,z)=>z-a).slice(0,2));
     const grp={}, order=[];
-    wks.forEach(w=>Object.keys(w.availability||{}).forEach(t=>{ const v=w.availability[t], g=groupOf(t,v);
+    avw.forEach(w=>Object.keys(w.availability||{}).forEach(t=>{ const v=w.availability[t], g=groupOf(t,v);
       if(!grp[g]){ grp[g]={p:0,n:0,lp:0,ln:0,now:null,nowWk:-1,rows:[]}; order.push(g); }
       const G=grp[g]; G.p+=v.played; G.n+=v.team_games;
       if(last2.has(Number(w.week))){ G.lp+=v.played; G.ln+=v.team_games; }
@@ -1727,9 +1767,10 @@ function holdCheckCard(){ const W=D.brief.role_watch; if(!W) return null;
       st.append(h("tr",{},h("td",{},g),h("td",{class:"num"},f2(G.now)),h("td",{class:"num"},sh==null?"–":f2(sh)),
         h("td",{class:"num"},l2==null?"–":f2(l2)),h("td",{class:"num"},G.n.toLocaleString("en-US")),h("td",{class:low?"zneg":""},verdict))); });
     const at=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{},"Health group"),h("th",{class:"num"},"We assume they play"),h("th",{},"Games played / team's games"),h("th",{class:"num"},"Actually played")));
-    wks.forEach(w=>Object.keys(w.availability||{}).sort((a,z)=>Number(z)-Number(a)).forEach(t=>{ const v=w.availability[t];
+    avw.forEach(w=>Object.keys(w.availability||{}).sort((a,z)=>Number(z)-Number(a)).forEach(t=>{ const v=w.availability[t];
       at.append(h("tr",{},h("td",{class:"num"},String(w.week)),h("td",{},groupOf(t,v)),h("td",{class:"num"},f2(v.assumed)),h("td",{},v.played+" / "+v.team_games),h("td",{class:"num"+(v.share<v.assumed-AV_GAP && v.team_games>=AV_MIN_GAMES?" zneg":"")},f2(v.share)))); }));
     card.append(h("h3",{},"Do players actually play as often as we assume?"),h("div",{class:"tablebox"},st),
+      h("p",{class:"note"},act?"Players in active roster spots, the only ones the season odds let play.":"Every player in the preseason pool, players on IL and free agents included. The season odds now assume 0.89 healthy, 0.78 injury risk and 0.64 minor knock, set from players in active roster spots; week 11 is the first week graded on them."),
       h("p",{class:"note"},"Season = every graded week pooled; last 2 wks = the two latest. The verdict uses only the weeks run on today's assumption. Red = 0.05 or more below it, on "+AV_MIN_GAMES+"+ games."),
       h("details",{id:"avail-detail"},h("summary",{},"Show weekly detail ("+(at.querySelectorAll("tr").length-1)+" rows)"),h("div",{class:"tablebox"},at)));
     const ft=h("table",{class:"lg"},h("tr",{},h("th",{class:"num"},"wk"),h("th",{class:"num"},"Our pre-week win chance"),h("th",{},"Categories you won"),h("th",{class:"num"},"Daily miss score: ours"),h("th",{class:"num"},"Daily miss score: scoreboard"),h("th",{class:"num"},"Other matchups checked")));

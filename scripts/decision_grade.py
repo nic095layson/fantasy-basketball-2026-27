@@ -91,8 +91,9 @@ def value(name, vals, index):
 
 
 def games_in(name, start, end, actuals=ACTUALS, aliases=None):
-    """(games played, team games, totals) for `name` over [start, end] from the box files on disk; a day with no file
-    is not a game (the count is on the files, named in `days`)."""
+    """(games played, team games, totals) for `name` over [start, end] from the box files on disk, regular-season games only
+    (not the NBA Cup final, which counts in no season stat; owner 2026-12-29); a day with no file is not a game (the count
+    is on the files, named in `days`)."""
     played, team_games, tot, days, team = 0, 0, {k: 0.0 for k in STATS}, [], None
     for p in sorted(glob.glob(os.path.join(actuals, "*.json"))):
         d = os.path.basename(p)[:10]
@@ -102,7 +103,8 @@ def games_in(name, start, end, actuals=ACTUALS, aliases=None):
             a = json.load(open(p, encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        rows = a.get("players") or []
+        regular = {g["espn_id"] for g in a.get("games") or [] if g.get("season_type") == 2}
+        rows = [r for r in a.get("players") or [] if r.get("game") in regular]
         days.append(d)
         # the index is rebuilt per file: a day's box file names only the players who played that day
         index = box_pull.name_index(sorted({r["pool_name"] for r in rows if r.get("pool_name")}),

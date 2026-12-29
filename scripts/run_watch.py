@@ -9,7 +9,9 @@ means the wake was delivered to the Runner, not that the run passed; nothing els
 am: report/briefs/morning_<date>.json must exist, read, say verdict PASS and hold no failed step (a non-fatal failure
     is named too: the run went on without that record); the morning report and the deck must exist. A failed morning's
     line names the command that finishes it (morning.py --resume). Owner 2026-11-11 (audit pick D): when the schedule
-    on record shows NBA games the day before, that day's box scores (data/actuals) must exist too (the manager-log day
+    on record shows NBA games the day before, that day's box scores (data/actuals) must exist too and, since the owner's
+    2026-12-28 pick, hold every game the schedule lists: a missing one is named with the command that re-pulls the day, a
+    game ESPN calls postponed or canceled is no hole, a saved game the schedule does not list is named (the manager-log day
     was dropped from this check on the owner's pick of 2026-12-10: the log is frozen); with no schedule on record this
     is not checked.
 pm: the afternoon report, the afternoon status file and the afternoon deck must exist.
@@ -24,6 +26,29 @@ import sys
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEDULE = "report/schedule/games-2026-27.csv"
+
+
+def box_holes(day, raw, scheduled):
+    """The day's box file against the schedule (owner 2026-12-28): what is missing, in the alert's words. The box pull's own
+    schedule_check names the games; a record saved before it existed is counted here, regular-season games only."""
+    try:
+        rec = json.loads(raw)
+    except ValueError:
+        return [f"box scores for {day} are unreadable"]
+    again = f"; pull the day again with: python3 scripts/box_pull.py --date {day}"
+    c = rec.get("schedule_check") or {}
+    if c.get("scheduled") is not None:
+        out = []
+        if c.get("missing"):
+            out.append(f"box scores for {day} hold {c['saved']} of {c['scheduled']} scheduled games (missing "
+                       + ", ".join(m["game"] for m in c["missing"]) + ")" + again)
+        if c.get("unlisted"):
+            out.append(f"box scores for {day} hold a game the schedule does not list: {', '.join(c['unlisted'])}")
+        return out
+    if not isinstance(rec.get("games"), list):
+        return []
+    n = sum(1 for g in rec["games"] if g.get("season_type") == 2)
+    return [f"box scores for {day} hold {n} of {scheduled} scheduled games{again}"] if n < scheduled else []
 
 
 def check(date, phase, read):
@@ -55,8 +80,11 @@ def check(date, phase, read):
         sched = read(SCHEDULE)
         prev = (datetime.date.fromisoformat(date) - datetime.timedelta(days=1)).isoformat()
         if sched is not None and any(ln.startswith(prev + ",") for ln in sched.splitlines()):
-            if read(f"data/actuals/{prev}.json") is None:
+            raw = read(f"data/actuals/{prev}.json")
+            if raw is None:
                 probs.append(f"no box scores for {prev}")
+            else:
+                probs += box_holes(prev, raw, sum(1 for ln in sched.splitlines() if ln.startswith(prev + ",")))
             # owner pick 2026-12-10: the manager log is frozen (owner 2026-12-08), so its day file is no longer required
     else:
         for path, word in ((f"report/briefs/afternoon_report_{date}.md", "no afternoon report"),

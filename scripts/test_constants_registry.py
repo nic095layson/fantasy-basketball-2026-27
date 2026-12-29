@@ -149,5 +149,19 @@ class StatusTiers(unittest.TestCase):
             self.assertIn(dec, self.reg[key]["decision"])
 
 
+class FactCheckWindows(unittest.TestCase):
+    """D-FC-1 (owner 2026-12-29, "1": fix plus warning): the daily fact check's three windows are hand-set, so each is
+    registered with its decision; its paths and the number of names the status line prints are not judgment constants."""
+    def test_the_three_windows_are_covered_and_registered(self):
+        if not os.path.isdir(C.DECK):
+            self.skipTest("deck not present")
+        live = {n for m, n in C.read_live(C.DECK) if m == "fact_check"}
+        self.assertEqual(live, {"PLAYED_DAYS", "IDLE_DAYS", "IDLE_CLUB_GAMES"})
+        reg = {e["name"]: e for e in C.load_registry()["constants"] if e["module"] == "fact_check"}
+        self.assertEqual({n: (e["value"], e["status"], e["decision"][:6]) for n, e in reg.items()},
+                         {"PLAYED_DAYS": (7, "uncalibrated", "D-FC-1"), "IDLE_DAYS": (30, "uncalibrated", "D-FC-1"),
+                          "IDLE_CLUB_GAMES": (10, "uncalibrated", "D-FC-1")})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

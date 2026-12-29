@@ -32,6 +32,7 @@ STATE = os.path.join(KIT, "data", "league_state.json")
 OVERRIDES = os.path.join(KIT, "data", "status_overrides.json")
 OUTDIR = os.path.join(KIT, "data", "status")
 ESPN_INJURIES = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries"
+ESPN_SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={ymd}"
 OWNER_SEAT = 10
 TIERS = {None: ("healthy", 1.00), "Q": ("questionable", 0.50), "O": ("out", 0.00),
          # 2026-10-19: P (probable) seen on the owner's rosters paste (Curry); 0.75 is a stated default, D-IS-6
@@ -118,6 +119,12 @@ def build(state, espn=None, espn_attempt=None, overrides=None):
 # Basis: the 104 files on season/daily, 10-15 to 12-14, hold 16 to 53 rows (afternoon 25 to 42).
 MIN_ROWS = 10
 
+# owner 2026-12-28 ("1", a warning when ESPN's return dates arrive blank): below this share of dated rows the injury feed has
+# lost its dates, and every injured player keeps today's tag all week with nothing to say so. week_matchup._return_dates
+# warns; nothing fails and the dates that did arrive are used. Basis: the 121 feeds on season/daily, 10-28 to 12-28, hold a
+# date in 98.9% of their rows or more.
+RETURN_DATED_MIN = 0.80
+
 # D-RF-1 (owner 2026-12-22, "Build both fixes"): a roster thinner than this is a partly read pull. The missing players
 # would be offered as free agents. Basis: 111 Yahoo pulls, 10-22 to 12-21, hold 13 to 15 players a team; 12 leaves room
 # for one open spot. A team that lost one to three players can still pass.
@@ -153,6 +160,36 @@ def check(rows):
         elif not dated:
             problems.append(f"{r['player']}: Yahoo {r['yahoo_status']} tiered {r['availability']:.2f} with no dated receipt")
     return problems
+
+
+def tips_path(outdir, date):
+    return os.path.join(outdir, f"tips_{date}_pm.json")
+
+
+def tips_rows(scoreboard):
+    """Today's games off ESPN's scoreboard: teams in the pool's codes, the tip time and where the game stands."""
+    import box_pull as BP
+    return [dict(away=a, home=h, tip_utc=e.get("date"), state=t.get("state"), status=t.get("name"))
+            for e in (scoreboard or {}).get("events", []) for a, h in [BP._sides(e)] for t in [(e.get("status") or {}).get("type") or {}]]
+
+
+def pin_tips(outdir, date, fetch=None):
+    """Owner 2026-12-28 ("1", started games on the 3 PM page): the afternoon run writes today's tip times beside its
+    status file (tips_<date>_pm.json), so the page can leave out a pickup or a lineup move whose game has started
+    (week_matchup.read_tips). Returns the printed line. A failed read writes nothing; the page then says so."""
+    url = ESPN_SCOREBOARD.format(ymd=date.replace("-", ""))
+    at = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    def get(u):
+        with urllib.request.urlopen(u, timeout=15) as r:
+            return json.load(r)
+    try:
+        games = tips_rows((fetch or get)(url))
+    except Exception as e:  # recorded, never silent
+        return f"tip times: NOT READ — {type(e).__name__}: {e}; the page will say so"
+    with open(tips_path(outdir, date), "w", encoding="utf-8") as f:
+        json.dump({"date": date, "fetched": at, "url": url, "games": games}, f, indent=1, ensure_ascii=False)
+    return f"tip times: read, {len(games)} games, {sum(1 for g in games if g['state'] != 'pre')} started or over"
 
 
 def outputs(outdir, date, phase="am"):
@@ -202,6 +239,8 @@ def main():
     print(f"status: {len(rows)} flagged row(s) league-wide; yours: "
           + ", ".join(f"{r['player']} {r['yahoo_status']}→{r['availability']:.2f}" for r in mine))
     print(f"ESPN injuries: {'read' if attempt['ok'] else 'NOT READ — ' + attempt['detail']}")
+    if a.phase == "pm":
+        print(pin_tips(OUTDIR, a.date))
     print(f"wrote {os.path.relpath(out, KIT)}")
 
 
