@@ -1,7 +1,7 @@
 {
- "ran_at_utc": "2026-12-29T04:12:13Z",
+ "ran_at_utc": "2026-12-29T04:17:14Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-28-january-fixes.md": "430a348efc008f3469ac372db25791f6913fe6e727eacf8ee2704b845e072a43",
+  "report/after-reports/after-report-2026-12-28-january-fixes.md": "fb08e0fa456b66774b47198c723fcc03f3cfd224d685290b60b4927ef1bb0245",
   "report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json": "5f361dd34bcc18f16cffed7db73993a39cb46584ae3e91aceb9de2489a741a22"
  },
  "gates": [
@@ -37,11 +37,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -54,7 +54,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.DecisionCardFirstCut', 'pass'), ('scripts.test_season_deck.PuntView', 'pass')]",
+    "rerun alone: [('scripts.test_season_deck.PuntVerdict', 'pass')]",
     "OK parallel suite: 1611 discovered, 1611 run, 373 classes, 0 failed"
    ]
   },
@@ -64,11 +64,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD a46d24c1 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -152,5 +152,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "749412c568a462010d3e9b4459f2363963feea83"
+ "base_commit": "a46d24c14905fb46553e32d6cd95c664a1f70589"
 }
