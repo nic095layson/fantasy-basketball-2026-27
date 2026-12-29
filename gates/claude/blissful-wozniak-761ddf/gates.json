@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-29T00:54:16Z",
+ "ran_at_utc": "2026-12-29T04:12:13Z",
  "inputs": {
-  "report/after-reports/after-report-2026-12-28-january-fixes.md": "9cd6bd4f9e6ea934324687ab30eac5203736a10316df7d78ceb5c7f1a7bd47b3",
-  "report/after-reports/redteam-2026-12-28-active-slots/sweep.json": "27f539221ae19642102ed8427b0a84f26222d77f0b880885f47e21834099564e"
+  "report/after-reports/after-report-2026-12-28-january-fixes.md": "430a348efc008f3469ac372db25791f6913fe6e727eacf8ee2704b845e072a43",
+  "report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json": "5f361dd34bcc18f16cffed7db73993a39cb46584ae3e91aceb9de2489a741a22"
  },
  "gates": [
   {
@@ -37,11 +37,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -50,12 +50,12 @@
    "cwd": ".",
    "pass_re": "^OK",
    "exit": 0,
-   "pass_line": "OK parallel suite: 1601 discovered, 1601 run, 370 classes, 0 failed",
+   "pass_line": "OK parallel suite: 1611 discovered, 1611 run, 373 classes, 0 failed",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.WeekMatchupCard', 'pass'), ('scripts.test_season_deck.BoardPositionFilter', 'pass')]",
-    "OK parallel suite: 1601 discovered, 1601 run, 370 classes, 0 failed"
+    "rerun alone: [('scripts.test_season_deck.DecisionCardFirstCut', 'pass'), ('scripts.test_season_deck.PuntView', 'pass')]",
+    "OK parallel suite: 1611 discovered, 1611 run, 373 classes, 0 failed"
    ]
   },
   {
@@ -64,11 +64,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD 1adb4f85 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 749412c5 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -112,7 +112,7 @@
   },
   {
    "name": "redteam bands",
-   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-28-january-fixes.md --sweep /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/redteam-2026-12-28-active-slots/sweep.json",
+   "cmd": "/usr/local/bin/python3 /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/scripts/redteam/check_bands.py --report /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/after-report-2026-12-28-january-fixes.md --sweep /tmp/claude-0/s/173003010486/scratchpad/bld/fantasy-basketball-2026-27/report/after-reports/redteam-2026-12-29-nurkic-tag/sweep.json",
    "cwd": ".",
    "pass_re": "^BANDS CHECK: PASS",
    "exit": 0,
@@ -152,5 +152,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "1adb4f8589d2e4de75bc1248450399041ba65c24"
+ "base_commit": "749412c568a462010d3e9b4459f2363963feea83"
 }
