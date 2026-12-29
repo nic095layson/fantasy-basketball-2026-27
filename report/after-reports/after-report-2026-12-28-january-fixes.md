@@ -181,7 +181,7 @@ by the same ratio, 20.9%; then injury risk at its measured share, 19.0%; then mi
 | Podz | 13.1 | 12.8 | 13.6 | 15.5 |
 | Owner's rank | 1 | 1 | 4 | 3 |
 
-ROOKS' jump is the size of one regular: counted as never playing, Vucevic, Black or Boozer costs them as much (14.5% to 5.4%, 3.6%
+ROOKS' jump is the size of one regular: counted as never playing, Vucevic, Black or Boozer costs them as much (14.5% to 5.4%, 3.5%
 and 3.2%). The simulator gives an absent player's spot to nobody.
 
 The structural band is wider than the sampling error:
