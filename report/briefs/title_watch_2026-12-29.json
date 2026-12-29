@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-29",
+ "title": 20.075,
+ "seasons": 10000,
+ "prev_date": "2026-12-28",
+ "prev_title": 23.285,
+ "delta": -3.210000000000001,
+ "band": 0.8070349862626774,
+ "moved": true,
+ "gap_days": 1,
+ "merges": [
+  "Merge pull request #337 from nic095layson/claude/sim-tiers-0p75-0p59",
+  "Merge pull request #360 from nic095layson/claude/three-fixes-2026-12-28",
+  "Merge pull request #361 from nic095layson/claude/blissful-wozniak-761ddf"
+ ],
+ "method_changes": [
+  "constant arena.weekly_availability: {'healthy': 0.8, 'mild': 0.79, 'risk': 0.65, 'recovery': 0.0, 'out': 0.0} to {'healthy': 0.75, 'mild': 0.64, 'risk': 0.59, 'recovery': 0.0, 'out': 0.0}"
+ ],
+ "il_title": 22.27,
+ "prev_il_title": 25.74,
+ "il_delta": -3.469999999999999,
+ "moves": [
+  {
+   "team": "SNOWTIME WHITE WALKERS",
+   "seat": 3,
+   "added": [
+    "Jordan Goodwin"
+   ],
+   "dropped": [
+    "Zaccharie Risacher"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  },
+  {
+   "team": "Booker T Floppers",
+   "seat": 4,
+   "added": [],
+   "dropped": [],
+   "to_il": [
+    "Keegan Murray"
+   ],
+   "from_il": [
+    "Damian Lillard"
+   ],
+   "owner": false
+  },
+  {
+   "team": "Looking Cool Joker!",
+   "seat": 1,
+   "added": [
+    "Gui Santos"
+   ],
+   "dropped": [
+    "Alex Caruso"
+   ],
+   "to_il": [],
+   "from_il": [],
+   "owner": false
+  }
+ ],
+ "walk": {
+  "rows": {
+   "prev_inputs": 21.409999999999997,
+   "rosters": 20.15,
+   "today": 20.075
+  },
+  "steps": [
+   {
+    "what": "the engine and its constants, on the earlier run's inputs",
+    "delta": -1.8750000000000036,
+    "to": 21.409999999999997
+   },
+   {
+    "what": "rosters and results recorded since",
+    "delta": -1.259999999999998,
+    "to": 20.15
+   },
+   {
+    "what": "the lines file (line method and the day's games)",
+    "delta": -0.07499999999999929,
+    "to": 20.075
+   }
+  ],
+  "reproduced": true,
+  "error": null
+ },
+ "inputs": {
+  "brief": "brief_2026-12-29.json",
+  "prev_brief": "brief_2026-12-28.json",
+  "prev_ran_at_utc": "2026-12-28T12:42:53Z"
+ }
+}

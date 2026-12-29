@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-29",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 20.075,
+  "on_time": 22.275
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 20.19,
+    "d_title": 0.12
+   },
+   "on_time": {
+    "title": 22.14,
+    "d_title": -0.134999999999998,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": {
+    "d_exp": 0.11576264260449731,
+    "p_5plus": 0.86666405144206,
+    "d_p_5plus": 0.013299978394522904,
+    "timing": "after tonight"
+   }
+  },
+  {
+   "add": "John Collins",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 20.56,
+    "d_title": 0.48
+   },
+   "on_time": {
+    "title": 22.3,
+    "d_title": 0.02500000000000213,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": {
+    "d_exp": 0.08200019791773128,
+    "p_5plus": 0.8655698923353244,
+    "d_p_5plus": 0.0122058192877873,
+    "timing": "after tonight"
+   }
+  },
+  {
+   "add": "Caleb Martin",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 20.02,
+    "d_title": -0.05
+   },
+   "on_time": {
+    "title": 22.155,
+    "d_title": -0.11999999999999744,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": null
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "John Collins",
+    "Derik Queen"
+   ],
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "Caleb Martin",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "John Collins",
+    "Derik Queen"
+   ],
+   [
+    "Caleb Martin",
+    "Derik Queen"
+   ],
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": true,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.80",
+    "d_title": 0.045000000000001705
+   },
+   {
+    "label": "healthy at the mirror 0.70",
+    "d_title": 0.7650000000000006
+   },
+   {
+    "label": "risk at the old 0.65",
+    "d_title": 0.4399999999999977
+   },
+   {
+    "label": "risk at the mirror 0.53",
+    "d_title": 0.2700000000000031
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.045000000000001705,
+  "high": 0.7650000000000006
+ },
+ "notes": [
+  "Caleb Martin for Derik Queen: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (a return fills an open roster spot first; with none open, the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-29.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-29"
+ }
+}
