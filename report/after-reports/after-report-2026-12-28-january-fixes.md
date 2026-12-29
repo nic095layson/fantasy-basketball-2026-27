@@ -1,7 +1,7 @@
 # After-report 2026-12-28: the January fixes (two settings, three guards), for Monday 2027-01-04
 
-Pull window: 2026-12-28 → 2026-12-29 (ESPN's injury feed and scoreboard, read in a scratch copy for the 3 PM rehearsal; no
-pull is committed). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c.
+Pull window: 2026-12-28 → 2026-12-29 (ESPN's injury feed and scoreboard, read in a scratch copy for the rehearsals; no pull
+is committed). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c.
 
 Runner impact: code-only. Neither stored prompt changes. From 2027-01-05 the 5 AM page shows a lower title share on the new
 settings; a box-score day short of a game prints a SCHEDULE CHECK line and raises the run's alert; the 3 PM run writes
@@ -69,8 +69,10 @@ playing.
   Oubre Jr., Kevin Porter Jr., Michael Porter Jr., Mikel Brown Jr., Wendell Carter Jr.: 211 games played of 220.
 - It was found because a list of rostered players showed "0 of 33 games" for Michael Porter Jr. The first cross-check had used
   the same lookup, so it agreed with the mistake.
-- The corrected count is checked two ways: two separate joins agree on every count, and team output, which uses no
-  availability count at all, matches the model at 1.00.
+- The corrected count is checked two ways. A second count, from every raw box line and with another join, gives the same 4,263
+  games of 4,844 over all groups, with nobody left out. And team output, which uses no availability count at all, matches the
+  model at 1.00.
+- It is the second time: the corrections log of 2026-11-16 has the same fault and the rule against it. A test holds it now.
 - The return rates do not have the fault: they are joined on ESPN's own names.
 
 Other checks:
@@ -169,8 +171,9 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 
 ## 6. Found on the way, not fixed (each is the owner's call)
 
-- **Jusuf Nurkic (ROOKS FTW) is counted as never playing** in the title odds, because his preseason tag still says "recovery". He
-  has been in an active spot since week 7 and played 10 of 12 games. Counted as injury risk, ROOKS' title share goes from 5.4%
+- **Jusuf Nurkic (ROOKS FTW) is counted as never playing** in the title odds, because his preseason tag still says "recovery".
+  The note beside it (D-1008-1, 2026-10-09) says to move him to the injury-risk group once he is cleared; nobody has. He has
+  been in an active spot since week 7 and played 10 of 12 games. Counted as injury risk, ROOKS' title share goes from 5.4%
   to 14.3% and the owner's from 16.8% to 15.4% (final 31.0% to 29.1%); on the live settings the owner's goes from 20.9% to 19.4%.
   The kit has a place for the fix, one row in `data/tag_overrides.csv` (D-RR-1).
 - **The spelling fault also sits in Monday's other scores:** the projection-error score leaves out ten of these players, and the

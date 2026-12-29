@@ -8,8 +8,8 @@
 
   active     share of his club's games a player on an active fantasy slot plays, by the simulator's tier, weeks 1-9 (the new
              tiers), with a 95% interval by resampling players; the same share over the whole frozen pool beside it. The box
-             pull spells some players another way than the rosters: the count here joins by every spelling of the alias table
-             and must equal the kit's own (another join); joined as written it is kept beside, because it was the first
+             pull spells some players another way than the rosters: the count here reads every raw box line by every spelling of
+             the alias table and must equal the kit's own (another join); joined as written it is kept beside, because it was the first
              version of this measurement (0.846 / 0.767) and is what the settings of 2026-12-28 rest on (0.745 / 0.597)
   rate       share of his club's games a listed player plays from ESPN's return date on, by that morning's letter: every
              morning file 2026-10-21 to 2026-12-27, every later game of the same fantasy week; 95% by resampling players
@@ -80,14 +80,17 @@ def active(a):
     use(*a.new)
     import accuracy_week as AW, arena, box_pull as BP
     R = a.records; fl = AW._lines(AW.FROZEN); rows = collections.defaultdict(list); pool = collections.defaultdict(list); wk = {}
-    keys = spellings(BP); raw, raw_pool, missed, none = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0])
+    skipped = []; keys = spellings(BP); raw, raw_pool, missed, none = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(lambda: [0, 0]), collections.defaultdict(lambda: [0, 0])
     for w in range(1, 10):
-        g, tg, _ = AW.week_games(w, f"{R}/data/actuals"); by_key = collections.Counter(BP.name_key(r["name"]) for v in g.values() for r in v)
+        g, tg, box = AW.week_games(w, f"{R}/data/actuals")
+        by_key = collections.Counter(BP.name_key(r["name"]) for d in box for r in load(f"{R}/data/actuals/{d}.json")["players"] if not r.get("dnp"))   # every box line, pool name or not
         lines = {r["player"]: r for r in csv.DictReader(open(f"{R}/report/accuracy/lines_week{w}.csv", encoding="utf-8"))}
         c = collections.defaultdict(lambda: [0, 0]); count = lambda n: sum(by_key[k] for k in keys(n))
         for t in load(f"{R}/report/accuracy/state_week{w}.json")["teams"]:
             for p in t["players"]:
                 r = lines.get(p["player"]) or fl.get(p["player"]); n = tg.get(p.get("pool_team") or (r or {}).get("team"), 0)
+                if not r and not str(p["slot"]).startswith("IL"):
+                    skipped.append((w, p["player"]))
                 if r and n and not str(p["slot"]).startswith("IL"):
                     k = arena.weekly_tier(r); y, y0 = count(p["player"]), len(g.get(p["player"], [])); rows[k].append((p["player"], y, n)); c[k][0] += y; c[k][1] += n
                     raw[k].append((p["player"], y0, n)); none[p["player"]][0] += y; none[p["player"]][1] += n
@@ -104,6 +107,7 @@ def active(a):
                 joined_as_written=dict(what="the same shares when a box line counts only under the roster's exact spelling: the fault found 2026-12-29",
                                        active={k: by_player(v, 2000)["share"] for k, v in sorted(raw.items())}, whole_pool={k: by_player(v, 2000)["share"] for k, v in sorted(raw_pool.items())},
                                        players_missed={n: dict(games=v[0], club_games=v[1]) for n, v in sorted(missed.items())}),
+                all_groups=dict(played=sum(v[0] for v in none.values()), games=sum(v[1] for v in none.values()), active_players_left_out=skipped),
                 active_players_who_played_none={n: v[1] for n, v in sorted(none.items()) if not v[0]},
                 engine={k: arena.WEEKLY_TIERS[k] for k in ("healthy", "risk", "mild")})
 
