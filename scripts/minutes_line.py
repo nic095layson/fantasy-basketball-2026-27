@@ -94,21 +94,28 @@ def scale_row(row, ratio):
     return out
 
 
-def season_minutes(actuals_dir, through=None):
-    """{pool name: [minutes, oldest first]} from the regular-season box records dated on or before `through`."""
+def minutes_by_player(records):
+    """{player: [minutes, oldest first]}: every regular-season game he played in, by the rules of season_lines.totals. The
+    key is his pool name, or his box-score name for a game filed before he was in the pool (owner 2026-12-29: Bennett Stirtz,
+    in the pool since 12-22, had 28 of his 32 games left out here and none left out of his averages)."""
     out = {}
+    for a in sorted(records, key=lambda r: r.get("date") or ""):
+        regular = {g["espn_id"] for g in a.get("games") or [] if g.get("season_type") == 2}
+        for r in a.get("players") or []:
+            if r.get("game") in regular and not r.get("dnp") and (r.get("min") or 0) > 0:
+                out.setdefault(r.get("pool_name") or r["name"], []).append(r["min"])
+    return out
+
+
+def season_minutes(actuals_dir, through=None):
+    """minutes_by_player over the box records on disk dated on or before `through`."""
+    recs = []
     for f in sorted(glob.glob(os.path.join(actuals_dir, "????-??-??.json"))):
-        d = os.path.basename(f)[:10]
-        if through and d > through:
+        if through and os.path.basename(f)[:10] > through:
             continue
         with open(f, encoding="utf-8") as fh:
-            a = json.load(fh)
-        if not a.get("games") or not all(g.get("season_type") == 2 for g in a["games"]):
-            continue
-        for r in a.get("players", []):
-            if r.get("pool_name") and not r.get("dnp") and r.get("min", 0) > 0:
-                out.setdefault(r["pool_name"], []).append(r["min"])
-    return out
+            recs.append(json.load(fh))
+    return minutes_by_player(recs)
 
 
 def preseason_mpg(path=PRE_KIT):

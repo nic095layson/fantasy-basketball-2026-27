@@ -18,7 +18,9 @@ The preseason line is never edited: report/projections-2026-27.csv (kit schema) 
 movers record. The deck plane is the frozen snapshot followed by the kit's data/pool_additions.csv (in-season pickups
 the draft pool never carried, deck schema; owner 2026-10-21, option (b)); a name already in the snapshot is refused.
 Then the kit's data/tag_overrides.csv (owner 2026-10-22, D-RR-1, "Kit season override"): each row replaces one
-player's leading note tag in the season pool, and is refused when the plane's tag is no longer the one it expects.
+player's leading note tag in the season pool, and is refused when the plane's tag is no longer the one it expects. Since
+2026-12-29 (D-FC-1) a player it brings back from "never plays" also gets the Board's games count of his new group, and
+data/club_overrides.csv (team_updates.overrides) corrects the clubs the team-changes ledger cannot reach.
 Since 2026-12-22 (owner, "Full fix now") an unrostered player the plane lacks gets an automatic row too: anyone on
 Yahoo's available list with AUTO_MIN_GAMES games, and any regular (AVAIL_*); whoever still has no line is named.
 With no regular-season games and no overrides the outputs equal the inputs byte for byte (the snapshot, then the
@@ -34,6 +36,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import sys
 import unicodedata
 
@@ -336,6 +339,38 @@ def _with_tag_overrides(deck_rows, overrides_csv):
     return rows, applied
 
 
+def _board_games(out_kit, before, after, overridden):
+    """Owner 2026-12-29 (D-FC-1): the Board has its own marker for "never plays", 25 games or fewer (rank_engine.EXCLUSION_GP,
+    the twin of the deck's out/recovery tags), so a tag override alone left Jusuf Nurkic off it. A player whom an override
+    brings back takes the middle games count of the preseason players whose tag reads as his new one does
+    (hoops.availability: injury risk, mild or healthy). before / after: the deck plane without and with the overrides.
+    Nobody else's count moves. Returns [{player, gp_from, gp_to, peers}]."""
+    if not overridden:
+        return []
+    sys.path.insert(0, os.path.join(DECK, "scripts"))
+    import hoops
+    index = BP.name_index([r["name"] for r in out_kit], BP.load_aliases())
+    kit = {r["name"]: r for r in out_kit}
+    row = lambda n: kit.get(n) or kit.get(BP.match_name(n, index))
+    was = {r["player"]: hoops.availability(r) for r in before}
+    now = {r["player"]: hoops.availability(r) for r in after}
+    by, rec = {}, []
+    for n, a in was.items():
+        r = row(n)
+        if r is not None and r.get("gp"):
+            by.setdefault(a, []).append(float(r["gp"]))
+    for o in overridden:
+        n = o["player"]; r = row(n)
+        if r is None or was[n] > 0 or now[n] <= 0:
+            continue
+        peers = by.get(now[n]) or []
+        if not peers:
+            raise ValueError(f"{n}: no preseason player carries a tag like '{o['tag_to']}', so the Board has no games count for him")
+        rec.append(dict(player=n, gp_from=r["gp"], gp_to=f"{statistics.median(peers):g}", peers=len(peers)))
+        r["gp"] = rec[-1]["gp_to"]
+    return rec
+
+
 def finder(tot):
     """A plane row's totals: matched by either spelling a total carries — the kit file's (its pool name) or the box
     score's — then by the suffix-free key when it names one total only (owner 2026-10-22: the deck plane spells
@@ -358,18 +393,6 @@ def finder(tot):
 SWITCH_CATS = ("pts", "reb", "ast")   # owner 2026-11-16 ("Switch now", D-ML-1 met weeks 2-4): the minutes-scaled columns
 
 
-def _minutes(records):
-    """{pool name: [minutes, oldest first]} from regular-season records (minutes_line.season_minutes on loaded records)."""
-    out = {}
-    for a in sorted(records, key=lambda r: r.get("date") or ""):
-        if not a.get("games") or not all(g.get("season_type") == 2 for g in a["games"]):
-            continue
-        for r in a.get("players", []):
-            if r.get("pool_name") and not r.get("dnp") and r.get("min", 0) > 0:
-                out.setdefault(r["pool_name"], []).append(r["min"])
-    return out
-
-
 def minutes_switch(out_kit, out_deck, records, pre_kit_csv):
     """Owner 2026-11-16 (card: "Switch now"): each player's SWITCH_CATS times his minutes ratio (minutes_line.py:
     forecast / implicit minutes, the candidate graded weeks 2-4), on the kit plane by name; the deck plane takes the
@@ -378,7 +401,7 @@ def minutes_switch(out_kit, out_deck, records, pre_kit_csv):
     minutes or no game: ratio 1.0. Returns {name: ratio} for the players whose ratio is not 1.0."""
     import minutes_line as ML
     import box_pull
-    mins = _minutes(records)
+    mins = ML.minutes_by_player(records)
     pre = ML.preseason_mpg(pre_kit_csv)
     ratios = {}
     for r in out_kit:
@@ -455,9 +478,10 @@ def kit_rows_for_rostered(out_kit, out_deck, kit_fields, tot, find, state):
 
 
 def run(date, actuals, kit_csv=KIT_CSV, deck_csv=DECK_CSV, out_dir=OUT, threshold=0.25, additions_csv=None,
-        overrides_csv=None, state_json=None, team_ledger=None, pre_kit_csv=None, pull_json=None, rate_available=False):
+        overrides_csv=None, state_json=None, team_ledger=None, pre_kit_csv=None, pull_json=None, rate_available=False, clubs_csv=None):
     """team_ledger (owner 2026-11-11, D3): the team-changes ledger. A player it names carries the ledger's club in the
-    team column of both season files; no other cell is touched and the preseason files are not edited."""
+    team column of both season files; no other cell is touched and the preseason files are not edited. clubs_csv (owner
+    2026-12-29, D-FC-1): the clubs corrected by hand, beside the ledger; the newer entry stands (team_updates.standing)."""
     tot = totals(actuals)
     find = finder(tot)
     kit_rows, kit_fields = _read(kit_csv); deck_rows, deck_fields = _read(deck_csv)
@@ -476,6 +500,9 @@ def run(date, actuals, kit_csv=KIT_CSV, deck_csv=DECK_CSV, out_dir=OUT, threshol
         free, free_rec, not_rated = available_rows(actuals, find, deck_rows, deck_fields, state, pull, date)
     deck_rows = deck_rows + auto + free
     auto_names = {fold(a["player"]) for a in auto + free}
+    clubs = team_updates.overrides(clubs_csv)
+    team_updates.check(clubs, deck_rows, "player", "the deck plane"); team_updates.check(clubs, kit_rows, "name", "the kit file", exact=False)
+    as_tagged = deck_rows
     deck_rows, overridden = _with_tag_overrides(deck_rows, overrides_csv)
     movers, n_games = [], 0
     out_kit = []
@@ -490,13 +517,10 @@ def run(date, actuals, kit_csv=KIT_CSV, deck_csv=DECK_CSV, out_dir=OUT, threshol
                 movers.append(dict(name=r["name"], games=t["games"], moved={c: moved[c] for c in big}))
     out_deck = [blend_deck(r, find(r["player"])) for r in deck_rows]
     kit_add, kit_add_rec = kit_rows_for_rostered(out_kit, out_deck, kit_fields, tot, find, state)
+    board_games = _board_games(out_kit, as_tagged, deck_rows, overridden)
     out_kit = out_kit + kit_add
-    moved_team = team_updates.current(team_updates.read(team_ledger)) if team_ledger else {}
-    applied = {}
-    for rows_, key in ((out_kit, "name"), (out_deck, "player")):
-        for r in rows_:
-            if r[key] in moved_team and r["team"] != moved_team[r[key]]:
-                r["team"] = moved_team[r[key]]; applied[r[key]] = moved_team[r[key]]
+    standing = team_updates.standing(team_updates.read(team_ledger) if team_ledger else [], clubs)
+    applied = {**team_updates.apply(out_kit, "name", standing), **team_updates.apply(out_deck, "player", standing)}
     os.makedirs(out_dir, exist_ok=True)
     # owner 2026-11-16 ("Switch now"): the blend is kept as *_blend.csv (the minutes candidate reads it); the live files
     # carry the minutes switch on SWITCH_CATS
@@ -510,14 +534,15 @@ def run(date, actuals, kit_csv=KIT_CSV, deck_csv=DECK_CSV, out_dir=OUT, threshol
                threshold=threshold, movers=sorted(movers, key=lambda m: -m["games"]),
                unpooled_with_games=sorted(k for k, v in tot.items() if v["unpooled"] and fold(k) not in auto_names),
                auto_rows=auto_rec, auto_available=free_rec, not_rated=not_rated, kit_rows=kit_add_rec, auto_rule=dict(min_games=AUTO_MIN_GAMES, prior_band=[AUTO_PRIOR_LO, AUTO_PRIOR_HI]),
-               tag_overrides=overridden, team_updates=[dict(player=n, team=t) for n, t in sorted(applied.items())],
+               tag_overrides=overridden, board_games=board_games, team_updates=[dict(player=n, team=t) for n, t in sorted(applied.items())],
                line_switch=dict(cats=list(SWITCH_CATS), rule="blend x minutes_line forecast/implicit minutes (owner 2026-11-16)",
                                 ratios={n: round(x, 4) for n, x in sorted(ratios.items())}),
                inputs=dict(kit=os.path.relpath(kit_csv, KIT), deck=deck_csv,
                            state=os.path.relpath(state_json, KIT) if state and state_json else None,
                            pull=os.path.relpath(pull_json, KIT) if rate_available and pull_json else None,
                            additions=os.path.relpath(additions_csv, KIT) if additions_csv and os.path.exists(additions_csv) else None,
-                           overrides=os.path.relpath(overrides_csv, KIT) if overrides_csv and os.path.exists(overrides_csv) else None))
+                           overrides=os.path.relpath(overrides_csv, KIT) if overrides_csv and os.path.exists(overrides_csv) else None,
+                           clubs=os.path.relpath(clubs_csv, KIT) if clubs else None))
     with open(os.path.join(out_dir, f"season_lines_{date}.json"), "w", encoding="utf-8") as f:
         json.dump(rec, f, indent=1, ensure_ascii=False); f.write("\n")
     return rec
@@ -536,9 +561,10 @@ def main():
         print(f"SEASON LINES: FAIL — unreadable actuals record: {e}"); return 1
     try:
         rec = run(a.date, recs, out_dir=a.out, threshold=a.threshold, additions_csv=ADDITIONS, overrides_csv=OVERRIDES,
-                  state_json=STATE, team_ledger=team_updates.LEDGER, pull_json=latest_pull(a.date), rate_available=True)
+                  state_json=STATE, team_ledger=team_updates.LEDGER, clubs_csv=team_updates.OVERRIDES, pull_json=latest_pull(a.date),
+                  rate_available=True)
     except ValueError as e:
-        print(f"SEASON LINES: FAIL — pool additions, tag overrides or auto rows: {e}"); return 1
+        print(f"SEASON LINES: FAIL — pool additions, tag or club overrides, or auto rows: {e}"); return 1
     print(f"SEASON LINES: PASS — {a.date}: {rec['records']} box-score records, {rec['players_with_games']} pool players with "
           f"regular-season games, {len(rec['movers'])} lines moved by {a.threshold}+ (priors in games: "
           + ", ".join(f"{c} {k}" for c, k in PRIOR_GAMES.items()) + f"); {len(rec['auto_rows'])} auto row(s) for rostered players the pool lacked"

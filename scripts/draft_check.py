@@ -108,7 +108,8 @@ def fit_scale(pool, top_n=TOP_N, rounds=8):
 
 
 def season_lines(actuals_dir, as_of, start=SEASON_START):
-    """Per-game lines from the box scores, start <= day < as_of: {folded name: (line, games, team games)}, days."""
+    """Per-game lines from the box scores, start <= day < as_of, regular-season games only (not the NBA Cup final, which counts
+    in no season stat; owner 2026-12-29): {folded name: (line, games, team games)}, days."""
     tot = collections.defaultdict(collections.Counter)
     team_games, team_of, days = collections.Counter(), {}, []
     for f in sorted(glob.glob(os.path.join(actuals_dir, "20??-??-??.json"))):
@@ -117,8 +118,10 @@ def season_lines(actuals_dir, as_of, start=SEASON_START):
             continue
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
-        seen = set()
+        seen, regular = set(), {g["espn_id"] for g in d.get("games") or [] if g.get("season_type") == 2}
         for p in d.get("players", []):
+            if p["game"] not in regular:
+                continue
             seen.add((p["team"], p["game"]))
             if p.get("dnp") or not p.get("min"):
                 continue

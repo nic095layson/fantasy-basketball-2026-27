@@ -148,10 +148,12 @@ def sha(path):
     return hashlib.sha256(open(path, "rb").read()).hexdigest()
 
 
-def run(src, out, pool, abbr, draft, as_of, managers=None, sources=None, unpooled=None, team_ledger=None, news_dir=None):
+def run(src, out, pool, abbr, draft, as_of, managers=None, sources=None, unpooled=None, team_ledger=None, news_dir=None,
+        clubs_csv=None):
     """team_ledger (owner 2026-11-11, D3): the team-changes ledger (team_updates.LEDGER). With it, a player's pool team
     is the ledger's where it names him, and a disagreement that an ESPN transactions item in news_dir confirms becomes
-    a ledger row and stops being a disagreement. Without it the intake is as before."""
+    a ledger row and stops being a disagreement. Without it the intake is as before. clubs_csv (owner 2026-12-29, D-FC-1):
+    the clubs corrected by hand, beside the ledger; the newer entry stands."""
     unpooled = unpooled or {}
     rows = list(csv.DictReader(open(src, encoding="utf-8")))
     il_exempt = {r["player"] for r in rows if r["player"] in unpooled and r["slot"] == "IL"}
@@ -165,7 +167,8 @@ def run(src, out, pool, abbr, draft, as_of, managers=None, sources=None, unpoole
                           for n in miss for r in [next(x for x in rows if x["player"] == n)]))
     team_of = {p["player"]: p["team"] for p in pool}
     ledger_rows = team_updates.read(team_ledger) if team_ledger else []
-    team_of = team_updates.overlay(team_of, team_updates.current(ledger_rows))
+    standing = team_updates.standing(ledger_rows, team_updates.overrides(clubs_csv))
+    team_of = team_updates.overlay(team_of, {n: t for n, (t, _) in standing.items()})
     teams, order = {}, []
     for r in rows:
         t = r["fantasy_team"]
@@ -282,7 +285,8 @@ def main():
                                      "method": "agent transcription of the page images (no text layer)"},
                    "draft_board": os.path.relpath(RECAP, KIT), "pool": POOL_LABEL}
     unpooled = json.load(open(UNPOOLED, encoding="utf-8"))["players"] if os.path.exists(UNPOOLED) else {}
-    sys.exit(run(src, OUT, pool, abbr, draft, a.as_of, managers, sources, unpooled, team_ledger=team_updates.LEDGER))
+    sys.exit(run(src, OUT, pool, abbr, draft, a.as_of, managers, sources, unpooled, team_ledger=team_updates.LEDGER,
+                 clubs_csv=team_updates.OVERRIDES))
 
 
 if __name__ == "__main__":

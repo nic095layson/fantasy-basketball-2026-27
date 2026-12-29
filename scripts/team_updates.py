@@ -22,11 +22,18 @@ season_lines.run writes the changed team into the season pool and projections fi
 is where the real-games forecast, games-left counts, the board and the deck read a player's club. The preseason
 files are never edited, and no projection line, injury tag or engine constant is touched.
 
+The rule cannot reach everyone: ESPN names some players only after "in exchange for", and a player on no fantasy roster
+is in no Yahoo roster pull. Owner 2026-12-29 (D-FC-1): data/club_overrides.csv holds the clubs corrected by hand on two
+outlets (player as the pool spells him, club_from, club_to, decided, receipt; FA = on no NBA roster). For each player the
+newer entry stands, ledger row or override, so a later trade still applies. scripts/fact_check.py names whoever the box
+scores show on another club.
+
     python3 scripts/team_updates.py --list
     python3 scripts/team_updates.py --revert "Nique Clifford" --note "why"
 Prints 'TEAM UPDATES: PASS — ...' or 'TEAM UPDATES: HALT — <why>'. Exit 0 / 1.
 """
 import argparse
+import csv
 import datetime
 import glob
 import json
@@ -41,6 +48,9 @@ sys.path.insert(0, HERE)
 import box_pull  # noqa: E402
 
 LEDGER = os.path.join(KIT, "data", "team_changes.jsonl")
+OVERRIDES = os.path.join(KIT, "data", "club_overrides.csv")
+OVERRIDE_FIELDS = ["player", "club_from", "club_to", "decided", "receipt"]
+NO_CLUB = "FA"
 NEWS = os.path.join(KIT, "data", "news")
 TEAMS = os.path.join(KIT, "data", "reference", "nba_teams_espn.json")
 LOOKBACK_DAYS = 14   # hand-set (owner 2026-11-11): Yahoo can show a trade days after ESPN lists it
@@ -162,6 +172,72 @@ def current(rows):
         else:
             out[r["player"]] = r["to"]
     return out
+
+
+def overrides(path=OVERRIDES):
+    """[{player, from, to, date}] from the hand-checked clubs file; [] without one. ValueError on other columns, a player
+    listed twice, a club that is neither a pool code nor NO_CLUB, or a row without its date or receipt."""
+    if not path or not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        r = csv.DictReader(f); rows, fields = list(r), r.fieldnames
+    if fields != OVERRIDE_FIELDS:
+        raise ValueError(f"{path}: columns {fields}, expected {OVERRIDE_FIELDS}")
+    codes, out, seen = set(team_names().values()) | {NO_CLUB}, [], set()
+    for o in rows:
+        n, day = o["player"], o["decided"][:10]
+        if n in seen:
+            raise ValueError(f"{path}: {n} is listed twice")
+        if not {o["club_from"], o["club_to"]} <= codes:
+            raise ValueError(f"{path}: {n}: '{o['club_from']}' to '{o['club_to']}' must be pool club codes")
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d", day):
+            raise ValueError(f"{path}: {n}: the decided cell must open with its date")
+        if not o["receipt"].strip():
+            raise ValueError(f"{path}: {n}: a corrected club needs its receipt")
+        seen.add(n); out.append({"player": n, "from": o["club_from"], "to": o["club_to"], "date": day})
+    return out
+
+
+def standing(rows, hand=()):
+    """{player: (club, date)} as it stands: the ledger's changes with the hand-checked clubs beside them. The newer entry
+    wins, the ledger's on the same day; a reverted ledger row leaves the hand-checked club."""
+    out = {o["player"]: (o["to"], o["date"]) for o in hand}
+    day = {r["player"]: r["date"] for r in rows}       # each player's newest row, the one current() reads
+    for n, team in current(rows).items():
+        if n not in out or day[n] >= out[n][1]:
+            out[n] = (team, day[n])
+    return out
+
+
+def _index(rows, key):
+    return box_pull.name_index([r[key] for r in rows], box_pull.load_aliases())
+
+
+def check(hand, rows, key, where, exact=True):
+    """ValueError when a hand-checked row does not fit a file: his club there is not the one the row says it replaces, or
+    (exact, the pool the ledger's names come from) nobody is spelled that way. Otherwise a player the file lacks is passed."""
+    index, team = _index(rows, key), {r[key]: r["team"] for r in rows}
+    for o in hand:
+        n = o["player"]
+        if n not in team:
+            if exact:
+                raise ValueError(f"{os.path.basename(OVERRIDES)}: {n} is not in {where}")
+            n = box_pull.match_name(n, index)
+            if n not in team:
+                continue
+        if team[n] != o["from"]:
+            raise ValueError(f"{os.path.basename(OVERRIDES)}: {o['player']}'s club is '{team[n]}', the override expects '{o['from']}' ({where})")
+
+
+def apply(rows, key, clubs):
+    """Write each player's standing club into rows' team column, under whatever spelling the file uses ("Michael Porter Jr."
+    in the pool, "Michael Porter Jr" on the Board). Returns {player: club} for those whose club changed."""
+    index, at, done = _index(rows, key), {r[key]: r for r in rows}, {}
+    for n, (team, _) in clubs.items():
+        r = at.get(n) or at.get(box_pull.match_name(n, index))
+        if r is not None and r["team"] != team:
+            r["team"] = team; done[n] = team
+    return done
 
 
 def held(rows):

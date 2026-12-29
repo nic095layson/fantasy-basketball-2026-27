@@ -73,7 +73,8 @@ def week_days(week):
 
 
 def team_games(week, actuals_dir):
-    """NBA team-games in a Yahoo week: two per game in the box-score files' game lists dated in that week."""
+    """NBA team-games in a Yahoo week: two per regular-season game in the box-score files' game lists dated in that week (not
+    the NBA Cup final, which counts in no season stat; owner 2026-12-29)."""
     import co_gm as CG
     import glob
     n = 0
@@ -85,7 +86,7 @@ def team_games(week, actuals_dir):
                 continue
         except (ValueError, KeyError):
             continue
-        n += 2 * len(d.get("games") or [])
+        n += 2 * sum(1 for g in d.get("games") or [] if g.get("season_type") == 2)
     return n
 
 
@@ -353,8 +354,9 @@ def in_week_factors(week, weeks_dir=WEEKS, snapshots=SNAPSHOTS, actuals_dir=ACTU
                 continue
         except (ValueError, KeyError):
             continue
+        regular = {g["espn_id"] for g in d.get("games") or [] if g.get("season_type") == 2}      # as Yahoo counts
         for p in d.get("players", []):
-            if p.get("dnp") or not p.get("min"):
+            if p.get("dnp") or not p.get("min") or p.get("game") not in regular:
                 continue
             for seat, (index, tot) in rosters.items():
                 if BP.match_name(p["name"], index) or (p.get("pool_name") and BP.match_name(p["pool_name"], index)):

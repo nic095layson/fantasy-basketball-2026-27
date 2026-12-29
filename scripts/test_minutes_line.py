@@ -47,6 +47,35 @@ class Scale(unittest.TestCase):
         self.assertEqual(ML.scale_row(self.ROW, 1.0), self.ROW)
 
 
+class SeasonMinutes(unittest.TestCase):
+    """Which games count toward a player's minutes: every regular-season game he played in, under one name."""
+    @staticmethod
+    def day(date, *rows, **types):
+        p = lambda name, pool, game, mins: dict(name=name, pool_name=pool, game=game, min=mins, dnp=mins == 0)
+        return dict(date=date, players=[p(*r) for r in rows],
+                    games=[dict(espn_id=g, season_type=types.get(g, 2)) for g in sorted({r[2] for r in rows})])
+
+    def test_games_filed_before_he_was_in_the_pool_count(self):
+        # Bennett Stirtz (owner 2026-12-29): in the pool since 12-22, so his first 28 games are filed without a pool name
+        recs = [self.day("2026-12-22", ("New Guy", "New Guy", "g3", 31)), self.day("2026-10-20", ("New Guy", None, "g1", 14)),
+                self.day("2026-10-22", ("New Guy", None, "g2", 0)), self.day("2026-10-24", ("New Guy", None, "g2", 20))]
+        self.assertEqual(ML.minutes_by_player(recs), {"New Guy": [14, 20, 31]})
+
+    def test_the_cup_final_and_exhibitions_do_not_and_the_day_beside_them_does(self):
+        recs = [self.day("2026-12-11", ("A", "A", "cup", 40), cup="cup_final"), self.day("2026-12-12", ("A", "A", "g1", 30)),
+                self.day("2027-02-14", ("A", "A", "star", 25), ("B", "B", "g2", 28), star=3)]
+        self.assertEqual(ML.minutes_by_player(recs), {"A": [30], "B": [28]})
+
+    def test_the_folder_reader_takes_the_same_games_up_to_its_day(self):
+        import json
+        d = tempfile.mkdtemp()
+        for r in (self.day("2026-10-20", ("New Guy", None, "g1", 14)), self.day("2026-10-22", ("New Guy", "New Guy", "g2", 20))):
+            with open(os.path.join(d, r["date"] + ".json"), "w") as f:
+                json.dump(r, f)
+        self.assertEqual(ML.season_minutes(d), {"New Guy": [14, 20]})
+        self.assertEqual(ML.season_minutes(d, through="2026-10-21"), {"New Guy": [14]})
+
+
 class Build(unittest.TestCase):
     def test_the_candidate_pool_scales_each_player_by_his_own_ratio_and_names_the_unscaled(self):
         d = tempfile.mkdtemp()

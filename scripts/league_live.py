@@ -306,7 +306,7 @@ def _main():
         old = am_baseline(a.as_of, a.news_dir, old)
     # owner 2026-11-11 (D3): a team change both Yahoo and an ESPN transactions item agree on is recorded and applied
     code = league_intake.run(src, a.out, pool, abbr, draft, a.as_of, managers, sources, unpooled,
-                             team_ledger=team_updates.LEDGER, news_dir=a.news_dir)
+                             team_ledger=team_updates.LEDGER, news_dir=a.news_dir, clubs_csv=team_updates.OVERRIDES)
     if code != 0:
         print("LEAGUE LIVE: HALT — intake refused the pull; league_state.json not touched (last paste stands)")
         return code

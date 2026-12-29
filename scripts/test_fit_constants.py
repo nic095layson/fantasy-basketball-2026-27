@@ -312,14 +312,25 @@ class LevelAndInWeek(unittest.TestCase):
         json.dump({"week": 4, "teams": {"A": {"seat": 1, "line": line}}}, open(os.path.join(d, "weeks", "week_4.json"), "w"))
         json.dump({"teams": [{"seat": 1, "players": [{"player": "Jaime Jaquez Jr.", "slot": "F"}, {"player": "Hurt Guy", "slot": "IL"}]}]},
                   open(os.path.join(d, "snap", "state_week4.json"), "w"))
-        box = lambda name, pts: dict(name=name, pool_name=None, dnp=False, min=30, pts=pts, reb=5, ast=3, stl=1, blk=0, tpm=1, tov=2)
-        json.dump({"date": "2026-11-10", "players": [box("Jaime Jaquez Jr", 12), box("Hurt Guy", 40)]}, open(os.path.join(d, "actuals", "2026-11-10.json"), "w"))
-        json.dump({"date": "2026-11-12", "players": [box("Jaime Jaquez Jr", 13)]}, open(os.path.join(d, "actuals", "2026-11-12.json"), "w"))
+        box = lambda name, pts: dict(name=name, pool_name=None, game="g", dnp=False, min=30, pts=pts, reb=5, ast=3, stl=1, blk=0, tpm=1, tov=2)
+        day = lambda date, rows, kind=2: json.dump({"date": date, "games": [dict(espn_id="g", season_type=kind)], "players": rows},
+                                                   open(os.path.join(d, "actuals", date + ".json"), "w"))
+        day("2026-11-10", [box("Jaime Jaquez Jr", 12), box("Hurt Guy", 40)])
+        day("2026-11-12", [box("Jaime Jaquez Jr", 13)])
+        day("2026-11-13", [box("Jaime Jaquez Jr", 50)], kind="cup_final")       # Yahoo's total leaves it out, so the roster's does too
         f = FC.in_week_factors(4, os.path.join(d, "weeks"), os.path.join(d, "snap"), os.path.join(d, "actuals"))
         # PTS 30 / 25 = 1.2 (the IL player's 40 never counts); the other six counting categories each Yahoo / Sunday roster
         roster = dict(PTS=25, REB=10, AST=6, ST=2, BLK=0, **{"3PTM": 2}, TO=4)
         want = sum(line[c] / roster[c] for c in FC.COUNTING if roster[c]) / sum(1 for c in FC.COUNTING if roster[c])
         self.assertAlmostEqual(f["1"], want)
+
+    def test_the_cup_final_is_not_one_of_the_weeks_team_games(self):
+        # the 2026-12-11 Cup final counts in no season stat: week 7 has 146 team-games, not 148 (owner 2026-12-29)
+        d = tempfile.mkdtemp()
+        for day, kinds in (("2026-12-10", (2, 2, 2)), ("2026-12-11", ("cup_final",))):
+            json.dump(dict(date=day, players=[], games=[dict(espn_id=str(i), season_type=k) for i, k in enumerate(kinds)]),
+                      open(os.path.join(d, day + ".json"), "w"))
+        self.assertEqual(FC.team_games(7, d), 6)
 
     def test_the_shock_is_also_read_relative_to_the_level(self):
         # the Council of 2026-11-16 set the shock from its level-relative value (raw shock / mean actual-over-model)

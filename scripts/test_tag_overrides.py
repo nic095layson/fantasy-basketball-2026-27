@@ -7,6 +7,8 @@ availability calibration read, and refuses an override whose expected tag no lon
     python3 scripts/test_tag_overrides.py
 """
 import csv
+import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -17,6 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import season_lines as S  # noqa: E402
 import co_gm  # noqa: E402  (imports the deck's hoops and arena from the sibling checkout)
+import team_updates as TU  # noqa: E402
+sys.path.insert(0, os.path.join(S.KIT, "report"))
+import rank_engine as RE  # noqa: E402
 
 KIT_ROW = dict(name="Test Wing", team="SAC", pos="SF", gp="70", mpg="26.0", fgp="0.440", fga="10.0", ftp="0.850",
                fta="3.0", tpm="1.9", pts="13.8", reb="3.9", ast="1.7", stl="0.7", blk="0.2", tov="1.5")
@@ -147,7 +152,99 @@ class Override(unittest.TestCase):
             self.assertEqual((S.note_tag(now[him]["note"]), co_gm.arena.weekly_tier(now[him])), ("inj-foot-risk", "risk"))
             self.assertEqual(co_gm.arena.weekly_availability(now[him]), co_gm.arena.WEEKLY_TIERS["risk"])
             self.assertIn("re-evaluated in four weeks", now[him]["note"])                           # October's prose stays
-            self.assertEqual(sorted(n for n in snap if S.note_tag(snap[n]["note"]) != S.note_tag(now[n]["note"])), ["De'Andre Hunter", him])
+
+
+class NotesOf20261229(unittest.TestCase):
+    """D-FC-1 (owner 2026-12-29, "1": fix plus warning): October notes that no longer hold. Known answers on the real inputs."""
+    BACK = {"Donte DiVincenzo": "risk", "Max Strus": "risk", "Cam Thomas": "healthy"}      # playing, noted as never playing
+    UNSIGNED = ["Bruce Brown", "Jeremy Sochan", "John Konchar", "Ochai Agbaji", "Tony Bradley"]   # on no NBA roster, counted on
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d = tempfile.mkdtemp()
+        p = subprocess.run([sys.executable, os.path.join(HERE, "season_lines.py"), "--date", "2026-10-22", "--out", cls.d],
+                           capture_output=True, text=True)
+        assert "SEASON LINES: PASS" in p.stdout, p.stdout + p.stderr
+        cls.now = {r["player"]: r for r in pool(cls.d)}
+        with open(S.DECK_CSV, encoding="utf-8") as f:
+            cls.snap = {r["player"]: r for r in csv.DictReader(f)}
+        rd = lambda path: {r["name"]: r for r in csv.DictReader(open(path, encoding="utf-8"))}
+        cls.kit, cls.pre = rd(os.path.join(cls.d, "projections_season.csv")), rd(S.KIT_CSV)
+
+    def test_who_plays_and_who_is_unsigned_reads_right(self):
+        tier = co_gm.arena.weekly_tier
+        for n, want in self.BACK.items():
+            self.assertEqual((co_gm.hoops.availability(self.snap[n]), tier(self.now[n])), (0.0, want), n)
+        for n in self.UNSIGNED:
+            self.assertEqual((tier(self.snap[n]), tier(self.now[n]), self.now[n]["team"]), ("healthy", "out", "FA"), n)
+        moved = sorted(n for n in self.snap if S.note_tag(self.snap[n]["note"]) != S.note_tag(self.now[n]["note"]))
+        self.assertEqual(moved, sorted(["De'Andre Hunter", "Jusuf Nurkic", *self.BACK, *self.UNSIGNED]))
+
+    def test_the_board_prices_a_player_an_override_brings_back(self):
+        # the Board has its own marker for "never plays": 25 games or fewer (rank_engine.EXCLUSION_GP). Kit #362's first
+        # version moved Nurkic in the title odds only. He takes the middle games count of the group he joins
+        kept, held = (sorted(r["name"] for r in x) for x in RE.exclude_held(RE.load(os.path.join(self.d, "projections_season.csv"))))
+        self.assertEqual({n: self.kit[n]["gp"] for n in ("Jusuf Nurkic", *self.BACK)},
+                         {"Jusuf Nurkic": "60", "Donte DiVincenzo": "60", "Max Strus": "60", "Cam Thomas": "68"})
+        for n in ("Jusuf Nurkic", *self.BACK):
+            self.assertIn(n, kept)
+        for n in ("Bruce Brown", "Jeremy Sochan", "John Konchar", "Tony Bradley", "Jimmy Butler", "Dereck Lively"):
+            self.assertIn(n, held)
+        others = [n for n in self.pre if self.pre[n]["gp"] != self.kit[n]["gp"]]
+        self.assertEqual(sorted(others), sorted(["Jusuf Nurkic", *self.BACK]))
+
+    def test_every_new_row_rests_on_two_outlets(self):
+        src = os.path.join(S.KIT, "data", "source", "notes-clubs-2026-12-29")
+        rd = lambda n: open(os.path.join(src, n), "rb").read()
+        ev, man = json.loads(rd("evidence.json")), json.loads(rd("manifest.json"))
+        self.assertEqual(man["file"]["evidence.json"]["sha256"], hashlib.sha256(rd("evidence.json")).hexdigest())
+        rows = [r for r in csv.DictReader(open(S.OVERRIDES, encoding="utf-8")) if "notes-clubs-2026-12-29" in r["receipt"]]
+        self.assertEqual(sorted(r["player"] for r in rows), sorted([*self.BACK, *self.UNSIGNED]))
+        on = {n: c for c, names in ev["espn_rosters"].items() for n in names}
+        self.assertEqual((len(ev["espn_rosters"]), len(on)), (30, 529))
+        for n in self.BACK:                     # both game logs list the same games, points and all, and he is off the injury feed
+            e, b = ev["game_logs"][n]["espn"], ev["game_logs"][n]["bref"]
+            self.assertEqual([(len(e), [g[3] for g in e])], [(len(b), [g[3] for g in b])], n)
+            self.assertIsNone(ev["espn_injury_feed"]["listed"][n]); self.assertGreater(len(b), 1)
+        for n in self.UNSIGNED:                 # ESPN lists him as a free agent on no roster; Basketball-Reference's last item is a waiver
+            self.assertEqual(ev["espn_athlete_status"][n], dict(status="Free Agent", active=False)); self.assertNotIn(n, on)
+            self.assertIn(f"waived {n}.", ev["bref_transactions"][n][0][1])
+        for r in TU.overrides():                # a club: ESPN's roster and the club of his latest box score, or neither
+            n, to = r["player"], r["to"]
+            self.assertEqual(on.get(n, "FA"), to, n)
+            if to != "FA":
+                self.assertEqual(ev["box_scores"]["players"][n]["club"], to, n)
+
+
+class GamesCount(unittest.TestCase):
+    """The Board's games count follows an override out of the never-plays group, and nothing else."""
+    def run_lines(self, d, tag_from, tag_to, gp="15"):
+        kf = list(KIT_ROW)
+        kit, deck, ov = (os.path.join(d, n) for n in ("kit.csv", "deck.csv", "overrides.csv"))
+        peers = [("Risk One", "58", "inj-knee-risk"), ("Risk Two", "62", "inj-hip-risk (x)"), ("Risk Three", "70", "inj-toe-risk"),
+                 ("Fit One", "71", ""), ("Out One", "20", "knee-recovery")]
+        write(kit, [dict(KIT_ROW, gp=gp)] + [dict(KIT_ROW, name=n, gp=g) for n, g, _ in peers], kf)
+        write(deck, [dict(DECK_ROW, note=f"{tag_from} (x)")] + [dict(DECK_ROW, player=n, note=t) for n, _, t in peers], list(DECK_ROW))
+        write(ov, [dict(OVERRIDE, tag_from=tag_from, tag_to=tag_to)], list(OVERRIDE))
+        rec = S.run(date="2026-10-22", actuals=[], kit_csv=kit, deck_csv=deck, out_dir=d, overrides_csv=ov)
+        rows = {r["name"]: r["gp"] for r in csv.DictReader(open(os.path.join(d, "projections_season.csv"), encoding="utf-8"))}
+        self.assertEqual({n: rows[n] for n, _, _ in peers}, {n: g for n, g, _ in peers})
+        return rows["Test Wing"], rec["board_games"]
+
+    def test_back_from_never_playing_takes_the_middle_count_of_his_new_group(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_lines(d, "foot-recovery", "inj-foot-risk"), ("62", [dict(player="Test Wing", gp_from="15", gp_to="62", peers=3)]))
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_lines(d, "out-unsigned", "tag-cleared")[0], "71")
+
+    def test_a_move_inside_the_playing_groups_keeps_his_own_count(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(self.run_lines(d, "inj-eye-risk", "tag-cleared", gp="66"), ("66", []))
+
+    def test_no_peer_in_his_new_group_is_refused(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, "Test Wing.*games"):
+                self.run_lines(d, "foot-recovery", "inj-foot-mild")
 
 
 if __name__ == "__main__":

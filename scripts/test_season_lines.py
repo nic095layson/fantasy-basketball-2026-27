@@ -171,12 +171,12 @@ class MinutesSwitch(unittest.TestCase):
     the blend's times the minutes ratio (forecast / implicit minutes, minutes_line.py); every other column is the
     blend's. The unswitched blend is written beside it as *_blend.csv."""
 
-    def _run(self, d, mins=40, n=3):
+    def _run(self, d, mins=40, n=3, late=0):
         kit = os.path.join(d, "kit.csv"); deck = os.path.join(d, "deck.csv"); pre = os.path.join(d, "pre.csv")
         for path, row in ((kit, KIT_ROW), (deck, DECK_ROW), (pre, KIT_ROW)):
             with open(path, "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(row)); w.writeheader(); w.writerow(row)
-        rows = [dict(r, game=str(i)) for i, r in enumerate(box("Test Guard", n, min=mins, pts=30))]
+        rows = [dict(r, game="0", pool_name=None if i < late else r["pool_name"]) for i, r in enumerate(box("Test Guard", n, min=mins, pts=30))]
         recs = [record(f"2026-11-{10 + i:02d}", [rows[i]]) for i in range(n)]
         rec = S.run(date="2026-11-16", actuals=recs, kit_csv=kit, deck_csv=deck, out_dir=d, pre_kit_csv=pre)
         read = lambda name: next(csv.DictReader(open(os.path.join(d, name))))
@@ -199,6 +199,13 @@ class MinutesSwitch(unittest.TestCase):
             self.assertEqual(dlive["fga"], dblend["fga"])
             self.assertEqual(rec["line_switch"]["cats"], ["pts", "reb", "ast"])
             self.assertAlmostEqual(rec["line_switch"]["ratios"]["Test Guard"], round(ratio, 4))
+
+    def test_games_filed_before_he_joined_the_pool_count_toward_the_ratio(self):
+        # Bennett Stirtz (owner 2026-12-29): the averages held all 32 of his games, the minutes ratio only the 4 since 12-22
+        with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+            (full, read_full), (split, read_split) = self._run(a, n=5), self._run(b, n=5, late=3)
+            self.assertEqual(split["line_switch"]["ratios"], full["line_switch"]["ratios"])
+            self.assertEqual(read_split("projections_season.csv"), read_full("projections_season.csv"))
 
     def test_no_games_leaves_the_live_line_equal_to_the_blend(self):
         with tempfile.TemporaryDirectory() as d:

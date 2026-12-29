@@ -90,7 +90,8 @@ def fetch(url, cache=None, binary=False, timeout=30):
 def _season_type(e):
     """ESPN's season type, except the NBA Cup final (owner 2026-12-22, "Build both fixes"): ESPN types it 2, regular
     season, and names it only in the notes, but it counts in no season stat (Yahoo and Basketball-Reference leave it
-    out). Every reader takes type 2 only, so "cup_final" keeps its box score on file and out of the averages."""
+    out). Whatever counts a season's or a week's games takes type 2 only, so "cup_final" keeps its box score on file and
+    out of the averages (the draft check, the decision grades and the constants fit since 2026-12-29)."""
     notes = " ".join(str(n.get("headline") or "") for c in e.get("competitions") or [] for n in c.get("notes") or []).lower()
     t = (e.get("season") or {}).get("type")
     if t == 2 and "championship" in notes and ("nba cup" in notes or "in-season tournament" in notes):
