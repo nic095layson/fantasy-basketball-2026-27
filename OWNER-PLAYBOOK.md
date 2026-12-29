@@ -146,8 +146,10 @@ the week are proposed as additions to this file in that report and enter it thro
   Draft Deck; every feature held back keeps that record clean.
 - "Freeze new features" (2026-12-21). *(session reading)* For the rest of the season only fixes for wrong advice, the
   scheduled runs and decisions already pending go ahead. When he or a session raises a new feature, the session reminds
-  him of the freeze first and parks the idea for the offseason; only he can lift it. His one exception so far: a playoff
-  pickup planner and title odds on the real NBA schedule, built from Monday 2027-01-11 (card picks of 2026-12-22).
+  him of the freeze first and parks the idea for the offseason; only he can lift it. The exceptions so far: a playoff
+  pickup planner and title odds on the real NBA schedule, built from Monday 2027-01-11 (card picks of 2026-12-22); the
+  daily warning on old notes and clubs ("1", 2026-12-29); and a check that stops a reply that lists choices without a
+  clickable card, with the January 11 builds (card pick of 2026-12-29).
 - Habits the council adopted on his word (2026-12-21, "Have council convene on the fine tuning and habits you proposed -
   if any are worth implementing now, proceed"): lead with expected categories of 9, not the chance to win the week,
   until the playoffs; label each pickup "stream" (this week) or "keep" (the season); batch records-only changes into one
