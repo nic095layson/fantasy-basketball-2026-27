@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-29T12:41:19Z",
-   "pull_file": "data/source/flaim/pull_2026-12-29.json",
-   "pull_sha256": "1db27d141816bbf833ad89bcd79252e1a1038dc16b3777c3afe6ea54ebda6d42",
+   "since": "2026-12-29T23:03:37Z",
+   "pull_file": "data/source/flaim/pull_2026-12-29_pm.json",
+   "pull_sha256": "3b4abb13dd33d8eea31f56446f02acdd097685fc67d23536e1b71484ac4c0f56",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-29.transcribed.csv",
-   "sha256": "4d39e52327dd1d0d5b0c9a46894b08d7199674e73fbf053cc1a1dba3c8216271",
+   "file": "data/source/flaim/rosters_2026-12-29_pm.transcribed.csv",
+   "sha256": "4960ec271318a91b07e244fb73ac21f0fc6eced40909179cd60e290aeef73d29",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -47,7 +47,7 @@
    "player": "Charles Bassey",
    "fantasy_team": "Podz save the league",
    "seat": 9,
-   "slot": "C",
+   "slot": "BN",
    "nba_team": "GSW",
    "status": null
   }
@@ -282,7 +282,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Damian Lillard",
@@ -293,7 +293,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Jaylen Brown",
@@ -306,7 +306,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Tristan da Silva",
@@ -613,7 +613,7 @@
      "positions": [
       "PG"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Chet Holmgren",
@@ -769,7 +769,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": "Q"
     },
     {
      "player": "Ace Bailey",
@@ -799,13 +799,13 @@
      "player": "Anthony Davis",
      "yahoo_name": "Anthony Davis",
      "slot": "BN",
-     "yahoo_nba_team": "WAS",
+     "yahoo_nba_team": "GSW",
      "pool_team": "WAS",
      "positions": [
       "PF",
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Scottie Barnes",
@@ -1048,14 +1048,13 @@
    "name": "Cade n em",
    "players": [
     {
-     "player": "Donovan Mitchell",
-     "yahoo_name": "Donovan Mitchell",
+     "player": "Mikel Brown Jr.",
+     "yahoo_name": "Mikel Brown Jr.",
      "slot": "PG",
-     "yahoo_nba_team": "CLE",
-     "pool_team": "CLE",
+     "yahoo_nba_team": "BKN",
+     "pool_team": "BKN",
      "positions": [
-      "PG",
-      "SG"
+      "PG"
      ],
      "status": null
     },
@@ -1128,7 +1127,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Naz Reid",
@@ -1140,29 +1139,31 @@
       "PF",
       "C"
      ],
-     "status": "P"
+     "status": null
     },
     {
-     "player": "Mikel Brown Jr.",
-     "yahoo_name": "Mikel Brown Jr.",
+     "player": "Moussa Diabate",
+     "yahoo_name": "Moussa Diabaté",
      "slot": "UTIL",
-     "yahoo_nba_team": "BKN",
-     "pool_team": "BKN",
+     "yahoo_nba_team": "CHA",
+     "pool_team": "CHA",
      "positions": [
-      "PG"
+      "PF",
+      "C"
      ],
      "status": null
     },
     {
-     "player": "Jalen Duren",
-     "yahoo_name": "Jalen Duren",
+     "player": "Donovan Mitchell",
+     "yahoo_name": "Donovan Mitchell",
      "slot": "BN",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
+     "yahoo_nba_team": "CLE",
+     "pool_team": "CLE",
      "positions": [
-      "C"
+      "PG",
+      "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Kyshawn George",
@@ -1189,13 +1190,12 @@
      "status": null
     },
     {
-     "player": "Moussa Diabate",
-     "yahoo_name": "Moussa Diabaté",
+     "player": "Jalen Duren",
+     "yahoo_name": "Jalen Duren",
      "slot": "IL",
-     "yahoo_nba_team": "CHA",
-     "pool_team": "CHA",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
      "positions": [
-      "PF",
       "C"
      ],
      "status": "O"
@@ -1533,7 +1533,7 @@
     {
      "player": "Alperen Sengun",
      "yahoo_name": "Alperen Şengün",
-     "slot": "UTIL",
+     "slot": "C",
      "yahoo_nba_team": "HOU",
      "pool_team": "HOU",
      "positions": [
@@ -1556,6 +1556,18 @@
      "status": null
     },
     {
+     "player": "Dennis Schroder",
+     "yahoo_name": "Dennis Schröder",
+     "slot": "UTIL",
+     "yahoo_nba_team": "CHA",
+     "pool_team": "CHA",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": null
+    },
+    {
      "player": "Daniss Jenkins",
      "yahoo_name": "Daniss Jenkins",
      "slot": "BN",
@@ -1564,18 +1576,6 @@
      "positions": [
       "PG",
       "SG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Cameron Johnson",
-     "yahoo_name": "Cameron Johnson",
-     "slot": "BN",
-     "yahoo_nba_team": "DEN",
-     "pool_team": "DEN",
-     "positions": [
-      "SF",
-      "PF"
      ],
      "status": null
     },
@@ -1597,7 +1597,7 @@
    "unpooled": [
     {
      "player": "Charles Bassey",
-     "slot": "C",
+     "slot": "BN",
      "nba_team": "GSW",
      "positions": [
       "C"
@@ -1609,8 +1609,8 @@
    "manager": "Kevin",
    "draft_overlap": 9,
    "added_since_draft": [
-    "Cameron Johnson",
     "Daniss Jenkins",
+    "Dennis Schroder",
     "Klay Thompson"
    ],
    "dropped_since_draft": [
@@ -1644,7 +1644,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Anthony Black",
@@ -1785,7 +1785,7 @@
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Darryn Peterson",
@@ -1911,7 +1911,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Tyrese Maxey",
@@ -1945,7 +1945,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Peyton Watson",
@@ -2336,7 +2336,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Aaron Gordon",
@@ -2418,6 +2418,11 @@
   }
  ],
  "nba_team_disagreements": [
+  {
+   "player": "Anthony Davis",
+   "yahoo": "GSW",
+   "pool": "WAS"
+  },
   {
    "player": "Trey Murphy III",
    "yahoo": "BKN",
