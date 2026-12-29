@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-29T00:10:25Z",
+ "ran_at_utc": "2026-12-29T00:57:22Z",
  "inputs": {
-  "OPEN.md": "1494ee026a938257d9e544a475091e98bff8410031e60d8eccb19dacbf55e870",
-  "report/corrections-log.md": "a11c0244bc1887282f5c56930e864cd50aa5043139c54a093baf813f9c421a40",
+  "OPEN.md": "00fa73ba89a8546d224b1cf688a503d93bc2cf67066736d2c9af0ee333d51d7f",
+  "report/corrections-log.md": "632cbed4755f856f330328331eb9d01d4687635045b8d5000e7d356431bc9ebd",
   "report/runner/README.md": "31619c45f752afb8beb18c45f2580efb45d5e8e495b26f5a512028eb882bc1f7",
   "report/runner/morning_prompt.txt": "177fdb7d4d14710b65e61fd650d4a7f76cf80e782b4a103f296c5e002a651e7b",
   "report/runner/afternoon_prompt.txt": "d227967c1fc6539f181e16e2fde03b12b8bc7ea3dd7dc4af9d71968ddcec71a7"
@@ -18,7 +18,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.BoardCategoryLens', 'pass'), ('scripts.test_season_deck.TrendingUp', 'pass')]",
+    "rerun alone: [('scripts.test_season_deck.WeekMatchupCard', 'pass'), ('scripts.test_season_deck.AfternoonRefresh', 'pass'), ('scripts.test_season_deck.MatchupBoard', 'pass'), ('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.DecisionCardFirstCut', 'pass'), ('scripts.test_season_deck.DecisionCardDeck', 'pass')]",
     "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
    ]
   },
@@ -28,11 +28,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD c203850f merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD 3be3b748 merges into origin/season/daily (cc78202c) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD c203850f merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD 3be3b748 merges into origin/season/daily (cc78202c) with no conflict"
    ]
   },
   {
@@ -103,5 +103,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "c203850fead7745757bbc98d474fcacd741da40f"
+ "base_commit": "3be3b7482e0d3a9cabffd9ad76c2f7021bdc6139"
 }
