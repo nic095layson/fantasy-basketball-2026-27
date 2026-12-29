@@ -1,8 +1,8 @@
 {
- "ran_at_utc": "2026-12-29T04:14:24Z",
+ "ran_at_utc": "2026-12-29T18:24:46Z",
  "inputs": {
-  "OPEN.md": "411ea55aedeba5fc35e505354e8fcb43b810a66dde28689449a2ded73920f31c",
-  "report/corrections-log.md": "632cbed4755f856f330328331eb9d01d4687635045b8d5000e7d356431bc9ebd",
+  "OPEN.md": "6f3c02c994c45862111a18fafd3f687685c9332c5f5c305b6895d6896656b6c5",
+  "report/corrections-log.md": "6dc49ecb825aa4f7280a7eb1dcac52c4b9c50d4fac8ff2f7d9a83577ac76f522",
   "report/runner/README.md": "31619c45f752afb8beb18c45f2580efb45d5e8e495b26f5a512028eb882bc1f7",
   "report/runner/morning_prompt.txt": "177fdb7d4d14710b65e61fd650d4a7f76cf80e782b4a103f296c5e002a651e7b",
   "report/runner/afternoon_prompt.txt": "d227967c1fc6539f181e16e2fde03b12b8bc7ea3dd7dc4af9d71968ddcec71a7"
@@ -18,7 +18,7 @@
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "rerun alone: [('scripts.test_season_deck.WeekMatchupCard', 'pass'), ('scripts.test_season_deck.BoardPositionFilter', 'pass'), ('scripts.test_season_deck.PlainLanguageWeek', 'pass'), ('scripts.test_season_deck.PuntView', 'pass')]",
+    "rerun alone: [('scripts.test_season_deck.PuntView', 'pass')]",
     "OK parallel suite: 1515 discovered, 1515 run, 364 classes, 0 failed"
    ]
   },
@@ -28,11 +28,11 @@
    "cwd": ".",
    "pass_re": "^RECORDS MERGE: PASS",
    "exit": 0,
-   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD d24b41c5 merges into origin/season/daily (cc78202c) with no conflict",
+   "pass_line": "RECORDS MERGE: PASS \u2014 HEAD edf96833 merges into origin/season/daily (7020b226) with no conflict",
    "verdict": "PASS",
    "why": "",
    "tail": [
-    "RECORDS MERGE: PASS \u2014 HEAD d24b41c5 merges into origin/season/daily (cc78202c) with no conflict"
+    "RECORDS MERGE: PASS \u2014 HEAD edf96833 merges into origin/season/daily (7020b226) with no conflict"
    ]
   },
   {
@@ -103,5 +103,5 @@
   }
  ],
  "verdict": "PASS",
- "base_commit": "d24b41c56698640b00ab0376dcede483462c9728"
+ "base_commit": "edf9683342e19bf633c6fcf1ab7f0b4be5d39d45"
 }
