@@ -13,6 +13,8 @@ failed step stops the run and later steps are SKIPPED):
   2 season lines                  scripts/season_lines.py --date <today>        (preseason line + actuals, priors registered)
   3 season board                  scripts/season_board.py --date <today>
   4 status feed                   scripts/status_feed.py --date <today> then --check on that day's file (Yahoo letters + ESPN feed, receipts)
+  4a fact check (non-fatal)       scripts/fact_check.py --date <today>          (names the notes and clubs in the pool that the
+                                   box scores contradict, changes nothing; owner 2026-12-29)
   4b transactions (fetch only)    scripts/transactions.py --date <today>        (ESPN transactions feed, last 3 days; owner 2026-10-20)
   4c matchup live (non-fatal)     scripts/matchup_live.py --date <today>       (FantasyBot matchup pin; owner 2026-10-20 item 2)
   5 daily brief on the season pool  SEASON_POOL=data/season/pool_season.csv scripts/daily_brief.py --date <today>
@@ -119,7 +121,12 @@ def steps(date, fetch=True, seasons=10000, since=None):
            dict(name="status feed", cmd=["bash", "-c", f"{shlex.quote(PY)} {shlex.quote(os.path.join(HERE, 'status_feed.py'))} --date {date} && "
                                                   f"{shlex.quote(PY)} {shlex.quote(os.path.join(HERE, 'status_feed.py'))} --check "
                                                   f"{shlex.quote(os.path.join(KIT, 'data', 'status', f'status_{date}.json'))}"],
-                cwd=KIT, pass_re=r"^STATUS GATE: PASS", env={})]
+                cwd=KIT, pass_re=r"^STATUS GATE: PASS", env={}),
+           # owner 2026-12-29 ("1", fix plus warning; D-FC-1): the notes and clubs the box scores contradict, named for the
+           # brief, the waiver scan's status line and the deck's Today tab; it changes nothing; non-fatal (with no record
+           # each of the three says that notes and clubs were not checked)
+           dict(name="fact check", cmd=[PY, os.path.join(HERE, "fact_check.py"), "--date", date], cwd=KIT,
+                pass_re=r"^FACT CHECK: PASS", env={}, fatal=False)]
     if fetch:  # owner 2026-10-20: waivers and signings (Kevin Porter Jr.) reach the brief; an unreachable feed is recorded, not fatal
         st.append(dict(name="transactions", cmd=[PY, os.path.join(HERE, "transactions.py"), "--date", date], cwd=KIT,
                        pass_re=r"^TRANSACTIONS: PASS", env={}))

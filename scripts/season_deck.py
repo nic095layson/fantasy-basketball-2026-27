@@ -84,6 +84,9 @@ def default_paths(date, phase="am"):
                 # optional (owner 2026-11-11, "replacing the Movers tab"): the newest Monday draft check on or before
                 # the date (draft_check.py: the draft-day system beside the season so far), read-only here
                 draft_check=_draft_check_path(date),
+                # optional (owner 2026-12-29, D-FC-1): the morning's notes and clubs that the box scores contradict
+                # (fact_check.py; the morning's in both phases, the 3 PM run fetches no box scores), read-only here
+                fact_check=os.path.join(KIT, "data", "season", f"fact_check_{date}.json"),
                 # optional (owner 2026-10-28, item 4): the day's two status pins the brief's waiver gate reads
                 # optional (owner 2026-11-10, "Playoff games column"): the season's game file and the league schedule's
                 # playoff weeks, for each board row's games in the fantasy playoffs (display only)
@@ -409,6 +412,7 @@ def faab_bids(tx, pull):
 def build(paths, date, phase=None):
     import co_gm
     import box_pull as BP
+    import fact_check as FC
     my_seat = co_gm.OWNER_SEAT
     brief = _load(paths["brief"], "brief"); board = _load(paths["board"], "board")
     status = _load(paths["status"], "status"); league = _load(paths["league_state"], "league state")
@@ -548,6 +552,7 @@ def build(paths, date, phase=None):
                 absent_inputs=sorted(k for k, p in paths.items() if not (p and os.path.exists(p))),
                 punt=dict(stream_r=SB.RE.STREAM_R, weak_rank_from=PUNT_WEAK_FROM), form=form_rec, scores=scores, accuracy=accuracy, lineup_scorecard=lineup_sc, decision_card=dcard, draft_check=draft_chk, fa_status=fa_status, avail_now=avail_now, **({"today_now": today_now[0]} if today_now else {}), out_today=out_now, swap_keep=keep_now, swap_small=SWAP_SMALL, swap_grid=grid_now, waiver_notes=waiver_notes,
                 not_on_board=[dict(player=n, team=own[n][0]) for n in not_on_board],
+                fact_note=FC.page_line(opt("fact_check")),
                 # owner 2026-10-28 ("Rebuild, flag morning parts"): the 3 PM run's rebuild says which parts are the 5 AM run's
                 **({"refresh": {"phase": phase, "not_on_board": not_on_board,
                                 # owner 2026-11-06 ("why does Today still show Matkovic?", "please build it"): the morning brief's
@@ -1115,6 +1120,8 @@ function matchupBoard(){ const W=D.week_matchup, B=W&&W.board; if(!B) return nul
   if(UN.length||UA.length) p.append(h("div",{class:"card"},h("p",{class:"note",id:"unpooled-note"},
     (UN.length? "Not in the pool, not simulated: "+unl(UN)+". Each needs a pool row before the simulator counts him." : "")
     +(UN.length&&UA.length? " " : "")+(UA.length? "Auto row (blended), simulated: "+unl(UA)+"." : ""))));
+  // owner 2026-12-29 (D-FC-1): the notes and clubs the box scores contradict, in fact_check.py's words
+  if(D.fact_note) p.append(h("div",{class:"card"},h("p",{class:"note",id:"fact-note"},D.fact_note)));
   // owner 2026-11-20: the morning page names a rostered player with no board row (the 3 PM page says it in its own note)
   if(!(D.refresh&&D.refresh.phase==="pm")&&(D.not_on_board||[]).length) p.append(h("div",{class:"card"},h("p",{class:"note",id:"off-board-note"},
     "Rostered with no row on the board (no season line on this page): "+D.not_on_board.map(x=>x.player+", on "+T(x.team)).join("; ")+".")));

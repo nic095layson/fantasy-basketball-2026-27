@@ -53,7 +53,10 @@ IGNORE = {"arena": {"ARENA_DIR", "REPO", "DATA", "CATS", "BASE_POS", "STRATEGIES
           # the decision log's grader (2026-10-31): paths and the stat column list are not judgment constants
           "decision_grade": {"HERE", "KIT", "BOARDS", "ACTUALS", "OUTDIR", "GRADES", "SCORECARD", "STATS"},
           # the IL-return scenarios (2026-10-31): paths, the seeds and the rule's label are not judgment constants
-          "il_return": {"HERE", "KIT", "SEEDS", "STATUS_DIR", "OUTDIR", "ROOM_RULE"}}
+          "il_return": {"HERE", "KIT", "SEEDS", "STATUS_DIR", "OUTDIR", "ROOM_RULE"},
+          # the daily fact check (2026-12-29, D-FC-1): paths, the auto rows' note prefix, how many names the status line
+          # prints and a sentence are not judgment constants
+          "fact_check": {"HERE", "KIT", "SEASON", "STATUS", "AUTO", "TAIL", "UNREAD"}}
 TIER_NOTES = {"healthy": "", "mild": "inj-acl-mild", "risk": "inj-knee-risk", "recovery": "inj-achilles-recovery",
               "out": "out-season"}
 
@@ -93,10 +96,11 @@ def read_live(deck=DECK):
     status_feed = importlib.import_module("status_feed")
     decision_grade = importlib.import_module("decision_grade")
     il_return = importlib.import_module("il_return")
+    fact_check = importlib.import_module("fact_check")
     live = {}
     for modname, mod in (("arena", arena), ("hoops", hoops), ("season_lines", season_lines), ("minutes_line", minutes_line), ("threes_line", threes_line), ("usage_line", usage_line),
                          ("co_gm", co_gm), ("status_feed", status_feed), ("decision_grade", decision_grade),
-                         ("il_return", il_return)):
+                         ("il_return", il_return), ("fact_check", fact_check)):
         for name, val in vars(mod).items():
             if name.isupper() and not name.startswith("_") and name not in IGNORE[modname] \
                     and not callable(val) and not inspect.ismodule(val):

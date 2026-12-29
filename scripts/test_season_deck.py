@@ -1408,6 +1408,55 @@ class UnpooledAndNotStarted(unittest.TestCase):
         self.assertEqual(errs, []); self.assertIn("no stats yet", txt)
 
 
+class FactNote(unittest.TestCase):
+    """Owner 2026-12-29 ("1", fix plus warning; D-FC-1): the Today tab names the notes and clubs that the box scores contradict,
+    on the morning page and the 3 PM page; silent when nothing was found, never silent when nothing was checked."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(); self.fx = fixtures(self.d)
+
+    def page(self, rec=None, phase=None):
+        fx = dict(self.fx, fact_check=os.path.join(self.d, "fact_check.json"))
+        if rec is not None:
+            json.dump(rec, open(fx["fact_check"], "w"))
+        elif os.path.exists(fx["fact_check"]):
+            os.remove(fx["fact_check"])
+        html, data, _ = SD.build(fx, date="2026-10-21", phase=phase)
+        p = os.path.join(self.d, "deck.html"); open(p, "w", encoding="utf-8").write(html)
+        self.assertEqual(DRC.check(p)["status"], "PASS")
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as pw:
+            b, exe, tried = DRC._launch(pw)
+            try:
+                pg = b.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+                pg.route(re.compile(r"^https?://"), lambda r: r.abort())
+                pg.goto("file://" + os.path.abspath(p), wait_until="load")
+                txt = pg.evaluate("() => { const e=document.querySelector('#pane-today #fact-note'); return e? e.textContent : null; }")
+            finally:
+                b.close()
+        self.assertEqual(errs, [])
+        return txt, data
+
+    def rec(self, **k):
+        return dict(dict(date="2026-10-21", windows=dict(played_days=7, idle_days=30, idle_club_games=10), notes=[], clubs=[], idle=[]), **k)
+
+    CLUB = dict(player="Kris Dunn", fantasy_team="THEM", club="DEN", last="2026-10-20", listed={"pool": "LAC", "board": "LAC"})
+
+    def test_default_paths_name_the_days_record(self):
+        for phase in ("am", "pm"):          # the 3 PM page reads the morning's record: that run fetches no box scores
+            self.assertTrue(SD.default_paths("2026-12-30", phase)["fact_check"].endswith(os.path.join("data", "season", "fact_check_2026-12-30.json")))
+
+    def test_both_pages_name_the_finds(self):
+        for phase in (None, "pm"):
+            txt, data = self.page(self.rec(clubs=[self.CLUB]), phase)
+            self.assertEqual(txt, "Notes or clubs to check (1): Kris Dunn (THEM) is listed with LAC but played for DEN on 10-20. "
+                                  "No figure on this page was changed for them.")
+
+    def test_a_clean_day_adds_nothing_and_a_missing_record_is_said(self):
+        self.assertIsNone(self.page(self.rec())[0])
+        self.assertEqual(self.page()[0], "Notes and clubs were not checked against the box scores this morning.")
+        self.assertEqual(self.page(self.rec(idle=None))[0], "Players who stopped playing were not looked for: ESPN's injury feed was not read today.")
+
+
 class WordingPassTwo(unittest.TestCase):
     """Owner 2026-10-26 (item 4, "Build all 13 lines"): Board, Movers, Week and League notes shortened; every definition
     and name list they carried stays on the page as a hover; two lines that had become wrong now read true."""

@@ -359,6 +359,20 @@ class PoolCoverage(unittest.TestCase):
             json.dump({}, open(p, "w")); self.assertIsNone(DB.not_rated_line("2026-12-23", d))
 
 
+class FactCheckLines(unittest.TestCase):
+    """Owner 2026-12-29 ("1", fix plus warning; D-FC-1): the day's fact check reaches the brief twice, under the header and at
+    the end of the waiver scan's status line, which the morning report quotes. The words are tested in test_fact_check.py."""
+    def test_the_brief_prints_the_days_record_in_both_places(self):
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "daily_brief.py"), encoding="utf-8").read()
+        self.assertEqual(src.count("FC.load(a.date)"), 1)
+        head, line, tail = src.index("FC.load(a.date)"), src.index('L += ["", FC.brief_line(facts)]'), src.index("FC.status_tail(facts))")
+        self.assertLess(head, line); self.assertLess(line, src.index('"## Your players today"')); self.assertLess(src.index('f"Status from {srcs}"'), tail)
+        self.assertLess(tail - src.index('" Set aside as Out: "'), 200)          # the same line, after the names set aside
+
+    def test_the_module_the_brief_reads_is_the_steps_own(self):
+        self.assertIs(DB.FC.load, __import__("fact_check").load)
+
+
 class AutoRowsSimulated(unittest.TestCase):
     """Owner 2026-11-09 (pick "Simulate them"): a rostered player the intake carried as unpooled is simulated when the
     season pool has his row (the auto season line); a name with no row anywhere stays out and keeps the old label."""
