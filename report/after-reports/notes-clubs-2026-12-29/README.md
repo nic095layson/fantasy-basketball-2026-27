@@ -41,7 +41,8 @@ The check ran over all 73 saved mornings, 2026-10-17 to 12-29, each on its own f
   Kawhi Leonard). It now reads ESPN's list back over 7 days, and none of them is named.
 - On the corrected files of 2026-12-29 it names nobody.
 - It would have raised false alarms on the All-Star games, which ESPN files as regular season under made-up teams (STARS, WORLD).
-  A team the season schedule does not list is now no club to it. The rest of the kit still counts those games (next section).
+  A team the season schedule does not list is now no club to it, and since the same evening no part of the kit counts those
+  games (next section).
 - ESPN's feed was not saved before 2026-10-28, so the third line starts there.
 
 ## Title odds: unchanged (`title_ab.json`)
@@ -74,13 +75,24 @@ his 30 October minutes for his points, rebounds and assists, and keeps his three
 
 Categories a week, held all season. He is worth the spot from about 27 minutes a game.
 
-## Found on the way, not fixed: the All-Star games (`allstar.py`, `allstar.json`)
+## The All-Star games, found on the way and fixed the same day (D-ASG-1; `allstar.py`, `allstar.json`)
 
-ESPN types the last three All-Star Sundays (2024-02-18, 2025-02-16, 2026-02-15) as regular season, as it does the Cup final, and
-`scripts/box_pull.py` takes its word. The kit's schedule has no games from 2027-02-19 to 02-24. With the box scores of 2026-02-15 put
-into this season as one more day, the points forecast of 25 players falls by 17% on average: Kevin Durant 22.3 to 18.3, Kawhi Leonard
-22.8 to 18.2. That would stand from the first morning after the games and fade as they play. The fix is one more case beside the Cup
-final in `box_pull._season_type`. It is not in the owner's order, so it waits for a word (`OPEN.md` D-ASG-1).
+ESPN files the All-Star games as regular season, as it does the Cup final, and `scripts/box_pull.py` took its word. The kit's
+schedule has no games from 2027-02-19 to 02-24. Owner, 2026-12-29: "Yes proceed with the fixes". `box_pull._season_type` now
+files them as "all_star" when ESPN's competition type is ALLSTAR or the game's note says All-Star. Everything that counts a
+season's or a week's games takes type 2 only, so the box scores stay on file and count nowhere.
+
+| Check | Before | After |
+|---|---|---|
+| The box scores of 2026-02-15 put into this season as one more day: points forecasts that move the next morning | 25 players, by -17% on average (Kevin Durant 22.3 to 18.3, Kawhi Leonard 22.8 to 18.2) | nobody; all 383 lines the same in every column |
+| The 11 All-Star games of 2021 to 2026 | regular season | All-Star, all 11 |
+| Every other game ESPN files as regular season, 2025-26 and this season's schedule through February (2,146) | 2,144 regular, 2 Cup finals | the same |
+| The 5 AM run after an All-Star Sunday, beside the same run after a day without games | not run | 21 steps PASS each, the same 31 files but for times and hashes |
+
+- Each of the 11 carries both signs, through four formats, and either one is enough.
+- **If ESPN drops both signs next February** the games would count again. The morning's box pull would then name them on a line of
+  its own ("SCHEDULE CHECK: not on the schedule file: STARS at STRIPES", seen on the old code with the games of 2026-02-15);
+  the run watch would not raise its alert, because the schedule lists no game that day.
 
 ## Not covered
 

@@ -1,10 +1,11 @@
-# After-report 2026-12-28: the January fixes (two settings, three guards, one score, old notes and clubs, one daily warning), for Monday 2027-01-04
+# After-report 2026-12-28: the January fixes (two settings, three guards, one score, old notes and clubs, one daily warning, the All-Star games), for Monday 2027-01-04
 
 Pull window: 2026-12-28 → 2026-12-29 (ESPN's injury feed and scoreboard, read in a scratch copy for the rehearsals and not
 committed; three pages on Jusuf Nurkic, fetched 2026-12-29 03:44Z to 03:45Z, committed in `data/source/nurkic-2026-12-29/`; 44
 pages, ESPN's 30 rosters among them, on eighteen players' notes and clubs, fetched 17:25Z to 17:33Z, committed as extracts in
-`data/source/notes-clubs-2026-12-29/`). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c, and 7020b226 for the additions
-of 2026-12-29's afternoon.
+`data/source/notes-clubs-2026-12-29/`; ESPN's scoreboards of the last six All-Star Sundays and of twelve months, 23:19Z and 23:24Z, by
+hash in `notes-clubs-2026-12-29/allstar.json`). Kit main 57162b7f, deck main b61863f4, season/daily cc78202c, 7020b226 for the additions
+of 2026-12-29's afternoon and 7e6dc134 for that evening's.
 
 Runner impact: code-only. Neither stored prompt changes. From 2027-01-05 the 5 AM page shows a lower title share on the new
 settings; a box-score day short of a game prints a SCHEDULE CHECK line and raises the run's alert; the 3 PM run writes
@@ -28,6 +29,9 @@ projection score (D-SP-1). Both were found while building the first five and lef
 **Added (owner, 2026-12-29, typed "1" to the integrity report):** "Fix plus warning. I correct the notes, clubs, Cup game and Stirtz
 in Monday's set, and log my mistakes. Each morning run then names any note or club that disagrees with the box scores." (D-FC-1;
 the warning is new and was okayed under the feature freeze of 2026-12-21.)
+
+**Added (owner, 2026-12-29, typed "Yes proceed with the fixes"):** the All-Star games out of the season averages, with Monday's set
+(D-ASG-1).
 
 **Method, stated to the owner before the build (22:56Z):** availability is the share of his club's games played by a player in
 an active roster spot, weeks 1-9 (the Sunday snapshots with the box scores). Return rates use every morning file from
@@ -72,6 +76,7 @@ right values are 0.89 and 0.78. Everything below was rerun on them.
 | The Board, for a player whose note is corrected | still left him out | shows him at the usual games count of his new group |
 | The Cup final of 12-11 in the draft check, the decision grades and the settings fit | counted as a regular game | left out |
 | Bennett Stirtz's games before his pool row | left out of his line | counted: 10.5 points, was 9.6 |
+| The All-Star games (break of 2027-02-19 to 02-24), which ESPN files as regular season | would count: 25 stars' points forecasts down 17% on average | on file, counted nowhere |
 | **A note or club that the box scores contradict** | nothing said | named each morning in the brief, on the Today tab and in the run's message |
 
 ## 2. The measurements (EVIDENCE: `january-fixes-2026-12-28/`, made by `evidence.py` from the saved records)
@@ -253,6 +258,7 @@ and keeps his threes and steals at October's rate. He plays 21 to 24. At 22.5 mi
 |---|---|
 | 97 new tests run on the old code | 95 fail (one of them needs the season's real box scores and was run on them); the other two check that old pages and old cards still read as they did |
 | 52 more for the notes, clubs, Cup final, Stirtz and the warning, run on the code before them (ea5f511) | all 52 fail |
+| 2 more for the All-Star games, on ESPN's own scoreboards of 2021 to 2026, run on the code before them (a581ee3) | both fail |
 | Full kit suite, constants, attacks | the pull request's `gates.json` |
 | Deck suites | deck pull request 148's own page |
 | 5 AM run on 12-28's inputs, this branch merged into season/daily | PASS: 24 of 24 steps, 2 tag overrides applied; title 15.3% on its two seeds, and the title watch names the settings as the cause |
@@ -262,6 +268,7 @@ and keeps his threes and steals at October's rate. He plays 21 to 24. At 22.5 mi
 | Monday runs: week 10 graded by today's code, the merge, weeks 11 and 12 by the new code (stand-in results: weeks 8 and 9 moved on 14 and 21 days) | PASS: week 10's row carries no active-spot rows, week 11's carries all 11 weeks and weeks 1-10 recounted, week 12's no second recount, and rows 1-10 are unchanged; the level reads 1.01 |
 | The page with weeks 1-10 recounted (week 11's stand-in record), at desktop and phone width | PASS: 7 tabs, 0 page errors, the first count one tap below; the page grows from 0.89 to 0.98 MB |
 | 5 AM run on 12-29's inputs with everything in (this branch in season/daily 7020b22; four fetches skipped) | PASS: 21 steps; the fact check names nobody; title 14.7% +/- 0.5 on its two seeds; page 7 tabs, 318 Board rows, 0 page errors |
+| 5 AM run on 12-29's inputs with the All-Star games of 2026-02-15 as the day before, beside the same run after a day without games (season/daily 7e6dc13; four fetches skipped) | PASS: 21 steps each, and the 31 files the two runs write are the same but for times and hashes |
 | The page with 22 names, with 4 names and with no record of the check, at desktop and phone width | PASS each time: a small table, one line when the check did not run |
 | Sunday forecast on the new code (week 12) | PASS, method "real games, injury tags, measured returns" |
 
@@ -271,10 +278,6 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
 
 ## 6. Found on the way, not fixed (each is the owner's call)
 
-- **The All-Star games would count as regular-season games,** because ESPN files them so (the last three years checked 2026-12-29);
-  the kit's schedule is empty from 2027-02-19 to 02-24. With last February's box scores put in as a test, the points forecast of 25 stars
-  falls by 17% on average (Kevin Durant 22.3 to 18.3) from the next morning on. The new warning already ignores those games; the
-  season lines do not. One more case beside the Cup final fixes it (D-ASG-1, `notes-clubs-2026-12-29/`).
 - **The minutes test line still has the spelling fault:** `scripts/minutes_line.py` looks minutes up under a line's own spelling, so
   its file leaves the same twelve players unscaled. No figure depends on it: the current line has carried the right minutes for all
   of them since 2026-11-16. It only makes week 7's recount read as a win for the test line by 0.001 of a point.
@@ -319,11 +322,10 @@ merge would have stopped on a conflict. The check now prints a line of its own, 
    the longer view points down, not up (0.48: title 12.6%).
 2. **Whether to take the title settings at all.** For: they match how often active players really play, and the model's team
    totals then match what teams produce, up to six weeks ahead. Against: past Sunday forecasts are no better for them.
-3. **The All-Star games (§6):** fix with Monday's set, or with the January 11 build. It must land before 2027-02-19.
-4. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
+3. **The merge,** Monday 2027-01-04 after that morning's grading: the records pull request, then deck #148, then this one.
 
-Decided since the first version of this report, all built here (2026-12-29): Nurkic's tag, the projection score, and the corrected notes
-and clubs with the daily warning.
+Decided since the first version of this report, all built here (2026-12-29): Nurkic's tag, the projection score, the corrected notes and
+clubs with the daily warning, and the All-Star games.
 
 ## 9. On merge day
 
