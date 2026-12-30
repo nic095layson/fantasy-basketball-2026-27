@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-30",
+ "out": "report/season/deck_2026-12-30.html",
+ "inputs": {
+  "brief": {
+   "path": "report/briefs/brief_2026-12-30.json",
+   "present": true,
+   "sha256": "1ba1bd004ca70402a9a1c8ab65e257ec7f50efae6d7f2add128499bca727594d"
+  },
+  "board": {
+   "path": "report/season/board_2026-12-30.json",
+   "present": true,
+   "sha256": "c1945bf4dedf43da61ed9044e47fcb66de72859ac90230a51dfb1dcf8d68b28b"
+  },
+  "status": {
+   "path": "data/status/status_2026-12-30.json",
+   "present": true,
+   "sha256": "8a36349d75da8b00459bbba67794267c66c9929720fd7c77aa463296349e8aff"
+  },
+  "league_state": {
+   "path": "data/news/league_state_am_2026-12-30.json",
+   "present": true,
+   "sha256": "40e6977627931c5513cc1b51ec6e1b8bef61ce83d9d8b814795a6961c1b285a0"
+  },
+  "season_lines": {
+   "path": "data/season/season_lines_2026-12-30.json",
+   "present": true,
+   "sha256": "177403f346a6be8c9ef70f481cfe25800a0fee82d163309c950dc15b159dea17"
+  },
+  "sweep": {
+   "path": "report/after-reports/redteam-2026-12-28-season-real/sweep.json",
+   "present": true,
+   "sha256": "4af4eb2e5e6b885cdee26afba5d318d437f3c6f4c9f15a781fa838ac2af549c0"
+  },
+  "calibration": {
+   "path": "report/calibration.json",
+   "present": true,
+   "sha256": "3af99484169b51d150c09bb999baa1a5a20c96c0c98532531ec034310342a7b5"
+  },
+  "matchup_live": {
+   "path": "data/news/matchup_live_2026-12-30.json",
+   "present": true,
+   "sha256": "5adfd13db5d07e128e19a1741a603417aa7e4b4afe7e522b1718a7be25252c35"
+  },
+  "week_matchup": {
+   "path": "report/briefs/week_matchup_2026-12-30.json",
+   "present": true,
+   "sha256": "c60209e0801d23089935e9785914f367b8b232ade870765703eb04b8d9a52b2f"
+  },
+  "league": {
+   "path": "report/league/league_2026-12-30.json",
+   "present": true,
+   "sha256": "a8f070eff0aebe3957f1ce21c45db774c84e8d23f1f383fd961b8533a536c492"
+  },
+  "form": {
+   "path": "report/form/form_2026-12-30.json",
+   "present": true,
+   "sha256": "35d3468554138067ed785b954d5376e825baf056679aa4b6a5c9e333b9322acd"
+  },
+  "scores": {
+   "path": "report/calibration_daily.json",
+   "present": true,
+   "sha256": "8b56e73ba0c3ae9b55c6d2b1ee881108d46060b44d48241216360636141f29a9"
+  },
+  "accuracy": {
+   "path": "report/accuracy.json",
+   "present": true,
+   "sha256": "4cca80068d59307e04dc0f9a0e9c4dc616526232f842ceda450f47784b2e3eec"
+  },
+  "lineup": {
+   "path": "report/decisions/lineup_scorecard.json",
+   "present": true,
+   "sha256": "594bb32da0809df6648f24db234b9da90789d6db1bd061526fbd6447a06051de"
+  },
+  "decision_card": {
+   "path": "report/briefs/decision_card_2026-12-30.json",
+   "present": true,
+   "sha256": "7aa9adfd65c6857af14f0e1799dc4beefef31d9e359b478cbbb5c39cf084f42f"
+  },
+  "draft_check": {
+   "path": "report/draft_check/draft_check_2026-12-28.json",
+   "present": true,
+   "sha256": "dcffc31492e4895f8c279f6a3ab022cec9f888a6d18e94aa3688b020104a9721"
+  },
+  "games": {
+   "path": "report/schedule/games-2026-27.csv",
+   "present": true,
+   "sha256": "43f5854a6a7411d024fe23f95cbf070cda3c34ee6f6400b35001388595719a55"
+  },
+  "league_schedule": {
+   "path": "data/league_schedule.json",
+   "present": true,
+   "sha256": "35988ce7857ea01e3016d1c0d436d9027b26318d24a75469828b5191ae4746de"
+  },
+  "league_tx": {
+   "path": "data/managers/transactions.json",
+   "present": true,
+   "sha256": "918096c2110740e39365cde6dabd7d27711902c61d69f43abee47a121ac1500c"
+  },
+  "yahoo_pull": {
+   "path": "data/source/flaim/pull_2026-12-30.json",
+   "present": true,
+   "sha256": "bd8b4d7a5ea76d8f93b2d5556c4897c196a43043b46c5d8689147078e1a95cee"
+  },
+  "espn_injuries": {
+   "path": "data/status/espn_injuries_2026-12-30.json",
+   "present": true,
+   "sha256": "bb5cd7fe521fd6009799dd4d075f83bdbb275a496a3b5aa189c918e22027ae95"
+  }
+ },
+ "board_rows": 317,
+ "status_rows": 35,
+ "panes": 7,
+ "join": {
+  "rostered": 173,
+  "unresolved": 0,
+  "on_board": 170,
+  "off_board": 3,
+  "respelled": [
+   [
+    "Darius Acuff Jr.",
+    "Darius Acuff"
+   ],
+   [
+    "Jabari Smith Jr.",
+    "Jabari Smith Jr"
+   ],
+   [
+    "Jaren Jackson Jr.",
+    "Jaren Jackson Jr"
+   ],
+   [
+    "Kelly Oubre Jr.",
+    "Kelly Oubre"
+   ],
+   [
+    "Michael Porter Jr.",
+    "Michael Porter Jr"
+   ],
+   [
+    "Mikel Brown Jr.",
+    "Mikel Brown"
+   ],
+   [
+    "Wendell Carter Jr.",
+    "Wendell Carter Jr"
+   ]
+  ],
+  "not_on_board": [],
+  "free_agents_on_board": 147
+ },
+ "render": {
+  "status": "PASS",
+  "tabs": [
+   "Today",
+   "Trade Analyzer",
+   "Free Agents",
+   "Board",
+   "Draft Check",
+   "Week",
+   "League"
+  ],
+  "page_errors": 0,
+  "browser": "158.0.8127.88 (/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell)"
+ }
+}

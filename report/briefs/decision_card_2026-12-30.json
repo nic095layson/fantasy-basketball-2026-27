@@ -1,0 +1,138 @@
+{
+ "date": "2026-12-30",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 17.185000000000002,
+  "on_time": 22.97
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 17.97,
+    "d_title": 0.78
+   },
+   "on_time": {
+    "title": 23.895000000000003,
+    "d_title": 0.9250000000000043
+   },
+   "week": {
+    "d_exp": 0.22765974028982494,
+    "p_5plus": 0.9659108065004036,
+    "d_p_5plus": 0.02480629794805156,
+    "timing": "after tonight"
+   }
+  },
+  {
+   "add": "Rui Hachimura",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 17.56,
+    "d_title": 0.37
+   },
+   "on_time": {
+    "title": 22.905,
+    "d_title": -0.06499999999999773,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": null
+  },
+  {
+   "add": "John Collins",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 17.73,
+    "d_title": 0.54
+   },
+   "on_time": {
+    "title": 22.935000000000002,
+    "d_title": -0.03499999999999659,
+    "first_cut": {
+     "when": "Tyrese Haliburton",
+     "return_date": "2027-01-09",
+     "week": 11
+    }
+   },
+   "week": null
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "John Collins",
+    "Derik Queen"
+   ],
+   [
+    "Rui Hachimura",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "John Collins",
+    "Derik Queen"
+   ],
+   [
+    "Rui Hachimura",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": false,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.80",
+    "d_title": 0.32500000000000284
+   },
+   {
+    "label": "healthy at the mirror 0.70",
+    "d_title": 0.8599999999999959
+   },
+   {
+    "label": "risk at the old 0.65",
+    "d_title": 0.8500000000000014
+   },
+   {
+    "label": "risk at the mirror 0.53",
+    "d_title": 0.5199999999999996
+   }
+  ],
+  "held": 4,
+  "holds": true,
+  "low": 0.32500000000000284,
+  "high": 0.8599999999999959
+ },
+ "notes": [
+  "Rui Hachimura for Derik Queen: this week is not shown (add not in today's free-agent pool)",
+  "John Collins for Derik Queen: this week is not shown (add not in today's free-agent pool)"
+ ],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (a return fills an open roster spot first; with none open, the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2026-12-30.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2026-12-30"
+ }
+}

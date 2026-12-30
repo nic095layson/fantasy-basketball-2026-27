@@ -1,6 +1,6 @@
 # Start/sit calls — followed, and how the night went
 
-As of 2026-12-28: 53 days on the ledger — 46 agreed (no move suggested), 7 with a suggestion, 0 without a brief.
+As of 2026-12-29: 54 days on the ledger — 47 agreed (no move suggested), 7 with a suggestion, 0 without a brief.
 
 Pairs 9 (lineup on record for 9): start followed 7, sit followed 2, both 2; night went the kit's way 0, against 3, no grade 6.
 
@@ -61,6 +61,7 @@ Pairs 9 (lineup on record for 9): start followed 7, sit followed 2, both 2; nigh
 | 2026-12-26 | — | — | — | agreed | | | |
 | 2026-12-27 | — | — | — | agreed | | | |
 | 2026-12-28 | Jakob Poeltl | Ty Jerome | – | yes | no | no grade | – |
+| 2026-12-29 | — | — | — | agreed | | | |
 
 Method: week_matchup_<day>.json lineup_today.moves; locked = pinned Flaim daily block (get_roster as of the day); night = start's box-line z minus the sit's, hoops.zscores over the day's box lines (engine rule).
 Caveat: the night is the outcome, not a verdict: per-game z noise sd 3.65 vs a 0.5 line (red team, decision_grade.py).
