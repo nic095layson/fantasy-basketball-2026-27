@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2026-12-31T12:41:05Z",
-   "pull_file": "data/source/flaim/pull_2026-12-31.json",
-   "pull_sha256": "c4aaeca4a72562457f559732e9ac0d6c157b8f449b653d37840eacaa92600ae3",
+   "since": "2026-12-31T23:03:40Z",
+   "pull_file": "data/source/flaim/pull_2026-12-31_pm.json",
+   "pull_sha256": "40ba51eacf16fa32552ecf4042e89e42b126c24dc58657400189f691c8147d60",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2026-12-31.transcribed.csv",
-   "sha256": "c035330e9d3399f3d432bfaa6fe0a83d5872511756faa2efb5997b69fa58b498",
+   "file": "data/source/flaim/rosters_2026-12-31_pm.transcribed.csv",
+   "sha256": "15503b43176ca87ebe9d386508d452514aecc4da2c1f3f96f440764233419d18",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -23,7 +23,7 @@
    "player": "Matisse Thybulle",
    "fantasy_team": "Cade n em",
    "seat": 6,
-   "slot": "UTIL",
+   "slot": "SF",
    "nba_team": "LAL",
    "status": null
   },
@@ -101,12 +101,13 @@
      "status": null
     },
     {
-     "player": "Ryan Dunn",
-     "yahoo_name": "Ryan Dunn",
+     "player": "Josh Hart",
+     "yahoo_name": "Josh Hart",
      "slot": "PF",
-     "yahoo_nba_team": "PHX",
-     "pool_team": "PHX",
+     "yahoo_nba_team": "NYK",
+     "pool_team": "NYK",
      "positions": [
+      "SG",
       "SF",
       "PF"
      ],
@@ -148,26 +149,26 @@
      "status": null
     },
     {
-     "player": "Walker Kessler",
-     "yahoo_name": "Walker Kessler",
+     "player": "Ryan Dunn",
+     "yahoo_name": "Ryan Dunn",
      "slot": "UTIL",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
+     "yahoo_nba_team": "PHX",
+     "pool_team": "PHX",
      "positions": [
-      "C"
+      "SF",
+      "PF"
      ],
      "status": null
     },
     {
-     "player": "Josh Hart",
-     "yahoo_name": "Josh Hart",
+     "player": "Kevin Porter Jr.",
+     "yahoo_name": "Kevin Porter Jr.",
      "slot": "UTIL",
-     "yahoo_nba_team": "NYK",
-     "pool_team": "NYK",
+     "yahoo_nba_team": "ORL",
+     "pool_team": "MIL",
      "positions": [
-      "SG",
-      "SF",
-      "PF"
+      "PG",
+      "SG"
      ],
      "status": null
     },
@@ -209,6 +210,17 @@
      "status": null
     },
     {
+     "player": "Walker Kessler",
+     "yahoo_name": "Walker Kessler",
+     "slot": "IL",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
+     "positions": [
+      "C"
+     ],
+     "status": "Q"
+    },
+    {
      "player": "Jonathan Kuminga",
      "yahoo_name": "Jonathan Kuminga",
      "slot": "IL",
@@ -230,6 +242,7 @@
    "added_since_draft": [
     "Jeremiah Fears",
     "Jrue Holiday",
+    "Kevin Porter Jr.",
     "Ryan Dunn"
    ],
    "dropped_since_draft": [
@@ -287,7 +300,7 @@
       "SF",
       "PF"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Tristan da Silva",
@@ -345,7 +358,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "D"
     },
     {
      "player": "Shai Gilgeous-Alexander",
@@ -380,7 +393,7 @@
      "positions": [
       "PG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Damian Lillard",
@@ -593,7 +606,7 @@
      "positions": [
       "PG"
      ],
-     "status": "O"
+     "status": null
     },
     {
      "player": "Chet Holmgren",
@@ -715,7 +728,7 @@
       "PF",
       "C"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Jarrett Allen",
@@ -878,7 +891,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Giannis Antetokounmpo",
@@ -924,7 +937,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Rudy Gobert",
@@ -1037,7 +1050,7 @@
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Dyson Daniels",
@@ -1060,18 +1073,6 @@
      "positions": [
       "PG",
       "SG"
-     ],
-     "status": null
-    },
-    {
-     "player": "Quentin Grimes",
-     "yahoo_name": "Quentin Grimes",
-     "slot": "SF",
-     "yahoo_nba_team": "LAL",
-     "pool_team": "LAL",
-     "positions": [
-      "SG",
-      "SF"
      ],
      "status": null
     },
@@ -1120,6 +1121,18 @@
      "positions": [
       "PF",
       "C"
+     ],
+     "status": null
+    },
+    {
+     "player": "Quentin Grimes",
+     "yahoo_name": "Quentin Grimes",
+     "slot": "UTIL",
+     "yahoo_nba_team": "LAL",
+     "pool_team": "LAL",
+     "positions": [
+      "SG",
+      "SF"
      ],
      "status": null
     },
@@ -1199,7 +1212,7 @@
    "unpooled": [
     {
      "player": "Matisse Thybulle",
-     "slot": "UTIL",
+     "slot": "SF",
      "nba_team": "LAL",
      "positions": [
       "SG",
@@ -1298,7 +1311,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Day'Ron Sharpe",
@@ -1355,7 +1368,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Ausar Thompson",
@@ -1449,19 +1462,19 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
-     "player": "VJ Edgecombe",
-     "yahoo_name": "VJ Edgecombe",
+     "player": "Daniss Jenkins",
+     "yahoo_name": "Daniss Jenkins",
      "slot": "G",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
+     "yahoo_nba_team": "DET",
+     "pool_team": "DET",
      "positions": [
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Klay Thompson",
@@ -1523,26 +1536,14 @@
      "status": null
     },
     {
-     "player": "Dominick Barlow",
-     "yahoo_name": "Dominick Barlow",
+     "player": "Obi Toppin",
+     "yahoo_name": "Obi Toppin",
      "slot": "UTIL",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
+     "yahoo_nba_team": "IND",
+     "pool_team": "IND",
      "positions": [
-      "PF",
-      "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Daniss Jenkins",
-     "yahoo_name": "Daniss Jenkins",
-     "slot": "BN",
-     "yahoo_nba_team": "DET",
-     "pool_team": "DET",
-     "positions": [
-      "PG",
-      "SG"
+      "SF",
+      "PF"
      ],
      "status": null
     },
@@ -1572,6 +1573,18 @@
      "status": null
     },
     {
+     "player": "VJ Edgecombe",
+     "yahoo_name": "VJ Edgecombe",
+     "slot": "IL",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
+     "positions": [
+      "PG",
+      "SG"
+     ],
+     "status": "Q"
+    },
+    {
      "player": "Cooper Flagg",
      "yahoo_name": "Cooper Flagg",
      "slot": "IL",
@@ -1582,7 +1595,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "D"
     }
    ],
    "empty_slots": [],
@@ -1604,8 +1617,8 @@
    "added_since_draft": [
     "Daniss Jenkins",
     "Dennis Schroder",
-    "Dominick Barlow",
-    "Klay Thompson"
+    "Klay Thompson",
+    "Obi Toppin"
    ],
    "dropped_since_draft": [
     "John Collins",
@@ -1894,7 +1907,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Nic Claxton",
@@ -1927,7 +1940,7 @@
      "positions": [
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Keyonte George",
@@ -2128,7 +2141,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Kevin Durant",
@@ -2141,7 +2154,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Neemias Queta",
@@ -2412,6 +2425,11 @@
   }
  ],
  "nba_team_disagreements": [
+  {
+   "player": "Kevin Porter Jr.",
+   "yahoo": "ORL",
+   "pool": "MIL"
+  },
   {
    "player": "Anthony Davis",
    "yahoo": "GSW",
