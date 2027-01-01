@@ -4,14 +4,14 @@
   "flaim": {
    "transcript": "f7b74300-8501-5e41-b8c5-d2c75dd06ce4.jsonl",
    "method": "mechanical json extraction of Flaim (Yahoo) tool results from the session transcript",
-   "since": "2027-01-01T12:41:14Z",
-   "pull_file": "data/source/flaim/pull_2027-01-01.json",
-   "pull_sha256": "454aa4ecf51077f0fdf7630bae0e5c273efe7828afbdf065a4bc2997911af6f1",
+   "since": "2027-01-01T23:03:52Z",
+   "pull_file": "data/source/flaim/pull_2027-01-01_pm.json",
+   "pull_sha256": "de23924f58242e7f73ed5cb2edc19226868d935af9155847141895d404dea449",
    "view": "Flaim connector (Yahoo, read-only): get_roster per team (current), get_matchups, get_free_agents"
   },
   "transcription": {
-   "file": "data/source/flaim/rosters_2027-01-01.transcribed.csv",
-   "sha256": "a2947a368168e98a9d1b696f324843f57f6bd8d685be2591137386b2bf360cc4",
+   "file": "data/source/flaim/rosters_2027-01-01_pm.transcribed.csv",
+   "sha256": "8c3692a4f6b0c3510dfd1f3616791c39bbb2418ce333bbc9839ab1ff1736d204",
    "method": "flaim_live.to_rows (mechanical; Yahoo slots and status letters for every team)"
   },
   "draft_board": "report/after-reports/draft-league-2026-10-14/recap.json",
@@ -19,6 +19,14 @@
  },
  "unpooled_il": {},
  "unpooled": [
+  {
+   "player": "Y. Konan Niederhäuser",
+   "fantasy_team": "ANONG NANGIANNIS?!",
+   "seat": 5,
+   "slot": "C",
+   "nba_team": "LAC",
+   "status": null
+  },
   {
    "player": "Matisse Thybulle",
    "fantasy_team": "Cade n em",
@@ -416,7 +424,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Paolo Banchero",
@@ -595,7 +603,7 @@
       "PG",
       "SG"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Darius Garland",
@@ -606,7 +614,7 @@
      "positions": [
       "PG"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Chet Holmgren",
@@ -728,7 +736,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Paul Reed",
@@ -775,7 +783,7 @@
       "PF",
       "C"
      ],
-     "status": "Q"
+     "status": "P"
     },
     {
      "player": "Jarrett Allen",
@@ -786,7 +794,7 @@
      "positions": [
       "C"
      ],
-     "status": null
+     "status": "Q"
     },
     {
      "player": "Norman Powell",
@@ -918,17 +926,6 @@
      "status": null
     },
     {
-     "player": "Mitchell Robinson",
-     "yahoo_name": "Mitchell Robinson",
-     "slot": "C",
-     "yahoo_nba_team": "BOS",
-     "pool_team": "BOS",
-     "positions": [
-      "C"
-     ],
-     "status": "Q"
-    },
-    {
      "player": "Alex Sarr",
      "yahoo_name": "Alex Sarr",
      "slot": "C",
@@ -937,7 +934,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Rudy Gobert",
@@ -951,9 +948,20 @@
      "status": null
     },
     {
+     "player": "Santi Aldama",
+     "yahoo_name": "Santi Aldama",
+     "slot": "UTIL",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
+     "positions": [
+      "PF"
+     ],
+     "status": null
+    },
+    {
      "player": "Trey Murphy III",
      "yahoo_name": "Trey Murphy III",
-     "slot": "UTIL",
+     "slot": "BN",
      "yahoo_nba_team": "BKN",
      "pool_team": "NOP",
      "positions": [
@@ -971,17 +979,6 @@
      "positions": [
       "PF",
       "C"
-     ],
-     "status": null
-    },
-    {
-     "player": "Brandon Williams",
-     "yahoo_name": "Brandon Williams",
-     "slot": "BN",
-     "yahoo_nba_team": "GSW",
-     "pool_team": "GSW",
-     "positions": [
-      "PG"
      ],
      "status": null
     },
@@ -1023,14 +1020,23 @@
    ],
    "empty_slots": [],
    "unpooled_il": [],
-   "unpooled": [],
+   "unpooled": [
+    {
+     "player": "Y. Konan Niederhäuser",
+     "slot": "C",
+     "nba_team": "LAC",
+     "positions": [
+      "C"
+     ],
+     "status": null
+    }
+   ],
    "seat": 5,
    "manager": "Kyle",
    "draft_overlap": 11,
    "added_since_draft": [
-    "Brandon Williams",
-    "Mitchell Robinson",
     "Sam Merrill",
+    "Santi Aldama",
     "Terrence Shannon Jr"
    ],
    "dropped_since_draft": [
@@ -1109,7 +1115,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "O"
     },
     {
      "player": "Naz Reid",
@@ -1440,29 +1446,29 @@
    "name": "Podz save the league",
    "players": [
     {
-     "player": "Stephon Castle",
-     "yahoo_name": "Stephon Castle",
+     "player": "VJ Edgecombe",
+     "yahoo_name": "VJ Edgecombe",
      "slot": "PG",
-     "yahoo_nba_team": "SAS",
-     "pool_team": "SAS",
-     "positions": [
-      "PG",
-      "SG",
-      "SF"
-     ],
-     "status": null
-    },
-    {
-     "player": "Brandin Podziemski",
-     "yahoo_name": "Brandin Podziemski",
-     "slot": "SG",
-     "yahoo_nba_team": "GSW",
-     "pool_team": "GSW",
+     "yahoo_nba_team": "PHI",
+     "pool_team": "PHI",
      "positions": [
       "PG",
       "SG"
      ],
-     "status": "O"
+     "status": "Q"
+    },
+    {
+     "player": "Cooper Flagg",
+     "yahoo_name": "Cooper Flagg",
+     "slot": "SG",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
+     "positions": [
+      "SG",
+      "SF",
+      "PF"
+     ],
+     "status": "D"
     },
     {
      "player": "Daniss Jenkins",
@@ -1536,12 +1542,13 @@
      "status": null
     },
     {
-     "player": "Obi Toppin",
-     "yahoo_name": "Obi Toppin",
+     "player": "Naji Marshall",
+     "yahoo_name": "Naji Marshall",
      "slot": "UTIL",
-     "yahoo_nba_team": "IND",
-     "pool_team": "IND",
+     "yahoo_nba_team": "DAL",
+     "pool_team": "DAL",
      "positions": [
+      "SG",
       "SF",
       "PF"
      ],
@@ -1573,29 +1580,29 @@
      "status": null
     },
     {
-     "player": "VJ Edgecombe",
-     "yahoo_name": "VJ Edgecombe",
+     "player": "Stephon Castle",
+     "yahoo_name": "Stephon Castle",
      "slot": "IL",
-     "yahoo_nba_team": "PHI",
-     "pool_team": "PHI",
+     "yahoo_nba_team": "SAS",
+     "pool_team": "SAS",
+     "positions": [
+      "PG",
+      "SG",
+      "SF"
+     ],
+     "status": "O"
+    },
+    {
+     "player": "Brandin Podziemski",
+     "yahoo_name": "Brandin Podziemski",
+     "slot": "IL",
+     "yahoo_nba_team": "GSW",
+     "pool_team": "GSW",
      "positions": [
       "PG",
       "SG"
      ],
-     "status": "Q"
-    },
-    {
-     "player": "Cooper Flagg",
-     "yahoo_name": "Cooper Flagg",
-     "slot": "IL",
-     "yahoo_nba_team": "DAL",
-     "pool_team": "DAL",
-     "positions": [
-      "SG",
-      "SF",
-      "PF"
-     ],
-     "status": "D"
+     "status": "O"
     }
    ],
    "empty_slots": [],
@@ -1618,7 +1625,7 @@
     "Daniss Jenkins",
     "Dennis Schroder",
     "Klay Thompson",
-    "Obi Toppin"
+    "Naji Marshall"
    ],
    "dropped_since_draft": [
     "John Collins",
@@ -1861,7 +1868,7 @@
       "PG",
       "SG"
      ],
-     "status": "Q"
+     "status": null
     },
     {
      "player": "Devin Vassell",
@@ -2142,7 +2149,7 @@
      "positions": [
       "C"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Collin Gillespie",
@@ -2271,7 +2278,7 @@
       "SF",
       "PF"
      ],
-     "status": "Q"
+     "status": "O"
     },
     {
      "player": "Julius Randle",
@@ -2328,7 +2335,7 @@
       "SF",
       "PF"
      ],
-     "status": null
+     "status": "P"
     },
     {
      "player": "Julian Strawther",
