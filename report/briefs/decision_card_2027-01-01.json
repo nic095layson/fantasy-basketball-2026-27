@@ -1,0 +1,145 @@
+{
+ "date": "2027-01-01",
+ "seasons": 10000,
+ "seeds": [
+  2026,
+  2027
+ ],
+ "base": {
+  "never": 22.66,
+  "on_time": 23.245
+ },
+ "pairs": [
+  {
+   "add": "Alex Caruso",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 22.46,
+    "d_title": -0.2
+   },
+   "on_time": {
+    "title": 23.48,
+    "d_title": 0.23499999999999943
+   },
+   "week": {
+    "d_exp": 0.07741332943569712,
+    "p_5plus": 0.9932277286387783,
+    "d_p_5plus": 0.005796407458130481,
+    "timing": "after tonight"
+   }
+  },
+  {
+   "add": "Jordan Goodwin",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 22.8,
+    "d_title": 0.14
+   },
+   "on_time": {
+    "title": 23.09,
+    "d_title": -0.15500000000000114,
+    "first_cut": {
+     "when": "Kawhi Leonard",
+     "return_date": "2027-02-26",
+     "week": 17
+    }
+   },
+   "week": {
+    "d_exp": -0.02268842027066742,
+    "p_5plus": 0.9877903783662371,
+    "d_p_5plus": 0.00035905718558926214,
+    "timing": "after tonight"
+   }
+  },
+  {
+   "add": "Cameron Johnson",
+   "drop": "Derik Queen",
+   "never": {
+    "title": 22.58,
+    "d_title": -0.08
+   },
+   "on_time": {
+    "title": 23.240000000000002,
+    "d_title": -0.004999999999999005,
+    "first_cut": {
+     "when": "Kawhi Leonard",
+     "return_date": "2027-02-26",
+     "week": 17
+    }
+   },
+   "week": {
+    "d_exp": 0.0671169619932559,
+    "p_5plus": 0.9926741048468095,
+    "d_p_5plus": 0.00524278366616171,
+    "timing": "after tonight"
+   }
+  }
+ ],
+ "order": {
+  "never": [
+   [
+    "Jordan Goodwin",
+    "Derik Queen"
+   ],
+   [
+    "Cameron Johnson",
+    "Derik Queen"
+   ],
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ]
+  ],
+  "on_time": [
+   [
+    "Alex Caruso",
+    "Derik Queen"
+   ],
+   [
+    "Cameron Johnson",
+    "Derik Queen"
+   ],
+   [
+    "Jordan Goodwin",
+    "Derik Queen"
+   ]
+  ]
+ },
+ "rank_flip": true,
+ "robust": {
+  "add": "Alex Caruso",
+  "drop": "Derik Queen",
+  "constant": "weekly_availability",
+  "variants": [
+   {
+    "label": "healthy at the old 0.80",
+    "d_title": -0.43000000000000327
+   },
+   {
+    "label": "healthy at the mirror 0.70",
+    "d_title": 0.21499999999999986
+   },
+   {
+    "label": "risk at the old 0.65",
+    "d_title": 0.019999999999999574
+   },
+   {
+    "label": "risk at the mirror 0.53",
+    "d_title": -0.25
+   }
+  ],
+  "held": 2,
+  "holds": false,
+  "low": -0.43000000000000327,
+  "high": 0.21499999999999986
+ },
+ "notes": [],
+ "label": "Display only: the brief's ranking and the headline title share are unchanged. The return world rests on ESPN's dates and the room rule (a return fills an open roster spot first; with none open, the lowest-value active player leaves), which is itself FRAGILE.",
+ "inputs": {
+  "brief": "brief_2027-01-01.json",
+  "il_return": true,
+  "week_card": true,
+  "pool": "/home/user/fantasy-basketball-2026-27/data/season/pool_season.csv",
+  "state_as_of": "2027-01-01"
+ }
+}
