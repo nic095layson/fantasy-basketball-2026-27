@@ -1,0 +1,24 @@
+{
+ "date": "2027-01-02",
+ "window": [
+  "2026-12-31",
+  "2027-01-02"
+ ],
+ "league_state_as_of": "2027-01-02",
+ "source": {
+  "attempted": "2027-01-02T12:43:04Z",
+  "ok": true,
+  "pages": [
+   {
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/transactions?limit=100&page=1",
+    "http": 200
+   },
+   {
+    "url": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/transactions?limit=100&page=2",
+    "http": 200
+   }
+  ]
+ },
+ "items_in_window": 1,
+ "hits": []
+}
